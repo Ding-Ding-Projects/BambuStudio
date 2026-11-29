@@ -1001,6 +1001,7 @@ public:
 
 #ifdef __WXMSW__
     // extend is stl/3mf/gcode/step etc
+    void            associate_enabled_model_files();
     void            associate_files(std::wstring extend);
     void            disassociate_files(std::wstring extend);
 #endif // __WXMSW__

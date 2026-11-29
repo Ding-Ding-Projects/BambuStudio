@@ -78,6 +78,10 @@ void PrintCooldownCard::refresh_state()
     wxString note;
     if (!PrintCooldown::enabled())
         note = _L("Off. Turn it on to run all fans after each print until the printer is cool.");
+    else if (state.by_monitor)
+        note = _L("The door monitor runs the cool down for this printer, even while Bambu Studio is closed.");
+    else if (state.monitor_unreachable)
+        note = _L("The door monitor could not be reached, so Bambu Studio runs the cool down itself.");
     else if (state.blocked)
         note = _L("Fan control is locked for this printer, so the fans are left alone.");
     else if (!state.connected)

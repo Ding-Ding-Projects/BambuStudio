@@ -63,6 +63,7 @@
 - [Recover a project that cannot reopen at startup](startup-project-recovery.md)
 - [Software OpenGL fallback (Mesa llvmpipe)](software-gl-fallback.md)
 - [App updates from this fork's releases](app-updates.md)
+- [Opening model files with Bambu Studio](file-associations.md)
 
 Windows is the active release target for this fork. macOS and Linux source support remains upstream,
 but those platforms are not part of the fork's release acceptance gate.

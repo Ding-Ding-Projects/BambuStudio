@@ -90,9 +90,14 @@ web app, which keeps a log of every opening and closing and rings the chimes aro
    chime switch off, so a door does not ring twice.
 
 **Open** asks the monitor for a new one-time sign-in link and opens the page signed in.
-**Copy password** copies the password Bambu Studio chose for a monitor that had none, for signing
-in from a phone or another computer. A monitor that already had a password keeps it; Bambu Studio
-never replaces it.
+**Copy password** copies the password Bambu Studio knows for the monitor, for signing in from a
+phone or another computer. A monitor that already had a password keeps it during setup. If you do
+not have that password, type a new one of at least 8 characters beside **New password** and press
+**Set password**: it replaces the old one and signs every browser out. This needs monitor 1.2.0
+or newer; pressing **Set up door monitor** again updates it. Without Bambu Studio, run
+`host.bat --set-password` on the computer that hosts the monitor.
+
+Setting up with the selected printer also hands the [cool down](print-cooldown.md) to the monitor.
 
 Without a printer that Bambu Studio can reach over the LAN, the monitor still starts with the
 chimes set, and the status line says the printer was left out. Connect to the printer over the

@@ -1,6 +1,6 @@
 ---
 translation-of: README.md
-source-sha256: 06acb28b0d5e435900e7a41b923e2a9912a6a8bc0c4e305f70846f6565803609
+source-sha256: a371fa9f2fee1357e04fab5ab922150ffabb2f89454feb96c82fdbf500b76a9d
 review-status: agent-drafted
 ---
 
@@ -55,6 +55,7 @@ review-status: agent-drafted
 - [復原啟動時無法重新開啟的專案](startup-project-recovery.yue_HK.md)
 - [軟件 OpenGL 後備（Mesa llvmpipe）](software-gl-fallback.md)
 - [應用更新從呢個分支發佈](app-updates.md)
+- [用 Bambu Studio 開模型檔案](file-associations.yue_HK.md)
 
 Windows 係呢個分支嘅活躍發佈目標。macOS 同 Linux 源支援保持上游，但呢啲平台唔係分支發佈接受門嘅部分。
 

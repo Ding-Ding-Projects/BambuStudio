@@ -1,5 +1,14 @@
 # Roadmap
 
+## File associations, monitor password and cool down, 28 November 2026
+
+- [x] Associate .3mf, .stl, .step and .stp with an installed copy by default.
+- [x] Let the door monitor password be chosen from the Door chime card and the hosting computer.
+- [x] Hand the cool down to the door monitor at setup.
+- [x] Move the option cards to the wide column of the Device page.
+- [ ] Verify all four in a packaged build, with a running 1.2.0 monitor and a real printer.
+- [ ] Add design boards for the Device page changes.
+
 ## Native integration and verification, 27 November 2026
 
 - [x] Merge every local work branch into `main`, push it and remove the branches and worktrees it contains.

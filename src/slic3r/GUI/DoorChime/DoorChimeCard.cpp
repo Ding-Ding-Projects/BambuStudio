@@ -2,6 +2,7 @@
 
 #include "DoorChimeService.hpp"
 #include "DoorMonitorSetup.hpp"
+#include "../PrintCooldown/PrintCooldownService.hpp"
 
 #include "../DeviceManager.hpp"
 #include "../DeviceCore/DevManager.h"
@@ -222,6 +223,23 @@ wxSizer *DoorChimeCard::build_monitor_section()
     buttons->Add(m_monitor_password, 0);
     section->Add(buttons, 0, wxBOTTOM, FromDIP(8));
 
+    // A password of the person's own, also the way back in when the monitor kept one from an
+    // earlier setup.
+    auto *own = new wxBoxSizer(wxHORIZONTAL);
+    auto *own_label = new Label(this, _L("New password"));
+    own_label->SetFont(::Label::Body_13);
+    own_label->SetForegroundColour(text_color());
+    own->Add(own_label, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(12));
+    m_monitor_new_password = new TextInput(this, wxEmptyString, "", "", wxDefaultPosition, wxSize(FromDIP(200), -1), wxTE_PASSWORD);
+    m_monitor_new_password->GetTextCtrl()->SetName(_L("New password"));
+    own->Add(m_monitor_new_password, 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
+    m_monitor_set_password = new Button(this, _L("Set password"));
+    m_monitor_set_password->SetVariant(Button::Variant::Tonal);
+    m_monitor_set_password->SetButtonSize(Button::Size::Small);
+    m_monitor_set_password->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { on_monitor_set_password(); });
+    own->Add(m_monitor_set_password, 0, wxALIGN_CENTER_VERTICAL);
+    section->Add(own, 0, wxEXPAND | wxBOTTOM, FromDIP(8));
+
     m_monitor_status = new Label(this, wxEmptyString);
     m_monitor_status->SetFont(::Label::Body_12);
     m_monitor_status->SetForegroundColour(muted_color());
@@ -246,7 +264,9 @@ void DoorChimeCard::refresh_monitor_buttons()
     m_monitor_setup->Enable(!m_monitor_busy);
     m_monitor_target->Enable(!m_monitor_busy);
     m_monitor_open->Enable(!m_monitor_busy && !config_value(DoorMonitor::URL_KEY).empty());
-    m_monitor_password->Enable(!config_value(DoorMonitor::PASSWORD_KEY).empty());
+    // Always offered: without a known password it says how to get one.
+    m_monitor_password->Enable(!m_monitor_busy);
+    m_monitor_set_password->Enable(!m_monitor_busy);
     on_monitor_target();
 }
 
@@ -294,6 +314,7 @@ void DoorChimeCard::on_monitor_setup()
     std::string password = config_value(DoorMonitor::PASSWORD_KEY);
     if (password.empty()) password = DoorMonitor::generate_password();
     request.password = password;
+    request.cooldown_enabled = PrintCooldown::enabled();
 
     set_config_value(DoorMonitor::TARGET_KEY, request.ssh.empty() ? "local" : "ssh");
     if (!request.ssh.empty()) set_config_value(DoorMonitor::SSH_KEY, request.ssh);
@@ -311,10 +332,13 @@ void DoorChimeCard::on_monitor_setup()
         const DoorMonitor::Result result = DoorMonitor::setup(request, on_phase, *cancel);
         const std::string ssh         = request.ssh;
         const bool        has_printer = !request.printer_host.empty();
-        wxGetApp().CallAfter([self, result, password, ssh, has_printer]() {
+        const std::string serial      = request.serial;
+        wxGetApp().CallAfter([self, result, password, ssh, has_printer, serial]() {
             if (result.error == DoorMonitor::Error::None) {
                 set_config_value(DoorMonitor::URL_KEY, result.url);
                 if (result.password_set) set_config_value(DoorMonitor::PASSWORD_KEY, password);
+                // From here on the monitor cools this printer down, so Bambu Studio leaves it alone.
+                set_config_value(DoorMonitor::COOLDOWN_SERIAL_KEY, has_printer && result.cooldown_supported ? serial : std::string());
                 // The monitor rings the chimes now; Bambu Studio ringing them too would play each one twice.
                 DoorChime::set_enabled(false);
                 open_page(result.login_url.empty() ? result.url : result.login_url);
@@ -329,6 +353,10 @@ void DoorChimeCard::on_monitor_setup()
                     wxString::FromUTF8(result.url), ssh.empty() ? _L("this computer") : wxString::FromUTF8(ssh));
                 if (!has_printer)
                     status += "\n" + _L("No printer was filled in: connect to the printer over the network (LAN) and press Set up door monitor again, or enter it on the monitor's page.");
+                status += "\n" + (result.password_set ? _L("Press Copy password to get its password.")
+                                                       : _L("This door monitor already has a password. Type a new one and press Set password."));
+                if (has_printer && result.cooldown_supported)
+                    status += "\n" + _L("The door monitor runs the cool down for this printer, even while Bambu Studio is closed.");
                 self->set_monitor_status(status);
             } else {
                 self->set_monitor_status(error_text(result.error));
@@ -361,10 +389,54 @@ void DoorChimeCard::on_monitor_open()
 void DoorChimeCard::on_monitor_copy_password()
 {
     const std::string password = config_value(DoorMonitor::PASSWORD_KEY);
-    if (password.empty() || !wxTheClipboard->Open()) return;
+    if (password.empty()) {
+        set_monitor_status(_L("Bambu Studio does not know this password. Type a new one and press Set password."));
+        return;
+    }
+    if (!wxTheClipboard->Open()) return;
     wxTheClipboard->SetData(new wxTextDataObject(wxString::FromUTF8(password)));
     wxTheClipboard->Close();
     set_monitor_status(_L("Password copied."));
+}
+
+void DoorChimeCard::on_monitor_set_password()
+{
+    if (m_monitor_busy) return;
+    const wxString typed = m_monitor_new_password->GetTextCtrl()->GetValue();
+    if (typed.length() < 8) {
+        set_monitor_status(_L("Use at least 8 characters."));
+        return;
+    }
+    std::string ssh;
+    if (m_monitor_target->GetSelection() == 1) {
+        ssh = m_monitor_ssh->GetTextCtrl()->GetValue().Trim().Trim(false).ToStdString();
+        if (!DoorMonitor::valid_ssh_target(ssh)) {
+            set_monitor_status(error_text(DoorMonitor::Error::BadTarget));
+            return;
+        }
+    }
+    const std::string password = typed.ToUTF8().data();
+    m_monitor_busy = true;
+    refresh_monitor_buttons();
+    wxWeakRef<DoorChimeCard> self(this);
+    std::thread([self, ssh, password]() {
+        const DoorMonitor::Result result = DoorMonitor::set_password(ssh, password);
+        wxGetApp().CallAfter([self, result, password]() {
+            if (result.error == DoorMonitor::Error::None && result.password_set)
+                set_config_value(DoorMonitor::PASSWORD_KEY, password);
+            if (!self) return;
+            self->m_monitor_busy = false;
+            if (result.error != DoorMonitor::Error::None)
+                self->set_monitor_status(error_text(result.error));
+            else if (!result.password_set)
+                self->set_monitor_status(_L("The door monitor did not take the new password. Press Set up door monitor to update it, then try again."));
+            else {
+                self->m_monitor_new_password->GetTextCtrl()->Clear();
+                self->set_monitor_status(_L("Password set. Press Copy password to get its password."));
+            }
+            self->refresh_monitor_buttons();
+        });
+    }).detach();
 }
 
 DoorChimeCard::Row DoorChimeCard::add_row(wxSizer *sizer, bool open, const wxString &label)

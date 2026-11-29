@@ -64401,3 +64401,53 @@ msgstr "要喺呢個目標更改所選套件 %s 嗎？舊版套件會保留，�
 #. review-status: agent-drafted
 msgid "Installed and recoverable packages: %d"
 msgstr "已安裝同可復原嘅套件：%d"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "New password"
+msgstr "新密碼"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Set password"
+msgstr "設定密碼"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Use at least 8 characters."
+msgstr "最少要 8 個字元。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Press Copy password to get its password."
+msgstr "撳「複製密碼」就攞到佢嘅密碼。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "This door monitor already has a password. Type a new one and press Set password."
+msgstr "呢個門監察器已經有密碼。打個新密碼，再撳「設定密碼」。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Password set. Press Copy password to get its password."
+msgstr "密碼設定咗。撳「複製密碼」就攞到佢嘅密碼。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Bambu Studio does not know this password. Type a new one and press Set password."
+msgstr "Bambu Studio 唔知道呢個密碼。打個新密碼，再撳「設定密碼」。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "The door monitor did not take the new password. Press Set up door monitor to update it, then try again."
+msgstr "門監察器冇收到新密碼。撳「設定門監察器」更新佢，然後再試。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "The door monitor runs the cool down for this printer, even while Bambu Studio is closed."
+msgstr "呢部打印機嘅降溫而家由門監察器處理，就算閂咗 Bambu Studio 都照做。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
+msgstr "聯絡唔到門監察器，所以降溫由 Bambu Studio 自己處理。"

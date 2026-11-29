@@ -41545,3 +41545,33 @@ msgstr ""
 
 msgid "Installed and recoverable packages: %d"
 msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "Set password"
+msgstr ""
+
+msgid "Use at least 8 characters."
+msgstr ""
+
+msgid "Press Copy password to get its password."
+msgstr ""
+
+msgid "This door monitor already has a password. Type a new one and press Set password."
+msgstr ""
+
+msgid "Password set. Press Copy password to get its password."
+msgstr ""
+
+msgid "Bambu Studio does not know this password. Type a new one and press Set password."
+msgstr ""
+
+msgid "The door monitor did not take the new password. Press Set up door monitor to update it, then try again."
+msgstr ""
+
+msgid "The door monitor runs the cool down for this printer, even while Bambu Studio is closed."
+msgstr ""
+
+msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
+msgstr ""

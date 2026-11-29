@@ -1,6 +1,6 @@
 ---
 translation-of: door-chime.md
-source-sha256: e0e5517fb30e5a40913aced98057fdc169c19e21f8aac8232283408cb95eb0f7
+source-sha256: 1d1273bac7406bcdfd73a4a19bdff125cba25d14c0e06d3f6055b87ff88c678c
 review-status: agent-drafted
 ---
 
@@ -100,3 +100,12 @@ Bambu Studio 永遠唔會改佢。
 
 - [打印機旋律](printer-melody.md)：自己作曲，喺打印機播。
 - [即時讀數](live-readings.md)：Device 頁顯示嘅門讀數。
+
+## 監察器密碼同降溫
+
+**Copy password** 會複製 Bambu Studio 知道嘅監察器密碼。設定嗰陣，本身有密碼嘅監察器會保留原有
+密碼。如果你冇嗰個密碼，喺 **New password** 旁邊打個最少 8 個字元嘅新密碼，再撳 **Set password**：
+舊密碼會被取代，所有瀏覽器都會登出。需要監察器 1.2.0 或以上；再撳一次 **Set up door monitor**
+就會更新。唔用 Bambu Studio 嘅話，喺寄存監察器嘅電腦執行 `host.bat --set-password`。
+
+用揀咗嘅打印機設定，亦會將[打印後降溫](print-cooldown.yue_HK.md)交俾監察器。

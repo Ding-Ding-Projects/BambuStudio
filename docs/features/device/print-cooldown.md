@@ -6,14 +6,15 @@ turn it on.
 
 ## The Cool down card
 
-The card sits on the Device page under the **Door chime** card.
+The card sits on the Device page under the **Door chime** card, below the printing task.
 
 - **Cool down the printer after a print** turns the option on or off.
 - The line under the switch says what is happening now: off, no printer connected, ready, cooling
   (with the bed and chamber temperatures and the time left before the limit), cooled down, or
   stopped at the five minute limit.
 
-The switch is kept in the application settings (`print_cooldown_enabled`) and applies to
+The card sits under the printing task, in the wide column of the Device page. The switch is
+kept in the application settings (`print_cooldown_enabled`) and applies to
 whichever printer is selected on the Device page.
 
 ## What happens when a print ends
@@ -29,6 +30,15 @@ whichever printer is selected on the Device page.
    the card says the printer may still be warm.
 
 If the printer is already cool when the print ends, no fan is turned on.
+
+## When the door monitor runs it
+
+Setting up the [door monitor](door-chime.md) with the selected printer hands the cool down to it
+when the monitor is version 1.2.0 or newer. The monitor then cools that printer down even while
+Bambu Studio is closed, and Bambu Studio stops sending fan commands to it, so only one of them
+runs the fans. The card says so. The switch on the card still works: it passes the change to the
+monitor. If the monitor cannot be reached at that moment, Bambu Studio takes the cool down back
+and says so. The monitor page has the same switch.
 
 ## Limits and failure modes
 

@@ -286,10 +286,15 @@ test('the file association code takes the executable path from the helper that g
   );
   assert.match(helper, /buffer\.resize\(buffer\.size\(\) \* 2\);/, 'a path that does not fit gets a buffer twice as long, so there is no MAX_PATH ceiling');
 
+  // Both go through association_executable_path(), which starts from the same helper and swaps in
+  // the install root's launcher for an installed copy.
+  const associated = bodyOf(code, 'static std::wstring association_executable_path()');
+  assert.match(associated, /current_executable_path\(\)/, 'the registered path starts from current_executable_path()');
   for (const signature of ['void GUI_App::associate_files(std::wstring extend)', 'void GUI_App::disassociate_files(std::wstring extend)']) {
-    assert.match(bodyOf(code, signature), /current_executable_path\(\)\.wstring\(\)/, `${signature} must take the path from current_executable_path()`);
+    assert.match(bodyOf(code, signature), /association_executable_path\(\)/, `${signature} must take the path from association_executable_path()`);
   }
   for (const signature of [
+    'static std::wstring association_executable_path()',
     'bool is_associate_files(std::wstring extend)',
     'void GUI_App::associate_files(std::wstring extend)',
     'void GUI_App::disassociate_files(std::wstring extend)',

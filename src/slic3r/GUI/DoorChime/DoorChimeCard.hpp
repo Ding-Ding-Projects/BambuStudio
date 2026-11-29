@@ -46,6 +46,7 @@ private:
     void     on_monitor_setup();
     void     on_monitor_open();
     void     on_monitor_copy_password();
+    void     on_monitor_set_password();
     void     refresh_monitor_buttons();
     void     set_monitor_status(const wxString &status);
 
@@ -60,6 +61,8 @@ private:
     Button   *m_monitor_setup    = nullptr;
     Button   *m_monitor_open     = nullptr;
     Button   *m_monitor_password = nullptr;
+    TextInput *m_monitor_new_password = nullptr;
+    Button   *m_monitor_set_password  = nullptr;
     Label    *m_monitor_status   = nullptr;
     bool      m_monitor_busy     = false;
     // Shared with the worker thread, which outlives the card if the window closes mid-setup.

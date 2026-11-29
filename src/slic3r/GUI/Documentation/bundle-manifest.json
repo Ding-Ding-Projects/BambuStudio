@@ -760,12 +760,12 @@
     {
       "route": "device/door-chime.md",
       "title": "Door chimes",
-      "sha256": "e0e5517fb30e5a40913aced98057fdc169c19e21f8aac8232283408cb95eb0f7"
+      "sha256": "1d1273bac7406bcdfd73a4a19bdff125cba25d14c0e06d3f6055b87ff88c678c"
     },
     {
       "route": "device/door-chime.yue_HK.md",
       "title": "門鈴",
-      "sha256": "83009f0e37213d50ccf277c20ac4ab208f22c924bc96801f643bf0c788851842"
+      "sha256": "928471d84cb8f2f5e7c235ef929db06caf18a5e52f8c6bde6ecbad6f319d062f"
     },
     {
       "route": "device/farm-lan.md",
@@ -800,12 +800,12 @@
     {
       "route": "device/print-cooldown.md",
       "title": "Cool down after a print",
-      "sha256": "a5180368e5c1ccc9c7940736d83257dda1731c65720aac0aba9f763837a7dece"
+      "sha256": "4f42b9f71ca1be7920d12810f5c6b8a78a9b53f90f10e5ea77d43b8bab9e63d8"
     },
     {
       "route": "device/print-cooldown.yue_HK.md",
       "title": "打印完自動降溫",
-      "sha256": "3055383d5d07174ca07a958650a45f35cd37571277bb81ac7276f7819865d498"
+      "sha256": "ef93b69821a7e0f36a745b4e70cb3621614e5572fa558483b37ab291ce176940"
     },
     {
       "route": "device/printer-melody.md",
@@ -1470,12 +1470,12 @@
     {
       "route": "windows/README.md",
       "title": "Windows features",
-      "sha256": "1dc183c87a15afa7dd8569dd986373540ffce075d4872b4ba116b24d0f02467a"
+      "sha256": "a371fa9f2fee1357e04fab5ab922150ffabb2f89454feb96c82fdbf500b76a9d"
     },
     {
       "route": "windows/README.yue_HK.md",
       "title": "Windows 功能",
-      "sha256": "a5beca9e1c5f5c467e8c3ff0b92ccb4babc4aa81477e2002d36eea2eda88fd6c"
+      "sha256": "6ddc4123ff1f64a6f396edd7facd5433702252d765dc8a96f3496bd0160a5a69"
     },
     {
       "route": "windows/action-sounds.md",
@@ -1736,6 +1736,16 @@
       "route": "windows/extensions.yue_HK.md",
       "title": "擴充功能",
       "sha256": "5c0ef1681e352ea954436829ba822c1f2f2f73840555c864ba5460ca5d8f6733"
+    },
+    {
+      "route": "windows/file-associations.md",
+      "title": "Opening model files with Bambu Studio",
+      "sha256": "877ec551d668356475be2b869c5e65fcca4d4a58444767c79bc7038ae180c7dc"
+    },
+    {
+      "route": "windows/file-associations.yue_HK.md",
+      "title": "用 Bambu Studio 開模型檔案",
+      "sha256": "4a26404f0730fb9b23b6ecb8392d73776a6a26a954c756d653e967033de79f8c"
     },
     {
       "route": "windows/first-run-funny-level-disclosure.md",
@@ -2410,7 +2420,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "1c6f7d25876e0d75b58d604dea2a75c7e2ea9b586a142bb9d2bc2160b64a76ec",
+  "bundle_sha256": "80b50bc86900a51204be85e723570a0d1ed04f1e2b3dcc2a60fb9343ac2a7e82",
   "unavailable_references": [
     {
       "source": "api/README.md",

@@ -2344,6 +2344,13 @@ StatusBasePanel::StatusBasePanel(wxWindow *parent, wxWindowID id, const wxPoint 
     m_project_task_panel->init_bitmaps();
     m_monitoring_sizer->Add(m_project_task_panel, 0, wxALL | wxEXPAND, 0);
 
+    // The option cards sit under the printing task, in the wide column. Below the machine
+    // controls they ended up far down the page while this column was empty.
+    m_monitoring_sizer->AddSpacer(PAGE_SPACING);
+    m_monitoring_sizer->Add(new DoorChimeCard(this), 0, wxEXPAND, 0);
+    m_monitoring_sizer->AddSpacer(PAGE_SPACING);
+    m_monitoring_sizer->Add(new PrintCooldownCard(this), 0, wxEXPAND, 0);
+
     //    auto m_panel_separotor2 = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
     //    m_panel_separotor2->SetBackgroundColour(device_page_color());
     //    m_panel_separotor2->SetMinSize(wxSize(-1, PAGE_SPACING));
@@ -3017,8 +3024,6 @@ wxBoxSizer *StatusBasePanel::create_machine_control_page(wxWindow *parent)
     bSizer_control->Add(0, 0, 0, wxTOP, FromDIP(6));
     bSizer_control->Add(m_filament_load_sizer, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(8));
     bSizer_control->Add(move_card, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(8));
-    bSizer_control->Add(new DoorChimeCard(parent), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(8));
-    bSizer_control->Add(new PrintCooldownCard(parent), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(8));
     bSizer_control->Add(0, 0, 0, wxTOP, FromDIP(8));
 
     bSizer_right->Add(bSizer_control, 1, wxEXPAND | wxALL, 0);

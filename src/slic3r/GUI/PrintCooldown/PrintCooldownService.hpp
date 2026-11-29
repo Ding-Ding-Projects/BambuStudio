@@ -24,6 +24,8 @@ struct State
     int   remaining_s  = 0;     // seconds left before the timeout while cooling
     float bed_c        = 0.0f;
     float chamber_c    = 0.0f;  // zero or less: no chamber reading
+    bool  by_monitor          = false; // the door monitor runs the cool down for this printer
+    bool  monitor_unreachable = false; // the last change could not reach it
 };
 
 State state();

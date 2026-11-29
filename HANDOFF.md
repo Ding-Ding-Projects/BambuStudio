@@ -1,5 +1,30 @@
 # Bambu Studio handoff
 
+## File associations, monitor password and cool down, 28 November 2026
+
+- **Model files.** `.3mf`, `.stl`, `.step` and `.stp` are associated by default on Windows. Settings
+  files written before the marker `model_file_associations_default` take the new default once. Only
+  an installed copy registers on its own, using the install root's launcher; one STEP switch covers
+  both extensions; uninstalling removes registrations that point into that install. Where Windows
+  already holds a chosen default app for a type, the person has to switch it in Windows settings.
+  See [the article](docs/features/windows/file-associations.md).
+- **Door monitor password.** A monitor set up earlier keeps its password, which left a new setup
+  with none to give. The Door chime card has **New password** and **Set password**, **Copy
+  password** explains when it knows none, and the setup status says which case applies. This needs
+  [Printer Door Monitor](https://github.com/Ding-Ding-Projects/printer-door-monitor) 1.2.0
+  (`2962e4c`), which also adds `host.bat --set-password` and a redesigned page.
+- **Cool down in the monitor.** Setup with the selected printer hands that printer's cool down to a
+  1.2.0 monitor, and Bambu Studio then sends it no fan commands. An unreachable monitor hands it
+  back.
+- **Device page.** The Door chime and Cool down cards moved from under the machine controls to the
+  wide column under the printing task.
+
+Checked: in the Visual Studio developer environment the Node suite gives 987 passed, 42 failed and
+1 skipped of 1030, with none of the 42 passing on `6be454d35`. The changed C++ files compile, the
+launcher included. The Cantonese catalogue is complete. Not checked: a link or packaged build,
+opening a file from Explorer, the cards in a running application, any run against a real monitor
+container or printer. The Device page changes have no design boards yet.
+
 ## Contract repairs after the release merge, 27 November 2026
 
 The new contract failures left by the integration are repaired. Run inside the Visual Studio 18 x64 developer environment on the Windows host, the Node suite gives 1019 tests, 976 passed, 42 failed and 1 skipped. The same run on a clean clone of the released `6be454d35` gives 1010 tests, 959 passed, 50 failed and 1 skipped. No failing entry on the repaired source passes on that baseline. The 42 remaining failures have not been examined.

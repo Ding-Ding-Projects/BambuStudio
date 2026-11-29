@@ -157,6 +157,42 @@ static const wchar_t *const kSquirrelStartLink   = L"codingmachineedge\\Bambu St
 static const wchar_t *const kLegacyDesktopLink   = L"BambuStudio.lnk";
 static const wchar_t *const kLegacyStartLink     = L"Bambu Research\\BambuStudio.lnk";
 
+// Removes the file associations that still point into this install, so uninstalling does not
+// leave model files opening a program that is gone. Another copy that registered the same
+// program id, such as the official application, is left alone.
+static void remove_squirrel_file_associations(const std::wstring &root)
+{
+    const wchar_t *const prog_id  = L" Bambu.Studio.1";
+    const std::wstring   prog_key = std::wstring(L"Software\\Classes\\") + prog_id;
+    wchar_t command[2048] = { 0 };
+    DWORD   size          = sizeof(command);
+    if (::RegGetValueW(HKEY_CURRENT_USER, (prog_key + L"\\Shell\\Open\\Command").c_str(), nullptr, RRF_RT_REG_SZ, nullptr,
+                       command, &size) != ERROR_SUCCESS)
+        return;
+    std::wstring registered = command, ours = root;
+    ::CharLowerBuffW(registered.data(), static_cast<DWORD>(registered.size()));
+    ::CharLowerBuffW(ours.data(), static_cast<DWORD>(ours.size()));
+    if (ours.empty() || registered.find(ours) == std::wstring::npos)
+        return;
+    for (const wchar_t *extension : { L"3mf", L"stl", L"step", L"stp", L"gcode" }) {
+        const std::wstring key = std::wstring(L"Software\\Classes\\.") + extension;
+        wchar_t value[256] = { 0 };
+        DWORD   value_size = sizeof(value);
+        if (::RegGetValueW(HKEY_CURRENT_USER, key.c_str(), nullptr, RRF_RT_REG_SZ, nullptr, value, &value_size) == ERROR_SUCCESS &&
+            wcscmp(value, prog_id) == 0) {
+            HKEY handle = nullptr;
+            if (::RegOpenKeyExW(HKEY_CURRENT_USER, key.c_str(), 0, KEY_SET_VALUE, &handle) == ERROR_SUCCESS) {
+                ::RegDeleteValueW(handle, nullptr); // the default value only; other programs keep their entries
+                ::RegCloseKey(handle);
+            }
+        }
+    }
+    // The program id holds exactly these keys, removed from the deepest one up.
+    for (const wchar_t *leaf : { L"\\Shell\\Open\\Command", L"\\Shell\\Open", L"\\Shell", L"" })
+        ::RegDeleteKeyW(HKEY_CURRENT_USER, (prog_key + leaf).c_str());
+    ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+}
+
 // The first start after an install. After an interactive install, Update.exe starts
 // app-<version>\bambu-studio.exe with --squirrel-firstrun while the installer is still finishing,
 // and does not wait for it. Started that way the application has been reported not to appear,
@@ -324,6 +360,7 @@ static int handle_squirrel_event(int argc, wchar_t **argv)
         // Squirrel removes the shortcut but leaves the Start Menu folder it made; RemoveDirectory
         // refuses a folder that still holds anything, so another product's shortcuts are safe.
         if (uninstall) {
+            remove_squirrel_file_associations(root);
             wchar_t programs[MAX_PATH + 1] = { 0 };
             if (SUCCEEDED(::SHGetFolderPathW(nullptr, CSIDL_PROGRAMS, nullptr, SHGFP_TYPE_CURRENT, programs)))
                 ::RemoveDirectoryW((std::wstring(programs) + L"\\codingmachineedge").c_str());

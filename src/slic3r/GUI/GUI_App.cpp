@@ -4369,14 +4369,7 @@ bool GUI_App::on_init_inner()
 
     if (is_editor()) {
 #ifdef __WXMSW__
-        if (app_config->get("associate_3mf") == "true")
-            associate_files(L"3mf");
-        if (app_config->get("associate_stl") == "true")
-            associate_files(L"stl");
-        if (app_config->get("associate_step") == "true") {
-            associate_files(L"step");
-            associate_files(L"stp");
-        }
+        associate_enabled_model_files();
         if (app_config->get("associate_gcode") == "true")
             associate_files(L"gcode");
 #endif // __WXMSW__
@@ -9318,14 +9311,7 @@ void GUI_App::open_preferences(const std::string &teleport_key)
             this->plater_->refresh_print();
 #ifdef _WIN32
         if (is_editor()) {
-            if (app_config->get("associate_3mf") == "true")
-                associate_files(L"3mf");
-            if (app_config->get("associate_stl") == "true")
-                associate_files(L"stl");
-            if (app_config->get("associate_step") == "true") {
-                associate_files(L"step");
-                associate_files(L"stp");
-            }
+            associate_enabled_model_files();
         }
         else {
             if (app_config->get("associate_gcode") == "true")
@@ -10691,9 +10677,43 @@ static bool del_win_registry(HKEY hkeyHive, const wchar_t *pszVar, const wchar_t
 }
 
 
+// The program file types are registered to. An installed copy registers the stub Squirrel keeps
+// in the install root, which starts the newest app-<version>, so an association survives
+// updates. Any other copy registers itself.
+static std::wstring association_executable_path()
+{
+    const boost::filesystem::path executable = current_executable_path();
+    boost::filesystem::path       update_exe;
+    if (squirrel_update_exe(update_exe)) {
+        const boost::filesystem::path stub = update_exe.parent_path() / executable.filename();
+        boost::system::error_code     ec;
+        if (boost::filesystem::is_regular_file(stub, ec))
+            return stub.wstring();
+    }
+    return executable.wstring();
+}
+
+// Model files are associated by default, so only an installed copy does it without being asked.
+// A developer build or an unpacked archive changes the registry only when its Preferences switch
+// is used.
+void GUI_App::associate_enabled_model_files()
+{
+    boost::filesystem::path update_exe;
+    if (!squirrel_update_exe(update_exe))
+        return;
+    if (app_config->get("associate_3mf") == "true")
+        associate_files(L"3mf");
+    if (app_config->get("associate_stl") == "true")
+        associate_files(L"stl");
+    if (app_config->get("associate_step") == "true") {
+        associate_files(L"step");
+        associate_files(L"stp");
+    }
+}
+
 void GUI_App::associate_files(std::wstring extend)
 {
-    const std::wstring app_path = current_executable_path().wstring();
+    const std::wstring app_path = association_executable_path();
 
     std::wstring prog_path = L"\"" + app_path + L"\"";
     std::wstring prog_id = L" Bambu.Studio.1";
@@ -10715,7 +10735,7 @@ void GUI_App::associate_files(std::wstring extend)
 
 void GUI_App::disassociate_files(std::wstring extend)
 {
-    const std::wstring app_path = current_executable_path().wstring();
+    const std::wstring app_path = association_executable_path();
 
     std::wstring prog_path = L"\"" + app_path + L"\"";
     std::wstring prog_id = L" Bambu.Studio.1";

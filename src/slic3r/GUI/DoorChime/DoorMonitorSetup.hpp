@@ -29,6 +29,9 @@ inline constexpr const char *TARGET_KEY   = "door_monitor_target"; // "local" or
 inline constexpr const char *SSH_KEY      = "door_monitor_ssh";    // user@host
 inline constexpr const char *URL_KEY      = "door_monitor_url";
 inline constexpr const char *PASSWORD_KEY = "door_monitor_password";
+// The serial number of the printer whose cool down the monitor runs, empty when Bambu Studio
+// runs it itself.
+inline constexpr const char *COOLDOWN_SERIAL_KEY = "door_monitor_cooldown_serial";
 
 struct Request
 {
@@ -39,6 +42,7 @@ struct Request
     std::string open_chime;
     std::string close_chime;
     std::string password;     // used only when the monitor has none yet
+    bool        cooldown_enabled = false;
 };
 
 enum class Phase { Check, Pull, Start, Health, Configure, Reach };
@@ -64,6 +68,8 @@ struct Result
     std::string url;          // http://<host>:8790/
     std::string login_url;    // url plus a one-time sign-in path, when there is one
     bool        password_set = false;
+    bool        has_password = false;
+    bool        cooldown_supported = false; // false on a monitor too old to cool down
     std::string version;
 };
 
@@ -76,6 +82,13 @@ Result setup(const Request &request, const std::function<void(Phase)> &on_phase,
 
 // Asks an installed monitor for a new one-time sign-in link.
 Result sign_in_link(const std::string &ssh, const std::string &url);
+
+// Replaces the page password of an installed monitor with one the person typed. password_set
+// stays false on a monitor too old to replace it.
+Result set_password(const std::string &ssh, const std::string &password);
+
+// Switches the cool down of an installed monitor on or off.
+Result set_cooldown(const std::string &ssh, bool enabled);
 
 }}} // namespace Slic3r::GUI::DoorMonitor
 

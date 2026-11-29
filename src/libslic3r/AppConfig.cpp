@@ -36,6 +36,9 @@
 
 #define USE_JSON_CONFIG
 
+// Written once the model file associations have taken their default of on.
+static const char *const MODEL_ASSOCIATIONS_DEFAULT_KEY = "model_file_associations_default";
+
 using namespace nlohmann;
 
 namespace Slic3r {
@@ -147,12 +150,16 @@ void AppConfig::set_defaults()
             set_bool("drop_project_action", true);
 
 #ifdef _WIN32
+        // Model files open in Bambu Studio unless the person turns that off.
+        // "associate_step" covers both .step and .stp.
         if (get("associate_3mf").empty())
-            set_bool("associate_3mf", false);
+            set_bool("associate_3mf", true);
         if (get("associate_stl").empty())
-            set_bool("associate_stl", false);
+            set_bool("associate_stl", true);
         if (get("associate_step").empty())
-            set_bool("associate_step", false);
+            set_bool("associate_step", true);
+        if (get(MODEL_ASSOCIATIONS_DEFAULT_KEY).empty())
+            set_bool(MODEL_ASSOCIATIONS_DEFAULT_KEY, true);
 
 #endif // _WIN32
 
@@ -858,6 +865,18 @@ std::string AppConfig::load()
                 m_storage.erase(it_section);
         }
     }
+
+#ifdef _WIN32
+    // Earlier builds stored "false" for the model file associations without anyone choosing it,
+    // so a file written before the marker takes the new default once; later choices are kept.
+    // The file is read here, not m_storage, which already holds the defaults set by reset().
+    if (m_mode == EAppMode::Editor) {
+        const auto app = j.find("app");
+        if (app == j.end() || !app->contains(MODEL_ASSOCIATIONS_DEFAULT_KEY))
+            for (const char *key : {"associate_3mf", "associate_stl", "associate_step"})
+                set_bool(key, true);
+    }
+#endif // _WIN32
 
     // Override missing or keys with their defaults.
     this->set_defaults();

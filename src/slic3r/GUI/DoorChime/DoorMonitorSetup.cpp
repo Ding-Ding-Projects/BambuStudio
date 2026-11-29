@@ -154,6 +154,8 @@ bool provision(const std::string &ssh, const nlohmann::json &body, Result &resul
         return false;
     }
     result.password_set = reply.value("passwordSet", false);
+    result.has_password = reply.value("hasPassword", false);
+    result.cooldown_supported = reply.contains("settings") && reply["settings"].is_object() && reply["settings"].contains("cooldown");
     const std::string login = reply.contains("login") && reply["login"].is_string() ? reply["login"].get<std::string>() : std::string();
     if (!login.empty() && login.front() == '/') result.login_url = result.url + login.substr(1);
     if (reply.contains("version") && reply["version"].is_string()) result.version = reply["version"].get<std::string>();
@@ -250,6 +252,7 @@ Result setup(const Request &request, const std::function<void(Phase)> &on_phase,
         body["setupDone"] = true;
     }
     if (!request.password.empty()) body["password"] = request.password;
+    body["cooldown"] = {{"enabled", request.cooldown_enabled}};
     if (!provision(ssh, body, result)) return failed(result.error, result.detail);
 
     on_phase(Phase::Reach);
@@ -268,6 +271,28 @@ Result sign_in_link(const std::string &ssh, const std::string &url)
         return result;
     }
     provision(ssh, nlohmann::json::object(), result);
+    return result;
+}
+
+Result set_password(const std::string &ssh, const std::string &password)
+{
+    Result result;
+    if (!ssh.empty() && !valid_ssh_target(ssh)) {
+        result.error = Error::BadTarget;
+        return result;
+    }
+    provision(ssh, {{"password", password}, {"replacePassword", true}}, result);
+    return result;
+}
+
+Result set_cooldown(const std::string &ssh, bool enabled)
+{
+    Result result;
+    if (!ssh.empty() && !valid_ssh_target(ssh)) {
+        result.error = Error::BadTarget;
+        return result;
+    }
+    provision(ssh, {{"cooldown", {{"enabled", enabled}}}}, result);
     return result;
 }
 

@@ -1,6 +1,6 @@
 ---
 translation-of: print-cooldown.md
-source-sha256: a5180368e5c1ccc9c7940736d83257dda1731c65720aac0aba9f763837a7dece
+source-sha256: 4f42b9f71ca1be7920d12810f5c6b8a78a9b53f90f10e5ea77d43b8bab9e63d8
 review-status: agent-drafted
 ---
 
@@ -45,3 +45,12 @@ review-status: agent-drafted
 ## 驗證
 
 `tests/print_cooldown.test.mjs` 會編譯同執行 `tests/print_cooldown_test.cpp`，檢查狀態同溫度規則、風扇 G-code、正常降溫、五分鐘時限、本身已經夠涼、開關未開或者中途熄、新打印接手，同埋轉打印機。張卡係喺 build 好嘅應用程式度影低嘅。未喺真打印機度行過降溫。
+
+## 由門監察器處理
+
+用揀咗嘅打印機設定[門監察器](door-chime.yue_HK.md)，而監察器版本係 1.2.0 或以上，降溫就會交俾佢。
+之後就算閂咗 Bambu Studio，監察器都照幫呢部打印機降溫；Bambu Studio 唔再向佢傳風扇指令，
+所以只有一邊控制風扇。卡上面會講明。卡上嘅開關照用，改動會傳俾監察器。如果嗰一刻聯絡唔到
+監察器，Bambu Studio 會自己接返降溫，並且講俾你知。監察器網頁都有同一個開關。
+
+卡而家放喺 Device 頁打印任務下面嘅闊欄。
