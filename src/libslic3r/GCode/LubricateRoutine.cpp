@@ -48,8 +48,9 @@ std::string tune_block(const std::vector<LubricateNote> &notes)
     if (notes.empty())
         return std::string();
     std::string out = "M1006 S1\n";
-    for (const auto &event : notes)
-        out += note(event);
+    for (int phrase = 0; phrase < 2; ++phrase)
+        for (const auto &event : notes)
+            out += note(event);
     out += "M1006 W\n";
     return out;
 }
@@ -83,6 +84,31 @@ const std::vector<LubricateMelody> &lubricate_melodies()
         {"fur_elise", "Fur Elise", {{76, 20}, {75, 20}, {76, 20}, {75, 20}, {76, 20}, {71, 20}, {74, 20}, {72, 20}, {69, 60}}},
         // The Westminster Quarters (public domain).
         {"westminster", "Westminster chimes", {{64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55}, {55, 55}, {62, 55}, {64, 55}, {60, 110}}},
+        {"copper_sunrise", "Copper sunrise", {{60, 24}, {64, 36}, {67, 18}, {71, 42}, {72, 24}, {67, 36}, {64, 18}, {62, 72}}},
+        {"lantern_walk", "Lantern walk", {{62, 36}, {65, 18}, {69, 42}, {65, 24}, {67, 36}, {64, 18}, {62, 42}, {57, 72}}},
+        {"glass_elevator", "Glass elevator", {{64, 18}, {67, 42}, {71, 24}, {74, 36}, {71, 18}, {76, 42}, {74, 24}, {67, 72}}},
+        {"river_ferry", "River ferry", {{55, 42}, {62, 24}, {59, 36}, {64, 18}, {62, 42}, {57, 24}, {59, 36}, {55, 72}}},
+        {"paper_kite", "Paper kite", {{67, 24}, {69, 36}, {72, 18}, {76, 42}, {74, 24}, {71, 36}, {69, 18}, {67, 72}}},
+        {"midnight_shuttle", "Midnight shuttle", {{57, 36}, {60, 18}, {64, 42}, {63, 24}, {64, 36}, {67, 18}, {60, 42}, {57, 72}}},
+        {"brass_buttons", "Brass buttons", {{65, 18}, {65, 42}, {60, 24}, {67, 36}, {69, 18}, {67, 42}, {64, 24}, {65, 72}}},
+        {"orbit_bells", "Orbit bells", {{72, 42}, {67, 24}, {74, 36}, {69, 18}, {76, 42}, {71, 24}, {79, 36}, {72, 72}}},
+        {"pocket_waltz", "Pocket waltz", {{60, 24}, {67, 36}, {64, 18}, {62, 42}, {69, 24}, {65, 36}, {64, 18}, {60, 42}, {67, 72}}},
+        {"rain_on_glass", "Rain on glass", {{76, 36}, {72, 18}, {69, 42}, {74, 24}, {71, 36}, {67, 18}, {64, 42}, {69, 72}}},
+        {"marble_steps", "Marble steps", {{55, 18}, {59, 42}, {62, 24}, {60, 36}, {64, 18}, {67, 42}, {65, 24}, {62, 72}}},
+        {"harbor_lights", "Harbor lights", {{62, 42}, {69, 24}, {67, 36}, {65, 18}, {62, 42}, {64, 24}, {60, 36}, {57, 72}}},
+        {"sunlit_arcade", "Sunlit arcade", {{64, 24}, {71, 36}, {76, 18}, {74, 42}, {67, 24}, {72, 36}, {71, 18}, {64, 72}}},
+        {"painted_wheel", "Painted wheel", {{69, 36}, {72, 18}, {76, 42}, {72, 24}, {74, 36}, {69, 18}, {65, 42}, {67, 72}}},
+        {"clockwork_swing", "Clockwork swing", {{60, 18}, {63, 42}, {67, 24}, {70, 36}, {69, 18}, {65, 42}, {63, 24}, {60, 72}}},
+        {"blue_comet", "Blue comet", {{71, 42}, {74, 24}, {78, 36}, {81, 18}, {78, 42}, {76, 24}, {73, 36}, {71, 72}}},
+        {"garden_gate", "Garden gate", {{65, 24}, {69, 36}, {72, 18}, {69, 42}, {67, 24}, {62, 36}, {64, 18}, {65, 72}}},
+        {"snow_lantern", "Snow lantern", {{74, 36}, {69, 18}, {65, 42}, {67, 24}, {72, 36}, {71, 18}, {67, 42}, {62, 72}}},
+        {"beacon_call", "Beacon call", {{67, 18}, {72, 42}, {67, 24}, {74, 36}, {67, 18}, {76, 42}, {74, 24}, {72, 72}}},
+        {"ribbon_reel", "Ribbon reel", {{62, 42}, {65, 24}, {67, 36}, {69, 18}, {72, 42}, {69, 24}, {67, 36}, {65, 18}, {62, 72}}},
+        {"cinder_glow", "Cinder glow", {{55, 24}, {58, 36}, {62, 18}, {65, 42}, {63, 24}, {62, 36}, {58, 18}, {55, 72}}},
+        {"cloud_staircase", "Cloud staircase", {{60, 36}, {62, 18}, {65, 42}, {69, 24}, {67, 36}, {71, 18}, {74, 42}, {72, 72}}},
+        {"amber_oven", "Amber oven", {{60, 18}, {64, 42}, {67, 24}, {72, 36}, {71, 18}, {67, 42}, {64, 24}, {60, 72}}},
+        {"chamber_bloom", "Chamber bloom", {{55, 42}, {62, 24}, {67, 36}, {69, 18}, {74, 42}, {69, 24}, {67, 36}, {62, 72}}},
+        {"spool_dance", "Spool dance", {{72, 24}, {67, 36}, {69, 18}, {64, 42}, {67, 24}, {62, 36}, {64, 18}, {60, 72}}},
         {"silent", "Silent", {}},
     };
     return melodies;
@@ -102,6 +128,44 @@ std::string start_melody_gcode(const std::string &melody_id)
     if (melody.notes.empty())
         return std::string();
     return "; start melody: " + std::string(melody.id) + "\nM17\nM400 S1\n" + tune_block(melody.notes);
+}
+
+std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
+{
+    std::istringstream input(gcode);
+    std::string output, line;
+    bool bed = false, chamber = false, loading = false;
+    while (std::getline(input, line)) {
+        std::istringstream fields(line.substr(0, line.find(';')));
+        std::string command, arg;
+        fields >> command;
+        const bool heat_bed = command == "M140" || command == "M190";
+        const bool heat_chamber = command == "M141" || command == "M191";
+        bool positive = false;
+        while (fields >> arg) {
+            if (arg[0] != 'S') continue;
+            char *end = nullptr;
+            const double value = std::strtod(arg.c_str() + 1, &end);
+            positive = end != arg.c_str() + 1 && *end == 0 && value > 0;
+            if (command == "M620" && end != arg.c_str() + 1 && std::string(end) == "A")
+                loading = true;
+        }
+        if (command == "M621") loading = false;
+        const char *cue = nullptr;
+        if (include_heaters && heat_bed && positive && !bed) { cue = "amber_oven"; bed = true; }
+        if (include_heaters && heat_chamber && positive && !chamber) { cue = "chamber_bloom"; chamber = true; }
+        if (loading && command.size() > 1 && command[0] == 'T' &&
+            command.find_first_not_of("0123456789", 1) == std::string::npos &&
+            std::strtol(command.c_str() + 1, nullptr, 10) < 255) {
+            cue = "spool_dance";
+            loading = false;
+        }
+        const bool blocking = command == "M190" || command == "M191" || (!command.empty() && command[0] == 'T');
+        if (cue && blocking) output += tune_block(lubricate_melody(cue).notes);
+        output += line + "\n";
+        if (cue && !blocking) output += tune_block(lubricate_melody(cue).notes);
+    }
+    return output;
 }
 
 bool has_creator_melody(const std::string &gcode)

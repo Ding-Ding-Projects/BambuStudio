@@ -98,7 +98,7 @@ test('the dialog plays through the printer gcode route, guards an active print, 
   assert.match(dialog, /#include "\.\.\/Widgets\/MD3ScrolledWindow\.hpp"/);
   assert.match(await read(HEADER), /#include "\.\.\/Widgets\/MD3Dialog\.hpp"/);
   const mainframe = stripComments(await read('src/slic3r/GUI/MainFrame.cpp'));
-  assert.match(mainframe, /append_menu_item\(toolsMenu, wxID_ANY, _L\("Melody creator"\) \+ dots,[\s\S]{0,400}MelodyCreatorDialog\(this\)\.ShowModal\(\);/);
+  assert.match(mainframe, /append_menu_item\(toolsMenu, wxID_ANY, _L\("Melody creator"\) \+ dots,[\s\S]{0,400}MD3Dialog::OpenTool<MelodyCreatorDialog>\(this\);/);
 });
 
 test('each contract rejects the defect it pins', async () => {

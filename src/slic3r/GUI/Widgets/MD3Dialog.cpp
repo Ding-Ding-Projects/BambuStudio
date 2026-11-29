@@ -441,6 +441,12 @@ void MD3Dialog::SetForcedDark(bool dark)
     Refresh();
 }
 
+void MD3Dialog::EndModal(int result)
+{
+    if (m_modeless_tool) Destroy();
+    else DPIDialog::EndModal(result);
+}
+
 void MD3Dialog::OnHeaderClose() { EndModal(wxID_CANCEL); }
 
 void MD3Dialog::UpdateShape()

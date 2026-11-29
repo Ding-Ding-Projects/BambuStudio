@@ -41575,3 +41575,78 @@ msgstr ""
 
 msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
 msgstr ""
+
+msgid "Copper sunrise"
+msgstr "Copper sunrise"
+
+msgid "Lantern walk"
+msgstr "Lantern walk"
+
+msgid "Glass elevator"
+msgstr "Glass elevator"
+
+msgid "River ferry"
+msgstr "River ferry"
+
+msgid "Paper kite"
+msgstr "Paper kite"
+
+msgid "Midnight shuttle"
+msgstr "Midnight shuttle"
+
+msgid "Brass buttons"
+msgstr "Brass buttons"
+
+msgid "Orbit bells"
+msgstr "Orbit bells"
+
+msgid "Pocket waltz"
+msgstr "Pocket waltz"
+
+msgid "Rain on glass"
+msgstr "Rain on glass"
+
+msgid "Marble steps"
+msgstr "Marble steps"
+
+msgid "Harbor lights"
+msgstr "Harbor lights"
+
+msgid "Sunlit arcade"
+msgstr "Sunlit arcade"
+
+msgid "Painted wheel"
+msgstr "Painted wheel"
+
+msgid "Clockwork swing"
+msgstr "Clockwork swing"
+
+msgid "Blue comet"
+msgstr "Blue comet"
+
+msgid "Garden gate"
+msgstr "Garden gate"
+
+msgid "Snow lantern"
+msgstr "Snow lantern"
+
+msgid "Beacon call"
+msgstr "Beacon call"
+
+msgid "Ribbon reel"
+msgstr "Ribbon reel"
+
+msgid "Cinder glow"
+msgstr "Cinder glow"
+
+msgid "Cloud staircase"
+msgstr "Cloud staircase"
+
+msgid "Amber oven"
+msgstr "Amber oven"
+
+msgid "Chamber bloom"
+msgstr "Chamber bloom"
+
+msgid "Spool dance"
+msgstr "Spool dance"

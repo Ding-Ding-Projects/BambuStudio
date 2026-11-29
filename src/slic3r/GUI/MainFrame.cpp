@@ -5159,17 +5159,17 @@ void MainFrame::init_menubar_as_editor()
 
         append_menu_item(toolsMenu, wxID_ANY, _L("AI filament scanner") + dots,
             _L("Snap a spool photo on your phone; a local model identifies it and loads an AMS slot"),
-            feature_command("filament-scanner", [this]() { FilamentScanDialog(this).ShowModal(); }), "", nullptr,
+            feature_command("filament-scanner", [this]() { MD3Dialog::OpenTool<FilamentScanDialog>(this); }), "", nullptr,
             []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Smart home") + dots,
             _L("Home Assistant speakers, media controls, TTS narrator and alert lights"),
-            feature_command("smart-home", [this]() { SmartHomeDialog(this).ShowModal(); }), "", nullptr,
+            feature_command("smart-home", [this]() { MD3Dialog::OpenTool<SmartHomeDialog>(this); }), "", nullptr,
             []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Melody creator") + dots,
             _L("Compose a tune the printer plays, preview it, send it to the printer or add it to the start or end G-code"),
-            feature_command("melody", [this]() { MelodyCreatorDialog(this).ShowModal(); }), "", nullptr,
+            feature_command("melody", [this]() { MD3Dialog::OpenTool<MelodyCreatorDialog>(this); }), "", nullptr,
             []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Live charts") + dots,

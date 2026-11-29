@@ -65,6 +65,23 @@ class MD3HeaderTile;
 class MD3Dialog : public DPIDialog
 {
 public:
+    template<class Dialog>
+    static void OpenTool(wxWindow *owner)
+    {
+        for (auto *child : owner->GetChildren()) {
+            if (auto *tool = dynamic_cast<Dialog *>(child); tool && !tool->IsBeingDeleted()) {
+                tool->Show();
+                tool->Raise();
+                return;
+            }
+        }
+        auto *tool = new Dialog(owner);
+        tool->m_modeless_tool = true;
+        tool->Bind(wxEVT_CLOSE_WINDOW, [tool](wxCloseEvent &) { tool->Destroy(); });
+        tool->Show();
+    }
+    void EndModal(int result) override;
+
     // Shell-variant options. The defaults reproduce the classic borderless,
     // shaped shell; the pinned 4-arg ctor delegates here with Options{}.
     struct Options
@@ -174,6 +191,7 @@ protected:
     wxBoxSizer *m_footer_sizer  = nullptr;
 
 private:
+    bool m_modeless_tool = false;
     void build_shell(const wxString &title, const wxString &subtitle, MaterialIcon::Glyph glyph);
     // Make w a drag handle for the borderless frame (restores movability lost
     // with the native title bar). Applies to both variants — the resizable one

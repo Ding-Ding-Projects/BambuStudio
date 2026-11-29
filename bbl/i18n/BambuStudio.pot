@@ -39679,3 +39679,78 @@ msgstr ""
 
 msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
 msgstr ""
+
+msgid "Copper sunrise"
+msgstr ""
+
+msgid "Lantern walk"
+msgstr ""
+
+msgid "Glass elevator"
+msgstr ""
+
+msgid "River ferry"
+msgstr ""
+
+msgid "Paper kite"
+msgstr ""
+
+msgid "Midnight shuttle"
+msgstr ""
+
+msgid "Brass buttons"
+msgstr ""
+
+msgid "Orbit bells"
+msgstr ""
+
+msgid "Pocket waltz"
+msgstr ""
+
+msgid "Rain on glass"
+msgstr ""
+
+msgid "Marble steps"
+msgstr ""
+
+msgid "Harbor lights"
+msgstr ""
+
+msgid "Sunlit arcade"
+msgstr ""
+
+msgid "Painted wheel"
+msgstr ""
+
+msgid "Clockwork swing"
+msgstr ""
+
+msgid "Blue comet"
+msgstr ""
+
+msgid "Garden gate"
+msgstr ""
+
+msgid "Snow lantern"
+msgstr ""
+
+msgid "Beacon call"
+msgstr ""
+
+msgid "Ribbon reel"
+msgstr ""
+
+msgid "Cinder glow"
+msgstr ""
+
+msgid "Cloud staircase"
+msgstr ""
+
+msgid "Amber oven"
+msgstr ""
+
+msgid "Chamber bloom"
+msgstr ""
+
+msgid "Spool dance"
+msgstr ""

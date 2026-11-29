@@ -6547,7 +6547,7 @@ std::string GUI_App::handle_web_request(std::string cmd, WebRequestSource source
             }
             else if (command_str.compare("homepage_melody") == 0) {
                 CallAfter([this] {
-                    if (mainframe) MelodyCreatorDialog(mainframe).ShowModal();
+                    if (mainframe) MD3Dialog::OpenTool<MelodyCreatorDialog>(mainframe);
                 });
             }
             else if (command_str.compare("get_recent_projects") == 0) {

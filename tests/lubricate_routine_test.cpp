@@ -159,6 +159,17 @@ int main(int argc, char **argv)
     CHECK(without_vendor_melody(older, false) == ";=====start printer sound===\nM104 S140\nM17\nM400 S1\n");
     const std::string unrelated = ";=====printer start sound===\nM1006 S1\nG28\nM1006 W\n";
     CHECK(without_vendor_melody(unrelated, false) == unrelated);
+    const std::string bed = tune_block(lubricate_melody("amber_oven").notes);
+    const std::string chamber = tune_block(lubricate_melody("chamber_bloom").notes);
+    const std::string spool = tune_block(lubricate_melody("spool_dance").notes);
+    CHECK(bed != chamber && bed != spool && chamber != spool);
+    CHECK(add_print_phase_cues("M140 S0\nM140 S60\nM190 S60\nM191 S45\n", true) ==
+          "M140 S0\nM140 S60\n" + bed + "M190 S60\n" + chamber + "M191 S45\n");
+    CHECK(add_print_phase_cues("M141 S45\nM141 S0\n", true) == "M141 S45\n" + chamber + "M141 S0\n");
+    CHECK(add_print_phase_cues("M620 S3A\nT3\nM621 S3A\nT2\n", false) ==
+          "M620 S3A\n" + spool + "T3\nM621 S3A\nT2\n");
+    CHECK(add_print_phase_cues("; M140 S60\nM620 M\nT0\nM141 S0\n", true) ==
+          "; M140 S60\nM620 M\nT0\nM141 S0\n");
     plain_assertions();
     std::cout << "lubricate routine: " << templates << " templates, " << assertions << " assertions passed\n";
     return 0;

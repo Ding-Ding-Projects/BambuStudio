@@ -64451,3 +64451,78 @@ msgstr "呢部打印機嘅降溫而家由門監察器處理，就算閂咗 Bambu
 #. review-status: agent-drafted
 msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
 msgstr "聯絡唔到門監察器，所以降溫由 Bambu Studio 自己處理。"
+
+msgid "Copper sunrise"
+msgstr "銅色晨曦"
+
+msgid "Lantern walk"
+msgstr "燈籠漫步"
+
+msgid "Glass elevator"
+msgstr "玻璃升降機"
+
+msgid "River ferry"
+msgstr "河上渡輪"
+
+msgid "Paper kite"
+msgstr "紙鳶"
+
+msgid "Midnight shuttle"
+msgstr "午夜穿梭"
+
+msgid "Brass buttons"
+msgstr "黃銅鈕扣"
+
+msgid "Orbit bells"
+msgstr "軌道鈴聲"
+
+msgid "Pocket waltz"
+msgstr "袋裝圓舞曲"
+
+msgid "Rain on glass"
+msgstr "玻璃雨點"
+
+msgid "Marble steps"
+msgstr "雲石階梯"
+
+msgid "Harbor lights"
+msgstr "海港燈火"
+
+msgid "Sunlit arcade"
+msgstr "晴天遊樂場"
+
+msgid "Painted wheel"
+msgstr "彩繪車輪"
+
+msgid "Clockwork swing"
+msgstr "發條搖擺舞"
+
+msgid "Blue comet"
+msgstr "藍色彗星"
+
+msgid "Garden gate"
+msgstr "花園小閘"
+
+msgid "Snow lantern"
+msgstr "雪中燈籠"
+
+msgid "Beacon call"
+msgstr "燈塔呼喚"
+
+msgid "Ribbon reel"
+msgstr "絲帶舞曲"
+
+msgid "Cinder glow"
+msgstr "餘燼微光"
+
+msgid "Cloud staircase"
+msgstr "雲端階梯"
+
+msgid "Amber oven"
+msgstr "琥珀暖爐"
+
+msgid "Chamber bloom"
+msgstr "暖艙花開"
+
+msgid "Spool dance"
+msgstr "線轆舞曲"
