@@ -888,9 +888,7 @@ void wxMediaCtrl3::GetFrameThread(int frame_rate)
 
 void wxMediaCtrl3::OnRenderTimer(wxTimerEvent &evt)
 {
-    if (m_need_refresh.load() == true) {
-        Refresh(false);
-        Update();
-        m_need_refresh.store(false);
-    }
+    // Let the event loop combine frame and scroll invalidations. A newer
+    // decoded frame arriving during paint must still request the next repaint.
+    if (m_need_refresh.exchange(false)) Refresh(false);
 }

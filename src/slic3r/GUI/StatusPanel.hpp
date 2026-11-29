@@ -13,6 +13,7 @@
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/sizer.h>
+#include <wx/timer.h>
 #include <wx/gbsizer.h>
 #include <wx/weakref.h>
 #include <wx/webrequest.h>
@@ -687,6 +688,7 @@ protected:
 #endif
     std::vector<CtrlAreaMaskOverlay*> m_ctrl_area_masks;
     std::vector<wxWindow*>            m_ctrl_area_mask_excludes;
+    wxTimer                           m_scroll_repaint;
     bool                              m_ctrl_area_mask_dark{false};
     CtrlAreaMaskHint*                 m_ctrl_area_mask_hint{nullptr};
     wxPanel *       m_scale_panel;
@@ -742,6 +744,7 @@ public:
                     const wxString &name  = wxEmptyString);
 
     ~StatusBasePanel();
+    void ScrollWindow(int dx, int dy, const wxRect *rect = nullptr) override;
 
     void init_bitmaps();
     wxBoxSizer *create_monitoring_page();

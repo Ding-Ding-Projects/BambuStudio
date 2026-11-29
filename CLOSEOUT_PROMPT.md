@@ -1,3 +1,7 @@
+Monitor scrolling
+
+The Status page scrolls the visible strips and repairs composited controls after the gesture settles. The camera schedules painting through the UI loop. The device option card checks passed. Verify scrolling with the live camera, wheel and scrollbar, and with locked and unlocked controls in a native build. Frame timings remain unmeasured.
+
 Print melodies and modeless tools
 
 Work was made directly on main. The print picker has 32 audible choices and Silent. Bed heating, chamber heating and AMS material selection have distinct cues in sliced Bambu Lab command paths. The Melody creator, Filament scanner and Smart home tools can open alongside the workspace.

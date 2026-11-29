@@ -2302,8 +2302,9 @@ void PrintingTaskPanel::set_star_count(int star_count)
 }
 
 StatusBasePanel::StatusBasePanel(wxWindow *parent, wxWindowID id, const wxPoint &pos, const wxSize &size, long style, const wxString &name)
-    : MD3ScrolledWindow(parent, id, pos, size, wxHSCROLL | wxVSCROLL)
+    : MD3ScrolledWindow(parent, id, pos, size, wxHSCROLL | wxVSCROLL), m_scroll_repaint(this)
 {
+    Bind(wxEVT_TIMER, [this](wxTimerEvent &) { Refresh(true); }, m_scroll_repaint.GetId());
     this->SetScrollRate(25, 25);
     Slic3r::DeviceManager *dev = Slic3r::GUI::wxGetApp().getDeviceManager();
     if (!dev) return;
@@ -2647,6 +2648,7 @@ private:
 
 StatusBasePanel::~StatusBasePanel()
 {
+    m_scroll_repaint.Stop();
     if (wxWindow *tlw = wxGetTopLevelParent(this))
         tlw->Unbind(wxEVT_MOVE, &StatusBasePanel::on_ctrl_area_mask_event, this);
     for (auto *mask : m_ctrl_area_masks)
@@ -3117,17 +3119,19 @@ StaticBox *StatusBasePanel::create_move_group(wxWindow *parent)
     return m_move_control_box;
 }
 
+void StatusBasePanel::ScrollWindow(int dx, int dy, const wxRect *rect)
+{
+    // Let wx move the children and repaint newly exposed strips during the gesture.
+    // A single final repaint repairs composited cards without redrawing the live
+    // camera and every control for each intermediate scroll position.
+    wxScrolledWindow::ScrollWindow(dx, dy, rect);
+    if (dx == 0 && dy == 0) return;
+    update_ctrl_area_masks();
+    m_scroll_repaint.StartOnce(100);
+}
+
 void StatusBasePanel::bind_ctrl_area_mask_tracking(wxWindow *machine_ctrl_panel)
 {
-    Bind(wxEVT_SCROLLWIN_TOP, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_BOTTOM, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_LINEUP, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_LINEDOWN, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_PAGEUP, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_PAGEDOWN, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_THUMBTRACK, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_SCROLLWIN_THUMBRELEASE, &StatusBasePanel::on_ctrl_area_mask_event, this);
-    Bind(wxEVT_MOUSEWHEEL, &StatusBasePanel::on_ctrl_area_mask_event, this);
     Bind(wxEVT_SHOW, &StatusBasePanel::on_ctrl_area_mask_event, this);
     if (machine_ctrl_panel)
         machine_ctrl_panel->Bind(wxEVT_SIZE, &StatusBasePanel::on_ctrl_area_mask_event, this);
@@ -3200,13 +3204,17 @@ void StatusBasePanel::update_ctrl_area_masks()
     if (!ctrl_target || ctrl_target->IsBeingDeleted())
         return;
 
+    if (!wxGetApp().is_monitor_ctrl_force_disabled()) {
+        hide_ctrl_area_overlays();
+        return;
+    }
+
     // The control area is split into cards (temperature, print options, move); every card is masked.
     std::vector<StaticBox *> control_boxes;
     for (StaticBox *card : {m_temp_axis_ctrl_box, m_print_options_box, m_move_control_box})
         if (card && !card->IsBeingDeleted() && std::find(control_boxes.begin(), control_boxes.end(), card) == control_boxes.end())
             control_boxes.push_back(card);
 
-    const bool disabled = wxGetApp().is_monitor_ctrl_force_disabled();
     const wxRect viewport = GetScreenRect();
 
     std::vector<wxRect> targets;
@@ -3223,7 +3231,7 @@ void StatusBasePanel::update_ctrl_area_masks()
         reg.Subtract(wxRect(pane.x + FromDIP(79), pane.GetBottom() - FromDIP(54), FromDIP(79), FromDIP(54)));
     }
 #endif
-    if (disabled && !reg.IsEmpty()) {
+    if (!reg.IsEmpty()) {
         for (wxWindow *w : m_ctrl_area_mask_excludes)
             if (w && w->IsShownOnScreen())
                 reg.Subtract(w->GetScreenRect().Inflate(FromDIP(2)));
