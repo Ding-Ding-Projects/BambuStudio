@@ -1,5 +1,16 @@
 # Bambu Studio handoff
 
+## Release md3-v340, 29 November 2026
+
+- [md3-v340](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v340) was published
+  by run 46229314599 from `3c2aab55d`: a normal release and the latest one, with `Setup.exe`, its
+  checksum, `RELEASES`, the full package `2.9.3054` and the SBOM. It contains the file association,
+  door monitor, cool down and Device page work below, so that work now links and packages.
+- The site deploy that followed succeeded and the live changelog lists `md3-v340`.
+- Not checked: the published installer was not downloaded, installed or run. Opening a model file
+  from Explorer, the cards in a running application, a 1.2.0 monitor container and a physical
+  printer remain untested.
+
 ## Release md3-v339 and the site deploy, 28 November 2026
 
 - [md3-v339](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v339) was published

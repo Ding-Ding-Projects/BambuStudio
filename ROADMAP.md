@@ -6,6 +6,7 @@
 - [x] Let the door monitor password be chosen from the Door chime card and the hosting computer.
 - [x] Hand the cool down to the door monitor at setup.
 - [x] Move the option cards to the wide column of the Device page.
+- [x] Link, package and publish all four ([md3-v340](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v340)).
 - [ ] Verify all four in a packaged build, with a running 1.2.0 monitor and a real printer.
 - [ ] Add design boards for the Device page changes.
 

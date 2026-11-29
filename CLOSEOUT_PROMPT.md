@@ -1,19 +1,19 @@
-# Bambu Studio continuation, 28 November 2026
+# Bambu Studio continuation, 29 November 2026
 
 Start from `main`. See the top section of HANDOFF.md.
 
-Done: model files are associated by default; the door monitor password can be set from the Door
-chime card; the cool down can run in the door monitor; the option cards sit under the printing task.
-Printer Door Monitor `main` is at `2962e4c` (1.2.0). The Node suite gives 987 passed, 42 failed and
-1 skipped of 1030; none of the 42 passes on the released `6be454d35`. Changed C++ files compile.
+Published: `md3-v340` from `3c2aab55d` (run 46229314599), the latest normal release. It contains the
+default model file associations, the door monitor password button, the cool down hand-over to the
+door monitor and the new Device page card layout. The site deploy after it succeeded.
+Printer Door Monitor `main` is at `e70d267`; its image `1.2.0` is published.
 
-Release: `md3-v339` is published from `5353f3461`, which does not contain the changes above.
-Publishing the newer work needs another run of the "Windows build and release" workflow on `main`
-with `publish_release`. The site deploy workflow waits 30 seconds before deploying, after three
-failed attempts to find the artifact it had just uploaded; check its latest run.
+Checked: the release read-back (assets, tag, target, not draft or prerelease). The Node suite gave
+987 passed, 42 failed and 1 skipped of 1030 before this release, with none of the 42 passing on
+`6be454d35`.
 
-Not done: packaged build and runtime checks of the new work, a 1.2.0 container check, printer
-checks, design boards for the Device page changes, and the 42 older test failures.
+Not done: installing or running the published build, opening a model file from Explorer, a 1.2.0
+monitor container check, printer checks, design boards for the Device page changes, and the 42
+older test failures.
 
-Before pushing any branch, check the push filters of every workflow. Keep issue 61 open as the
-owner asked.
+Before pushing any branch, check the push filters of every workflow; a push to `main` without a skip
+marker builds and publishes. Keep issue 61 open as the owner asked.
