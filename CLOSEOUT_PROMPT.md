@@ -7,9 +7,10 @@ chime card; the cool down can run in the door monitor; the option cards sit unde
 Printer Door Monitor `main` is at `2962e4c` (1.2.0). The Node suite gives 987 passed, 42 failed and
 1 skipped of 1030; none of the 42 passes on the released `6be454d35`. Changed C++ files compile.
 
-Release: the "Windows build and release" run 46204271340 builds `5353f3461`, which does not contain
-the changes above. The pushes after it carry `[skip ci]`. Publishing the newer work needs another
-run of that workflow on `main` with `publish_release`.
+Release: `md3-v339` is published from `5353f3461`, which does not contain the changes above.
+Publishing the newer work needs another run of the "Windows build and release" workflow on `main`
+with `publish_release`. The site deploy workflow waits 30 seconds before deploying, after three
+failed attempts to find the artifact it had just uploaded; check its latest run.
 
 Not done: packaged build and runtime checks of the new work, a 1.2.0 container check, printer
 checks, design boards for the Device page changes, and the 42 older test failures.

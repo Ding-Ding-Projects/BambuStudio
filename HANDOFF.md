@@ -1,5 +1,15 @@
 # Bambu Studio handoff
 
+## Release md3-v339 and the site deploy, 28 November 2026
+
+- [md3-v339](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v339) was published
+  by run 46204271340 from `5353f3461`: a normal release with `Setup.exe`, its checksum, `RELEASES`,
+  the full package and the SBOM. It does not contain the file association, monitor or Device page
+  work below.
+- The site deploy that followed failed three times. The deploy action found no `github-pages`
+  artifact less than a second after the upload had succeeded, and re-running the job left two of
+  them. The workflow now waits 30 seconds between the upload and the deploy.
+
 ## File associations, monitor password and cool down, 28 November 2026
 
 - **Model files.** `.3mf`, `.stl`, `.step` and `.stp` are associated by default on Windows. Settings

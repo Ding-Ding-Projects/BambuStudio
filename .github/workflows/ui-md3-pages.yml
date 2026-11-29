@@ -139,6 +139,11 @@ jobs:
         with:
           path: _site
 
+      # deploy-pages looks the artifact up by name and gives up at once when the list is still
+      # empty, which has happened less than a second after a successful upload.
+      - name: Wait for the artifact to be listed
+        run: sleep 30
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
