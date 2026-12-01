@@ -64452,77 +64452,127 @@ msgstr "呢部打印機嘅降溫而家由門監察器處理，就算閂咗 Bambu
 msgid "The door monitor could not be reached, so Bambu Studio runs the cool down itself."
 msgstr "聯絡唔到門監察器，所以降溫由 Bambu Studio 自己處理。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Copper sunrise"
 msgstr "銅色晨曦"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Lantern walk"
 msgstr "燈籠漫步"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Glass elevator"
 msgstr "玻璃升降機"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "River ferry"
 msgstr "河上渡輪"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Paper kite"
 msgstr "紙鳶"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Midnight shuttle"
 msgstr "午夜穿梭"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Brass buttons"
 msgstr "黃銅鈕扣"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Orbit bells"
 msgstr "軌道鈴聲"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Pocket waltz"
 msgstr "袋裝圓舞曲"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Rain on glass"
 msgstr "玻璃雨點"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Marble steps"
 msgstr "雲石階梯"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Harbor lights"
 msgstr "海港燈火"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Sunlit arcade"
 msgstr "晴天遊樂場"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Painted wheel"
 msgstr "彩繪車輪"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Clockwork swing"
 msgstr "發條搖擺舞"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Blue comet"
 msgstr "藍色彗星"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Garden gate"
 msgstr "花園小閘"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Snow lantern"
 msgstr "雪中燈籠"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Beacon call"
 msgstr "燈塔呼喚"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Ribbon reel"
 msgstr "絲帶舞曲"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Cinder glow"
 msgstr "餘燼微光"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Cloud staircase"
 msgstr "雲端階梯"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Amber oven"
 msgstr "琥珀暖爐"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Chamber bloom"
 msgstr "暖艙花開"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Spool dance"
 msgstr "線轆舞曲"
