@@ -6,6 +6,7 @@
 - [Encrypted native crash symbols](native-crash-symbols.md)
 - [Windows CI and release supply chain](windows-release-supply-chain.md)
 - [Release codenames](release-codenames.md) — the Hong Kong dish roster every release is named from
+- [Phone-size documentation PDF](phone-documentation-pdf.md)
 - [Dependency security alerts](dependency-security-alerts.md): which package manifests reach users,
   how Dependabot alerts are triaged, and the decisions of 2026-09-29
 

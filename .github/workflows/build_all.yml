@@ -146,6 +146,17 @@ jobs:
           path: release
           merge-multiple: true
 
+      - name: Build phone-size documentation PDF
+        shell: pwsh
+        run: |
+          $wiki = Join-Path $env:RUNNER_TEMP 'bambu-release-wiki'
+          git clone --depth 1 "https://github.com/$env:GITHUB_REPOSITORY.wiki.git" $wiki
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check out the wiki for the documentation PDF.' }
+          python -m pip install -r ui-md3/scripts/phone-pdf-requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Could not install the documentation PDF build dependencies.' }
+          python ui-md3/scripts/build-phone-pdf.py --wiki $wiki --output release/BambuStudio-Documentation.pdf
+          if ($LASTEXITCODE -ne 0) { throw 'Could not build the complete documentation PDF.' }
+
       - name: Validate Squirrel release assets and prepare metadata
         shell: pwsh
         run: |
@@ -424,6 +435,7 @@ jobs:
               '- Signing: unsigned; verify the accompanying SHA-256 checksum before running'
               "- Provenance: verify with ``gh attestation verify Setup.exe --repo $env:GITHUB_REPOSITORY``"
               '- SBOM: CycloneDX 1.6 payload inventory is attached and attested'
+              '- Documentation: the attached phone-size PDF includes feature articles and the wiki, with tappable contents.'
               '- Software OpenGL fallback: ships hash-pinned Mesa llvmpipe 26.1.3 in the mesa\ subfolder; self-heals on machines without OpenGL 2.0 (VMs / Microsoft Basic Display Adapter)'
               '- Release integrity: published as a GitHub immutable release after all assets are validated in draft state'
               ''
@@ -478,6 +490,7 @@ jobs:
           $releaseAssetFiles = @(
               Get-ChildItem -LiteralPath (Split-Path -Parent $env:installer_path) -File
               Get-Item -LiteralPath $env:sbom_path
+              Get-Item -LiteralPath 'release/BambuStudio-Documentation.pdf'
           )
           $expectedAssets = @{}
           foreach ($file in $releaseAssetFiles) {
@@ -942,6 +955,7 @@ jobs:
             release/**/RELEASES
             release/**/*-full.nupkg
             release/**/BambuStudioMD3.cdx.json
+            release/BambuStudio-Documentation.pdf
             release-line-count.md
           if-no-files-found: warn
           retention-days: 30
