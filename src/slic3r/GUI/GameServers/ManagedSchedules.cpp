@@ -5,6 +5,7 @@
 #include "ContainerSetup.hpp"
 #include "TargetSettings.hpp"
 #include "ServerSystem.hpp"
+#include "ScheduledSnapshot.hpp"
 #include "libslic3r/Utils.hpp"
 #include "../I18N.hpp"
 #include "../Widgets/Button.hpp"
@@ -31,6 +32,10 @@ namespace Slic3r { namespace GUI { namespace GameServers {
 namespace fs = std::filesystem;
 namespace {
 std::string key(const WorldRecoveryTarget &t) { return sha1_hex((t.container ? "container\n" : "ssh\n") + t.profile + "\n" + t.server_folder + "\n" + t.owner); }
+std::string schedule_id(const ManagedSchedule &s)
+{
+    return key(s.target) + (s.backup ? "-backup" : "");
+}
 bool        owns(const WorldRecoveryTarget &t)
 {
     if (t.container ? (!container_id(t.owner) || !container_field(t.profile)) : (!ownership_id(t.owner) || !ssh_profile_name(t.profile) || shell_path(t.server_folder).empty()))
@@ -91,10 +96,10 @@ bool write(const ManagedSchedule &s)
     if (ec) return false;
     const auto    &t = s.target;
     const auto    &v = s.schedule;
-    nlohmann::json j = {{"schema", 1},      {"container", t.container}, {"bedrock", t.bedrock},   {"profile", t.profile},       {"folder", t.server_folder},
+    nlohmann::json j = {{"schema", 1}, {"backup", s.backup},      {"container", t.container}, {"bedrock", t.bedrock},   {"profile", t.profile},       {"folder", t.server_folder},
                         {"owner", t.owner}, {"enabled", v.restart_on},  {"hour", v.restart_hour}, {"minute", v.restart_minute}, {"warning", v.warn_minutes},
                         {"next", s.next},   {"warned", s.warned_for},   {"last", s.last}};
-    return write_file_atomic((directory() / (key(t) + ".json")).u8string(), j.dump());
+    return write_file_atomic((directory() / (schedule_id(s) + ".json")).u8string(), j.dump());
 }
 bool read(const fs::path &p, ManagedSchedule &s)
 {
@@ -104,16 +109,17 @@ bool read(const fs::path &p, ManagedSchedule &s)
     if (!j.is_object()) return false;
     try {
         if (j.at("schema") != 1) return false;
+        s.backup = j.value("backup", false);
         s.target                  = {j.at("container").get<bool>(), j.at("bedrock").get<bool>(), j.at("profile").get<std::string>(), j.at("folder").get<std::string>(),
                                      j.at("owner").get<std::string>()};
         s.schedule.restart_on     = j.at("enabled");
         s.schedule.restart_hour   = j.at("hour");
         s.schedule.restart_minute = j.at("minute");
-        s.schedule.warn_minutes   = j.at("warning");
+        s.schedule.warn_minutes   = s.backup ? 0 : j.at("warning").get<int>();
         s.next                    = j.at("next");
         s.warned_for              = j.at("warned");
         s.last                    = j.value("last", std::string());
-        return p.filename() == key(s.target) + ".json" && s.schedule.restart_hour >= 0 && s.schedule.restart_hour < 24 && s.schedule.restart_minute >= 0 &&
+        return p.filename() == schedule_id(s) + ".json" && s.schedule.restart_hour >= 0 && s.schedule.restart_hour < 24 && s.schedule.restart_minute >= 0 &&
                s.schedule.restart_minute < 60 && s.schedule.warn_minutes >= 0 && s.schedule.warn_minutes <= 30;
     } catch (const nlohmann::json::exception &) {
         return false;
@@ -123,6 +129,7 @@ std::string dispatch(const ManagedSchedule &s, const std::string &exe, ScheduleI
 {
     const auto &t = s.target;
     if (!owns(t)) return "Skipped: the local ownership receipt changed.";
+    if (s.backup) return scheduled_snapshot(t, exe, run_target_cli);
     const bool warning = event == ScheduleIntent::Warn;
     if (!t.container) {
         const std::string action = warning ? "warn " + std::to_string(s.schedule.warn_minutes) : "restart";
@@ -164,7 +171,7 @@ void poll_managed_schedules()
         if (!lease) continue;
         ManagedSchedule s;
         if (!read(it->path(), s) || !s.schedule.restart_on) continue;
-        const auto id = key(s.target);
+        const auto id = schedule_id(s);
         if (in_flight(id)) continue;
         const auto prev = s.next;
         // A newly opened second window must not steal a due event from an already-running manager.
@@ -214,15 +221,21 @@ void poll_managed_schedules()
         }).detach();
     }
 }
-void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target)
+void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target, bool backup)
 {
-    wxDialog        dlg(parent, wxID_ANY, _L("Owned server restart schedule"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+    wxDialog        dlg(parent, wxID_ANY, backup ? _L("Owned server backup schedule") : _L("Owned server restart schedule"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
     auto           *body = new wxBoxSizer(wxVERTICAL);
     ManagedSchedule s;
     s.target = std::move(target);
+    s.backup = backup;
     ManagedSchedule stored;
-    if (read(directory() / (key(s.target) + ".json"), stored)) s = std::move(stored);
-    auto *enabled = new LabeledCheckBox(&dlg, _L("Restart this running server daily"));
+    if (read(directory() / (schedule_id(s) + ".json"), stored)) s = std::move(stored);
+    if (!backup) {
+        auto *backups = new Button(&dlg, _L("Configure daily backup..."));
+        backups->Bind(wxEVT_BUTTON, [&](wxCommandEvent &) { show_managed_schedule(&dlg, s.target, true); });
+        body->Add(backups, 0, wxALL, dlg.FromDIP(8));
+    }
+    auto *enabled = new LabeledCheckBox(&dlg, backup ? _L("Back up this stopped server daily") : _L("Restart this running server daily"));
     enabled->SetValue(s.schedule.restart_on);
     body->Add(enabled, 0, wxALL, dlg.FromDIP(8));
     auto *grid = new wxFlexGridSizer(2, dlg.FromDIP(6), dlg.FromDIP(12));
@@ -233,14 +246,15 @@ void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target)
         return n;
     };
     auto *hour = num(_L("Local hour"), 23, s.schedule.restart_hour), *minute = num(_L("Minute"), 59, s.schedule.restart_minute),
-         *warn = num(_L("Warning before restart (minutes)"), 30, s.schedule.warn_minutes);
+         *warn = backup ? nullptr : num(_L("Warning before restart (minutes)"), 30, s.schedule.warn_minutes);
+
     body->Add(grid, 0, wxEXPAND | wxALL, dlg.FromDIP(8));
-    auto *note = new Label(&dlg, Label::Body_13, s.last.empty() ? _L("Runs while the server manager is active. Missed restarts are skipped.") : wxString::FromUTF8(s.last));
+    auto *note = new Label(&dlg, Label::Body_13, s.last.empty() && backup ? _L("Runs while the manager is open. Running servers and missed times are skipped.") : s.last.empty() ? _L("Runs while the server manager is active. Missed restarts are skipped.") : wxString::FromUTF8(s.last));
     note->Wrap(dlg.FromDIP(480));
     body->Add(note, 0, wxEXPAND | wxALL, dlg.FromDIP(8));
     auto *save = new Button(&dlg, _L("Save schedule"));
     save->Bind(wxEVT_BUTTON, [&](wxCommandEvent &) {
-        ScheduleLease lease(key(s.target));
+        ScheduleLease lease(schedule_id(s));
         if (!lease) {
             note->SetLabel(_L("A schedule update is already in progress."));
             return;
@@ -252,7 +266,7 @@ void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target)
         s.schedule.restart_on     = enabled->GetValue();
         s.schedule.restart_hour   = hour->GetValue();
         s.schedule.restart_minute = minute->GetValue();
-        s.schedule.warn_minutes   = warn->GetValue();
+        s.schedule.warn_minutes   = backup ? 0 : warn->GetValue();
         s.next                    = s.schedule.restart_on ? next_restart(s.schedule, std::time(nullptr)) : 0;
         s.warned_for              = 0;
         s.last                    = s.schedule.restart_on ? "Scheduled." : "Disabled.";
