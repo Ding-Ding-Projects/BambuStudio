@@ -64576,3 +64576,11 @@ msgstr "暖艙花開"
 #. review-status: agent-drafted
 msgid "Spool dance"
 msgstr "線轆舞曲"
+
+#. reviewed-category: file-actions
+msgid "Choose a valid executable file."
+msgstr "請揀一個有效嘅執行檔。"
+
+#. reviewed-category: file-actions
+msgid "External editor saved."
+msgstr "已儲存外部編輯器設定。"
