@@ -21,3 +21,20 @@ test('the missing editor can be saved and used without leaving the command', () 
     assert.match(command, /cfg->save\(\);[\s\S]*?setup\.EndModal\(wxID_OK\)/);
     assert.match(command, /if \(setup\.ShowModal\(\) != wxID_OK\) return;/);
 });
+
+test('the thermal overlay warning keeps its wiki and saves the Preferences toggle', () => {
+    const notifications = read('NotificationManager.cpp');
+    const method = notifications.slice(notifications.indexOf('void NotificationManager::push_bed_heat_soak_notification'),
+        notifications.indexOf('void NotificationManager::close_bed_heat_soak_notification'));
+    assert.match(method, /Wiki for details/);
+    assert.match(method, /data\.second_callback[\s\S]*?set\("show_bed_heat_soak_area", "false"\)[\s\S]*?save\(\)[\s\S]*?on_show_bed_heat_soak_area_changed/);
+    assert.ok(read('Preferences.cpp').includes('"show_bed_heat_soak_area"'));
+});
+
+test('the attention strip and One Thing switch share the same quick editor', () => {
+    const attention = readFileSync(new URL('../site/attention.js', import.meta.url), 'utf8');
+    assert.match(attention, /quickEntry\(bar\.querySelector\('\.attention-action'\)\)/);
+    assert.match(attention, /'attentionOne'\) quickEntry\(row\.querySelector/);
+    assert.match(attention, /if \(!setNextAction\(field\.value\)\)/);
+    assert.match(attention, /site\.set\('attentionNextAction', value, \{ requirePersistence: true \}\)/);
+});

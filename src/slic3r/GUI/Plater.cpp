@@ -35247,8 +35247,7 @@ void Plater::update_bed_heat_soak_notification()
         notify->push_bed_heat_soak_notification(
             _u8L("When thermal preconditioning is enabled, duration auto-adjusts to the model's "
                  "position for optimal first-layer quality; the farther from the center, the longer "
-                 "it takes. White boxes mark the boundary lines. To disable the guidelines and this "
-                 "warning, go to Preferences > 3D."));
+                 "it takes. White boxes mark the boundary lines."));
     }
     else
     {

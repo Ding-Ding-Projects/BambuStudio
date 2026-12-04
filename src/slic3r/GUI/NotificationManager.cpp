@@ -2740,6 +2740,16 @@ void NotificationManager::push_bed_heat_soak_notification(const std::string& tex
 		return false;
 	};
 	NotificationData data{NotificationType::BBLBedHeatSoakInfo, NotificationLevel::WarningNotificationLevel, 0, text, _u8L("Wiki for details"), callback};
+    data.second_hypertext = _u8L("Hide the thermal guidelines");
+    data.second_callback = [](wxEvtHandler*) {
+        wxGetApp().CallAfter([] {
+            auto& app = wxGetApp();
+            app.app_config->set("show_bed_heat_soak_area", "false");
+            app.app_config->save();
+            if (auto* plater = app.plater()) plater->on_show_bed_heat_soak_area_changed();
+        });
+        return true;
+    };
 	auto notification = std::make_unique<NotificationManager::PopNotification>(data, m_id_provider, m_evt_handler);
 	notification->set_Multiline(true);
 	push_notification_data(std::move(notification), 0);
