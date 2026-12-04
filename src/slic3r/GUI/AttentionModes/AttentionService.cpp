@@ -1,5 +1,6 @@
 #include "AttentionService.hpp"
 #include "AttentionModel.hpp"
+#include "HousekeepingClock.hpp"
 
 #include "../ActionSounds.hpp"
 #include "../GLCanvas3D.hpp"
@@ -233,17 +234,19 @@ public:
         stack->Add(row, 0, wxEXPAND);
         m_reminder = new wxInfoBar(this);
         m_reminder->SetShowHideEffects(wxSHOW_EFFECT_NONE, wxSHOW_EFFECT_NONE);
-        for (const wxString &label : {_L("Cleaned"), _L("Remind me in 3 hours"), _L("Turn off")}) {
+        const wxString labels[] = {_L("Cleaned"), _L("Remind me in 3 hours"), _L("Turn off")};
+        enum { cleaned, later, disable };
+        for (int action = cleaned; action <= disable; ++action) {
             const int id = wxWindow::NewControlId();
-            m_reminder->AddButton(id, label);
-            m_reminder->Bind(wxEVT_BUTTON, [this, label](wxCommandEvent &) {
+            m_reminder->AddButton(id, labels[action]);
+            m_reminder->Bind(wxEVT_BUTTON, [this, action](wxCommandEvent &) {
                 AppConfig *cfg = wxGetApp().app_config;
-                if (label == _L("Turn off") && cfg) {
+                if (action == disable && cfg) {
                     cfg->set("housekeeping_enabled", "false");
                     cfg->save();
-                } else if (label == _L("Remind me in 3 hours")) {
+                } else if (action == later) {
                     wxConfig calendar("BambuStudioHousekeeping");
-                    calendar.Write("SnoozeUntil", wxString::Format("%lld", static_cast<long long>(now_seconds() + 10800)));
+                    calendar.Write("SnoozeUntil", wxString::Format("%lld", static_cast<long long>(now_seconds() + Housekeeping::minimum_interval)));
                     calendar.Flush();
                     m_next_check = 0;
                 }
@@ -334,8 +337,7 @@ private:
         }
         calendar.Read("SnoozeUntil", wxEmptyString).ToLongLong(&snooze);
         const auto setting = cfg->get("housekeeping_hours");
-        const int hours = setting == "24" ? 24 : setting == "12" ? 12 : setting == "6" ? 6 : 3;
-        if (now < (snooze > last ? snooze : last + hours * 3600)) return;
+        if (!Housekeeping::due(now, last, snooze, setting)) return;
         const bool quiet = ActionSounds::nonessential_notifications_quiet();
         if (!quiet && (priority || !frame->IsActive() || frame->IsFullScreen() || !frame->IsEnabled())) return;
         if (!calendar.Write("LastReminder", wxString::Format("%lld", static_cast<long long>(now))) || !calendar.Flush()) return;
