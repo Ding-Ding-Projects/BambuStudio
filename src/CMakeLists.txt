@@ -230,6 +230,13 @@ if (WIN32)
     add_dependencies(BambuStudio_app_gui BambuStudio)
     set_target_properties(BambuStudio_app_gui PROPERTIES OUTPUT_NAME "bambu-studio")
     target_link_libraries(BambuStudio_app_gui PRIVATE boost_headeronly)
+    target_link_libraries(BambuStudio_app_gui PRIVATE advapi32)
+    add_executable(BambuStudio_command BambuStudio_command_main.cpp)
+    set_target_properties(BambuStudio_command PROPERTIES OUTPUT_NAME "bambu-studio-command")
+    if (MSVC)
+        target_compile_options(BambuStudio_command PRIVATE "/MT$<$<CONFIG:Debug>:d>")
+    endif ()
+    add_dependencies(BambuStudio_app_gui BambuStudio_command)
 endif ()
 
 if (SLIC3R_GUI AND TARGET device_page_build)
@@ -378,6 +385,10 @@ if (WIN32)
     endif ()
     if (MSVC)
         install(TARGETS BambuStudio_app_gui RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
+        # The console launcher is installed by the Squirrel event handler, not by Squirrel's
+        # executable discovery. It must run without app-local dependencies once copied.
+        install(FILES "$<TARGET_FILE:BambuStudio_command>" DESTINATION "${CMAKE_INSTALL_PREFIX}"
+            RENAME "bambu-studio-command.bin")
     endif ()
     install(FILES ${output_dlls_${build_type}} DESTINATION "${CMAKE_INSTALL_PREFIX}")
     # Ship the Visual C++ runtime beside the app (app-local deployment): the
