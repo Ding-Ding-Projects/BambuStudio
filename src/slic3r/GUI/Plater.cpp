@@ -75,6 +75,7 @@
 #include <wx/filename.h>
 #include <wx/dnd.h>
 #include <wx/progdlg.h>
+#include <wx/uri.h>
 #include <wx/timer.h>
 #include <wx/gauge.h>
 #include <wx/wupdlock.h>
@@ -29669,28 +29670,33 @@ void Plater::import_model_id(wxString download_info)
 {
     BOOST_LOG_TRIVIAL(trace) << "start downloading";
 
-    wxString download_origin_url = download_info;
-    wxString download_url;
-    wxString filename;
-    wxString separator = "&name=";
+    const wxString separator = "&name=";
+    const size_t name_pos = download_info.find(separator);
+    const wxString download_url = download_info.substr(0, name_pos);
+    const wxURI uri(download_url);
+    if ((!uri.GetScheme().IsSameAs("http", false) && !uri.GetScheme().IsSameAs("https", false)) ||
+        uri.GetServer().empty() || !uri.GetUserInfo().empty())
+        return;
 
-    try
-    {
-        size_t namePos = download_info.Find(separator);
-        if (namePos != wxString::npos) {
-            download_url = download_info.Mid(0, namePos);
-            filename = fs::path(download_info.Mid(namePos + separator.Length()).wc_str()).filename().wstring();
-
-        }
-        else {
-            fs::path download_path = fs::path(download_origin_url.wx_str());
-            download_url = download_origin_url;
-            filename = download_path.filename().string();
-        }
-
+    const wxString suggested = name_pos == wxString::npos ? uri.GetPath().AfterLast('/') :
+        download_info.Mid(name_pos + separator.length());
+    wxString filename = wxFileName(suggested).GetFullName();
+    if (filename.empty())
+        filename = "untitled.3mf";
+    if (!wxFileName(filename).GetExt().IsSameAs("3mf", false)) {
+        MessageDialog(this, _L("Download failed, unknown file format."), _L("Start download"), wxOK).ShowModal();
+        return;
     }
-    catch (const std::exception& error){
-        BOOST_LOG_TRIVIAL(trace) << error.what();
+
+    wxFileDialog destination(this, _L("Start download") + " - " + uri.GetServer(),
+        from_u8(wxGetApp().app_config->get("download_path")), filename,
+        _L("3MF files") + " (*.3mf)|*.3mf", wxFD_SAVE | wxSTAY_ON_TOP);
+    if (destination.ShowModal() != wxID_OK)
+        return;
+    const fs::path target_path(destination.GetPath().wc_str());
+    if (fs::exists(target_path) || !wxFileName(destination.GetPath()).GetExt().IsSameAs("3mf", false)) {
+        MessageDialog(this, _L("Choose an unused .3mf filename."), _L("Start download"), wxOK).ShowModal();
+        return;
     }
 
     bool download_ok = false;
@@ -29719,87 +29725,13 @@ void Plater::import_model_id(wxString download_info)
     // The wait loop below blocks the main thread; yield so the Cancel click gets processed.
     dlg.EnableYield(true);
 
-    boost::filesystem::path target_path;
 
-    //reset params
-    p->project.reset();
 
     /* prepare project and profile */
-    boost::thread import_thread = Slic3r::create_thread([&percent, &cont, &cancel, &retry_count, max_retries, &msg, &target_path, &download_ok, download_url, &filename] {
-
-        NetworkAgent* m_agent = Slic3r::GUI::wxGetApp().getAgent();
-        if (!m_agent) return;
-
-        int res = 0;
-        //unsigned int http_code;
-        std::string http_body;
-
-        msg = _L("prepare 3mf file...");
-
-        //gets the number of files with the same name
-        std::vector<wxString>   vecFiles;
-        bool                    is_already_exist = false;
-
-
-        target_path = fs::path(wxGetApp().app_config->get("download_path"));
-
-        try
-        {
-            vecFiles.clear();
-            wxString extension = fs::path(filename.wx_str()).extension().c_str();
-
-
-            //check file suffix
-            if (!extension.Contains(".3mf") && !extension.Contains(".3MF")) {
-                msg = _L("Download failed, unknown file format.");
-                return;
-            }
-
-            auto name = filename.substr(0, filename.length() - extension.length() - 1);
-
-            for (const auto& iter : boost::filesystem::directory_iterator(target_path))
-            {
-                if (boost::filesystem::is_directory(iter.path()))
-                    continue;
-
-                wxString sFile = iter.path().filename().wstring();
-                if (strstr(sFile.c_str(), name.c_str()) != NULL) {
-                    vecFiles.push_back(sFile);
-                }
-
-                if (sFile == filename) is_already_exist = true;
-            }
-        }
-        catch (const std::exception& error) {
-            BOOST_LOG_TRIVIAL(trace) << error.what();
-        }
-
-        //update filename
-        if (is_already_exist && vecFiles.size() >= 1) {
-            wxString extension = fs::path(filename.wx_str()).extension().c_str();
-            wxString name = filename.substr(0, filename.length() - extension.length());
-            filename = wxString::Format("%s(%d)%s", name, vecFiles.size() + 1, extension).ToStdString();
-        }
-
-
-        msg = _L("downloading project ...");
-
-        //target_path = wxStandardPaths::Get().GetTempDir().utf8_str().data();
-
-
-        //target_path = wxGetApp().get_local_models_path().c_str();
-        boost::uuids::uuid uuid = boost::uuids::random_generator()();
-        std::string unique = to_string(uuid).substr(0, 6);
-
-        if (filename.empty()) {
-            filename = "untitled.3mf";
-        }
-
-        //target_path /= (boost::format("%1%_%2%.3mf") % filename % unique).str();
-        target_path /= fs::path(filename.wc_str());
+    boost::thread import_thread = Slic3r::create_thread([&percent, &cont, &cancel, &retry_count, max_retries, &msg, target_path, &download_ok, download_url] {
 
         fs::path tmp_path = target_path;
-        tmp_path += ".download";
+        tmp_path += "." + to_string(boost::uuids::random_generator()()) + ".download";
 
         auto filesize = 0;
         bool size_limit = false;
@@ -29897,27 +29829,9 @@ void Plater::import_model_id(wxString download_info)
                                 }
                             }
 
-                            // Remove existing target file if it exists (to avoid cross-platform rename issues)
-                            if (fs::exists(target_path)) {
-                                BOOST_LOG_TRIVIAL(warning) << "Target file already exists, will be overwritten: " << PathSanitizer::sanitize(target_path);
-                                try {
-                                    fs::remove(target_path);
-                                } catch (const std::exception& e) {
-                                    BOOST_LOG_TRIVIAL(error) << "Failed to remove existing target file: " << e.what();
-                                    if (fs::exists(tmp_path)) {
-                                        try { fs::remove(tmp_path); } catch (...) {
-                                            BOOST_LOG_TRIVIAL(warning) << current_exception_message();
-                                        }
-                                    }
-                                    cont = false;
-                                    download_ok = false;
-                                    return;
-                                }
-                            }
-
-                            // Atomic rename operation
-                            BOOST_LOG_TRIVIAL(info) << "Renaming temp file to target: " << PathSanitizer::sanitize(tmp_path) << " -> " << PathSanitizer::sanitize(target_path);
-                            fs::rename(tmp_path, target_path);
+                            // Publish only if the destination is still unused.
+                            fs::copy_file(tmp_path, target_path, fs::copy_options::none);
+                            fs::remove(tmp_path);
 
                             BOOST_LOG_TRIVIAL(info) << "File renamed successfully: " << PathSanitizer::sanitize(target_path);
                             cont = false;
@@ -29978,6 +29892,11 @@ void Plater::import_model_id(wxString download_info)
 
     if (download_ok) {
         BOOST_LOG_TRIVIAL(trace) << "import_model_id: target_path = " << PathSanitizer::sanitize(target_path);
+
+        MessageDialog complete(this, wxString(target_path.wstring()) + "\n\n" + _L("Open this model?"),
+            _L("Download complete"), wxYES_NO | wxSTAY_ON_TOP);
+        if (complete.ShowModal() != wxID_YES)
+            return;
 
         // Native OpenGL preview of the downloaded MakerWorld model. Give the
         // user an interactive look before the model is imported into Prepare.
