@@ -8,7 +8,7 @@ output, command arguments, a result file, or a transcript.
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('Choose', 'Detached', 'Logs', 'Library')][string] $Mode = 'Choose',
+    [ValidateSet('Choose', 'Detached', 'Logs', 'Setup', 'SetupLines', 'SetupUnattended', 'Library')][string] $Mode = 'Choose',
     [string] $PairingPipe = '',
     [Parameter(ValueFromRemainingArguments = $true)][string[]] $Options
 )
@@ -158,10 +158,15 @@ function Show-ServiceLogs([string[]] $Urls) {
 }
 
 if ($Mode -eq 'Library') { return }
+$setupMutex = $null
+$ownsSetupMutex = $false
 
 try {
     foreach ($option in $Options) {
         switch ($option) {
+            '--setup' { $Mode = 'Setup' }
+            '--setup-lines' { $Mode = 'SetupLines' }
+            '--setup-unattended' { $Mode = 'SetupUnattended' }
             '--detached' { $Mode = 'Detached' }
             '--logs' { $Mode = 'Logs' }
             default { $script:FailureCode = 'invalid_option'; throw 'option' }
@@ -173,12 +178,14 @@ try {
         throw 'pipe_name'
     }
     if ($PairingPipe) { $Mode = 'Detached' }
+    if ($Mode -eq 'Setup' -and [Console]::IsInputRedirected) { $Mode = 'SetupLines' }
     if ($Mode -eq 'Choose') {
         if ([Console]::IsInputRedirected) { throw 'Choose --detached or --logs for redirected input.' }
         Write-Host 'Bambu Studio | Start LAN model drop'
-        Write-Host 'D: start in background   L: start and view live logs   Q: cancel'
+        Write-Host 'D: start in background   L: start and view live logs   S: configure   Q: cancel'
         switch ([Console]::ReadKey($true).Key) {
             'D' { $Mode = 'Detached' }
+            'S' { $Mode = 'Setup' }
             'L' { $Mode = 'Logs' }
             default { exit 2 }
         }
@@ -200,6 +207,65 @@ try {
     $null = Invoke-Docker @('info', '--format', '{{.ServerVersion}}')
     $script:FailureCode = 'compose_unavailable'
     $null = Invoke-Docker @('compose', 'version', '--short')
+    $script:FailureCode = 'setup_in_progress'
+    $setupMutex = New-Object Threading.Mutex($false, 'Local\BambuStudio-LanDrop-Host')
+    try { $ownsSetupMutex = $setupMutex.WaitOne(0) }
+    catch [Threading.AbandonedMutexException] { $ownsSetupMutex = $true }
+    if (-not $ownsSetupMutex) { throw 'setup_busy' }
+
+    $script:FailureCode = 'setup_profile_invalid'
+    . (Join-Path $PSScriptRoot 'setup-profile.ps1')
+    $profilePath = Join-Path $env:LOCALAPPDATA 'BambuStudio\LanDrop\hosting-v1.json'
+    $profile = Read-SetupProfile $profilePath
+    foreach ($name in $SetupFields.Keys) {
+        if ($null -eq [Environment]::GetEnvironmentVariable($name, 'Process') -and $profile.ContainsKey($name)) {
+            $value = $profile[$name]
+            if ($name -eq 'DROP_PUBLIC_URL' -and -not $value) { $value = ' ' }
+            [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+        }
+    }
+
+    $setupValues = $null
+    if ($Mode -in @('Setup', 'SetupLines', 'SetupUnattended')) {
+        $script:FailureCode = 'setup_configuration_invalid'
+        $composeModel = Invoke-Docker ($script:Compose + @('config', '--format', 'json')) | ConvertFrom-Json
+        $service = $composeModel.services.'lan-model-drop'
+        $setupValues = @{ DROP_PORT = [string]$service.ports[0].published }
+        foreach ($name in $SetupFields.Keys) {
+            if ($name -eq 'DROP_PORT') { continue }
+            $setting = $service.environment.PSObject.Properties[$name]
+            $setupValues[$name] = if ($setting) { ([string]$setting.Value).Trim() } else { '' }
+        }
+        if ($Mode -ne 'SetupUnattended' -and $profile.Count -eq 0 -and
+            $null -eq [Environment]::GetEnvironmentVariable('DROP_PORT', 'Process') -and
+            -not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.env')) -and
+            -not (Test-Path -LiteralPath (Join-Path (Get-Location).Path '.env')) -and
+            -not (Invoke-Docker ($script:Compose + @('ps', '-a', '-q', 'lan-model-drop'))).Trim()) {
+            $listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+            if ([int]$setupValues.DROP_PORT -in @($listeners | ForEach-Object { $_.Port })) {
+                $probe = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Any, 0)
+                try { $probe.Start(); $setupValues.DROP_PORT = [string]$probe.LocalEndpoint.Port }
+                finally { $probe.Stop() }
+            }
+        }
+        if ($Mode -ne 'SetupUnattended' -and
+            -not (Show-SetupReview $setupValues -LineMode:($Mode -eq 'SetupLines'))) {
+            Write-Host 'Setup canceled. Existing settings and service were left alone.'
+            exit 2
+        }
+        foreach ($name in $SetupFields.Keys) {
+            $value = $setupValues[$name]
+            $validation = Get-SetupValidation $name $value
+            if ($validation) { Write-Host "$name - $validation"; throw 'setup_value' }
+            if ($name -eq 'DROP_PUBLIC_URL' -and -not $value) { $value = ' ' }
+            [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+        }
+        if ([long]$setupValues.DROP_QUEUE_MAX_BYTES -lt [long]$setupValues.DROP_MAX_BYTES) {
+            Write-Host 'The queue size must be at least the maximum model size.'
+            throw 'setup_queue_capacity'
+        }
+    }
+    $script:Deadline = [DateTime]::UtcNow.AddSeconds(600)
     $script:FailureCode = 'image_pull_failed'
     if (-not $PairingPipe) { Write-Host 'Pulling the published LAN model drop image...' }
     $null = Invoke-Docker ($script:Compose + @('pull', 'lan-model-drop')) 300
@@ -222,11 +288,20 @@ try {
         $script:FailureCode = 'pairing_failed'
         Send-PairingResult @{ schema = 1; ok = $true; address = $address; lanUrl = $urls[0] }
     } else {
+        if ($null -ne $setupValues) {
+            $script:FailureCode = 'setup_profile_save_failed'
+            Save-SetupProfile $profilePath $setupValues
+            Write-Host '[OK] Settings saved and LAN model drop ready.'
+        }
         Write-Host 'LAN model drop is healthy. These LAN addresses answered from this computer:'
         foreach ($url in $urls) { Write-Host $url }
         Write-Host 'Check the selected address from the sending device too. Its network and firewall can differ.'
         Write-Host 'Pair Bambu Studio using Start local drop server in LAN model drop settings.'
-        if ($Mode -eq 'Logs') { Show-ServiceLogs $urls }
+        if ($Mode -eq 'Logs') {
+            $setupMutex.ReleaseMutex()
+            $ownsSetupMutex = $false
+            Show-ServiceLogs $urls
+        }
     }
     exit 0
 } catch {
@@ -237,4 +312,8 @@ try {
         [Console]::Error.WriteLine('Check Docker Desktop, registry access and the selected host port, then retry. No firewall or host settings were changed.')
     }
     exit 1
+}
+finally {
+    if ($ownsSetupMutex) { $setupMutex.ReleaseMutex() }
+    if ($setupMutex) { $setupMutex.Dispose() }
 }

@@ -21,7 +21,7 @@ in the Bambu Studio MD3 source, also in the application's Help.
 With Docker Desktop running, open a terminal in this folder and run:
 
 ```powershell
-..\host.bat --detached
+..\host.bat --setup
 ```
 
 The launcher pulls the published versioned image, preserves the data volume,
@@ -41,7 +41,7 @@ setup leaves a visible result and preserves existing settings.
 
 ## Settings
 
-Copy .env.example to .env, adjust the port, file-size, queue, retention and LAN-address settings, then run docker compose up -d.
+Run the same setup command again to review or change the port, station name, model limits, queue, retention and optional reverse-proxy URL. Use Up/Down and Enter to select a field, and select **Apply and start** to confirm. Use `--setup-lines` for line-by-line input. The launcher saves the values to the current user's local profile after the LAN health check succeeds. Later `--detached` and `--logs` runs reuse that profile.
 
 ## Stop, update, remove
 

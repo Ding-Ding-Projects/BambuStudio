@@ -1,6 +1,6 @@
 ---
 translation-of: local-drop-hosting.md
-source-sha256: d17f93c09d1d7e0591b94886acdec7d3428783d0ab20d1ff5881f2b775dade49
+source-sha256: 390b9a6ba05f02cf6d18611982e1025aee3e5a6e0c35abb689df38bbcf5a8e14
 review-status: agent-drafted
 ---
 
@@ -11,7 +11,13 @@ review-status: agent-drafted
 
 ## 命令列啟動
 
-Docker Desktop 運行期間，喺原始碼根目錄執行 `host.bat --detached`。
+Docker Desktop 運行期間，喺原始碼根目錄執行 `.\host.bat --setup`。
+用上下鍵同 Enter 揀欄位，檢視設定後揀 **Apply and start**。應用前撳 Escape 可以取消，
+保留現有設定同服務。用 `--setup-lines` 可以逐行輸入。
+
+LAN 健康檢查成功之後，啟動程式會儲存設定喺目前用戶嘅本機應用程式資料。
+再次執行設定可以修改內容，或者用 `--detached` 直接以已儲存嘅設定啟動。
+自動化可以用 `--setup-unattended` 同 `DROP_*` 程序環境變數。程式會保留原有 Compose dotenv 檔案。
 直接開啟 `host.bat` 會提供鍵盤模式選單。`host.bat --logs` 顯示即時狀態：
 F 跟隨、P 暫停、R 更新，Q 或 Escape 離開畫面而保留容器運行。
 目前只有一個服務：`lan-model-drop`。

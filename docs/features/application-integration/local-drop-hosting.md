@@ -6,8 +6,21 @@ queued models. It never starts slicing or printing.
 
 ## Start from the command line
 
-With Docker Desktop running, use `host.bat --detached` at the repository root.
-Double-clicking `host.bat` offers a keyboard selector for background mode or live logs.
+With Docker Desktop running, use `.\host.bat --setup` at the repository root.
+Use Up/Down and Enter to edit any of the seven service settings and review the
+result. Apply starts the service on the same Compose project and data volume.
+Choose Cancel or press Escape before applying to leave the current settings
+and service alone. Use `--setup-lines` for numbered prompts.
+
+The launcher saves a successful configuration in the current user's local
+application data. Rerun setup to reconfigure or use `host.bat --detached` to
+start with the saved values. Automated callers use `host.bat --setup-unattended`
+with optional `DROP_*` process environment overrides. A command environment
+override wins over the saved setting for that invocation. Existing Compose
+dotenv files remain as fallback settings and are never rewritten.
+
+Double-clicking `host.bat` offers a keyboard selector for setup, background mode
+or live logs.
 `host.bat --logs` adds a status view: F follows, P pauses, R refreshes, and Q or Escape
 leaves the containers running. There is one selectable service, `lan-model-drop`.
 

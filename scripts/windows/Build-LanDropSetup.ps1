@@ -27,7 +27,7 @@ try {
         $output = Join-Path $project 'dist'
         $null = New-Item -ItemType Directory -Path $output -Force
         $inputs = [ordered]@{}
-        foreach ($relative in @('companions/lan-drop-setup/package-lock.json', 'companions/lan-drop-setup/package.json', 'lan-model-drop/compose.yaml', 'lan-model-drop/host.ps1', 'lan-model-drop/wizard-host.ps1', 'lan-model-drop/wizard-policy.ps1')) {
+        foreach ($relative in @('companions/lan-drop-setup/package-lock.json', 'companions/lan-drop-setup/package.json', 'lan-model-drop/compose.yaml', 'lan-model-drop/host.ps1', 'lan-model-drop/setup-profile.ps1', 'lan-model-drop/wizard-host.ps1', 'lan-model-drop/wizard-policy.ps1')) {
             $inputs[$relative] = (Get-FileHash -LiteralPath (Join-Path $root $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
         }
         $package = Get-Content -LiteralPath (Join-Path $project 'package.json') -Raw | ConvertFrom-Json
