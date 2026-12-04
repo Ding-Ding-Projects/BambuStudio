@@ -1,5 +1,7 @@
+#include <wx/wrapsizer.h>
 #include <wx/filename.h>
-#include <wx/msgdlg.h>
+#include <wx/stdpaths.h>
+#include "ProfileLocation.hpp"
 #include <wx/wrapsizer.h>
 #include "Preferences.hpp"
 #include "PreferencesRemake/PreferenceFormats.hpp"
@@ -1648,10 +1650,24 @@ wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding
             return;
         const wxString path = dialog.GetPath();
         if (!wxFileName::IsDirWritable(path)) {
-            wxMessageBox(_L("Choose a writable folder."), _L("Folder unavailable"), wxOK | wxICON_WARNING, this);
+            MessageDialog(this, _L("Choose a writable folder."), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
             return;
         }
-        app_config->set(param, std::string(path.ToUTF8()));
+        if (save_folder) {
+            try {
+                const auto chosen = std::filesystem::u8path(into_u8(path));
+                const auto profile = std::filesystem::u8path(Slic3r::data_dir());
+                const auto installation = std::filesystem::u8path(into_u8(wxStandardPaths::Get().GetExecutablePath())).parent_path();
+                ProfileCopy::check_local(chosen);
+                if (ProfileCopy::within(chosen, profile) || ProfileCopy::within(profile, chosen) ||
+                    ProfileCopy::within(chosen, installation))
+                    throw std::runtime_error("Choose a save folder separate from the profile and installation.");
+            } catch (const std::exception &e) {
+                MessageDialog(this, wxString::FromUTF8(e.what()), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
+                return;
+            }
+        }
+        app_config->set(param, into_u8(path));
         m_staticTextPath->GetTextCtrl()->SetValue(path);
         item_panel->Layout();
     });
@@ -4465,6 +4481,64 @@ wxWindow *PreferencesDialog::create_general_tab()
     sizer->Add(item_priv_policy, flags);
     sizer->Add(item_downloads, flags);
     sizer->Add(create_item_downloads(scrolled, 50, "preferred_save_folder"), flags);
+    auto *profile_row = new wxPanel(scrolled);
+    auto *profile_controls = new wxBoxSizer(wxVERTICAL);
+    profile_controls->Add(new Label(profile_row, _L("Current profile folder") + ": " + from_u8(Slic3r::data_dir())), 0, wxEXPAND);
+    const auto default_profile = wxGetApp().managed_profile_default();
+    if (!default_profile.empty()) {
+        profile_controls->Add(new Label(profile_row, _L("Default profile folder") + ": " + from_u8(default_profile)), 0, wxEXPAND);
+        auto *choose = new Button(profile_row, _L("Copy profile to another folder"));
+        auto *reset = new Button(profile_row, _L("Use default profile after restart"));
+        auto *undo = new Button(profile_row, _L("Use previous profile after restart"));
+        auto *buttons = new wxWrapSizer(wxHORIZONTAL);
+        for (auto *button : {choose, reset, undo}) buttons->Add(button, 0, wxRIGHT, FromDIP(4));
+        profile_controls->Add(buttons, 0, wxEXPAND);
+        auto schedule = [this](const std::string &path, bool restore) {
+            if (MessageDialog(this, _L("Profiles may contain printer access codes and sign-in data. Choose a private location. Close all instances and restart to switch profiles. The current folder will be kept.") +
+                             "\n" + from_u8(path), _L("Switch profile on restart?"), wxYES_NO | wxNO_DEFAULT).ShowModal() != wxID_YES) return;
+            ProfileLocation::queue(wxGetApp().GetAppName(), path, restore);
+            if (wxGetApp().can_restart_itself() &&
+                MessageDialog(this, _L("The switch is scheduled. Restart now?"), _L("Profile folder"),
+                              wxYES_NO | wxNO_DEFAULT).ShowModal() == wxID_YES) {
+                EndModal(wxID_OK);
+                wxGetApp().CallAfter([] { wxGetApp().restart_app(); });
+            }
+        };
+        auto show_error = [this](const std::exception &e) {
+            MessageDialog(this, wxString::FromUTF8(e.what()), _L("Profile folder"), wxOK | wxICON_WARNING).ShowModal();
+        };
+        choose->Bind(wxEVT_BUTTON, [this, schedule, show_error](auto&) {
+            wxDirDialog dialog(this, _L("Choose a parent folder for the new profile"), wxEmptyString, wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
+            if (dialog.ShowModal() != wxID_OK) return;
+            try {
+                auto parent = std::filesystem::u8path(into_u8(dialog.GetPath()));
+                auto target = parent / "BambuStudio-profile";
+                ProfileCopy::check_local(target);
+                const auto save = app_config->preferred_save_folder();
+                const auto installation = std::filesystem::u8path(into_u8(wxStandardPaths::Get().GetExecutablePath())).parent_path();
+                if (!wxFileName::IsDirWritable(dialog.GetPath()) || std::filesystem::exists(target) ||
+                    ProfileCopy::within(parent, std::filesystem::u8path(Slic3r::data_dir())) ||
+                    ProfileCopy::within(parent, installation) ||
+                    (!save.empty() && ProfileCopy::within(parent, std::filesystem::u8path(save))))
+                    throw std::runtime_error("Select a writable destination outside the profile, installation and save folders.");
+                schedule(target.u8string(), false);
+            } catch (const std::exception &e) { show_error(e); }
+        });
+        reset->Bind(wxEVT_BUTTON, [schedule, show_error, default_profile](auto&) {
+            try { schedule(default_profile, true); } catch (const std::exception &e) { show_error(e); }
+        });
+        undo->Bind(wxEVT_BUTTON, [schedule, show_error](auto&) {
+            try {
+                wxConfig config(wxGetApp().GetAppName() + "-ProfileLocation");
+                auto previous = ProfileLocation::read(config).previous;
+                if (previous.empty()) throw std::runtime_error("No previous profile is recorded.");
+                schedule(previous, true);
+            } catch (const std::exception &e) { show_error(e); }
+        });
+    }
+    profile_row->SetSizer(profile_controls);
+    sizer->Add(profile_row, flags);
+
     sizer->Add(item_external_editor, flags);
     sizer->Add(item_external_editor_path, flags);
 

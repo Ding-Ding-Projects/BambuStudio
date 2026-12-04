@@ -7,6 +7,8 @@
 #include <libslic3r/Preset.hpp>
 #include <libslic3r/PrintConfig.hpp>
 
+class wxString;
+
 namespace Slic3r {
 
 namespace GUI {
@@ -34,6 +36,8 @@ struct GUI_InitParams
     std::wstring                startup_warning;
 };
 
+// Native feedback only while the main window and theme service are unavailable.
+int startup_message(const wxString &text, const wxString &caption, long style);
 int GUI_Run(GUI_InitParams &params);
 
 } // namespace GUI

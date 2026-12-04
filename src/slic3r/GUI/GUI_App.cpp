@@ -128,6 +128,7 @@
 #include "VocabularyDrop.hpp"
 #include "Base64Toolkit/Base64Codec.hpp"
 #include <nlohmann/json.hpp>
+#include "ProfileLocation.hpp"
 #include "DimSumSurprise.hpp"
 #include "TtsNarrator.hpp"
 #include "DoorChime/DoorChimeService.hpp"
@@ -3343,7 +3344,8 @@ void GUI_App::init_app_config()
             default_data_dir += BBL_INTERNAL_TESTING == 1 ? "Internal" : "Beta";
 #endif
     if (data_dir().empty()) {
-            const std::string &data_dir = default_data_dir;
+            m_managed_profile_default = default_data_dir;
+            const std::string data_dir = ProfileLocation::startup(default_data_dir, GetAppName());
             //BBS create folder if not exists
             boost::filesystem::path data_dir_path(data_dir);
             boost::filesystem::path log_dir_path = data_dir_path / "log";
