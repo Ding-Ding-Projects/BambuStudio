@@ -2858,6 +2858,17 @@ void NotificationManager::remove_notification_of_type(const NotificationType typ
     }
 }
 
+bool NotificationManager::has_active_priority_notification() const
+{
+    for (const auto &notification : m_pop_notifications) {
+        if (notification->is_finished() || notification->get_state() == PopNotification::EState::Hidden) continue;
+        const auto level = notification->get_data().level;
+        if (level == NotificationLevel::WarningNotificationLevel || level == NotificationLevel::ErrorNotificationLevel ||
+            level == NotificationLevel::ProgressBarNotificationLevel) return true;
+    }
+    return false;
+}
+
 bool NotificationManager::has_notification_of_type(const NotificationType type) {
     for (const std::unique_ptr<PopNotification> &notification : m_pop_notifications) {
         if (notification->get_type() == type) {

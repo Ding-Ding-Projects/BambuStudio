@@ -415,6 +415,7 @@ public:
     // Closes the notifications of type whose text matches none of keep_texts (compared like compare_text()).
     void close_notifications_of_type_except(const NotificationType type, const std::vector<std::string> &keep_texts);
     void remove_notification_of_type(const NotificationType type, bool remove_all = false);
+    bool has_active_priority_notification() const;
     bool has_notification_of_type(const NotificationType type);
     void clear_all();
 	// Hides warnings in G-code preview. Should be called from plater only when 3d view/ preview is changed

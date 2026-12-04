@@ -1,6 +1,8 @@
 #include "AttentionService.hpp"
 #include "AttentionModel.hpp"
+#include "HousekeepingClock.hpp"
 
+#include "../ActionSounds.hpp"
 #include "../GLCanvas3D.hpp"
 #include "../GUI.hpp"
 #include "../GUI_App.hpp"
@@ -20,6 +22,10 @@
 
 #include "libslic3r/AppConfig.hpp"
 
+#include <wx/config.h>
+#include <wx/infobar.h>
+#include <wx/snglinst.h>
+#include <wx/utils.h>
 #include <wx/dcclient.h>
 #include <wx/panel.h>
 #include <wx/sizer.h>
@@ -222,7 +228,34 @@ public:
         tune->Bind(wxEVT_BUTTON, [](wxCommandEvent &) { open_preferences(); });
         row->Add(tune, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
         row->SetMinSize(wxSize(-1, FromDIP(36)));
-        SetSizer(row);
+        m_tune = tune;
+        m_tools = row;
+        auto *stack = new wxBoxSizer(wxVERTICAL);
+        stack->Add(row, 0, wxEXPAND);
+        m_reminder = new wxInfoBar(this);
+        m_reminder->SetShowHideEffects(wxSHOW_EFFECT_NONE, wxSHOW_EFFECT_NONE);
+        const wxString labels[] = {_L("Cleaned"), _L("Remind me in 3 hours"), _L("Turn off")};
+        enum { cleaned, later, disable };
+        for (int action = cleaned; action <= disable; ++action) {
+            const int id = wxWindow::NewControlId();
+            m_reminder->AddButton(id, labels[action]);
+            m_reminder->Bind(wxEVT_BUTTON, [this, action](wxCommandEvent &) {
+                AppConfig *cfg = wxGetApp().app_config;
+                if (action == disable && cfg) {
+                    cfg->set("housekeeping_enabled", "false");
+                    cfg->save();
+                } else if (action == later) {
+                    wxConfig calendar("BambuStudioHousekeeping");
+                    calendar.Write("SnoozeUntil", wxString::Format("%lld", static_cast<long long>(now_seconds() + Housekeeping::minimum_interval)));
+                    calendar.Flush();
+                    m_next_check = 0;
+                }
+                dismiss_reminder();
+                refresh();
+            }, id);
+        }
+        stack->Add(m_reminder, 0, wxEXPAND);
+        SetSizer(stack);
         refresh();
     }
 
@@ -252,14 +285,69 @@ public:
         m_focus->Show(s.focus);
         m_focus_off->Show(s.focus);
 
-        if (IsShown() != any) {
-            Show(any);
+        update_reminder();
+        m_tune->Show(any);
+        m_tools->SetMinSize(wxSize(-1, any ? FromDIP(36) : 0));
+        const bool visible = any || m_reminder->IsShown();
+        if (IsShown() != visible) {
+            Show(visible);
             if (GetParent()) GetParent()->Layout();
         }
         Layout();
     }
 
 private:
+    wxInfoBar *m_reminder = nullptr;
+    Button *m_tune = nullptr;
+    wxSizer *m_tools = nullptr;
+    std::int64_t m_next_check = 0;
+    std::int64_t m_hide_at = 0;
+
+    void dismiss_reminder()
+    {
+        m_reminder->Dismiss();
+        m_hide_at = 0;
+        if (GetParent()) GetParent()->Layout();
+    }
+
+    void update_reminder()
+    {
+        auto *cfg = wxGetApp().app_config;
+        auto *frame = wxGetApp().mainframe;
+        if (!cfg || !frame) return;
+        const auto now = now_seconds();
+        const bool enabled = cfg->get("housekeeping_enabled") == "true";
+        const auto *plater = wxGetApp().plater();
+        const bool priority = plater && wxGetApp().plater()->get_notification_manager()->has_active_priority_notification();
+        if (m_hide_at && (priority || !enabled || now >= m_hide_at || !frame->IsActive() || frame->IsFullScreen() ||
+                          ActionSounds::nonessential_notifications_quiet())) dismiss_reminder();
+        if (!enabled || now < m_next_check) return;
+        m_next_check = now + 30;
+
+        // Each process reads the same per-user clock under a short exclusive claim.
+        wxSingleInstanceChecker lock;
+        if (!lock.Create("BambuStudioHousekeepingClock-" + wxGetUserId()) || lock.IsAnotherRunning()) return;
+        wxConfig calendar("BambuStudioHousekeeping");
+        long long last = 0, snooze = 0;
+        const wxString previous = calendar.Read("LastReminder", wxEmptyString);
+        if (!previous.ToLongLong(&last) || last <= 0 || last > now) {
+            calendar.Write("LastReminder", wxString::Format("%lld", static_cast<long long>(now)));
+            calendar.Flush();
+            return;
+        }
+        calendar.Read("SnoozeUntil", wxEmptyString).ToLongLong(&snooze);
+        const auto setting = cfg->get("housekeeping_hours");
+        if (!Housekeeping::due(now, last, snooze, setting)) return;
+        const bool quiet = ActionSounds::nonessential_notifications_quiet();
+        if (!quiet && (priority || !frame->IsActive() || frame->IsFullScreen() || !frame->IsEnabled())) return;
+        if (!calendar.Write("LastReminder", wxString::Format("%lld", static_cast<long long>(now))) || !calendar.Flush()) return;
+        if (quiet) return;
+        m_reminder->ShowMessage(_L("Did you clean the mess yet?") + "\n" +
+                                _L("Your brother's expectations are sky high. Even an atom growing wrong will start a war!"), wxICON_INFORMATION);
+        m_hide_at = now + 20;
+        if (GetParent()) GetParent()->Layout();
+    }
+
     void edit()
     {
         Settings s = current();

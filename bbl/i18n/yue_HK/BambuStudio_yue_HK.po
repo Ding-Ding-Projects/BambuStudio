@@ -64584,3 +64584,39 @@ msgstr "請揀一個有效嘅執行檔。"
 #. reviewed-category: file-actions
 msgid "External editor saved."
 msgstr "已儲存外部編輯器設定。"
+
+msgid "Did you clean the mess yet?"
+msgstr "執咗啲嘢未？"
+
+msgid "Your brother's expectations are sky high. Even an atom growing wrong will start a war!"
+msgstr "你兄弟要求高到上天，連一粒原子生錯咗都會開戰！"
+
+msgid "Cleaned"
+msgstr "執好咗"
+
+msgid "Remind me in 3 hours"
+msgstr "三個鐘後再提"
+
+msgid "Housekeeping reminders"
+msgstr "執拾提醒"
+
+msgid "Show an occasional reminder while working."
+msgstr "工作期間偶爾提醒你執拾。"
+
+msgid "Reminder interval"
+msgstr "提醒間隔"
+
+msgid "Time between housekeeping reminders"
+msgstr "兩次執拾提醒之間隔幾耐"
+
+msgid "3 hours"
+msgstr "3 個鐘"
+
+msgid "6 hours"
+msgstr "6 個鐘"
+
+msgid "12 hours"
+msgstr "12 個鐘"
+
+msgid "24 hours"
+msgstr "24 個鐘"

@@ -184,6 +184,8 @@ const std::vector<PreferenceEntry> &preference_entries()
         {"status_api_state", L("Status API state"), L("Where the status API listens"), PageStatusApi},
         // Attention modes ------------------------------------------------------
         {"attention_focus", L("Focus"), L("With something selected, the rest of the plate steps back"), PageAttention},
+        {"housekeeping_enabled", L("Housekeeping reminders"), L("Show an occasional reminder while working."), PageAttention},
+        {"housekeeping_hours", L("Reminder interval"), L("Time between housekeeping reminders"), PageAttention},
         {"attention_low_stimulation", L("Low stimulation"), L("Less motion, no action sounds, no start-up surprise"), PageAttention},
         {"attention_time_awareness", L("Time awareness"), L("How long this session has been open and since the last change"), PageAttention},
         {"attention_one_thing", L("One thing at a time"), L("The one next step you chose, in the strip under the title bar"), PageAttention},
