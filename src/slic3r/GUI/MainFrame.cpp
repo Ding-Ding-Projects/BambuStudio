@@ -21,6 +21,8 @@
 #include <wx/glcanvas.h>
 #include <wx/filename.h>
 #include <wx/filesys.h>
+
+#include <wx/webview.h>
 #include <wx/debug.h>
 #include <wx/filedlg.h>
 #include <wx/filepicker.h>
@@ -163,6 +165,36 @@
 
 namespace Slic3r {
 namespace GUI {
+
+void MainFrame::show_update_build_progress()
+{
+    wxDialog dialog(this, wxID_ANY, _L("Upcoming update progress"), wxDefaultPosition,
+                    FromDIP(wxSize(720, 560)), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+    const wxFileName page(from_u8(resources_dir()) + "/web/update-progress/index.html");
+    const wxString url = wxFileSystem::FileNameToURL(page) + "?language=" + wxGetApp().current_local_web_language();
+#ifdef __WXMSW__
+    const auto backend = wxWebViewBackendEdge;
+#else
+    const auto backend = wxWebViewBackendDefault;
+#endif
+    auto* viewer = wxWebView::New(&dialog, wxID_ANY, url, wxDefaultPosition, wxDefaultSize, backend);
+    if (!viewer || !page.FileExists()) {
+        wxMessageBox(_L("The update progress view is unavailable."), dialog.GetTitle(), wxOK, this);
+        return;
+    }
+    viewer->Bind(wxEVT_WEBVIEW_NAVIGATING, [&url](wxWebViewEvent& event) {
+        if (event.GetURL() == url) return;
+        event.Veto();
+        if (event.GetURL() == "https://github.com/Ding-Ding-Projects/BambuStudio/releases/latest")
+            wxLaunchDefaultBrowser(event.GetURL());
+    });
+    auto* layout = new wxBoxSizer(wxVERTICAL);
+    layout->Add(viewer, 1, wxEXPAND);
+    dialog.SetSizer(layout);
+    dialog.CentreOnParent();
+    dialog.ShowModal();
+}
+
 
 wxDEFINE_EVENT(EVT_SELECT_TAB, wxCommandEvent);
 wxDEFINE_EVENT(EVT_HTTP_ERROR, wxCommandEvent);
@@ -4970,9 +5002,7 @@ static wxMenu* generate_help_menu()
         }));
     add_group(_L("Updates and about"));
     append_menu_item(helpMenu, wxID_ANY, _L("Upcoming update progress"), _L("View the current release build and its stages"),
-        [](wxCommandEvent&) {
-            wxLaunchDefaultApplication(from_u8(resources_dir()) + "/web/update-progress/index.html");
-        });
+        [this](wxCommandEvent&) { show_update_build_progress(); });
     // Check New Version
     append_menu_item(helpMenu, wxID_ANY, _L("Check for Update"), _L("Check for Update"),
         [](wxCommandEvent&) {
