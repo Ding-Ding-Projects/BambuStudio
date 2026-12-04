@@ -6,6 +6,7 @@
 #include "TargetSettings.hpp"
 #include "ServerSystem.hpp"
 #include "ScheduledSnapshot.hpp"
+#include "LocalBedrockRecovery.hpp"
 #include "libslic3r/Utils.hpp"
 #include "../I18N.hpp"
 #include "../Widgets/Button.hpp"
@@ -31,13 +32,19 @@
 namespace Slic3r { namespace GUI { namespace GameServers {
 namespace fs = std::filesystem;
 namespace {
-std::string key(const WorldRecoveryTarget &t) { return sha1_hex((t.container ? "container\n" : "ssh\n") + t.profile + "\n" + t.server_folder + "\n" + t.owner); }
+std::string key(const WorldRecoveryTarget &t) { return sha1_hex((t.local_bedrock ? "local-bedrock\n" : t.container ? "container\n" : "ssh\n") + t.profile + "\n" + t.server_folder + "\n" + t.owner); }
 std::string schedule_id(const ManagedSchedule &s)
 {
     return key(s.target) + (s.backup ? "-backup" : "");
 }
 bool        owns(const WorldRecoveryTarget &t)
 {
+    if (t.local_bedrock) {
+        std::error_code ec;
+        const auto root = fs::canonical(fs::u8path(t.server_folder), ec);
+        return !ec && t.bedrock && !t.container && t.profile.empty() && root.u8string() == t.server_folder &&
+               sha1_hex(t.server_folder) == t.owner && fs::is_regular_file(root / "bedrock_server.exe", ec);
+    }
     if (t.container ? (!container_id(t.owner) || !container_field(t.profile)) : (!ownership_id(t.owner) || !ssh_profile_name(t.profile) || shell_path(t.server_folder).empty()))
         return false;
     auto        path = fs::u8path(data_dir()) / (t.container ? "minecraft-container-ids" : "minecraft-native-profiles") /
@@ -96,7 +103,7 @@ bool write(const ManagedSchedule &s)
     if (ec) return false;
     const auto    &t = s.target;
     const auto    &v = s.schedule;
-    nlohmann::json j = {{"schema", 1}, {"backup", s.backup},      {"container", t.container}, {"bedrock", t.bedrock},   {"profile", t.profile},       {"folder", t.server_folder},
+    nlohmann::json j = {{"schema", 1}, {"backup", s.backup}, {"local_bedrock", t.local_bedrock},      {"container", t.container}, {"bedrock", t.bedrock},   {"profile", t.profile},       {"folder", t.server_folder},
                         {"owner", t.owner}, {"enabled", v.restart_on},  {"hour", v.restart_hour}, {"minute", v.restart_minute}, {"warning", v.warn_minutes},
                         {"next", s.next},   {"warned", s.warned_for},   {"last", s.last}};
     return write_file_atomic((directory() / (schedule_id(s) + ".json")).u8string(), j.dump());
@@ -112,6 +119,8 @@ bool read(const fs::path &p, ManagedSchedule &s)
         s.backup = j.value("backup", false);
         s.target                  = {j.at("container").get<bool>(), j.at("bedrock").get<bool>(), j.at("profile").get<std::string>(), j.at("folder").get<std::string>(),
                                      j.at("owner").get<std::string>()};
+        s.target.local_bedrock = j.value("local_bedrock", false);
+        if (s.target.local_bedrock && !s.backup) return false;
         s.schedule.restart_on     = j.at("enabled");
         s.schedule.restart_hour   = j.at("hour");
         s.schedule.restart_minute = j.at("minute");
@@ -129,6 +138,20 @@ std::string dispatch(const ManagedSchedule &s, const std::string &exe, ScheduleI
 {
     const auto &t = s.target;
     if (!owns(t)) return "Skipped: the local ownership receipt changed.";
+    if (t.local_bedrock) {
+        const auto dir = fs::u8path(data_dir()) / "minecraft-world-backups" / t.owner;
+        std::error_code ec;
+        const auto output = fs::weakly_canonical(dir, ec);
+        if (ec) return "Could not resolve the backup destination.";
+        const auto relative = output.lexically_relative(fs::u8path(t.server_folder));
+        if (!relative.empty() && !relative.is_absolute() && *relative.begin() != "..")
+            return "Backup storage must be outside the server directory.";
+        fs::create_directories(output, ec);
+        if (ec) return "Could not create the backup directory.";
+        const auto archive = (output / ("bedrock-" + std::to_string(std::time(nullptr)) + ".zip")).u8string();
+        const auto result = backup_local_bedrock(t.server_folder, archive);
+        return result.ok ? "Verified backup: " + archive : "Backup incomplete: " + result.error;
+    }
     if (s.backup) return scheduled_snapshot(t, exe, run_target_cli);
     const bool warning = event == ScheduleIntent::Warn;
     if (!t.container) {
@@ -194,7 +217,7 @@ void poll_managed_schedules()
         }
         wxString path, exe;
         wxGetEnv("PATH", &path);
-        if (!owns(s.target) || !wxFindFileInPath(&exe, path, s.target.container ? "docker.exe" : "ssh.exe")) {
+        if (!owns(s.target) || (!s.target.local_bedrock && !wxFindFileInPath(&exe, path, s.target.container ? "docker.exe" : "ssh.exe"))) {
             s.last = "Ownership or target client unavailable.";
             write(s);
             continue;

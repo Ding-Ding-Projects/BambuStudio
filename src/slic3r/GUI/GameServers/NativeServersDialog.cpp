@@ -103,7 +103,16 @@ public:
         remote_setup=action(_L("Provision new SSH server..."),[this]{ provision(); });
         setup_button = action(_L("Install Bedrock ZIP..."), [this] { install(); });
         action(_L("Read EULA"), [] { wxLaunchDefaultBrowser("https://aka.ms/MinecraftEULA"); });
-        schedule=action(_L("SSH schedules..."),[this]{show_managed_schedule(this,{false,target->GetSelection()==2,
+        schedule=action(_L("Server schedules..."),[this]{
+            if(target->GetSelection()==0){
+                std::error_code ec;
+                const auto path=std::filesystem::canonical(std::filesystem::u8path(folder->GetTextCtrl()->GetValue().ToStdString(wxConvUTF8)),ec);
+                if(ec || !std::filesystem::is_regular_file(path/"bedrock_server.exe",ec)){append(_L("Select a local Bedrock server directory."));return;}
+                const auto dir=path.u8string();
+                show_managed_schedule(this,{false,true,{},dir,sha1_hex(dir),true},true);
+                return;
+            }
+            show_managed_schedule(this,{false,target->GetSelection()==2,
             profile->GetTextCtrl()->GetValue().ToStdString(wxConvUTF8),folder->GetTextCtrl()->GetValue().ToStdString(wxConvUTF8),local_owner(false)});});
         reconnect=action(_L("Reconnect owned SSH console"),[this]{start(true);});
         disconnect=action(_L("Disconnect SSH console"),[this]{if(running && reconnectable && process){process->kill();append(_L("Closing the SSH connection. Reconnect to verify the remote process."));}});
@@ -275,7 +284,7 @@ private:
         profile->Enable(idle && target->GetSelection() != 0);
         remote_setup->Enable(idle && target->GetSelection()!=0);ssh_recovery->Enable(idle && target->GetSelection()!=0);ssh_content->Enable(idle && target->GetSelection()!=0);
         source_package->Enable(idle && target->GetSelection()!=0);remote_port->Enable(idle && target->GetSelection()!=0);
-        schedule->Enable(target->GetSelection()!=0 && !installing);
+        schedule->Enable(!installing);
         reconnect->Enable(idle && target->GetSelection()!=0);disconnect->Enable(running && reconnectable);start_button->Enable(idle); stop_button->Enable(running); command->Enable(running);
     }
     void append(const wxString &line)
