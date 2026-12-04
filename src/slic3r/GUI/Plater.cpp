@@ -29715,6 +29715,10 @@ void Plater::import_model_id(wxString download_info)
         wxPD_CAN_ABORT | wxPD_APP_MODAL | wxPD_AUTO_HIDE | wxPD_SMOOTH);
     dlg.EnableYield(true);
     std::atomic<int> percent{0};
+    std::atomic<size_t> received{0}, total{0};
+    unsigned response_status = 0;
+    const auto started = std::chrono::steady_clock::now();
+    const wxString transfer_label = uri.GetServer() + "  →  " + wxString(target_path.wstring());
     std::atomic<bool> done{false}, canceled{false};
     bool paused = false;
     std::mutex pause_mutex;
@@ -29736,16 +29740,24 @@ void Plater::import_model_id(wxString download_info)
         partial += "." + to_string(boost::uuids::random_generator()()) + ".download";
         try {
             for (int attempt = 0; attempt < 3 && !download_ok && !canceled; ++attempt) {
+                received = 0;
+                total = 0;
                 auto http = Http::get(address);
                 http.verbose(false).size_limit(500u * 1024u * 1024u).timeout_connect(15).timeout_max(600)
                     .on_progress([&](Http::Progress progress, bool &abort) {
                         std::unique_lock<std::mutex> lock(pause_mutex);
                         resume.wait(lock, [&] { return !paused || canceled.load(); });
                         abort = canceled.load();
+                        received = progress.dlnow;
+                        total = progress.dltotal;
                         if (progress.dltotal)
                             percent = static_cast<int>(std::min(99.0, 100.0 * progress.dlnow / progress.dltotal));
                     })
-                    .on_complete([&](std::string body, unsigned) {
+                    .on_error([&](std::string, std::string, unsigned status) {
+                        response_status = status;
+                    })
+                    .on_complete([&](std::string body, unsigned status) {
+                        response_status = status;
                         if (canceled || body.empty())
                             return;
                         fs::fstream file(partial, std::ios::binary | std::ios::out | std::ios::trunc);
@@ -29770,7 +29782,21 @@ void Plater::import_model_id(wxString download_info)
         done = true;
     });
     while (!done) {
-        if (!dlg.Update(percent.load(), filename)) {
+        const auto bytes = received.load();
+        const auto expected = total.load();
+        const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
+        const double rate = seconds >= 1 ? bytes / seconds : 0;
+        wxString status = transfer_label + "\n" + wxString::Format("%llu B", static_cast<unsigned long long>(bytes));
+        if (expected)
+            status += wxString::Format(" / %llu B", static_cast<unsigned long long>(expected));
+        if (paused)
+            status += "  ·  " + _L("Paused");
+        else if (rate > 0) {
+            status += wxString::Format("  ·  %.1f KiB/s", rate / 1024);
+            if (expected > bytes)
+                status += "  ·  " + wxString::Format(_L("Estimated remaining: %.0f s"), (expected - bytes) / rate);
+        }
+        if (!dlg.Update(percent.load(), status)) {
             {
                 std::lock_guard<std::mutex> lock(pause_mutex);
                 canceled = true;
@@ -29784,7 +29810,9 @@ void Plater::import_model_id(wxString download_info)
     dlg.Hide();
     if (canceled && !download_ok)
         return;
-    const wxString msg = _L("Download failed. Check the connection and choose an unused destination.");
+    wxString msg = _L("Download failed. Check the connection and choose an unused destination.");
+    if (response_status >= 400)
+        msg += wxString::Format(" (HTTP %u)", response_status);
     if (download_ok) {
         BOOST_LOG_TRIVIAL(trace) << "import_model_id: target_path = " << PathSanitizer::sanitize(target_path);
 

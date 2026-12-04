@@ -64641,3 +64641,6 @@ msgstr "開啟呢個模型？"
 
 msgid "Download failed. Check the connection and choose an unused destination."
 msgstr "下載失敗。請檢查連線，再揀未使用嘅儲存位置。"
+
+msgid "Estimated remaining: %.0f s"
+msgstr "估計仲要 %.0f 秒"
