@@ -56,6 +56,7 @@ if (stamped === landing) {
 }
 await writeFile(path.join(outDir, 'index.html'), stamped);
 await cp(path.join(uiDir, 'assets'), path.join(outDir, 'assets'), { recursive: true });
+await cp(path.resolve(uiDir, '../resources/web/quicktype'), path.join(outDir, 'site/quicktype'), { recursive: true });
 await cp(path.join(uiDir, 'site'), path.join(outDir, 'site'), { recursive: true });
 
 // The landing page loads the shared localisation runtime from ./app/, which at

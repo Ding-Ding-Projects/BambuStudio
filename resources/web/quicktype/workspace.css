@@ -1,0 +1,6 @@
+body { overflow: auto; }
+header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .75rem 1rem; }
+nav { display: flex; gap: .5rem; }
+header button, header select { padding: .5rem; color: var(--ink); background: var(--panel-solid); border: 1px solid var(--edge-strong); border-radius: .5rem; }
+header button[aria-current="true"] { border-color: var(--primary); }
+main { padding: 1rem; min-width: 0; }

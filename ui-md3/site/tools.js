@@ -437,6 +437,19 @@
     panel.innerHTML =
       '<div class="section-head"><h2 data-copy="tools.heading"></h2><p data-copy="tools.body"></p></div>' +
       '<div class="tool-grid">' + paletteSection() + base64Section() + accessSection() + motionSection() + '</div>';
+    var studio = doc.createElement('details');
+    var title = doc.createElement('summary');
+    title.textContent = 'Quicktype Studio';
+    studio.appendChild(title);
+    studio.addEventListener('toggle', function () {
+      if (!studio.open || studio.querySelector('iframe')) return;
+      var frame = doc.createElement('iframe');
+      frame.title = 'Quicktype Studio';
+      frame.src = './site/quicktype/index.html';
+      frame.style.cssText = 'width:100%;height:80vh;border:0';
+      studio.appendChild(frame);
+    });
+    panel.appendChild(studio);
     wireBase64(panel);
     wireSettings(panel);
     if (global.BambuMotion) global.BambuMotion.watch(panel);

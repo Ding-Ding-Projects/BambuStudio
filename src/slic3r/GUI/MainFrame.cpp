@@ -20,6 +20,7 @@
 #include <wx/tooltip.h>
 #include <wx/glcanvas.h>
 #include <wx/filename.h>
+#include <wx/filesys.h>
 #include <wx/debug.h>
 #include <wx/filedlg.h>
 #include <wx/filepicker.h>
@@ -5154,6 +5155,33 @@ void MainFrame::init_menubar_as_editor()
             _L("Every local tool on one page: what each holds now, pins, search and what they finished"),
             feature_command("local-tools", []() { LocalToolsHubPanel::open(); }), "", nullptr,
             []() { return true; }, this);
+
+        append_menu_item(toolsMenu, wxID_ANY, _L("Quicktype Studio") + dots,
+            _L("Edit JSON and generate types locally"), [this](wxCommandEvent &) {
+                wxDialog dialog(this, wxID_ANY, _L("Quicktype Studio"), wxDefaultPosition,
+                                FromDIP(wxSize(960, 700)), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+                const wxFileName page(from_u8(resources_dir()) + "/web/quicktype/index.html");
+                if (!page.FileExists()) {
+                    wxMessageBox(_L("Quicktype Studio resources are missing."), _L("Quicktype Studio"), wxOK | wxICON_ERROR, this);
+                    return;
+                }
+#ifdef __WXMSW__
+                const auto backend = wxWebViewBackendEdge;
+#else
+                const auto backend = wxWebViewBackendDefault;
+#endif
+                auto *browser = wxWebView::New(&dialog, wxID_ANY, wxFileSystem::FileNameToURL(page),
+                                              wxDefaultPosition, wxDefaultSize, backend);
+                if (!browser) {
+                    wxMessageBox(_L("The embedded browser is unavailable."), _L("Quicktype Studio"), wxOK | wxICON_ERROR, this);
+                    return;
+                }
+                auto *layout = new wxBoxSizer(wxVERTICAL);
+                layout->Add(browser, 1, wxEXPAND);
+                dialog.SetSizer(layout);
+                dialog.CentreOnParent();
+                dialog.ShowModal();
+            }, "", nullptr, []() { return true; }, this);
 
         // Groups in the Local tools menu: a separator and a heading that is not a command.
         const auto add_tools_group = [toolsMenu](const wxString& name) {
