@@ -54,6 +54,7 @@ static void launcher_trace(const wchar_t *fmt, ...)
 #include <tlhelp32.h>
 #include <string>
 #include <vector>
+#include "BambuStudio_install_path.hpp"
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "uuid.lib")
 #pragma comment(lib, "shell32.lib")
@@ -84,6 +85,24 @@ static bool squirrel_paths(std::wstring &exe_name, std::wstring &root)
         return false;
     root = full.substr(0, root_at + 1);
     return true;
+}
+
+static void register_squirrel_command(const std::wstring &root, bool uninstall, bool retry_only = false)
+{
+    wchar_t target[MAX_PATH] = {};
+    const DWORD length = ::GetModuleFileNameW(nullptr, target, MAX_PATH);
+    if (!length || length >= MAX_PATH || length <= root.size() + 4 ||
+        wcsncmp(target + root.size(), L"app-", 4) != 0 ||
+        ::GetFileAttributesW((root + L"Update.exe").c_str()) == INVALID_FILE_ATTRIBUTES)
+        return; // A portable or developer launch does not modify PATH.
+    const DWORD status = BambuStudioInstallPath::register_command(root, target, uninstall, retry_only);
+    if (status == ERROR_ALREADY_EXISTS && !uninstall)
+        launcher_trace(L"PATH command registration skipped: another file already owns the bambu-studio command.");
+    else if (status != ERROR_SUCCESS)
+        launcher_trace(uninstall ? L"PATH command removal incomplete, Windows error=%lu"
+                                  : L"PATH command registration incomplete, Windows error=%lu. "
+                                    L"The command is unavailable or may still refer to an earlier version.",
+                       (unsigned long) status);
 }
 
 // Runs Update.exe from the install root with the given arguments and waits up to ten seconds.
@@ -328,6 +347,7 @@ static int handle_squirrel_event(int argc, wchar_t **argv)
     const bool uninstall = wcscmp(event, L"--squirrel-uninstall") == 0;
     std::wstring exe_name, root;
     if ((installed || updated || uninstall) && squirrel_paths(exe_name, root)) {
+        register_squirrel_command(root, uninstall);
         // An install makes both shortcuts. An update keeps only the places that still hold this
         // application's shortcut, new or legacy, so a shortcut the person deleted stays deleted.
         std::wstring locations;
@@ -563,6 +583,9 @@ extern "C" {
         const int squirrel_exit = handle_squirrel_event(argc, argv);
         if (squirrel_exit >= 0)
             return squirrel_exit;
+        std::wstring installed_exe, installed_root;
+        if (squirrel_paths(installed_exe, installed_root))
+            register_squirrel_command(installed_root, false, true);
         std::vector<wchar_t*> argv_extended;
         argv_extended.emplace_back(argv[0]);
 #ifdef SLIC3R_WRAPPER_GCODEVIEWER

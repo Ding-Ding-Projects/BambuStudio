@@ -67,3 +67,14 @@ runner. It verifies the exact source commit in the nuspec, `RELEASES`, the full 
 SBOM metadata, the checksum, and the empty PE security directory that proves the unsigned state.
 Runtime UI captures remain a separate
 evidence boundary and are listed in the repository screenshot matrix.
+
+## Terminal command
+
+After installing, open a new terminal and run `bambu-studio`. The command forwards all arguments
+and returns the application's exit code. The per-user installer registers the stable command
+directory on your user PATH. Updates switch the command to the new version, and uninstall removes
+the launcher and PATH entry created by the installer. Portable builds leave PATH alone.
+
+If the command is already provided by another installation, or PATH cannot be safely edited, Bambu
+Studio remains available through the Start menu. The launcher records the reason in
+`%TEMP%\bbs-launcher-trace.log`, and retries on an update or normal start.
