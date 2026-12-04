@@ -22,6 +22,8 @@
 #include <wx/filename.h>
 #include <wx/debug.h>
 #include <wx/filedlg.h>
+#include <wx/filepicker.h>
+#include <wx/button.h>
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/property_tree/ptree.hpp>
@@ -5319,13 +5321,52 @@ void MainFrame::init_menubar_as_editor()
                     FoundEditor editor = find_editor_or_default(cfg->get("external_editor"));
                     editor_exe = from_u8(editor.exe_path);
                 }
-                if (editor_exe.IsEmpty()) {
-                    if (m_plater->get_notification_manager())
-                        m_plater->get_notification_manager()->push_notification(
-                            NotificationType::CustomNotification,
-                            NotificationManager::NotificationLevel::WarningNotificationLevel,
-                            _u8L("No external editor is configured. Choose one in Preferences > General > External editor."));
-                    return;
+                if (editor_exe.IsEmpty() || !wxFileName::FileExists(editor_exe)) {
+                    wxDialog setup(this, wxID_ANY, _L("External editor"));
+                    auto* layout = new wxBoxSizer(wxVERTICAL);
+                    layout->Add(new wxStaticText(&setup, wxID_ANY, _L("Choose the external editor executable")),
+                                wxSizerFlags().Border(wxALL, setup.FromDIP(8)));
+                    auto* picker = new wxFilePickerCtrl(&setup, wxID_ANY, wxEmptyString,
+                        _L("Choose the external editor executable"),
+#ifdef __WXMSW__
+                        _L("Executable files") + " (*.exe)|*.exe",
+#else
+                        wxFileSelectorDefaultWildcardStr,
+#endif
+                        wxDefaultPosition, setup.FromDIP(wxSize(360, 44)),
+                        wxFLP_USE_TEXTCTRL | wxFLP_OPEN | wxFLP_FILE_MUST_EXIST);
+                    picker->SetName(_L("External editor path"));
+                    layout->Add(picker, wxSizerFlags().Expand().Border(wxALL, setup.FromDIP(8)));
+                    auto* result = new wxStaticText(&setup, wxID_ANY, wxEmptyString);
+                    layout->Add(result, wxSizerFlags().Border(wxLEFT | wxRIGHT, setup.FromDIP(8)));
+                    auto* buttons = setup.CreateStdDialogButtonSizer(wxOK | wxCANCEL);
+                    auto* save = static_cast<wxButton*>(setup.FindWindow(wxID_OK));
+                    save->SetLabel(_L("Save"));
+                    save->SetMinSize(setup.FromDIP(wxSize(-1, 44)));
+                    layout->Add(buttons, wxSizerFlags().Expand().Border(wxALL, setup.FromDIP(8)));
+                    save->Bind(wxEVT_BUTTON, [&](wxCommandEvent&) {
+                        wxFileName selected(picker->GetPath());
+                        if (!selected.IsAbsolute() || !selected.FileExists() || !selected.IsFileExecutable()
+#ifdef __WXMSW__
+                            || selected.GetExt().CmpNoCase("exe") != 0
+#endif
+                        ) {
+                            result->SetLabel(_L("Choose a valid executable file."));
+                            setup.Fit();
+                            picker->SetFocus();
+                            return;
+                        }
+                        editor_exe = selected.GetFullPath();
+                        cfg->set("external_editor_path", into_u8(editor_exe));
+                        cfg->set("external_editor", "custom");
+                        cfg->save();
+                        setup.EndModal(wxID_OK);
+                    });
+                    setup.SetSizerAndFit(layout);
+                    picker->SetFocus();
+                    if (setup.ShowModal() != wxID_OK) return;
+                    if (auto* notifications = m_plater->get_notification_manager())
+                        notifications->push_notification(_u8L("External editor saved."));
                 }
                 open_in_external_editor(editor_exe, from_u8(folder.string()));
             }), "", nullptr,
