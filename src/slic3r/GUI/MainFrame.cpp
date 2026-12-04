@@ -179,10 +179,11 @@ void MainFrame::show_update_build_progress()
 #endif
     auto* viewer = wxWebView::New(&dialog, wxID_ANY, url, wxDefaultPosition, wxDefaultSize, backend);
     if (!viewer || !page.FileExists()) {
-        wxMessageBox(_L("The update progress view is unavailable."), dialog.GetTitle(), wxOK, this);
+        MessageDialog(this, _L("The update progress view is unavailable."), dialog.GetTitle(), wxOK).ShowModal();
         return;
     }
-    viewer->Bind(wxEVT_WEBVIEW_NAVIGATING, [&url](wxWebViewEvent& event) {
+    viewer->EnableContextMenu(false);
+    viewer->Bind(wxEVT_WEBVIEW_NAVIGATING, [url](wxWebViewEvent& event) {
         if (event.GetURL() == url) return;
         event.Veto();
         if (event.GetURL() == "https://github.com/Ding-Ding-Projects/BambuStudio/releases/latest")

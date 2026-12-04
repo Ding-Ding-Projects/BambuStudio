@@ -1,5 +1,11 @@
 # Roadmap
 
+## Desktop feature integration
+
+- [x] Record the desktop account-setup waiver and validate the 128-entry applicability inventory.
+- [ ] Verify installed update, custom start audio on hardware, tool dialogs, profile history, and browser transfer on a supported installation.
+- [ ] Complete custom logo import and cropping, unlock challenges, and live server backup verification on all four targets.
+
 ## File associations, monitor password and cool down, 28 November 2026
 
 - [x] Associate .3mf, .stl, .step and .stp with an installed copy by default.

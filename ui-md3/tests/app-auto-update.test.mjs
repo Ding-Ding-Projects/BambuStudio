@@ -274,7 +274,7 @@ test('the ready banner stays until the user acts, says the update is unsigned, a
   assert.match(push, /\.second_hypertext\s*=\s*notes_text;/);
   assert.match(push, /\.second_callback\s*=\s*std::move\(notes_callback\);/);
   assert.match(notificationHeader, /void push_app_update_ready_notification\(/);
-  assert.match(notificationHeader, /AppUpdateReady,\s*NotificationTypeCount/, 'a dedicated notification type, added before the count');
+  assert.match(notificationHeader, /AppUpdateReady,\s*UpcomingBuild,\s*NotificationTypeCount/, 'a dedicated notification type, added before the count');
   assert.match(notificationSource, /case NotificationType::AppUpdateReady:\s*return "AppUpdateReady";/);
 });
 

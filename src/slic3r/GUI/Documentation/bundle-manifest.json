@@ -2318,6 +2318,11 @@
       "sha256": "003d9651a3a8210b34894b72f41597fe438673acaced191c8e27fcd93fd9ee01"
     },
     {
+      "route": "workspace/profile-save-folders.md",
+      "title": "Profile and save folders",
+      "sha256": "83c0045ae7fdafd7201ea40e6e48de50a47f6f27bbf74435fa95224afd9d60f1"
+    },
+    {
       "route": "workspace/project-tabs.md",
       "title": "Browser-like project tabs",
       "sha256": "b9bb90416eb43b3cd90a53815d84932c7a510681e22ae6d76b4b5792f868bc18"
@@ -2430,7 +2435,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "d7d2e8375f4fa47b7147cf7810d15533d6bb0dc560e42292cad9f7cf62c1ed41",
+  "bundle_sha256": "e7600f1a6c3bb2a5775f4adb571d74b79c92507dc532de953f40d24842dd1ad9",
   "unavailable_references": [
     {
       "source": "api/README.md",

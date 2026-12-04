@@ -1,5 +1,9 @@
 # Bambu Studio handoff
 
+## Desktop feature integration
+
+The start-melody sequencing fix is in 97e7d9f41 and the upstream 2.9.2 reconciliation is in eb62e5bd2. Desktop onboarding excludes account setup. Profile migration and rollback, settings quick-add, update progress, rich text, documentation workspaces, type generation, interactive setup, command discovery, reminders and phone documentation are integrated. See the required-feature inventory for per-surface limits. The inventory check covers 128 identities and 1,152 surface records. Installed desktop and hardware verification remain open.
+
 ## Release md3-v340, 29 November 2026
 
 - [md3-v340](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v340) was published

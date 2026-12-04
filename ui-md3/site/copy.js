@@ -89,7 +89,7 @@
     'attention.momentum.desc': { en: ['Default: off. After 20 unchanged minutes, offer a dismissible factual reminder. Not now suppresses reminders for 30 minutes. Low stimulation suppresses these reminders.', 'Default: off. After 20 unchanged minutes, the page offers a dismissible reminder, no lecture. Not now buys 30 quiet minutes. Low stimulation also keeps this quiet.'], yue: ['預設：關閉。20 分鐘冇更改後提供可關閉嘅事實提醒。暫時唔需要會暫停提醒 30 分鐘；減少刺激亦會暫停提醒。', '預設：關閉。20 分鐘冇更改後提一句，可以關閉，唔會訓話。暫時唔需要就靜 30 分鐘，減少刺激亦會令提醒靜落嚟。'] },
     'attention.clock.line': { en: ['Session: {session} minutes. Since last change: {unchanged} minutes.', 'Session: {session} minutes. Since last change: {unchanged} minutes. The clock is reporting, not judging.'], yue: ['今次瀏覽：{session} 分鐘。上次更改後：{unchanged} 分鐘。', '今次瀏覽：{session} 分鐘。上次更改後：{unchanged} 分鐘。個鐘只報數，唔評分。'] },
     'attention.action.current': { en: ['Your current next action'], yue: ['你現時嘅下一步'] },
-    'attention.action.empty': { en: ['Choose your next action below.'], yue: ['喺下面填低下一步。'] },
+    'attention.action.empty': { en: ['Enter your next action below.', 'What comes next? Jot it down below.'], yue: ['喺下面填低下一步。', '下一步做咩好？喺下面記低先。'] },
     'attention.action.save': { en: ['Save next action'], yue: ['儲存下一步'] },
     'attention.action.saved': { en: ['Next action saved.'], yue: ['已儲存下一步。'] },
     'attention.action.unsaved': { en: ['Could not save the next action to browser storage.'], yue: ['未能將下一步儲存喺瀏覽器。'] },
