@@ -188,6 +188,10 @@ private:
     Button                 *m_export_button{nullptr};
     Button                 *m_load_all_button{nullptr};
     Button                 *m_retry_failures_button{nullptr};
+#ifdef _WIN32
+    Button                 *m_publish_button{nullptr};
+    std::filesystem::path   m_publish_store;
+#endif
     Button                 *m_restore_button{nullptr};
     Button                 *m_close_button{nullptr};
 };

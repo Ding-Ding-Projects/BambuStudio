@@ -607,6 +607,19 @@ void ProjectHistoryDialog::create_ui()
     content->Add(m_safety_label, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(24));
 
     auto *actions = new wxBoxSizer(wxHORIZONTAL);
+#ifdef _WIN32
+    m_publish_button = new Button(this, _L("Publish project history..."));
+    m_publish_button->Enable(false);
+    m_publish_button->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
+        const wxString script = wxString::FromUTF8(resources_dir()) + "/scripts/publish-project-history.ps1";
+        const std::wstring history = m_publish_store.wstring();
+        const wchar_t *args[] = { L"powershell.exe", L"-NoProfile", L"-File", script.wc_str(),
+                                  L"-HistoryPath", history.c_str(), nullptr };
+        if (!wxExecute(const_cast<wchar_t **>(args), wxEXEC_ASYNC | wxEXEC_SHOW_CONSOLE))
+            show_error(_L("Could not open the project history publisher."));
+    });
+    actions->Add(m_publish_button, 0, wxRIGHT, FromDIP(8));
+#endif
     m_refresh_button = new Button(this, _L("Refresh"));
     // TRN: Opens the shared Export dialog for the version list.
     m_export_button  = new Button(this, _L("Export..."));
@@ -727,10 +740,12 @@ void ProjectHistoryDialog::refresh_versions()
     auto *printer = PrinterHistory::instance().manager(); const auto printer_identity = PrinterHistory::instance().identity();
     m_aggregate_future = std::async(std::launch::async, [identity, manager, config_sources, limit, prefs, prefs_identity, appearance_identity, schedules_identity, printer, printer_identity]() {
         Aggregate result;
-        auto append = [&result, limit](ProjectHistoryManager *store, const std::filesystem::path &key, const std::string &category, const std::string &name) {
+        auto append = [&result, limit, manager, &identity](ProjectHistoryManager *store, const std::filesystem::path &key, const std::string &category, const std::string &name) {
             if (!store || key.empty()) return;
             auto listed = store->list_versions(key, limit).get();
             if (!listed.ok()) { if (listed.error.code != ProjectHistoryErrorCode::NotFound && result.project.error.ok()) result.project.error = listed.error; return; }
+            if (category == "project" && store == manager && key == identity)
+                result.project.repository_path = listed.repository_path;
             for (auto &version : listed.versions) { result.versions.push_back(std::move(version)); result.origins.push_back({category, name, "", "", "", key, store}); }
         };
         append(manager, identity, "project", "Current project"); append(prefs, prefs_identity, "preferences", "Preferences");
@@ -872,6 +887,10 @@ void ProjectHistoryDialog::poll_operation(wxTimerEvent &)
 
 void ProjectHistoryDialog::finish_list(ProjectHistoryListResult result)
 {
+#ifdef _WIN32
+    m_publish_store = result.repository_path;
+    m_publish_button->Enable(!m_publish_store.empty());
+#endif
     m_pending = PendingOperation::None;
     m_refresh_button->Enable(true);
     m_close_button->Enable(true);
