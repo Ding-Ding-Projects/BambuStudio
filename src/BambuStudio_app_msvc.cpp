@@ -126,9 +126,17 @@ static void register_model_protocol(bool uninstall, const std::wstring &root)
         if (result == ERROR_SUCCESS)
             result = ::RegSetValueExW(protocol, L"URL Protocol", 0, REG_SZ,
                                       reinterpret_cast<const BYTE *>(empty), sizeof(empty));
-        if (result == ERROR_SUCCESS)
-            result = ::RegSetKeyValueW(protocol, L"shell\\open\\command", nullptr, REG_SZ,
-                                       command.c_str(), static_cast<DWORD>((command.size() + 1) * sizeof(wchar_t)));
+        if (result == ERROR_SUCCESS) {
+            HKEY handler;
+            result = ::RegCreateKeyExW(protocol, L"shell\\open\\command", 0, nullptr, 0,
+                                       KEY_SET_VALUE, nullptr, &handler, nullptr);
+            if (result == ERROR_SUCCESS) {
+                result = ::RegSetValueExW(handler, nullptr, 0, REG_SZ,
+                                          reinterpret_cast<const BYTE *>(command.c_str()),
+                                          static_cast<DWORD>((command.size() + 1) * sizeof(wchar_t)));
+                ::RegCloseKey(handler);
+            }
+        }
         if (result == ERROR_SUCCESS)
             ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
         else {
