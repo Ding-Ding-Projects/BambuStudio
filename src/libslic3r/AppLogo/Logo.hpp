@@ -17,7 +17,7 @@ struct Image {
     bool valid() const { return width && height && width <= 2048 && height <= 2048 &&
         uint64_t(width) * height <= 1048576 && pixels.size() == size_t(width) * height; }
 };
-enum class Fit { Contain, Cover };
+enum class Fit { Contain, Cover, Fill };
 
 // AppConfig key holding serialize(settings). Empty or missing selects the
 // shipped mark. The logo is presentation only: package identity, application
@@ -39,7 +39,7 @@ struct Settings {
     bool transparent = true;
     Pixel background {255, 255, 255, 255};
     bool valid() const { return (source == Source::Shipped || source == Source::Preset) && preset < preset_count &&
-        (fit == Fit::Contain || fit == Fit::Cover) &&
+        (fit == Fit::Contain || fit == Fit::Cover || fit == Fit::Fill) &&
         focal_x <= 100 && focal_y <= 100 && inset <= 25 && background.a == 255; }
     bool shipped() const { return source == Source::Shipped; }
 };
@@ -114,13 +114,15 @@ inline Image render(const Image& source, const Settings& settings, unsigned size
     const double scale = settings.fit == Fit::Contain ?
         std::min(available / source.width, available / source.height) :
         std::max(available / source.width, available / source.height);
-    const double left = inset + (available - source.width * scale) * settings.focal_x / 100.0;
-    const double top = inset + (available - source.height * scale) * settings.focal_y / 100.0;
+    const double scale_x = settings.fit == Fit::Fill ? available / source.width : scale;
+    const double scale_y = settings.fit == Fit::Fill ? available / source.height : scale;
+    const double left = inset + (available - source.width * scale_x) * settings.focal_x / 100.0;
+    const double top = inset + (available - source.height * scale_y) * settings.focal_y / 100.0;
     for (unsigned y = 0; y < size; ++y)
         for (unsigned x = 0; x < size; ++x) {
             if (x + .5 < inset || y + .5 < inset || x + .5 >= size - inset || y + .5 >= size - inset) continue;
-            const int sx = int(std::floor((x + .5 - left) / scale));
-            const int sy = int(std::floor((y + .5 - top) / scale));
+            const int sx = int(std::floor((x + .5 - left) / scale_x));
+            const int sy = int(std::floor((y + .5 - top) / scale_y));
             if (sx < 0 || sy < 0 || sx >= int(source.width) || sy >= int(source.height)) continue;
             Pixel p = source.pixels[size_t(sy) * source.width + sx];
             if (!settings.transparent) {
@@ -245,7 +247,7 @@ inline bool deserialize(const std::string& text, Settings& destination)
     if (!((version == 1 && count == 10) || (version == 2 && count == 11))) return false;
     const size_t o = version == 2 ? 1 : 0;
     if (version == 2 && values[1] > 1) return false;
-    if (values[2 + o] > 1 || values[6 + o] > 1) return false;
+    if (values[2 + o] > (version == 1 ? 1u : 2u) || values[6 + o] > 1) return false;
     Settings s;
     s.source = version == 2 ? Source(values[1]) : Source::Preset;
     s.preset = values[1 + o]; s.fit = Fit(values[2 + o]); s.focal_x = values[3 + o]; s.focal_y = values[4 + o];

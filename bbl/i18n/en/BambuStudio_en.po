@@ -28630,6 +28630,9 @@ msgstr ""
 msgid "Contain: show the whole mark"
 msgstr ""
 
+msgid "Fill: stretch to fit"
+msgstr ""
+
 msgid "Cover: crop to fill"
 msgstr ""
 

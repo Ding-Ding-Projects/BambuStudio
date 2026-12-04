@@ -41,7 +41,7 @@ restores the shipped artwork everywhere and clears the saved setting.
 These apply to the presets; with the shipped mark selected they are disabled and
 the panel says why.
 
-- **Image fit**: contain shows the whole mark; cover crops it to fill.
+- **Image fit**: contain shows the whole mark; cover crops it to fill; fill stretches both axes independently to show the whole mark in the available square.
 - **Horizontal and vertical focal point**: where the mark sits, or which part a
   cover crop keeps (0–100%).
 - **Safe area inset**: 0–25% of empty margin on every side.

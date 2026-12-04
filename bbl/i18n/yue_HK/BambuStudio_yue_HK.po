@@ -44328,6 +44328,9 @@ msgstr "完整顯示：成個標誌都睇到"
 
 #. reviewed-category: preferences
 #. review-status: agent-drafted
+msgid "Fill: stretch to fit"
+msgstr "填滿：拉伸圖像以配合尺寸"
+
 msgid "Cover: crop to fill"
 msgstr "填滿：裁剪到填滿為止"
 

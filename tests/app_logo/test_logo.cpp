@@ -38,6 +38,12 @@ int main()
     require(image.pixels.front().r == 255 && image.pixels.back().r == 255, "left focal crop");
     settings.focal_x = 100; image = render(source, settings, 4);
     require(image.pixels.front().b == 255 && image.pixels.back().b == 255, "right focal crop");
+    settings.fit = Fit::Fill;
+    image = render(source, settings, 4);
+    require(image.pixels.front().r == 255 && image.pixels.back().b == 255 &&
+        image.pixels[3].b == 255 && image.pixels[12].r == 255, "fill stretches without cropping");
+    Settings filled;
+    require(deserialize(serialize(settings), filled) && filled.fit == Fit::Fill, "fill survives restart");
     settings.fit = Fit::Contain; settings.transparent = false; settings.background = {1,2,3,255};
     image = render(source, settings, 4);
     require(image.pixels[0].r == 1 && image.pixels[0].a == 255, "opaque background");

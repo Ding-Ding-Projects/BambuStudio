@@ -89,6 +89,7 @@ LogoPanel::LogoPanel(wxWindow* parent, const AppLogo::Resolved& initial, Commit 
     };
     m_fit = new ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
     m_fit->Append(_L("Contain: show the whole mark")); m_fit->Append(_L("Cover: crop to fill"));
+    m_fit->Append(_L("Fill: stretch to fit"));
     row(_L("Image fit"), m_fit);
     auto spin = [&](const wxString& name, int maximum) {
         auto* control = new SpinInput(this, "0");
