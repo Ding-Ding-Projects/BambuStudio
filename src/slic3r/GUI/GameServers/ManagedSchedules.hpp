@@ -10,6 +10,7 @@ struct ManagedSchedule
     Schedule            schedule;
     std::time_t         next = 0, warned_for = 0;
     std::string         last;
+    bool                backup = false;
 };
 enum class ScheduleIntent { None, Missed, Warn, Restart };
 inline ScheduleIntent managed_schedule_due(ManagedSchedule &s, std::time_t now, bool resumed)
@@ -33,5 +34,5 @@ inline ScheduleIntent managed_schedule_due(ManagedSchedule &s, std::time_t now, 
     return ScheduleIntent::None;
 }
 void poll_managed_schedules();
-void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target);
+void show_managed_schedule(wxWindow *parent, WorldRecoveryTarget target, bool backup = false);
 }}} // namespace Slic3r::GUI::GameServers

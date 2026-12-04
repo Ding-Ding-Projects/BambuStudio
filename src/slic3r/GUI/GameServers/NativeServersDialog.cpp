@@ -103,7 +103,7 @@ public:
         remote_setup=action(_L("Provision new SSH server..."),[this]{ provision(); });
         setup_button = action(_L("Install Bedrock ZIP..."), [this] { install(); });
         action(_L("Read EULA"), [] { wxLaunchDefaultBrowser("https://aka.ms/MinecraftEULA"); });
-        schedule=action(_L("SSH restart schedule..."),[this]{show_managed_schedule(this,{false,target->GetSelection()==2,
+        schedule=action(_L("SSH schedules..."),[this]{show_managed_schedule(this,{false,target->GetSelection()==2,
             profile->GetTextCtrl()->GetValue().ToStdString(wxConvUTF8),folder->GetTextCtrl()->GetValue().ToStdString(wxConvUTF8),local_owner(false)});});
         reconnect=action(_L("Reconnect owned SSH console"),[this]{start(true);});
         disconnect=action(_L("Disconnect SSH console"),[this]{if(running && reconnectable && process){process->kill();append(_L("Closing the SSH connection. Reconnect to verify the remote process."));}});

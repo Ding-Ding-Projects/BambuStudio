@@ -113,7 +113,7 @@ public:
                 show_target_content(this,{true,bedrock,target(),{},id});
             });
         });
-        action(_L("Restart schedule..."),[this]{
+        action(_L("Server schedules..."),[this]{
             const auto id=selected_id();if(id.empty())return;
             run({"inspect","--format","{{.Config.Image}}",id},[this,id](const Lines &lines){
                 if(lines.size()!=1)return;const bool bedrock=lines.front().rfind("itzg/minecraft-bedrock-server:",0)==0;

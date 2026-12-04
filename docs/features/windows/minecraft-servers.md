@@ -539,7 +539,7 @@ and continuity, independently of game-client login or world playability.
 
 ### Daily restarts for owned target instances
 
-**Restart schedule** on a recorded container, and **SSH restart schedule**
+**Server schedules** on a recorded container, and **SSH schedules**
 on a provisioned native SSH server, enable a daily restart at a local hour
 and minute with an optional 0–30 minute warning. The existing server-manager
 timer and calendar calculate due times while the application is running and
@@ -561,5 +561,12 @@ Disposable local fixtures exercised the real restart adapter with both Java
 and Bedrock image identities, without launching either game. A separate
 tmux fixture verified a scheduled warning, changed process identity on a
 successful restart, and refusal to restart an already stopped instance.
-Cross-target scheduled backups, production-host scheduling and playable
+Production-host scheduling and playable
 reconnect after a scheduled restart remain outside that proof.
+
+Choose **Configure daily backup** inside either schedule dialog to set a
+separate daily snapshot time. This uses the same archive format and
+destination as a manual backup. The manager must be open and the target must
+be stopped. A running target or missed time is skipped. The manager reports
+the archive name and SHA-256 on success. Backup schedules never stop or start
+servers. Archives remain available in the target's backup and restore dialog.
