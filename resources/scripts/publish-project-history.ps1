@@ -41,9 +41,13 @@ function Publish-ProjectHistory {
     $refs | ForEach-Object { Write-Host $_ }
     if ((Read-Host 'Type the full destination name to publish, or Enter to cancel') -cne $target) { return }
     $url = "https://github.com/$target.git"
-    $destination = git -C $HistoryPath -c "remote.publish-preview.url=$url" remote get-url --push --all publish-preview
-    if ($LASTEXITCODE -ne 0 -or @($destination).Count -ne 1 -or $destination -cne $url) {
-        throw 'Git configuration redirects this destination. Review the URL configuration before publishing.'
+    $rewrites = @(git -C $HistoryPath config --get-regexp '^url\..*\.(insteadof|pushinsteadof)$')
+    if ($LASTEXITCODE -gt 1) { throw 'Could not inspect Git URL configuration.' }
+    foreach ($rewrite in $rewrites) {
+        $prefix = ($rewrite -split ' ', 2)[1]
+        if ($url.StartsWith($prefix, [StringComparison]::Ordinal)) {
+            throw 'Git configuration redirects this destination. Review the URL configuration before publishing.'
+        }
     }
     # Reset inherited helpers for this invocation and use the active CLI account.
     $transport = @('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential')
