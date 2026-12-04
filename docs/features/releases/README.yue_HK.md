@@ -1,12 +1,14 @@
 ---
 translation-of: README.md
-source-sha256: a515b87bac10479a1bf148baf39f3b5904d68c9a68e1b114ba970cb9b6dbe614
+source-sha256: 7e262e54f07dbffb1980dd1f24f6cf14697702c2615f4f50b56f600dda9ff61d
 review-status: agent-drafted
 ---
 
 > 英文原文：[Release features](README.md)
 
 # 發佈功能
+
+- [手機版文件 PDF](phone-documentation-pdf.yue_HK.md)
 
 - [Windows 原生安裝程式](windows-native-installer.md)
 - [從原始碼構建（Windows 安裝程式）](windows-build-from-source.md)
