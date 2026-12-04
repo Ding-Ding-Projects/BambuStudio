@@ -131,7 +131,7 @@ int main(int argc, char **argv)
             CHECK(apply_print_start_melody(start, "silent").find("M1006 S1") == std::string::npos);
             const std::string creator = ";===== melody start =====\nM1006 S1\nM1006 W\n;===== melody end =====\n";
             const auto authored = apply_print_start_melody(start + creator, "twinkle");
-            CHECK(authored.find(creator) != std::string::npos && authored.find("; start melody: twinkle") == std::string::npos);
+            CHECK(authored == creator + without_vendor_melody(start, false));
         }
         if (name == "Bambu Lab A1 0.4 nozzle template machine_start_gcode.json") {
             Slic3r::GUI::Melody parsed;

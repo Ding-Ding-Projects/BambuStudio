@@ -3236,7 +3236,7 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
         area.max_z  = print.config().printable_height.value;
         area.buzzer = is_BBL_Printer();
         area.melody = print.config().lubricate_melody.value;
-        if (area.buzzer) machine_start_gcode = without_vendor_melody(machine_start_gcode, false);
+        if (area.buzzer) machine_start_gcode = apply_print_start_melody(machine_start_gcode, "silent");
         machine_start_gcode = insert_lubricate_routine(machine_start_gcode, area);
     } else if (is_BBL_Printer()) {
         // Without lubricate mode the chosen melody still plays, once, as the first thing the

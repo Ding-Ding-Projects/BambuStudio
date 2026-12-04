@@ -218,7 +218,19 @@ std::string without_vendor_melody(const std::string &gcode, bool finish)
 std::string apply_print_start_melody(const std::string &gcode, const std::string &melody_id)
 {
     const std::string prepared = without_vendor_melody(gcode, false);
-    if (has_creator_melody(prepared)) return prepared;
+    if (has_creator_melody(prepared)) {
+        // The creator appends its block to the preset. Play that trailing block
+        // before preparation and homing, including for previously saved presets.
+        const size_t begin = prepared.find(";===== melody start =====");
+        const std::string end_marker = ";===== melody end =====";
+        const size_t end = prepared.find(end_marker, begin) + end_marker.size();
+        if (prepared.find_first_not_of(" \t\r\n", end) == std::string::npos) {
+            std::string block = prepared.substr(begin);
+            if (block.back() != '\n') block += '\n';
+            return block + prepared.substr(0, begin);
+        }
+        return prepared;
+    }
     return start_melody_gcode(melody_id) + prepared;
 }
 
