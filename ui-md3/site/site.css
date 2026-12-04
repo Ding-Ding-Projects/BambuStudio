@@ -1255,3 +1255,7 @@ header { border-bottom: none; }
 
 .changelog-filter-disclosure summary { cursor: pointer; overflow-wrap: anywhere; padding: .6rem 0; }
 .changelog-filter-disclosure summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+
+.attention-quick-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;}
+.attention-quick-entry input,.attention-quick-entry button{min-height:48px;max-width:100%;box-sizing:border-box;}

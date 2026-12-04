@@ -24,7 +24,6 @@
 #include <wx/debug.h>
 #include <wx/filedlg.h>
 #include <wx/filepicker.h>
-#include <wx/button.h>
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/property_tree/ptree.hpp>
@@ -5378,7 +5377,7 @@ void MainFrame::init_menubar_as_editor()
                 if (editor_exe.IsEmpty() || !wxFileName::FileExists(editor_exe)) {
                     wxDialog setup(this, wxID_ANY, _L("External editor"));
                     auto* layout = new wxBoxSizer(wxVERTICAL);
-                    layout->Add(new wxStaticText(&setup, wxID_ANY, _L("Choose the external editor executable")),
+                    layout->Add(new Label(&setup, _L("Choose the external editor executable")),
                                 wxSizerFlags().Border(wxALL, setup.FromDIP(8)));
                     auto* picker = new wxFilePickerCtrl(&setup, wxID_ANY, wxEmptyString,
                         _L("Choose the external editor executable"),
@@ -5391,11 +5390,17 @@ void MainFrame::init_menubar_as_editor()
                         wxFLP_USE_TEXTCTRL | wxFLP_OPEN | wxFLP_FILE_MUST_EXIST);
                     picker->SetName(_L("External editor path"));
                     layout->Add(picker, wxSizerFlags().Expand().Border(wxALL, setup.FromDIP(8)));
-                    auto* result = new wxStaticText(&setup, wxID_ANY, wxEmptyString);
+                    auto* result = new Label(&setup, wxEmptyString);
                     layout->Add(result, wxSizerFlags().Border(wxLEFT | wxRIGHT, setup.FromDIP(8)));
-                    auto* buttons = setup.CreateStdDialogButtonSizer(wxOK | wxCANCEL);
-                    auto* save = static_cast<wxButton*>(setup.FindWindow(wxID_OK));
-                    save->SetLabel(_L("Save"));
+                    auto* buttons = new wxBoxSizer(wxHORIZONTAL);
+                    buttons->AddStretchSpacer();
+                    auto* cancel = new Button(&setup, _L("Cancel"));
+                    cancel->SetVariant(Button::Variant::Outlined);
+                    cancel->SetMinSize(setup.FromDIP(wxSize(-1, 44)));
+                    cancel->Bind(wxEVT_BUTTON, [&](wxCommandEvent&) { setup.EndModal(wxID_CANCEL); });
+                    buttons->Add(cancel, wxSizerFlags().Border(wxRIGHT, setup.FromDIP(8)));
+                    auto* save = new Button(&setup, _L("Save"));
+                    buttons->Add(save);
                     save->SetMinSize(setup.FromDIP(wxSize(-1, 44)));
                     layout->Add(buttons, wxSizerFlags().Expand().Border(wxALL, setup.FromDIP(8)));
                     save->Bind(wxEVT_BUTTON, [&](wxCommandEvent&) {
