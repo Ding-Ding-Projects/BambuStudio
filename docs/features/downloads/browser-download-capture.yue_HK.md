@@ -1,6 +1,6 @@
 ---
 translation-of: browser-download-capture.md
-source-sha256: bd97e21fa1ece76b1b2cf12c60034251e51d8f9913a4482880f7a84d4e5758fa
+source-sha256: 35c6808fccca09efc4b5b88864b020263488bbad8f6a40640aa00bd09c4804f2
 review-status: agent-drafted
 ---
 
@@ -8,14 +8,16 @@ review-status: agent-drafted
 
 # 瀏覽器下載接手
 
-`browser-extension` 資料夾入面係一個俾 Chromium 瀏覽器（Google Chrome 同 Microsoft Edge）用嘅 Manifest V3 擴充功能。瀏覽器開始下載 3D 模型嗰陣，擴充功能會暫停下載，再叫 Bambu Studio MD3 接手。Bambu Studio MD3 要回覆話已經將下載排咗隊、等佢嘅「開始下載」對話框處理，瀏覽器先會取消自己嗰份；嗰個對話框會顯示檔案、來源同目的地，你確認之前乜都唔會傳送。其他回覆、或者冇回覆，瀏覽器都會照平時咁完成下載。應用程式嗰邊未喺呢個版本入面，詳情睇下一節。
+`browser-extension` 資料夾入面係一個俾 Chromium 瀏覽器（Google Chrome 同 Microsoft Edge）用嘅 Manifest V3 擴充功能。瀏覽器開始下載 3D 模型嗰陣，擴充功能會暫停下載，再叫 Bambu Studio MD3 接手。Bambu Studio MD3 要回覆話已經將下載排咗隊、等佢嘅「開始下載」對話框處理，瀏覽器先會取消自己嗰份；嗰個對話框會顯示檔案、來源同目的地，你確認之前乜都唔會傳送。其他回覆、或者冇回覆，瀏覽器都會照平時咁完成下載。
 
 ## 呢個版本有啲乜
 
 - 擴充功能、設定頁、接手規則同交接訊息，有英文、香港廣東話同兩樣一齊顯示。
 - Windows 安裝會將擴充功能放喺 `bambu-studio.exe` 旁邊嘅 `browser-extension` 資料夾。
 
-交接嘅應用程式部分未喺呢個版本入面：瀏覽器連接（原生訊息主機，同埋佢喺 Chrome 同 Edge 嘅登記）、「開始下載」對話框、「下載緊」視窗同「下載完成」通知。未有呢啲之前，**檢查連接**會報告瀏覽器連接未安裝，每個被接手嘅下載都會喺擴充功能記低原因之後繼續由瀏覽器下載。唔會漏失任何下載，亦唔會聲稱已經交接咗。
+Windows 安裝程式會為目前使用者喺 Chrome 同 Edge 登記原生訊息主機。要由瀏覽器交接下載，先開啟對應嘅 Bambu Studio MD3。程式未開、未能接手或者檔案格式唔支援，下載都會留喺瀏覽器。
+
+3MF、STL、STEP/STP、OBJ 同 AMF 可以排隊，最多有 32 個等候項目。「開始下載」會顯示來源網站同建議檔名。請揀一個未使用嘅檔名，保留原有副檔名。下載會逐個處理，可以暫停、繼續或者取消。下載完成後可以選擇開啟模型。關閉程式會清除等候中嘅項目。
 
 ## 安裝擴充功能
 
@@ -99,4 +101,4 @@ Chrome 同 Edge 會按自己嘅介面語言揀擴充功能語言，但兩個都�
 - `node --test ui-md3/tests/browser-extension.test.mjs` 檢查 manifest、固定擴充功能 ID、圖示、冇網絡載入同生成程式碼、兩份目錄（鍵同替換位一致、寫成廣東話、冇多餘或者缺少嘅訊息）、每條接手規則、訊息、回覆，同埋用一個記錄住所有呼叫嘅 `chrome` API 代用品，檢查暫停、交接、取消同繼續嘅準確次序，包括逾時、拒絕、記錄同通知。
 - `node --test ui-md3/tests/browser-extension-chromium.test.mjs` 將擴充功能載入真正嘅 Chromium，配一個只為嗰個測試設定檔登記嘅代用瀏覽器連接，再㩒真嘅下載連結。佢檢查排咗隊嘅模型唔會喺瀏覽器留低檔案；被拒絕或者冇連接嗰陣，瀏覽器會儲存完整檔案；其他下載永遠唔會去到連接；關咗接手就唔會郁模型；設定頁可以檢查連接同轉做廣東話。請設定 `CHROMIUM_PATH`，或者將 `PLAYWRIGHT_BROWSERS_PATH` 設為 Playwright 瀏覽器資料夾；兩樣都冇就會略過測試。品牌版 Chrome 唔理 `--load-extension`，所以唔會用。
 
-兩個測試都冇行到 Bambu Studio MD3 本身。喺 Windows 嘅 Chrome 或者 Edge 載入擴充功能，同埋經應用程式「開始下載」、「下載緊」同「下載完成」畫面嘅完整流程，要等應用程式部分完成之後再實際觀察。
+用 `python scripts/test-browser-download-host.py <path-to-bambu-download-host.exe>` 可以檢查主機來源限制、訊息長度、連線檢查同被拒絕嘅輸入。Windows 上 Chrome 同 Edge 實際登記、完整交接、下載控制、更新同解除安裝仍要實機驗證。

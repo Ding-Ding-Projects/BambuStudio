@@ -29,6 +29,9 @@
 #include <boost/property_tree/ptree.hpp>
 #include <boost/nowide/fstream.hpp>
 #include <nlohmann/json.hpp>
+#ifdef _WIN32
+#include "../../browser_handoff/Protocol.hpp"
+#endif
 #include <boost/nowide/convert.hpp>
 
 #include "libslic3r/Print.hpp"
@@ -1175,6 +1178,24 @@ void MainFrame::log_display_message(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lPara
 
 WXLRESULT MainFrame::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
 {
+    if (nMsg == WM_COPYDATA && lParam) {
+        const auto *data = reinterpret_cast<const COPYDATASTRUCT *>(lParam);
+        if (data->dwData == BrowserHandoff::message_id) {
+            if (!plater() || IsBeingDeleted() || !data->lpData || !data->cbData || data->cbData > BrowserHandoff::max_message)
+                return 0;
+            try {
+                const char *bytes = static_cast<const char *>(data->lpData);
+                const auto request = nlohmann::json::parse(bytes, bytes + data->cbData);
+                if (!BrowserHandoff::valid_capture(request))
+                    return 0;
+                const bool queued = plater()->request_model_download(wxString::FromUTF8(request.at("url").get_ref<const std::string &>().c_str()) +
+                    "&name=" + wxString::FromUTF8(request.at("fileName").get_ref<const std::string &>().c_str()));
+                return queued ? BrowserHandoff::message_id : 0;
+            } catch (const std::exception &) {
+                return 0;
+            }
+        }
+    }
     /* When we have a custom titlebar in the window, we don't need the non-client area of a normal window
      * to be painted. In order to achieve this, we handle the "WM_NCCALCSIZE" which is responsible for the
      * size of non-client area of a window and set the return value to 0. Also we have to tell the

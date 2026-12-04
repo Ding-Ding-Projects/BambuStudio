@@ -64623,3 +64623,21 @@ msgstr "12 個鐘"
 
 msgid "24 hours"
 msgstr "24 個鐘"
+
+msgid "Start download"
+msgstr "開始下載"
+
+msgid "Model files"
+msgstr "模型檔案"
+
+msgid "Choose an unused filename with the original model extension."
+msgstr "請揀未使用嘅檔名，並保留原有模型副檔名。"
+
+msgid "Download complete"
+msgstr "下載完成"
+
+msgid "Open this model?"
+msgstr "開啟呢個模型？"
+
+msgid "Download failed. Check the connection and choose an unused destination."
+msgstr "下載失敗。請檢查連線，再揀未使用嘅儲存位置。"

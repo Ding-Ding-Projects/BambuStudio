@@ -654,6 +654,6 @@ test('the settings page model lists every type, every language and every outcome
 
 test('the Windows install puts the extension folder beside the application', () => {
   const cmake = readFileSync(path.join(repoDir, 'CMakeLists.txt'), 'utf8');
-  const windowsBlock = /if \(WIN32\)\n([\s\S]*?)\nelseif \(SLIC3R_FHS\)/.exec(cmake)?.[1] ?? '';
+  const windowsBlock = /if \(WIN32\)\r?\n([\s\S]*?)\r?\nelseif \(SLIC3R_FHS\)/.exec(cmake)?.[1] ?? '';
   assert.match(windowsBlock, /install\(DIRECTORY "\$\{CMAKE_CURRENT_SOURCE_DIR\}\/browser-extension\/" DESTINATION "\$\{CMAKE_INSTALL_PREFIX\}\/browser-extension"\)/);
 });

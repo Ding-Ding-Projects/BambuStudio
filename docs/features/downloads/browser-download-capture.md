@@ -1,13 +1,15 @@
 # Browser download capture
 
-The `browser-extension` folder holds a Manifest V3 extension for Chromium browsers (Google Chrome and Microsoft Edge). When a 3D model download starts in the browser, the extension pauses it and asks Bambu Studio MD3 to take it over. The browser cancels its own copy only after Bambu Studio MD3 answers that it has queued the download for its Start download dialog, where the file, the source and the destination are shown and nothing is transferred until you confirm. Any other answer, or no answer, lets the browser finish the download as usual. The application's side is not in this build yet; see the next section.
+The `browser-extension` folder holds a Manifest V3 extension for Chromium browsers (Google Chrome and Microsoft Edge). When a 3D model download starts in the browser, the extension pauses it and asks Bambu Studio MD3 to take it over. The browser cancels its own copy only after Bambu Studio MD3 answers that it has queued the download for its Start download dialog, where the file, the source and the destination are shown and nothing is transferred until you confirm. Any other answer, or no answer, lets the browser finish the download as usual.
 
 ## What this build contains
 
 - The extension, its settings page, its capture rules and its handoff messages, in English, Hong Kong Cantonese and both together.
 - A Windows installation places the extension in a `browser-extension` folder beside `bambu-studio.exe`.
 
-The application side of the handoff is not in this build yet: the browser connection (the native messaging host and its registration for Chrome and Edge), the Start download dialog, the Downloading window and the Download complete notice. Until they exist, **Check connection** reports that the browser connection is not installed, and every captured download continues in the browser after the extension records why. No download is lost and none is claimed as handed over.
+The Windows installer registers a per-user native messaging host for Chrome and Edge. Start the matching installed Bambu Studio MD3 before handing over a download. The host delivers a request only to that installation. If it is closed, busy, or unable to accept the model type, the browser keeps the download.
+
+3MF, STL, STEP/STP, OBJ and AMF files can enter the application queue, up to 32 waiting requests. The **Start download** chooser shows the source host and suggested name. Choose an unused destination with the same extension. Transfers run one at a time, with Pause, Resume and Cancel controls. When a transfer completes, choose whether to open the saved model. Closing the application discards waiting requests. A queued request exists only in the running application.
 
 ## Install the extension
 
@@ -91,4 +93,4 @@ The reply names the same `captureId`:
 - `node --test ui-md3/tests/browser-extension.test.mjs` checks the manifest, the fixed extension ID, the icons, the absence of network loading and generated code, both catalogues (same keys and substitutions, written Cantonese, no unused or missing messages), every capture rule, the messages, the replies, and the exact order of pause, handoff, cancel and resume against a recording stand-in for the `chrome` API, including timeouts, refusals, logging and notifications.
 - `node --test ui-md3/tests/browser-extension-chromium.test.mjs` loads the extension into a real Chromium with a stand-in browser connection registered for that test profile only, and clicks real download links. It checks that a queued model leaves no file in the browser, that a declined handoff or a missing connection lets the browser save the whole file, that other downloads never reach the connection, that switching capture off leaves models alone, and that the settings page checks the connection and switches to Cantonese. Set `CHROMIUM_PATH`, or `PLAYWRIGHT_BROWSERS_PATH` to a Playwright browser folder; without one the test is skipped. Branded Chrome builds ignore `--load-extension` and are not used.
 
-Neither test exercises Bambu Studio MD3 itself. Loading the extension in Chrome or Edge on Windows and the full flow through the application's Start download, Downloading and Download complete surfaces still have to be observed once the application side exists.
+Run `python scripts/test-browser-download-host.py <path-to-bambu-download-host.exe>` to check the built host's origin allowlist, framing, handshake and unsupported input handling. Tests with a stand-in receiver do not establish the installed browser-to-application round trip. Chrome/Edge registration, the real transfer controls, and installation/update/removal still need end-to-end verification on Windows.

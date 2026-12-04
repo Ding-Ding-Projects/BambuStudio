@@ -43,6 +43,15 @@ find_package(libnoise REQUIRED)
 
 add_subdirectory(libslic3r)
 
+if(WIN32 AND SLIC3R_GUI)
+    add_executable(bambu-download-host browser_handoff/NativeHost.cpp)
+    target_include_directories(bambu-download-host PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_features(bambu-download-host PRIVATE cxx_std_17)
+    target_link_libraries(bambu-download-host PRIVATE user32)
+    install(TARGETS bambu-download-host RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
+    install(FILES browser_handoff/browser-host.json DESTINATION "${CMAKE_INSTALL_PREFIX}")
+endif()
+
 # Evaluate user-authored regular expressions in a separately terminable process.
 if (SLIC3R_GUI OR SLIC3R_BUILD_TESTS)
     add_executable(BambuStudio_regex_worker
@@ -194,6 +203,9 @@ endif ()
 if (SLIC3R_GUI)
 #    target_link_libraries(BambuStudio ws2_32 uxtheme setupapi libslic3r_gui ${wxWidgets_LIBRARIES})
 target_link_libraries(BambuStudio libslic3r_gui)
+    if(TARGET bambu-download-host)
+        add_dependencies(BambuStudio bambu-download-host)
+    endif()
     if (TARGET BambuStudio_regex_worker)
         add_dependencies(BambuStudio BambuStudio_regex_worker)
     endif ()

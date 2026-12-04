@@ -87,6 +87,44 @@ static bool squirrel_paths(std::wstring &exe_name, std::wstring &root)
     return true;
 }
 
+static void register_download_host(bool uninstall, const std::wstring &install_root)
+{
+    wchar_t executable[MAX_PATH] = {};
+    DWORD length = ::GetModuleFileNameW(nullptr, executable, MAX_PATH);
+    if (!length || length >= MAX_PATH)
+        return;
+    std::wstring folder(executable, length);
+    folder.resize(folder.find_last_of(L'\\') + 1);
+    const std::wstring manifest = folder + L"browser-host.json";
+    if (!uninstall && (::GetFileAttributesW(manifest.c_str()) == INVALID_FILE_ATTRIBUTES ||
+                       ::GetFileAttributesW((folder + L"bambu-download-host.exe").c_str()) == INVALID_FILE_ATTRIBUTES))
+        return;
+
+    for (const auto browser : {L"Software\\Google\\Chrome", L"Software\\Microsoft\\Edge"}) {
+        const std::wstring key = std::wstring(browser) +
+            L"\\NativeMessagingHosts\\io.github.ding_ding_projects.bambustudio_md3";
+        wchar_t existing[MAX_PATH] = {};
+        DWORD bytes = sizeof(existing);
+        LONG read = ::RegGetValueW(HKEY_CURRENT_USER, key.c_str(), nullptr, RRF_RT_REG_SZ,
+                                   nullptr, existing, &bytes);
+        if (read != ERROR_FILE_NOT_FOUND && read != ERROR_PATH_NOT_FOUND &&
+            (read != ERROR_SUCCESS || _wcsnicmp(existing, install_root.c_str(), install_root.size()) != 0))
+            continue;
+        if (uninstall) {
+            if (read == ERROR_SUCCESS && !_wcsicmp(existing, manifest.c_str()))
+                ::RegDeleteKeyW(HKEY_CURRENT_USER, key.c_str());
+        } else {
+            HKEY handle;
+            if (::RegCreateKeyExW(HKEY_CURRENT_USER, key.c_str(), 0, nullptr, 0, KEY_SET_VALUE,
+                                 nullptr, &handle, nullptr) == ERROR_SUCCESS) {
+                ::RegSetValueExW(handle, nullptr, 0, REG_SZ, reinterpret_cast<const BYTE *>(manifest.c_str()),
+                                 static_cast<DWORD>((manifest.size() + 1) * sizeof(wchar_t)));
+                ::RegCloseKey(handle);
+            }
+        }
+    }
+}
+
 static void register_squirrel_command(const std::wstring &root, bool uninstall, bool retry_only = false)
 {
     wchar_t target[MAX_PATH] = {};
@@ -348,6 +386,7 @@ static int handle_squirrel_event(int argc, wchar_t **argv)
     std::wstring exe_name, root;
     if ((installed || updated || uninstall) && squirrel_paths(exe_name, root)) {
         register_squirrel_command(root, uninstall);
+        register_download_host(uninstall, root);
         // An install makes both shortcuts. An update keeps only the places that still hold this
         // application's shortcut, new or legacy, so a shortcut the person deleted stays deleted.
         std::wstring locations;
