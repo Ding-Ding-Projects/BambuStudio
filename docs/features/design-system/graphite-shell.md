@@ -50,3 +50,5 @@ The design also rounds the canvas frame, rearranges the Preview controls (view c
 ## Rich text boxes
 
 The application's text boxes are native wxWidgets controls in a C++ desktop application, so they do not use the TinyMCE editor, which needs a browser engine; no box was swapped for an embedded browser view just to host it. The boxes that could keep formatting (support ticket bodies, notes) are plain multi-line text. Web pages the application ships (the documentation site, the LAN model drop page) have no rich text box today; a rich text box added there uses a bundled, pinned TinyMCE.
+
+The model metadata web editor has two formatted fields, Project Description and Print Profile Description. Both use the bundled GPL edition of TinyMCE 8.11.1 and locally packaged translations from tinymce-i18n 26.11.2. Each field stores HTML in its own 3MF metadata entry. The web view sanitizes HTML before display and before sending changes to the desktop application. Plain text fields retain their native controls.
