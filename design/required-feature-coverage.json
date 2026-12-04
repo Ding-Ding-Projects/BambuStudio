@@ -344,6 +344,125 @@
       "status": "source-verified",
       "runtimeStatus": "unverified-for-complete-contract",
       "note": "Preferred save folder used by project, mesh and toolpath dialogs. Profile relocation and recovery remain open."
+    },
+    {
+      "id": "rich-text-editor-integration-evidence",
+      "sourceCommit": "83ba05b70712aa0d0531be2521f8f11f19c4bd46",
+      "featureIds": [
+        "rich-text-editor"
+      ],
+      "surfaces": [
+        "embedded-owned-views"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Project and print profile descriptions use bundled TinyMCE; both were exercised offline in Edge. Packaged operation remains unverified."
+    },
+    {
+      "id": "dockview-workspace-integration-evidence",
+      "sourceCommit": "1c76d0ab844ccb46d46c7b7a11904e5dcc24499e",
+      "featureIds": [
+        "dockview-workspace"
+      ],
+      "surfaces": [
+        "public-documentation"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Documentation panels can be split and restored. Other eligible surfaces and deployed interaction require review."
+    },
+    {
+      "id": "quicktype-studio-integration-evidence",
+      "sourceCommit": "c181e9595bc97b9ff4db57575176b16d2806c329",
+      "featureIds": [
+        "quicktype-studio"
+      ],
+      "surfaces": [
+        "public-documentation",
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Local generator and JSON workspace shared by Tools and documentation. Browser-generated types verified; native dialog and release remain unverified."
+    },
+    {
+      "id": "logo-customization-integration-evidence",
+      "sourceCommit": "8b3021cc0eafd83f10d4056f1ed31a9275af1e70",
+      "featureIds": [
+        "logo-customization"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Fill fit mode preserves the safe-area inset. Packaged rendering, custom import and crop controls require verification or implementation."
+    },
+    {
+      "id": "collapse-filters-integration-evidence",
+      "sourceCommit": "a24e2fec56f369eae617ba91c5c473bf5ebef87f",
+      "featureIds": [
+        "collapse-filters"
+      ],
+      "surfaces": [
+        "public-documentation",
+        "embedded-owned-views"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Changelog and filament manager disclose active filters when collapsed. Focused source tests passed; visual and restart checks remain."
+    },
+    {
+      "id": "minecraft-server-manager-integration-evidence",
+      "sourceCommit": "3b0f24e88ea918d54c309e3d84edb5a1a4b02160",
+      "featureIds": [
+        "minecraft-server-manager"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Daily offline backup wiring covers Java and Bedrock across recorded process and container targets. Live server, native GUI and scheduled ZIP checks remain."
+    },
+    {
+      "id": "forge-publishing-integration-evidence",
+      "sourceCommit": "ed8e36f9787c9523e109ba798dfd1d93c8789a2c",
+      "featureIds": [
+        "forge-publishing"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Project history can copy selected refs to an existing private destination with an active CLI session. Verified using a local fixture only."
+    },
+    {
+      "id": "download-handoff-integration-evidence",
+      "sourceCommit": "894a3c433e235aa90a0d4ba0ef51938437d4707a",
+      "featureIds": [
+        "download-handoff"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Browser protocol host, destination confirmation and transfer queue. Installed browser handoff remains unverified."
+    },
+    {
+      "id": "unlock-ladder-integration-evidence",
+      "sourceCommit": "4a386156f6936c453c32aa3b49a7499fd262117f",
+      "featureIds": [
+        "unlock-ladder"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "The element lock countdown refreshes and returns to normal authentication on expiry. Challenge presentation remains unfinished."
     }
   ],
   "features": [
@@ -2077,16 +2196,18 @@
     },
     {
       "id": "logo-customization",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Fill fit mode preserves the safe-area inset. Packaged rendering, custom import and crop controls require verification or implementation.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "8b3021cc0eafd83f10d4056f1ed31a9275af1e70"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -2167,7 +2288,10 @@
           "meaning": "Historical findings preserved; statuses are not promoted by this inventory."
         }
       ],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "8b3021cc0eafd83f10d4056f1ed31a9275af1e70"
+      ]
     },
     {
       "id": "overlay-panels",
@@ -2265,7 +2389,7 @@
     },
     {
       "id": "collapse-filters",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
@@ -2279,10 +2403,12 @@
         {
           "surfaceId": "embedded-owned-views",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Changelog and filament manager disclose active filters when collapsed. Focused source tests passed; visual and restart checks remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "a24e2fec56f369eae617ba91c5c473bf5ebef87f"
+          ]
         },
         {
           "surfaceId": "embedded-third-party-views",
@@ -2327,10 +2453,12 @@
         {
           "surfaceId": "public-documentation",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Changelog and filament manager disclose active filters when collapsed. Focused source tests passed; visual and restart checks remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "a24e2fec56f369eae617ba91c5c473bf5ebef87f"
+          ]
         },
         {
           "surfaceId": "repository-delivery",
@@ -2355,7 +2483,10 @@
           "meaning": "Historical findings preserved; statuses are not promoted by this inventory."
         }
       ],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "a24e2fec56f369eae617ba91c5c473bf5ebef87f"
+      ]
     },
     {
       "id": "accessibility-sizing",
@@ -3860,16 +3991,18 @@
     },
     {
       "id": "unlock-ladder",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "The element lock countdown refreshes and returns to normal authentication on expiry. Challenge presentation remains unfinished.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "4a386156f6936c453c32aa3b49a7499fd262117f"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -3950,7 +4083,10 @@
           "meaning": "Historical findings preserved; statuses are not promoted by this inventory."
         }
       ],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "4a386156f6936c453c32aa3b49a7499fd262117f"
+      ]
     },
     {
       "id": "authenticator",
@@ -5119,16 +5255,18 @@
     },
     {
       "id": "minecraft-server-manager",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Daily offline backup wiring covers Java and Bedrock across recorded process and container targets. Live server, native GUI and scheduled ZIP checks remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "3b0f24e88ea918d54c309e3d84edb5a1a4b02160"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -5196,7 +5334,10 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "3b0f24e88ea918d54c309e3d84edb5a1a4b02160"
+      ]
     },
     {
       "id": "minecraft-world-generator",
@@ -5469,16 +5610,18 @@
     },
     {
       "id": "download-handoff",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Browser protocol host, destination confirmation and transfer queue. Installed browser handoff remains unverified.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "894a3c433e235aa90a0d4ba0ef51938437d4707a"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -5559,20 +5702,25 @@
           "meaning": "Historical findings preserved; statuses are not promoted by this inventory."
         }
       ],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "894a3c433e235aa90a0d4ba0ef51938437d4707a"
+      ]
     },
     {
       "id": "forge-publishing",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "This owned user-facing surface needs its own behavior and evidence; shared module presence is insufficient.",
-          "status": "unknown",
+          "reason": "Project history can copy selected refs to an existing private destination with an active CLI session. Verified using a local fixture only.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "ed8e36f9787c9523e109ba798dfd1d93c8789a2c"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -5653,7 +5801,10 @@
           "meaning": "Historical findings preserved; statuses are not promoted by this inventory."
         }
       ],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "ed8e36f9787c9523e109ba798dfd1d93c8789a2c"
+      ]
     },
     {
       "id": "progress-recovery",
@@ -10619,7 +10770,7 @@
     },
     {
       "id": "dockview-workspace",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
@@ -10680,11 +10831,13 @@
         },
         {
           "surfaceId": "public-documentation",
-          "applicability": "scope-review-needed",
-          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Documentation panels can be split and restored. Other eligible surfaces and deployed interaction require review.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "1c76d0ab844ccb46d46c7b7a11904e5dcc24499e"
+          ]
         },
         {
           "surfaceId": "repository-delivery",
@@ -10696,20 +10849,25 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "1c76d0ab844ccb46d46c7b7a11904e5dcc24499e"
+      ]
     },
     {
       "id": "quicktype-studio",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Local generator and JSON workspace shared by Tools and documentation. Browser-generated types verified; native dialog and release remain unverified.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "c181e9595bc97b9ff4db57575176b16d2806c329"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -10761,11 +10919,13 @@
         },
         {
           "surfaceId": "public-documentation",
-          "applicability": "scope-review-needed",
-          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Local generator and JSON workspace shared by Tools and documentation. Browser-generated types verified; native dialog and release remain unverified.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "c181e9595bc97b9ff4db57575176b16d2806c329"
+          ]
         },
         {
           "surfaceId": "repository-delivery",
@@ -10777,11 +10937,14 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "c181e9595bc97b9ff4db57575176b16d2806c329"
+      ]
     },
     {
       "id": "rich-text-editor",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
@@ -10794,11 +10957,13 @@
         },
         {
           "surfaceId": "embedded-owned-views",
-          "applicability": "scope-review-needed",
-          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Project and print profile descriptions use bundled TinyMCE; both were exercised offline in Edge. Packaged operation remains unverified.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "83ba05b70712aa0d0531be2521f8f11f19c4bd46"
+          ]
         },
         {
           "surfaceId": "embedded-third-party-views",
@@ -10858,7 +11023,10 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "83ba05b70712aa0d0531be2521f8f11f19c4bd46"
+      ]
     },
     {
       "id": "interactive-setup",

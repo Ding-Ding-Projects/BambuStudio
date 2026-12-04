@@ -30,12 +30,12 @@
     {
       "route": "appearance/app-logo.md",
       "title": "App logo",
-      "sha256": "e41665f510697fe355dc35a8a2582678b69d2b5a2ede8bd1228771ad6f467824"
+      "sha256": "73abc9f5039137400a2477849e098960515bc31a149fa6013986a99069b80dc0"
     },
     {
       "route": "appearance/app-logo.yue_HK.md",
       "title": "應用程式標誌",
-      "sha256": "4b2773375924ce09d6a41daa7dc17b17b8bc0524977aa419000d6ea507fa7a03"
+      "sha256": "c77713cefb8f1aed4960630b1d75d22ee6f902a4b6dffd80301738ced48539db"
     },
     {
       "route": "appearance/motion-editor.md",
@@ -470,12 +470,12 @@
     {
       "route": "design-system/graphite-shell.md",
       "title": "Graphite shell",
-      "sha256": "c8c94e8f21d26cde122f938d1839d7b0a26f6535c21c6b8f9f9eaa2af4378b33"
+      "sha256": "755d0b177b6d4141c4b8e0386a25fbe76de031ad2334f8eaff056515ba3febf1"
     },
     {
       "route": "design-system/graphite-shell.yue_HK.md",
       "title": "石墨外殼",
-      "sha256": "579322daf587c1cbde2b08b5630219714001355f3228861754ae1d560801e16e"
+      "sha256": "d003364a507a4f20ce5007c575b3725abdd2a2aa0f30a8e599d07eb415e3ae06"
     },
     {
       "route": "design-system/humidity-details-atlas.md",
@@ -870,12 +870,12 @@
     {
       "route": "downloads/browser-download-capture.md",
       "title": "Browser download capture",
-      "sha256": "bd97e21fa1ece76b1b2cf12c60034251e51d8f9913a4482880f7a84d4e5758fa"
+      "sha256": "35c6808fccca09efc4b5b88864b020263488bbad8f6a40640aa00bd09c4804f2"
     },
     {
       "route": "downloads/browser-download-capture.yue_HK.md",
       "title": "瀏覽器下載接手",
-      "sha256": "1cc5a31f0896c669fd07caa3d0cbf2d1c846d2493125b54a31445d92b55acbe5"
+      "sha256": "29a743b64f21f9da4616562075c71e99e245c0ac0c92fc6cbc395def8195c15b"
     },
     {
       "route": "exports/README.md",
@@ -1360,12 +1360,12 @@
     {
       "route": "releases/README.md",
       "title": "Release features",
-      "sha256": "15714a6b65057f5cd1e14a38de9623bf1642ea95ce5e97dec37070b6dad57c35"
+      "sha256": "7e262e54f07dbffb1980dd1f24f6cf14697702c2615f4f50b56f600dda9ff61d"
     },
     {
       "route": "releases/README.yue_HK.md",
       "title": "發佈功能",
-      "sha256": "fc09b853a9b7ad962b591b6a929dea37487caf91692d24a0e7d259e1d50b2225"
+      "sha256": "7117a5b38f8e5a9861c2be95bc41f726d73e107d65244418148b547d389ded1f"
     },
     {
       "route": "releases/dependency-security-alerts.md",
@@ -1386,6 +1386,16 @@
       "route": "releases/native-crash-symbols.yue_HK.md",
       "title": "加密原生崩潰符號",
       "sha256": "8e1dff0bbb72b204a9d982ea7fa88b64917fb232e2ace5d285c706a6757ddbf6"
+    },
+    {
+      "route": "releases/phone-documentation-pdf.md",
+      "title": "Phone-size documentation PDF",
+      "sha256": "cfbf91d1c427f0e7d1a2032f9834e253254f3a3b8819d9169d1452d7df898fd1"
+    },
+    {
+      "route": "releases/phone-documentation-pdf.yue_HK.md",
+      "title": "手機版文件 PDF",
+      "sha256": "f0afbcdc7e96998805812079ecc1fe9313244d1ea9cdbdb3d204c31cf081471b"
     },
     {
       "route": "releases/release-codenames.md",
@@ -1410,7 +1420,7 @@
     {
       "route": "releases/windows-native-installer.md",
       "title": "Native Windows installer",
-      "sha256": "b40df8dd1c1494f6eae23bff4d20c34510b73328916c02a8284b7f54851754d4"
+      "sha256": "b95067666860d0563949dc5f334b52ec9d0823c99fdcf5692c0a7d0e51c3a904"
     },
     {
       "route": "releases/windows-native-installer.yue_HK.md",
@@ -1440,12 +1450,12 @@
     {
       "route": "required-features/README.md",
       "title": "Required-feature coverage",
-      "sha256": "f33027dcc1e8d179cc469bb429ceaa484b0d91e83e5acdb04762dfdfe6be8f1d"
+      "sha256": "6f2856564f0f703337d6f3a642619e48d5c98831af05dae25510603d4b796878"
     },
     {
       "route": "required-features/README.yue_HK.md",
       "title": "必備功能覆蓋範圍",
-      "sha256": "8cc1043a54e804f6025abd1caf46709c3aea3e5dc8431c150d62d27a9f7b9025"
+      "sha256": "f7be4a56beed42b628d786d6131e072ed6a3695581a025883dbd6441959f6b02"
     },
     {
       "route": "scheduled-settings/README.md",
@@ -1900,7 +1910,7 @@
     {
       "route": "windows/minecraft-servers.md",
       "title": "Minecraft servers",
-      "sha256": "0277467934ff4286561319f2aa6f5271b6a9b540203c0c689a455ad4bb8c3f87"
+      "sha256": "67db678488a320f230c94478e51a5757ee56efad173bbf702a553841c5ce6c94"
     },
     {
       "route": "windows/minecraft-servers.yue_HK.md",
@@ -2420,7 +2430,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "bf0a2156e237d48bcb1f6835fb99f4f9f21c8913a1c07c97f23c0d7766367a06",
+  "bundle_sha256": "d7d2e8375f4fa47b7147cf7810d15533d6bb0dc560e42292cad9f7cf62c1ed41",
   "unavailable_references": [
     {
       "source": "api/README.md",
