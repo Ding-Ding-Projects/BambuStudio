@@ -253,6 +253,97 @@
       "status": "source-verified",
       "runtimeStatus": "unverified-for-complete-contract",
       "note": "Links the recorded direct-upload and service-update milestone. Sender proof and native invite behavior remain separate evidence scopes."
+    },
+    {
+      "id": "install-on-path-initial-delivery",
+      "sourceCommit": "41daa4fb8fcccf6d74ee76d8af94e38b7de88b56",
+      "featureIds": [
+        "install-on-path"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Installer lifecycle, native command forwarding and scratch registry tests. Installed update and removal still require verification."
+    },
+    {
+      "id": "interactive-setup-initial-delivery",
+      "sourceCommit": "c60e45e1a6215b5351b1be64f847a28eb38038d9",
+      "featureIds": [
+        "interactive-setup"
+      ],
+      "surfaces": [
+        "lan-hosting-setup"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "LAN drop setup supports review, prompts and unattended values. Positive engine startup and keyboard interaction remain unverified."
+    },
+    {
+      "id": "phone-documentation-pdf-initial-delivery",
+      "sourceCommit": "30379439c73ce6ace3465ff86fb81f559c117950",
+      "featureIds": [
+        "phone-documentation-pdf"
+      ],
+      "surfaces": [
+        "repository-delivery"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Phone PDF generation and release attachment. Local pagination and links checked; published download pending."
+    },
+    {
+      "id": "settings-quick-add-initial-delivery",
+      "sourceCommit": "6b3718d311234bbe2b1b2bfd56256ba8334965ca",
+      "featureIds": [
+        "settings-quick-add"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "External editor selection and save at point of use. Other settings pointers still require review."
+    },
+    {
+      "id": "clean-mess-reminder-initial-delivery",
+      "sourceCommit": "fc644ffbaec741ac2813b15d96323690edc0522e",
+      "featureIds": [
+        "clean-mess-reminder"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Reminder clock, preferences and notifications. Native accessibility and recording suppression remain unfinished."
+    },
+    {
+      "id": "update-coming-soon-initial-delivery",
+      "sourceCommit": "bbd830c79710744568fbd693ab4200da71458f29",
+      "featureIds": [
+        "update-coming-soon"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Help opens the release progress viewer. Automatic native presentation, localization and stall detection remain open."
+    },
+    {
+      "id": "data-folder-choice-initial-delivery",
+      "sourceCommit": "38a57da2ba6f381835f07b0fc8243f6b6640724b",
+      "featureIds": [
+        "data-folder-choice"
+      ],
+      "surfaces": [
+        "native-application"
+      ],
+      "status": "source-verified",
+      "runtimeStatus": "unverified-for-complete-contract",
+      "note": "Preferred save folder used by project, mesh and toolpath dialogs. Profile relocation and recovery remain open."
     }
   ],
   "features": [
@@ -10356,16 +10447,18 @@
     },
     {
       "id": "settings-quick-add",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Validate and save a setting at the point where the user is asked for it.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "External editor selection and save at point of use. Other settings pointers still require review.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "6b3718d311234bbe2b1b2bfd56256ba8334965ca"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -10433,20 +10526,25 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "6b3718d311234bbe2b1b2bfd56256ba8334965ca"
+      ]
     },
     {
       "id": "data-folder-choice",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Select and safely move profile and save folders with recovery after interruption.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Preferred save folder used by project, mesh and toolpath dialogs. Profile relocation and recovery remain open.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "38a57da2ba6f381835f07b0fc8243f6b6640724b"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -10514,7 +10612,10 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "38a57da2ba6f381835f07b0fc8243f6b6640724b"
+      ]
     },
     {
       "id": "dockview-workspace",
@@ -10761,7 +10862,7 @@
     },
     {
       "id": "interactive-setup",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
@@ -10798,11 +10899,13 @@
         },
         {
           "surfaceId": "lan-hosting-setup",
-          "applicability": "scope-review-needed",
-          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "LAN drop setup supports review, prompts and unattended values. Positive engine startup and keyboard interaction remain unverified.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "c60e45e1a6215b5351b1be64f847a28eb38038d9"
+          ]
         },
         {
           "surfaceId": "build-companion",
@@ -10838,7 +10941,10 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "c60e45e1a6215b5351b1be64f847a28eb38038d9"
+      ]
     },
     {
       "id": "first-account-owner",
@@ -10927,16 +11033,18 @@
     },
     {
       "id": "install-on-path",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Installer lifecycle, native command forwarding and scratch registry tests. Installed update and removal still require verification.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "41daa4fb8fcccf6d74ee76d8af94e38b7de88b56"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11004,20 +11112,25 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "41daa4fb8fcccf6d74ee76d8af94e38b7de88b56"
+      ]
     },
     {
       "id": "update-coming-soon",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Show actual progress for an upcoming build and transition to the published update.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Help opens the release progress viewer. Automatic native presentation, localization and stall detection remain open.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "bbd830c79710744568fbd693ab4200da71458f29"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11085,20 +11198,25 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "bbd830c79710744568fbd693ab4200da71458f29"
+      ]
     },
     {
       "id": "clean-mess-reminder",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "scope-review-needed",
-          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Reminder clock, preferences and notifications. Native accessibility and recording suppression remain unfinished.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "fc644ffbaec741ac2813b15d96323690edc0522e"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11166,11 +11284,14 @@
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "fc644ffbaec741ac2813b15d96323690edc0522e"
+      ]
     },
     {
       "id": "phone-documentation-pdf",
-      "status": "unknown",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
@@ -11239,15 +11360,20 @@
         },
         {
           "surfaceId": "repository-delivery",
-          "applicability": "scope-review-needed",
-          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
-          "status": "unknown",
+          "applicability": "applicable",
+          "reason": "Phone PDF generation and release attachment. Local pagination and links checked; published download pending.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "30379439c73ce6ace3465ff86fb81f559c117950"
+          ]
         }
       ],
       "historicalReferences": [],
-      "legacyCrosswalkIds": []
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "30379439c73ce6ace3465ff86fb81f559c117950"
+      ]
     }
   ],
   "surfaceInventoryScope": {
