@@ -3928,5 +3928,324 @@
   "revision": 4,
   "generalResetSymbolKeys": [
     "FilaManagerEnabledConfigKey"
-  ]
+  ],
+  "currentReview": {
+    "reviewedSourceCommit": "3e07c7f8de6860fef4763720d87f8e531d5d4d5c",
+    "scope": "Current supplemental Preferences anchors. The original source-pinned snapshot remains above.",
+    "groups": [
+      {
+        "id": "housekeeping-reminders",
+        "featureIds": [
+          "clean-mess-reminder"
+        ],
+        "controls": [
+          {
+            "key": "housekeeping_enabled",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "_L(\"Housekeeping reminders\")"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/AttentionModes/AttentionService.cpp",
+              "symbolOrText": "const bool enabled = cfg->get(\"housekeeping_enabled\")"
+            },
+            "effect": "Enables reminder scheduling and dismisses a displayed reminder if switched off."
+          },
+          {
+            "key": "housekeeping_hours",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "_L(\"Reminder interval\")"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/AttentionModes/AttentionService.cpp",
+              "symbolOrText": "const auto setting = cfg->get(\"housekeeping_hours\")"
+            },
+            "effect": "Supplies the reminder interval with a minimum of three hours."
+          }
+        ],
+        "persistence": "Checkbox and selection use the AppConfig helpers. The reminder also exposes an off action.",
+        "reset": "Both keys are outside general reset.",
+        "recovery": "AppConfig supplies defaults for missing keys. The service honors quiet settings and active priority notifications. Exact copy and full live timing and dismissal remain unverified.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      },
+      {
+        "id": "auto-update-preference",
+        "featureIds": [
+          "auto-updates"
+        ],
+        "controls": [
+          {
+            "key": "auto_update",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_auto_update = create_item_checkbox"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/GUI_App.cpp",
+              "symbolOrText": "switch (AppUpdateCheckPolicy::decide(auto_update,"
+            },
+            "effect": "Selects the normal release response, including whether to stage a background update or offer it to the user."
+          }
+        ],
+        "persistence": "The checkbox helper writes AppConfig.",
+        "reset": "The auto_update key is included in general reset.",
+        "recovery": "The updater source has failure notification and manual retry paths. Update channel, package and ready-to-restart behavior need installed acceptance.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      },
+      {
+        "id": "viewport-and-preview",
+        "featureIds": [],
+        "controls": [
+          {
+            "key": "zoom_to_mouse",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_zoom_to_mouse ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/GLCanvas3D.cpp",
+              "symbolOrText": "app_config->get_bool(\"zoom_to_mouse\")"
+            },
+            "effect": "Chooses zoom origin."
+          },
+          {
+            "key": "reverse_mouse_wheel_zoom",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_reverse_mouse_wheel_zoom ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/GLCanvas3D.cpp",
+              "symbolOrText": "double direction_factor"
+            },
+            "effect": "Reverses wheel zoom direction."
+          },
+          {
+            "key": "canvas_drag_to_move",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_drag_to_move ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/GLCanvas3D.cpp",
+              "symbolOrText": "app_config->get_bool(\"canvas_drag_to_move\")"
+            },
+            "effect": "Changes the canvas drag action."
+          },
+          {
+            "key": "show_shells_in_preview",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_show_shells ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/GUI_Preview.cpp",
+              "symbolOrText": "set_shells_on_previewing(wxGetApp().app_config->get_bool(\"show_shells_in_preview\"))"
+            },
+            "effect": "Applies the shell-visibility preference to the preview canvas."
+          },
+          {
+            "key": "camera_fullscreen_active_monitor_only",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_camera_fullscreen ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/StatusPanel.cpp",
+              "symbolOrText": "const bool active_monitor_only"
+            },
+            "effect": "Constrains full-screen camera placement to the active monitor."
+          }
+        ],
+        "persistence": "The checkbox helper writes AppConfig.",
+        "reset": "All five traced keys are included in general reset.",
+        "recovery": "Behavior after reset, failed writes, and platform-specific full-screen fallback remains unverified.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      },
+      {
+        "id": "project-and-import",
+        "featureIds": [],
+        "controls": [
+          {
+            "key": "max_recent_count",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_max_recent_count ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "max_recent_count_str = wxGetApp().app_config->get"
+            },
+            "effect": "Configures the recent-project list limit."
+          },
+          {
+            "key": "backup_interval",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_auto_backup ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "get(\"app\", \"backup_interval\", backup_interval)"
+            },
+            "effect": "Configures the backup timer on startup when backups are enabled."
+          },
+          {
+            "key": "import_single_svg_and_split",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "auto item_import_svg ="
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/Jobs/EmbossJob.cpp",
+              "symbolOrText": "app_config->get_bool(\"import_single_svg_and_split\")"
+            },
+            "effect": "Changes whether a single SVG is split at import."
+          }
+        ],
+        "persistence": "Input, selection and checkbox are backed by AppConfig. The backup selection also calls the timer setter.",
+        "reset": "All three traced keys are included in general reset.",
+        "recovery": "A missing backup interval is read as ten seconds on startup. Backup recovery and import behavior need native tests.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      },
+      {
+        "id": "preferred-save-folder",
+        "featureIds": [
+          "data-folder-choice"
+        ],
+        "controls": [
+          {
+            "key": "preferred_save_folder",
+            "control": {
+              "path": "src/slic3r/GUI/Preferences.cpp",
+              "symbolOrText": "create_item_downloads(scrolled, 50, \"preferred_save_folder\")"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/Plater.cpp",
+              "symbolOrText": "const auto preferred_dir = wxGetApp().app_config->preferred_save_folder()"
+            },
+            "effect": "Uses the selected folder as the starting location for project Save As. The AppConfig output-directory overload also serves model and slice exports."
+          }
+        ],
+        "persistence": "The folder picker writes AppConfig and updates the read-only displayed path.",
+        "reset": "The row has a dedicated Reset clearing the path. The key is outside general reset.",
+        "recovery": "Cancel and non-writable folders preserve the previous setting. AppConfig ignores a preferred directory that no longer exists. Existing files are left in place.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      },
+      {
+        "id": "external-editor-quick-setup",
+        "featureIds": [
+          "settings-quick-add",
+          "external-editor"
+        ],
+        "controls": [
+          {
+            "key": "external_editor",
+            "control": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "cfg->set(\"external_editor\", \"custom\")"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "if (cfg->get(\"external_editor\") == \"custom\")"
+            },
+            "effect": "Selects the custom editor for subsequent opens from the current project."
+          },
+          {
+            "key": "external_editor_path",
+            "control": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "auto* picker = new wxFilePickerCtrl(&setup"
+            },
+            "consumer": {
+              "path": "src/slic3r/GUI/MainFrame.cpp",
+              "symbolOrText": "open_in_external_editor(editor_exe, from_u8(folder.string()))"
+            },
+            "effect": "Opens the current project's directory with the newly selected executable."
+          }
+        ],
+        "persistence": "The accepted picker choice writes both keys and saves AppConfig before dispatching the editor.",
+        "reset": "General reset omits both editor keys. The Preferences selector lets the user switch editor.",
+        "recovery": "A missing executable opens the picker. Invalid input keeps the picker open with feedback, and cancellation returns without launching or changing settings.",
+        "runtimeStatus": "unverified",
+        "completionClaim": false
+      }
+    ],
+    "addedFeatureIdentities": {
+      "settings-quick-add": {
+        "settingsGroups": [
+          "external-editor-quick-setup"
+        ],
+        "status": "source-linked",
+        "scope": "The external editor can be set up from its invoking command. Wider quick-setup coverage still needs review."
+      },
+      "data-folder-choice": {
+        "settingsGroups": [
+          "preferred-save-folder"
+        ],
+        "status": "source-linked",
+        "scope": "The preferred save folder has a source-linked picker, project save/export consumers and reset. Profile-folder selection, migration, profile history and full runtime acceptance remain open."
+      },
+      "dockview-workspace": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Review applicability per workspace surface and whether its saved layouts have Settings controls."
+      },
+      "quicktype-studio": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Review the tool's own controls and whether it requires independent persisted Settings controls."
+      },
+      "rich-text-editor": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Review each editor owner and its configuration needs."
+      },
+      "interactive-setup": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Review setup-specific controls through the LAN setup companion."
+      },
+      "first-account-owner": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Owner registration belongs to account setup and is outside this review."
+      },
+      "install-on-path": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Installer lifecycle owns command registration outside native Preferences."
+      },
+      "update-coming-soon": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Help opens the bundled release-build progress view outside native Preferences. Live publishing and handoff needs its own acceptance."
+      },
+      "clean-mess-reminder": {
+        "settingsGroups": [
+          "housekeeping-reminders"
+        ],
+        "status": "source-linked",
+        "scope": "Native Preferences housekeeping controls."
+      },
+      "phone-documentation-pdf": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "PDF delivery belongs to the documentation and release surfaces outside native Preferences."
+      }
+    },
+    "openScopes": [
+      "Revalidate the 21 historical group anchors and trace each remaining helper candidate, configuration key, nested control and real consumer.",
+      "Independently trace advanced attention-mode controls and their reset and recovery behavior.",
+      "Review the 94 unmapped historical feature records individually for native Preferences applicability.",
+      "Exercise built Settings for localization, sizing, search, keyboard access, failed writes, restart persistence and reset on the real owning settings surfaces."
+    ],
+    "completionClaim": false
+  }
 }
