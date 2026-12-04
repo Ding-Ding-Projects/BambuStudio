@@ -14424,8 +14424,8 @@ msgstr "確認要使用佢哋嗎？\n"
 
 #. reviewed-category: destructive-dirty-error-security
 #. review-status: agent-drafted
-msgid "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines. To disable the guidelines and this warning, go to Preferences > 3D."
-msgstr "啟用熱預處理時，持續時間會依模型位置自動調整以獲得最佳第一層品質；離中心越遠，所需時間越長。白色方框標示邊界線。若要停用輔助線與此警告，請前往「偏好設定 > 3D」。"
+msgid "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines."
+msgstr "啟用熱預處理時，持續時間會依模型位置自動調整以獲得最佳第一層品質；離中心越遠，所需時間越長。白色方框標示邊界線。"
 
 #. reviewed-category: navigation
 #. review-status: agent-drafted
@@ -64644,3 +64644,25 @@ msgstr "下載失敗。請檢查連線，再揀未使用嘅儲存位置。"
 
 msgid "Estimated remaining: %.0f s"
 msgstr "估計仲要 %.0f 秒"
+
+#. reviewed-category: preferences
+msgid "Hide the thermal guidelines"
+msgstr "隱藏熱床區域指引"
+
+msgid "Upcoming update progress"
+msgstr "即將推出嘅更新進度"
+
+msgid "View the current release build and its stages"
+msgstr "查看目前發佈建置同各階段進度"
+
+msgid "Update coming soon"
+msgstr "更新即將推出"
+
+msgid "View build progress"
+msgstr "查看建置進度"
+
+msgid "The update progress view is unavailable."
+msgstr "暫時未能顯示更新進度。"
+
+msgid "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
+msgstr "暫時冇更新嘅已發佈版本。可以喺「說明」開啟「即將推出嘅更新進度」，查看等候發佈嘅建置。"

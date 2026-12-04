@@ -405,6 +405,7 @@ public:
     // When tab == -1, will be selected last selected tab
     //BBS: GUI refactor
     void        select_tab(wxPanel* panel);
+    void        show_update_build_progress();
     wxPanel*    open_service(const std::string& id, const wxString& title,
                              const std::function<wxPanel*(wxWindow*)>& create);
     // Help > Every feature, the command palette and the Local tools tab.

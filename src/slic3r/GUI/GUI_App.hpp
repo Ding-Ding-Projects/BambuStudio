@@ -433,6 +433,8 @@ private:
     // Automatic update through Squirrel. The worker waits for Update.exe, so OnExit() sets the
     // cancel flag and joins it; a run in progress is left to Update.exe to finish on its own.
     boost::thread      m_auto_update_thread;
+    std::atomic<unsigned> m_build_progress_generation { 0 };
+    std::atomic<bool> m_build_progress_visible { false };
     std::atomic<bool>  m_auto_update_running { false };
     std::atomic<bool>  m_auto_update_cancel  { false };
     // UI thread only. See take_restart_after_update().
