@@ -4946,6 +4946,10 @@ static wxMenu* generate_help_menu()
                 frame->open_service("status-hub", _L("Status Hub"), [](wxWindow* parent) { return new StatusHubPanel(parent); });
         }));
     add_group(_L("Updates and about"));
+    append_menu_item(helpMenu, wxID_ANY, _L("Upcoming update progress"), _L("View the current release build and its stages"),
+        [](wxCommandEvent&) {
+            wxLaunchDefaultApplication(from_u8(resources_dir()) + "/web/update-progress/index.html");
+        });
     // Check New Version
     append_menu_item(helpMenu, wxID_ANY, _L("Check for Update"), _L("Check for Update"),
         [](wxCommandEvent&) {

@@ -4453,7 +4453,7 @@ bool GUI_App::on_init_inner()
             });
 
         Bind(EVT_SHOW_NO_NEW_VERSION, [this](const wxCommandEvent& evt) {
-            wxString msg = _L("This is the newest version.");
+            wxString msg = _L("No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication.");
             InfoDialog dlg(nullptr, _L("Info"), msg);
             dlg.ShowModal();
         });

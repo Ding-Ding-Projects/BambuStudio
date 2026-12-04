@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com">
+<title>Upcoming update progress | Bambu Studio</title>
+<style>
+[hidden]{display:none!important}:root{color-scheme:light dark;font:1rem/1.55 system-ui}main{max-width:48rem;margin:auto;padding:1rem}button,a{display:inline-block;padding:.7rem}li{margin:.4rem 0;overflow-wrap:anywhere}small{display:block}h1{font-size:1.6rem}
+</style>
+<main>
+<h1>Upcoming update progress</h1>
+<p id="state" role="status">Checking the public release build…</p>
+<section id="details" hidden><h2>Update coming soon</h2><p id="build"></p><p id="timing"></p><h3>Included change</h3><p id="change"></p><h3>Build stages</h3><ol id="stages"></ol></section>
+<a id="offer" hidden>View published update</a>
+<button type="button" id="refresh">Refresh progress</button>
+</main>
+<script src="progress.js"></script>
+</html>
