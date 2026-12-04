@@ -195,6 +195,7 @@
     'shell.tabmenu': { en: ['Tab actions'], yue: ['分頁操作'] },
     'shell.pin': { en: ['Pin tab'], yue: ['釘住分頁'] },
     'shell.unpin': { en: ['Unpin tab'], yue: ['解除釘住'] },
+    'shell.splitDoc': { en: ['Open beside current page'], yue: ['喺目前頁面旁邊開啟'] },
     'shell.moveleft': { en: ['Move left'], yue: ['向左移'] },
     'shell.moveright': { en: ['Move right'], yue: ['向右移'] },
     'shell.resettabs': { en: ['Reset tab order'], yue: ['還原分頁次序'] },
