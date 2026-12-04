@@ -212,6 +212,7 @@ public:
 	void 				update_config_dir(const std::string &dir);
 	void 				update_skein_dir(const std::string &dir);
 
+    std::string preferred_save_folder() const;
 	//std::string 		get_last_output_dir(const std::string &alt) const;
 	//void                update_last_output_dir(const std::string &dir);
 	std::string 		get_last_output_dir(const std::string& alt, const bool removable = false) const;

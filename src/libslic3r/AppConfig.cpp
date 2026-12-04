@@ -1412,9 +1412,20 @@ void AppConfig::update_last_output_dir(const std::string &dir)
     this->set("", "last_export_path", dir);
 }
 */
+std::string AppConfig::preferred_save_folder() const
+{
+    const std::string preferred = get("preferred_save_folder");
+    boost::system::error_code ec;
+    return !preferred.empty() && boost::filesystem::is_directory(boost::filesystem::path(preferred), ec)
+        ? preferred : std::string();
+}
+
 std::string AppConfig::get_last_output_dir(const std::string& alt, const bool removable) const
 {
-	std::string s1 = ("last_export_path");
+    const std::string preferred = preferred_save_folder();
+    if (!preferred.empty())
+        return preferred;
+    std::string s1 = ("last_export_path");
 	const auto it = m_storage.find("app");
 	if (it != m_storage.end()) {
 		const auto it2 = it->second.find(s1);
