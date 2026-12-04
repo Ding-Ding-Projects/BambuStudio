@@ -200,6 +200,12 @@ private:
 Player& player() { static Player value; return value; }
 } // namespace
 
+bool nonessential_notifications_quiet()
+{
+    const auto prefs = preferences();
+    return prefs.quiet || prefs.hours.contains(minute_now()) || os_quiet();
+}
+
 void play(Cue cue) noexcept { try { player().enqueue(cue, preferences()); } catch (...) {} }
 void settings_changed() noexcept { try { player().changed(preferences()); } catch (...) {} }
 void cancel() noexcept { try { player().cancel(); } catch (...) {} }

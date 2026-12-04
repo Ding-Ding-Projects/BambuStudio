@@ -5022,6 +5022,9 @@ wxWindow *PreferencesDialog::create_attention_tab()
     sizer->Add(create_item_input(_L("Next step"), wxString(), scrolled, _L("The one next step the strip shows, at most 120 characters"),
                                  AttentionModes::kNextAction, [](wxString) {}),
                flags);
+    sizer->Add(create_item_checkbox(_L("Housekeeping reminders"), scrolled, _L("Show an occasional reminder while working."), 50, "housekeeping_enabled"), flags);
+    sizer->Add(create_item_combobox(_L("Reminder interval"), scrolled, _L("Time between housekeeping reminders"), "housekeeping_hours",
+                                    {_L("3 hours"), _L("6 hours"), _L("12 hours"), _L("24 hours")}, {"3", "6", "12", "24"}), flags);
     sizer->Add(create_item_checkbox(_L("Momentum"), scrolled,
                                     _L("A quiet notification when nothing has changed for a while, once per stretch, with Not now."), 50,
                                     AttentionModes::kMomentum),

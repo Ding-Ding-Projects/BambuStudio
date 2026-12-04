@@ -43,6 +43,7 @@ private:
 
 // GUI-thread entrypoints. No filenames, imported text or private payloads cross
 // into the playback worker. Playback errors never escape into an action handler.
+bool nonessential_notifications_quiet();
 void play(Cue cue) noexcept;
 void settings_changed() noexcept;
 void cancel() noexcept;
