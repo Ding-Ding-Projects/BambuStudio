@@ -3,7 +3,7 @@
 #   ../host.bat --detached               pull, start and verify LAN health
 #   docker compose down                  stop it (queued models stay)
 #
-# Settings go in a .env file next to this one; .env.example lists them all.
+# Configure settings with ../host.bat --setup. .env.example lists the optional Compose overrides.
 
 # A fixed project name: the same container and data volume whichever folder
 # this file is run from, so a new version's folder takes over the old one.

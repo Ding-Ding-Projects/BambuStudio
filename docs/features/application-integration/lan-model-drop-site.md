@@ -141,8 +141,7 @@ container with `host.bat --detached`.
 
 ## Settings
 
-Copy `.env.example` to `.env` in the `lan-model-drop` folder, change what you
-need and run `docker compose up -d` again. Every setting is optional.
+Run `../host.bat --setup` from the `lan-model-drop` folder. Select a setting to edit, or confirm the displayed defaults. Rerun the command to reconfigure, use `--setup-lines` for numbered prompts, or pass process environment overrides with `--setup-unattended` for automation.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -166,8 +165,7 @@ invite without a word.
 
 ### Change the port
 
-Add `DROP_PORT=9000` (or another free port) to `.env` and run
-`docker compose up -d`. Then:
+Rerun setup, select **Published port** and enter 9000 or another free port. Select **Apply and start**. Then:
 
 - change the firewall rule to the new port (remove it and add it again with
   `-LocalPort 9000`);
@@ -188,7 +186,7 @@ working. To move to the new version of the page, run in the new version's
 ../host.bat --detached
 ```
 
-The Compose project remains named lan-model-drop and retains its existing data volume. Copy your private .env into the new folder before starting, or use --env-file with its existing path. Never share that file.
+The Compose project remains named lan-model-drop and retains its existing data volume. The launcher reuses the current user's saved hosting profile across installed versions. Older Compose dotenv files are preserved. Run setup once from a version that still has the older dotenv file to carry its effective settings into the local profile.
 
 ## Stop it
 

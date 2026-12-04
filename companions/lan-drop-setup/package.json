@@ -17,7 +17,7 @@
     "asar": true,
     "files": ["*.cjs", "!*.test.cjs", "ui/**", "package.json"],
     "extraResources": [
-      { "from": "../../lan-model-drop", "to": "lan-model-drop", "filter": ["host.ps1", "wizard-host.ps1", "wizard-policy.ps1", "compose.yaml"] },
+      { "from": "../../lan-model-drop", "to": "lan-model-drop", "filter": ["host.ps1", "setup-profile.ps1", "wizard-host.ps1", "wizard-policy.ps1", "compose.yaml"] },
       { "from": "dist/build-manifest.json", "to": "build-manifest.json" }
     ],
     "directories": { "output": "dist" },

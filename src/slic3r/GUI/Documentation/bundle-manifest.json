@@ -65,12 +65,12 @@
     {
       "route": "application-integration/lan-model-drop-site.md",
       "title": "LAN model drop site",
-      "sha256": "8dc0affcb6e98b837128d004ae728a85bbf52afe4c1877f71962ebb4f688b7b0"
+      "sha256": "b7b1bc3f9c8fbe22f0fc263b0a0bc82d28ed92eb17f8fc544a769230e2bcea45"
     },
     {
       "route": "application-integration/lan-model-drop-site.yue_HK.md",
       "title": "LAN 模型投遞網站",
-      "sha256": "dccb24fed385d4beb57cf54503079bd39b8d08a669e4a6e0ac67f45ec6f2eff8"
+      "sha256": "bca224424d528a5e8aee4127f84b85015f9deed19dd2047541766e127138301d"
     },
     {
       "route": "application-integration/lan-model-drop.md",
@@ -85,12 +85,12 @@
     {
       "route": "application-integration/local-drop-hosting.md",
       "title": "Start a local model drop server",
-      "sha256": "d17f93c09d1d7e0591b94886acdec7d3428783d0ab20d1ff5881f2b775dade49"
+      "sha256": "674f90653d77293372d88872e3544870aab0d97951ab42a445c601cb7ef0475e"
     },
     {
       "route": "application-integration/local-drop-hosting.yue_HK.md",
       "title": "啟動本機模型投遞伺服器",
-      "sha256": "68b8fb3ebe068b901aeb730658ef016020125dd56a2de9c116815b32d290f8a5"
+      "sha256": "753a166ad3cbaf4e123621a52003c6dd11568928f76c7d3ae3b7e3c015be789d"
     },
     {
       "route": "application-integration/surface-registry.md",
@@ -1830,7 +1830,7 @@
     {
       "route": "windows/lubricate-mode.md",
       "title": "Lubricate mode and print melodies",
-      "sha256": "d00f1c0064c4c94e9bf325c3777a37df8fd79d843c530521453fe963f859752d"
+      "sha256": "0c90b217ef6d3f6409cd87db96385d1682765dcc7625d3a4bb3bee240f258f99"
     },
     {
       "route": "windows/lubricate-mode.yue_HK.md",
@@ -2420,7 +2420,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "80b50bc86900a51204be85e723570a0d1ed04f1e2b3dcc2a60fb9343ac2a7e82",
+  "bundle_sha256": "bf0a2156e237d48bcb1f6835fb99f4f9f21c8913a1c07c97f23c0d7766367a06",
   "unavailable_references": [
     {
       "source": "api/README.md",

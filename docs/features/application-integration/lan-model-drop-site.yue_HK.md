@@ -1,6 +1,6 @@
 ---
 translation-of: lan-model-drop-site.md
-source-sha256: 8dc0affcb6e98b837128d004ae728a85bbf52afe4c1877f71962ebb4f688b7b0
+source-sha256: 95c094f67951a51e4994bbe9b8ffdf37fd13d6d47b354aeb56a689acdb44613e
 review-status: agent-drafted
 ---
 
@@ -129,8 +129,7 @@ Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.PrefixOrigin -in 'Dhcp'
 
 ## 設定
 
-喺 `lan-model-drop` 資料夾將 `.env.example` 複製做 `.env`，改你要改嘅，再執行
-一次 `docker compose up -d`。所有設定都可以唔填。
+喺 `lan-model-drop` 資料夾執行 `../host.bat --setup`。可以揀欄位修改，或者確認畫面顯示嘅預設值。想重新設定就再執行同一指令，想逐行輸入就用 `--setup-lines`。自動化可以用 `--setup-unattended` 同程序環境變數。
 
 | 設定 | 預設 | 意思 |
 | --- | --- | --- |
@@ -151,8 +150,7 @@ Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.PrefixOrigin -in 'Dhcp'
 
 ### 改埠
 
-喺 `.env` 加 `DROP_PORT=9000`（或者其他冇用緊嘅埠），再執行 `docker compose up -d`。
-然後：
+重新執行設定，揀 **Published port**，輸入 9000 或者其他冇用緊嘅埠，再揀 **Apply and start**。然後：
 
 - 將防火牆規則改做新埠（移除再用 `-LocalPort 9000` 加返）；
 - 將 Bambu Studio 嘅網站地址改做 `http://localhost:9000`。
