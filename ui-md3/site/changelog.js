@@ -94,7 +94,9 @@
 
     panel.innerHTML =
       views.sectionHead('changelog.heading', 'changelog.body') +
-      '<div class="changelog-controls">' +
+      '<details class="changelog-filter-disclosure" open>' +
+        '<summary><span data-copy="changelog.filters"></span> <span class="active-filter-summary"></span></summary>' +
+        '<div class="changelog-controls">' +
         '<div class="changelog-search"></div>' +
         '<div class="daterange">' +
           '<div class="datefield">' +
@@ -121,6 +123,7 @@
         '<div class="presets"></div>' +
         '<p class="date-error" role="alert" hidden></p>' +
         '<div class="calendar-host"></div>' +
+        '</div></details>' +
         '<div class="changelog-actions">' +
           '<button type="button" class="btn btn-outline copy-view">' +
             '<span data-icon aria-hidden="true">content_copy</span>' +
@@ -130,10 +133,16 @@
             '<span data-copy="changelog.export"></span></button>' +
           '<p class="count mono" role="status"></p>' +
         '</div>' +
-      '</div>' +
       '<div class="changelog-list"></div>' +
       '<p class="hint" data-copy="changelog.derivation"></p>';
 
+    var disclosure = panel.querySelector('.changelog-filter-disclosure');
+    var summary = disclosure.querySelector('.active-filter-summary');
+    var storageKey = 'bambu.changelog.filters.expanded';
+    try { disclosure.open = global.localStorage.getItem(storageKey) !== 'false'; } catch (_) {}
+    disclosure.addEventListener('toggle', function () {
+      try { global.localStorage.setItem(storageKey, String(disclosure.open)); } catch (_) {}
+    });
     var list = panel.querySelector('.changelog-list');
     var countLine = panel.querySelector('.count');
     var errorLine = panel.querySelector('.date-error');
@@ -369,6 +378,11 @@
     }
 
     function paint() {
+      var labels = ['query', 'from', 'to'].filter(function (key) { return stateValue[key]; })
+        .map(function (key) {
+          return site.text('changelog.' + (key === 'query' ? 'search' : key)) + ': ' + stateValue[key];
+        });
+      summary.textContent = labels.length ? '(' + labels.length + ') ' + labels.join(' \u00b7 ') : '';
       var shown = visible();
       site.setCopy(countLine, 'changelog.count', { shown: shown.length, total: data.releases.length });
       if (!shown.length) {
