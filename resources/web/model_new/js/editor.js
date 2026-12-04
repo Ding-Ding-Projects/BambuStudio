@@ -280,12 +280,12 @@ function getProjectPictures() {
 }
 function setProjectDescription() {
   if (window.projectEditor) {
-    projectEditor.setData(projectEditorData || '');
+    projectEditor.setContent(sanitizeDescription(projectEditorData));
   }
 }
 function getProjectDescription() {
   if (window.projectEditor) {
-    projectEditorData = projectEditor.getData();
+    projectEditorData = sanitizeDescription(projectEditor.getContent());
   }
 }
 function setAccessor() {
@@ -307,12 +307,12 @@ function getProfilePictures() {
 }
 function setProfileDescription() {
   if (window.profileEditor) {
-    profileEditor.setData(profileEditorData || '');
+    profileEditor.setContent(sanitizeDescription(profileEditorData));
   }
 }
 function getProfileDescription() {
   if (window.profileEditor) {
-    profileEditorData = profileEditor.getData();
+    profileEditorData = sanitizeDescription(profileEditor.getContent());
   }
 }
 //Pictures tool
