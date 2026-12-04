@@ -47,6 +47,18 @@ acceptance. The historical external-editor accessible-name finding is retained
 with its separate source correction `e08cad0a10a816b681162339fa351fd2b8bde4f6`;
 native assistive-technology verification remains pending.
 
+The supplemental review traces 14 controls to their consumers, including
+housekeeping reminders, automatic updates, the 3D viewport and preview,
+project and import settings, the preferred save folder, and external editor
+quick setup. Together, the snapshot and supplement account for all 128 feature
+identities. Profile-folder selection and safe migration remain open. Restart
+persistence, failed-write recovery, keyboard access and localization still
+need verification in a built Settings session.
+
+Run `node scripts/ci/check-settings-consumer-coverage.mjs --self-test` to check
+the identity crosswalk and the new source anchors. It rejects missing controls
+or identities, stale anchors, broken crosswalks and unsupported runtime claims.
+
 1. Complete individual-surface applicability and nested-dialog discovery.
 2. Refine each conditional or nonapplicable reason while preserving historical records.
 3. Attach exact current evidence for completed priority units.
