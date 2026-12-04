@@ -81,6 +81,15 @@ export function FilamentManagerPage() {
   const canBatchDelete = selected.size > 0;
   const isLoggedIn = cloudSync.logged_in;
 
+  const [filtersExpanded, setFiltersExpanded] = useState(() => {
+    try { return localStorage.getItem('bambu.filament.filters.expanded') !== 'false'; }
+    catch { return true; }
+  });
+  const activeFilterLabels = [
+    search.trim() && t('Search Filament') + ': ' + search.trim(),
+    ...(['brand', 'series'] as const).map(key => filters[key] && t(FILTER_LABEL_KEYS[key]) + ': ' + filters[key])
+  ].filter(Boolean);
+
   // Filter dropdown
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const filterTriggerRefs = useRef<Partial<Record<FilterKey, HTMLButtonElement | null>>>({});
@@ -378,6 +387,18 @@ export function FilamentManagerPage() {
 
                 <div className="fm-toolbar-divider w-px h-[16px] bg-fm-border" aria-hidden="true" />
 
+                <button type="button" aria-expanded={filtersExpanded} aria-controls="filament-filter-controls"
+                  className="fm-filter-button min-h-9 px-2 focus-visible:outline"
+                  onClick={() => {
+                    const expanded = !filtersExpanded;
+                    setFiltersExpanded(expanded);
+                    setOpenFilter(null);
+                    try { localStorage.setItem('bambu.filament.filters.expanded', String(expanded)); } catch {}
+                  }}>
+                  <BilingualText>{t('Search Filament')}</BilingualText>
+                  {activeFilterLabels.length > 0 && ' (' + activeFilterLabels.length + ') ' + activeFilterLabels.join(' · ')}
+                </button>
+                <div id="filament-filter-controls" className={filtersExpanded ? 'flex min-w-0 flex-wrap items-center gap-2' : 'hidden'}>
                 {/* Filters */}
                 <div className={`fm-filters flex flex-wrap gap-2 ${!isLoggedIn ? 'opacity-40' : ''}`} aria-label={t('Filament List')}>
                   {(['brand', 'series'] as const).map((fk) => (
@@ -423,9 +444,6 @@ export function FilamentManagerPage() {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              <div className="fm-toolbar-actions flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
                 <label className={`fm-search flex min-w-[8rem] flex-1 items-center gap-1 bg-fm-inner2 rounded-md px-2 min-h-9 max-w-[200px] ${!isLoggedIn ? 'opacity-40' : ''}`}>
                   <span className="sr-only"><BilingualText>{t('Search Filament')}</BilingualText></span>
                   <svg className="text-fm-text-detail shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -442,7 +460,10 @@ export function FilamentManagerPage() {
                     disabled={!isLoggedIn}
                   />
                 </label>
+                </div>
+              </div>
 
+              <div className="fm-toolbar-actions flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
                 {/* Selected state tracks --md-primary through --color-fm-brand.
                     It used to hardcode a neon lime label over a lime tint, which
                     was a third green beside the mint primary in dark theme and

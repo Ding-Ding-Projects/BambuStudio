@@ -626,6 +626,7 @@
         '呢個分支出過嘅所有版本，最新排先。全部資料直接由 Releases API 攞，變更行係標籤之間原汁原味嘅提交標題 — 冇人執過靚，靚仔程度大概等同你張回鄉證相。'
       ]
     },
+    'changelog.filters': { en: ['Search and filters'], yue: ['搜尋同篩選'] },
     'changelog.search': { en: ['Search changelog'], yue: ['搜尋更新日誌'] },
     'changelog.from': { en: ['From date'], yue: ['起始日期'] },
     'changelog.to': { en: ['To date'], yue: ['結束日期'] },

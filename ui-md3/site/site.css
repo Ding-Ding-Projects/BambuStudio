@@ -1252,3 +1252,6 @@ header { border-bottom: none; }
 }
 .documentation-dock { height: 75vh; min-height: 320px; }
 .documentation-dock .panel { height: 100%; overflow: auto; }
+
+.changelog-filter-disclosure summary { cursor: pointer; overflow-wrap: anywhere; padding: .6rem 0; }
+.changelog-filter-disclosure summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
