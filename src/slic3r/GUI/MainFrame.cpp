@@ -5183,7 +5183,7 @@ void MainFrame::init_menubar_as_editor()
                                 FromDIP(wxSize(960, 700)), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
                 const wxFileName page(from_u8(resources_dir()) + "/web/quicktype/index.html");
                 if (!page.FileExists()) {
-                    wxMessageBox(_L("Quicktype Studio resources are missing."), _L("Quicktype Studio"), wxOK | wxICON_ERROR, this);
+                    MessageDialog(this, _L("Quicktype Studio resources are missing."), _L("Quicktype Studio"), wxOK | wxICON_ERROR).ShowModal();
                     return;
                 }
 #ifdef __WXMSW__
@@ -5194,10 +5194,11 @@ void MainFrame::init_menubar_as_editor()
                 auto *browser = wxWebView::New(&dialog, wxID_ANY, wxFileSystem::FileNameToURL(page),
                                               wxDefaultPosition, wxDefaultSize, backend);
                 if (!browser) {
-                    wxMessageBox(_L("The embedded browser is unavailable."), _L("Quicktype Studio"), wxOK | wxICON_ERROR, this);
+                    MessageDialog(this, _L("The embedded browser is unavailable."), _L("Quicktype Studio"), wxOK | wxICON_ERROR).ShowModal();
                     return;
                 }
                 auto *layout = new wxBoxSizer(wxVERTICAL);
+                browser->EnableContextMenu(false);
                 layout->Add(browser, 1, wxEXPAND);
                 dialog.SetSizer(layout);
                 dialog.CentreOnParent();

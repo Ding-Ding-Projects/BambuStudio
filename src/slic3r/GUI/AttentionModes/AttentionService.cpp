@@ -23,7 +23,7 @@
 #include "libslic3r/AppConfig.hpp"
 
 #include <wx/config.h>
-#include <wx/infobar.h>
+#include <wx/wrapsizer.h>
 #include <wx/snglinst.h>
 #include <wx/utils.h>
 #include <wx/dcclient.h>
@@ -232,14 +232,21 @@ public:
         m_tools = row;
         auto *stack = new wxBoxSizer(wxVERTICAL);
         stack->Add(row, 0, wxEXPAND);
-        m_reminder = new wxInfoBar(this);
-        m_reminder->SetShowHideEffects(wxSHOW_EFFECT_NONE, wxSHOW_EFFECT_NONE);
+        m_reminder = new wxPanel(this);
+        auto *reminder_layout = new wxBoxSizer(wxVERTICAL);
+        auto *message = new Label(m_reminder, Label::Body_13, _L("Did you clean the mess yet?") + "\n" +
+            _L("Your brother's expectations are sky high. Even an atom growing wrong will start a war!"));
+        reminder_layout->Add(message, 0, wxEXPAND | wxALL, FromDIP(4));
+        auto *actions = new wxWrapSizer(wxHORIZONTAL);
+        reminder_layout->Add(actions, 0, wxEXPAND);
+        m_reminder->SetSizer(reminder_layout);
+        m_reminder->Hide();
         const wxString labels[] = {_L("Cleaned"), _L("Remind me in 3 hours"), _L("Turn off")};
         enum { cleaned, later, disable };
         for (int action = cleaned; action <= disable; ++action) {
-            const int id = wxWindow::NewControlId();
-            m_reminder->AddButton(id, labels[action]);
-            m_reminder->Bind(wxEVT_BUTTON, [this, action](wxCommandEvent &) {
+            auto *button = text_button(m_reminder, labels[action], 0);
+            actions->Add(button, 0, wxRIGHT, FromDIP(4));
+            button->Bind(wxEVT_BUTTON, [this, action](wxCommandEvent &) {
                 AppConfig *cfg = wxGetApp().app_config;
                 if (action == disable && cfg) {
                     cfg->set("housekeeping_enabled", "false");
@@ -252,7 +259,7 @@ public:
                 }
                 dismiss_reminder();
                 refresh();
-            }, id);
+            });
         }
         stack->Add(m_reminder, 0, wxEXPAND);
         SetSizer(stack);
@@ -297,7 +304,7 @@ public:
     }
 
 private:
-    wxInfoBar *m_reminder = nullptr;
+    wxPanel *m_reminder = nullptr;
     Button *m_tune = nullptr;
     wxSizer *m_tools = nullptr;
     std::int64_t m_next_check = 0;
@@ -305,7 +312,7 @@ private:
 
     void dismiss_reminder()
     {
-        m_reminder->Dismiss();
+        m_reminder->Hide();
         m_hide_at = 0;
         if (GetParent()) GetParent()->Layout();
     }
@@ -342,8 +349,7 @@ private:
         if (!quiet && (priority || !frame->IsActive() || frame->IsFullScreen() || !frame->IsEnabled())) return;
         if (!calendar.Write("LastReminder", wxString::Format("%lld", static_cast<long long>(now))) || !calendar.Flush()) return;
         if (quiet) return;
-        m_reminder->ShowMessage(_L("Did you clean the mess yet?") + "\n" +
-                                _L("Your brother's expectations are sky high. Even an atom growing wrong will start a war!"), wxICON_INFORMATION);
+        m_reminder->Show();
         m_hide_at = now + 20;
         if (GetParent()) GetParent()->Layout();
     }
