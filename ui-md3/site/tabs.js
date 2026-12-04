@@ -45,6 +45,7 @@
     var elements = {};
     var panels = {};
     var rendered = {};
+    var dock;
 
     function resolveInitialTab() {
       var params = new URLSearchParams(global.location.search);
@@ -258,8 +259,14 @@
         tab.setAttribute('aria-selected', String(isActive));
         tab.tabIndex = isActive ? 0 : -1;
         tab.classList.toggle('active', isActive);
-        panels[candidate].hidden = !isActive;
+        if (!dock) panels[candidate].hidden = !isActive;
       });
+      if (dock) dock.show(id);
+      renderPage(id);
+      finishSwitch(id, options);
+    }
+
+    function renderPage(id) {
       if (!rendered[id]) {
         var definition = byId(definitions, id);
         definition.render(panels[id]);
@@ -270,6 +277,9 @@
       }
       site.applyCopy(panels[id]);
       if (global.BambuMotion) global.BambuMotion.watch(panels[id]);
+    }
+
+    function finishSwitch(id, options) {
       closeMenus({ restoreFocus: false });
       // The newly active tab may have been sitting in the overflow menu, where
       // it is display:none. Un-hide it and re-run layout synchronously, because
@@ -380,6 +390,15 @@
         pinned.indexOf(target) === -1 ? 'keep' : 'keep_off',
         function () { togglePin(target); openMenu(target); }
       ));
+      if (global.BambuDocumentationDock && global.BambuDockview) {
+        overflowMenu.appendChild(menuItem('shell.splitDoc', 'vertical_split', function () {
+          var beside = target === active ? sortedIds()[(sortedIds().indexOf(active) + 1) % ids.length] : target;
+          enableDock();
+          dock.show(active);
+          dock.split(beside);
+          closeMenus();
+        }));
+      }
       overflowMenu.appendChild(menuItem('shell.moveleft', 'chevron_left', function () {
         shift(target, -1); openMenu(target);
       }));
@@ -623,6 +642,14 @@
       }
     });
 
+    function enableDock() {
+      if (dock) return;
+      Object.values(panels).forEach(function (panel) { panel.remove(); });
+      dock = global.BambuDocumentationDock.mount(panelHost, panels, definitions, renderPage, function (id) {
+        if (active !== id) activate(id, { silent: true });
+      });
+    }
+    if (site.get('documentationDock') && global.BambuDocumentationDock && global.BambuDockview) enableDock();
     paintOrder();
     site.applyCopy(strip);
     activate(active);

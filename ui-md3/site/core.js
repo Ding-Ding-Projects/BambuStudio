@@ -45,6 +45,7 @@
     attentionNextAction: '',
     attentionSnoozeUntil: 0,
     scheduledSettings: null,
+    documentationDock: null,
     tabOrder: [],
     tabPinned: [],
     tabGroups: {},

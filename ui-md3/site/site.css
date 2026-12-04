@@ -1250,3 +1250,5 @@ header { border-bottom: none; }
   .showstage-copy { padding: 0 20px; }
   .hud { justify-self: stretch; max-width: none; margin: 0 20px; width: auto; }
 }
+.documentation-dock { height: 75vh; min-height: 320px; }
+.documentation-dock .panel { height: 100%; overflow: auto; }
