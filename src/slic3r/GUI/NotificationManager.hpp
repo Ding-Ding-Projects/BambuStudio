@@ -208,6 +208,7 @@ enum class NotificationType
     // "Restart now" hyperlink; without it the new version starts the next time the app opens.
     // De-duplicated by type, so repeated checks refresh one toast.
     AppUpdateReady,
+    UpcomingBuild,
     NotificationTypeCount
 
 };

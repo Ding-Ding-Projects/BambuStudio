@@ -64576,3 +64576,21 @@ msgstr "暖艙花開"
 #. review-status: agent-drafted
 msgid "Spool dance"
 msgstr "線轆舞曲"
+
+msgid "Upcoming update progress"
+msgstr "即將推出嘅更新進度"
+
+msgid "View the current release build and its stages"
+msgstr "查看目前發佈建置同各階段進度"
+
+msgid "Update coming soon"
+msgstr "更新即將推出"
+
+msgid "View build progress"
+msgstr "查看建置進度"
+
+msgid "The update progress view is unavailable."
+msgstr "暫時未能顯示更新進度。"
+
+msgid "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
+msgstr "暫時冇更新嘅已發佈版本。可以喺「說明」開啟「即將推出嘅更新進度」，查看等候發佈嘅建置。"

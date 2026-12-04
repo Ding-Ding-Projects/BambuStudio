@@ -7330,6 +7330,33 @@ bool GUI_App::check_send_print_version_policy()
     return run_policy_guard_dialog(mainframe, result);
 }
 
+// Read on the release-check worker. Both URLs have a fixed origin and all path
+// components come from strictly validated release tags and commit identifiers.
+static std::string upcoming_build_number(const std::string &tag)
+{
+    if (!std::regex_match(tag, std::regex("md3-v[0-9]+"))) return {};
+    const std::string base = "https://api.github.com/repos/Ding-Ding-Projects/BambuStudio/";
+    const auto read = [&base](const std::string& path) {
+        nlohmann::json data;
+        Slic3r::Http::get(base + path).header("accept", "application/vnd.github+json")
+            .header("user-agent", "BambuStudioMD3").timeout_connect(3).timeout_max(5).size_limit(512 * 1024)
+            .on_complete([&data](std::string body, unsigned) { data = nlohmann::json::parse(body, nullptr, false); })
+            .perform_sync();
+        return data;
+    };
+    try {
+        const auto result = read("actions/workflows/build_all.yml/runs?branch=main&event=push&per_page=1");
+        const auto& run = result.at("workflow_runs").at(0);
+        const auto sha = run.at("head_sha").get<std::string>();
+        if (run.at("status") == "completed" || !std::regex_match(sha, std::regex("[0-9a-f]{40}"))) return {};
+        const auto comparison = read("compare/" + tag + "..." + sha + "?per_page=1");
+        if (comparison.at("status") != "ahead") return {};
+        return std::to_string(run.at("run_number").get<unsigned>());
+    } catch (const std::exception&) {
+        return {};
+    }
+}
+
 void GUI_App::check_new_version(bool show_tips, int by_user)
 {
     // This fork updates from its own GitHub releases (Ding-Ding-Projects/
@@ -7391,6 +7418,28 @@ void GUI_App::check_new_version(bool show_tips, int by_user)
                 boost::filesystem::path update_exe;
                 const bool auto_update = this->app_config->get_bool("auto_update");
                 const bool installed   = squirrel_update_exe(update_exe);
+                const unsigned generation = ++m_build_progress_generation;
+                const std::string build = newer ? std::string() : upcoming_build_number(tag);
+                if (generation == m_build_progress_generation.load())
+                    m_build_progress_visible = !build.empty();
+                CallAfter([this, generation, build] {
+                    if (is_closing() || generation != m_build_progress_generation.load() || !plater()) return;
+                    auto* manager = plater()->get_notification_manager();
+                    if (!manager) return;
+                    if (build.empty()) {
+                        manager->close_notification_of_type(NotificationType::UpcomingBuild);
+                        return;
+                    }
+                    manager->push_notification(NotificationType::UpcomingBuild,
+                        NotificationManager::NotificationLevel::RegularNotificationLevel,
+                        into_u8(_L("Update coming soon")) + " #" + build, _u8L("View build progress"),
+                        [](wxEvtHandler*) {
+                            wxGetApp().CallAfter([] {
+                                if (wxGetApp().mainframe) wxGetApp().mainframe->show_update_build_progress();
+                            });
+                            return true;
+                        });
+                });
                 switch (AppUpdateCheckPolicy::decide(auto_update, installed, newer, by_user != 0, skipped)) {
                 case AppUpdateCheckPolicy::Action::RunSquirrelUpdate: {
                     const std::string name = version_info.version_name;
@@ -7425,6 +7474,12 @@ void GUI_App::check_new_version(bool show_tips, int by_user)
 // its own feed. No tag is known, so the run counts as "not newer" and staging nothing stays quiet.
 void GUI_App::check_without_release(bool show_tips, int by_user, const std::string &reason)
 {
+    const unsigned generation = ++m_build_progress_generation;
+    m_build_progress_visible = false;
+    CallAfter([this, generation] {
+        if (generation == m_build_progress_generation.load() && !is_closing() && plater() && plater()->get_notification_manager())
+            plater()->get_notification_manager()->close_notification_of_type(NotificationType::UpcomingBuild);
+    });
     boost::filesystem::path update_exe;
     const bool auto_update = app_config->get_bool("auto_update");
     const bool installed   = squirrel_update_exe(update_exe);
@@ -8044,6 +8099,7 @@ void GUI_App::report_consent(std::string expand)
 
 void GUI_App::no_new_version()
 {
+    if (m_build_progress_visible.load()) return;
     wxCommandEvent* evt = new wxCommandEvent(EVT_SHOW_NO_NEW_VERSION);
     GUI::wxGetApp().QueueEvent(evt);
 }
