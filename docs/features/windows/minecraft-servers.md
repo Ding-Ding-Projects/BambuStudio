@@ -539,7 +539,7 @@ and continuity, independently of game-client login or world playability.
 
 ### Daily restarts for owned target instances
 
-**Server schedules** on a recorded container, and **SSH schedules**
+**Server schedules** on a recorded container, and **Server schedules**
 on a provisioned native SSH server, enable a daily restart at a local hour
 and minute with an optional 0–30 minute warning. The existing server-manager
 timer and calendar calculate due times while the application is running and
@@ -570,3 +570,5 @@ destination as a manual backup. The manager must be open and the target must
 be stopped. A running target or missed time is skipped. The manager reports
 the archive name and SHA-256 on success. Backup schedules never stop or start
 servers. Archives remain available in the target's backup and restore dialog.
+
+For a native local Bedrock server, **Server schedules** opens the backup schedule directly. Verified ZIP archives go under the application data folder in `minecraft-world-backups`, grouped by server directory identity. The last result shows the full archive path for the separate-restore file picker.
