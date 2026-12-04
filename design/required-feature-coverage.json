@@ -4,7 +4,7 @@
   "completionClaim": false,
   "recordCommit": "825d8cc5b17a2899019e2383bae18e4017dfc2d8",
   "purpose": "Identity and surface coverage only. Missing inventory entries are not proof of missing implementation. Historical files remain unchanged.",
-  "expectedFeatureCount": 117,
+  "expectedFeatureCount": 128,
   "surfaces": [
     {
       "id": "native-application",
@@ -10346,6 +10346,901 @@
           "surfaceId": "repository-delivery",
           "applicability": "not-applicable",
           "reason": "No Roblox game visuals are part of these product surfaces. No such workflow or visibility condition is asserted for build, release, documentation and project records.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "settings-quick-add",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Validate and save a setting at the point where the user is asked for it.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "data-folder-choice",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Select and safely move profile and save folders with recovery after interruption.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "dockview-workspace",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Provide docking, split panes and persistent layouts on supported web workspaces.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "quicktype-studio",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Generate types from structured data and provide the complete editable JSON workflow.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "rich-text-editor",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Use the bundled rich text editor wherever the surface hosts editable formatted text.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "interactive-setup",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Collect and validate configuration in one command and preserve it on repeat setup.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "first-account-owner",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "not-applicable",
+          "reason": "Owner waived account setup for this application on 2026-12-03.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "waiver": {
+        "date": "2026-12-03",
+        "scope": "Account setup excluded by owner for BambuStudio."
+      }
+    },
+    {
+      "id": "install-on-path",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Register the installed command on PATH and preserve unrelated entries during its lifecycle.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "update-coming-soon",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Show actual progress for an upcoming build and transition to the published update.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "clean-mess-reminder",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Offer a dismissible optional reminder with quiet hours and a three-hour minimum interval.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": []
+    },
+    {
+      "id": "phone-documentation-pdf",
+      "status": "unknown",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "scope-review-needed",
+          "reason": "Publish complete phone-sized documentation and wiki content with a linked table of contents.",
           "status": "unknown",
           "runtimeStatus": "unverified",
           "evidence": []

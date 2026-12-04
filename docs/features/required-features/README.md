@@ -1,6 +1,6 @@
 # Required-feature coverage
 
-This reviewed inventory records 117 stable public feature identities across nine surface classes. It does not claim that every feature is implemented or verified. The matrix is `design/required-feature-coverage.json`; the existing native delivery and gap records remain historical evidence and are not overwritten.
+This reviewed inventory records 128 stable public feature identities across nine surface classes. It does not claim that every feature is implemented or verified. The matrix is `design/required-feature-coverage.json`; the existing native delivery and gap records remain historical evidence and are not overwritten.
 
 ## Find the relevant workflow
 
@@ -8,7 +8,7 @@ Start with the surface you use: native workspace, owned embedded views, third-pa
 
 Missing inventory identity is not evidence that implementation is absent. Historical family presence stays in `historicalReferences` and never assigns `partial` implementation status to native or embedded surfaces. `source-verified` is used only for specifically linked source units. All per-class runtime states remain `unverified` in this candidate.
 
-The separate `nativeIndividualSurfaces` inventory preserves all 28 exact IDs, source anchors and required states from the pinned native delivery record. These include native and embedded surfaces, not 28 native-only windows. Class links organize review; embedded ownership remains unresolved. Individual feature applicability, nested dialogs and per-state acceptance remain pending. The 1,053 class records are not a complete individual-surface matrix.
+The separate `nativeIndividualSurfaces` inventory preserves all 28 exact IDs, source anchors and required states from the pinned native delivery record. These include native and embedded surfaces, not 28 native-only windows. Class links organize review; embedded ownership remains unresolved. Individual feature applicability, nested dialogs and per-state acceptance remain pending. The 1,152 class records are not a complete individual-surface matrix.
 
 The LAN setup, build and documentation companions have explicit single-portable-executable format obligations instead of Squirrel installer obligations. The native application retains its installer requirement. The window-wide vocabulary-drop requirement explicitly excludes the public documentation website; separate upload and privacy obligations remain. Third-party embedded content requires feature-specific ownership review, with owned-container duties retained, rather than a blanket impossibility exemption.
 
@@ -20,7 +20,7 @@ Known source units link the Preferences geometry documentation, Base64 conversio
 
 ## Check consistency
 
-Run `node scripts/ci/check-required-feature-coverage.mjs --self-test`. The checker contains handwritten expected lists independent of generated rows: 117 identities, nine classes, 28 individual IDs and 15 legacy families. Nine negative mutations cover omissions, missing format exceptions, an incorrect website-drop claim, inherited historical status and an unproven third-party exemption. These checks do not verify the remaining applicability reasoning, implementation, visual quality or runtime claims.
+Run `node scripts/ci/check-required-feature-coverage.mjs --self-test`. The checker contains handwritten expected lists independent of generated rows: 128 identities, nine classes, 28 individual IDs and 15 legacy families. Nine negative mutations cover omissions, missing format exceptions, an incorrect website-drop claim, inherited historical status and an unproven third-party exemption. These checks do not verify the remaining applicability reasoning, implementation, visual quality or runtime claims.
 
 ## Next bounded work
 

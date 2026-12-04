@@ -23,6 +23,7 @@ encrypted-public-builder tabbed-readme human-time-estimate sanitized-instruction
 vocabulary-hash-lock roadmap-checklist feature-docs postman-collections wiki-documentation-sync handoff-record
 closeout-prompt discussion-records project-board operational-skill instruction-prompt-banner
 instruction-single-file-editions project-profile roblox-model-catalogue roblox-visual-realism
+settings-quick-add data-folder-choice dockview-workspace quicktype-studio rich-text-editor interactive-setup first-account-owner install-on-path update-coming-soon clean-mess-reminder phone-documentation-pdf
 `.trim().split(/\s+/);
 const EXPECTED_SURFACES = ['native-application', 'embedded-owned-views', 'embedded-third-party-views',
   'lan-sender', 'lan-hosting-setup', 'build-companion', 'documentation-companion', 'public-documentation', 'repository-delivery'];
@@ -41,8 +42,8 @@ function exact(actual, expected, code) {
       expected.some(id => !actual.includes(id))) fail(code);
 }
 export function validate(data) {
-  if (EXPECTED_IDS.length !== 117 || new Set(EXPECTED_IDS).size !== 117) fail('invalid_expected_identity_contract');
-  if (data.schemaVersion !== 1 || data.completionClaim !== false || data.expectedFeatureCount !== 117) fail('invalid_inventory_header');
+  if (EXPECTED_IDS.length !== 128 || new Set(EXPECTED_IDS).size !== 128) fail('invalid_expected_identity_contract');
+  if (data.schemaVersion !== 1 || data.completionClaim !== false || data.expectedFeatureCount !== 128) fail('invalid_inventory_header');
   exact(data.features?.map(row => row.id), EXPECTED_IDS, 'identity_inventory_mismatch');
   exact(data.surfaces?.map(row => row.id), EXPECTED_SURFACES, 'surface_inventory_mismatch');
   exact(data.legacyCrosswalks?.map(row => row.legacyFamilyId), EXPECTED_LEGACY, 'legacy_inventory_mismatch');
