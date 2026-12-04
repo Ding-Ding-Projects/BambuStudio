@@ -87,6 +87,58 @@ static bool squirrel_paths(std::wstring &exe_name, std::wstring &root)
     return true;
 }
 
+// Leave a handler belonging to another installation or another slicer alone.
+static void register_model_protocol(bool uninstall, const std::wstring &root)
+{
+    const std::wstring relative = L"bambustudio";
+    const std::wstring key = L"Software\\Classes\\" + relative;
+    const std::wstring open = L"\\shell\\open\\command";
+    const std::wstring command = L"\"" + root + L"bambu-studio.exe\" \"%1\"";
+    wchar_t current[32768] = {};
+    DWORD size = sizeof(current);
+    if (uninstall) {
+        if (::RegGetValueW(HKEY_CURRENT_USER, (key + open).c_str(), nullptr, RRF_RT_REG_SZ,
+                           nullptr, current, &size) != ERROR_SUCCESS || _wcsicmp(current, command.c_str()))
+            return;
+        for (const auto suffix : {L"\\shell\\open\\command", L"\\shell\\open", L"\\shell", L""})
+            ::RegDeleteKeyW(HKEY_CURRENT_USER, (key + suffix).c_str());
+        ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+        return;
+    }
+    HKEY existing;
+    const LONG available = ::RegOpenKeyExW(HKEY_CLASSES_ROOT, relative.c_str(), 0, KEY_QUERY_VALUE, &existing);
+    if (available == ERROR_SUCCESS) {
+        ::RegCloseKey(existing);
+        return;
+    }
+    if (available != ERROR_FILE_NOT_FOUND && available != ERROR_PATH_NOT_FOUND)
+        return;
+    HKEY protocol;
+    DWORD disposition;
+    if (::RegCreateKeyExW(HKEY_CURRENT_USER, key.c_str(), 0, nullptr, 0, KEY_WRITE,
+                          nullptr, &protocol, &disposition) != ERROR_SUCCESS)
+        return;
+    if (disposition == REG_CREATED_NEW_KEY) {
+        const wchar_t description[] = L"URL:Bambu Studio model";
+        const wchar_t empty[] = L"";
+        LONG result = ::RegSetValueExW(protocol, nullptr, 0, REG_SZ,
+                                       reinterpret_cast<const BYTE *>(description), sizeof(description));
+        if (result == ERROR_SUCCESS)
+            result = ::RegSetValueExW(protocol, L"URL Protocol", 0, REG_SZ,
+                                      reinterpret_cast<const BYTE *>(empty), sizeof(empty));
+        if (result == ERROR_SUCCESS)
+            result = ::RegSetKeyValueW(protocol, L"shell\\open\\command", nullptr, REG_SZ,
+                                       command.c_str(), static_cast<DWORD>((command.size() + 1) * sizeof(wchar_t)));
+        if (result == ERROR_SUCCESS)
+            ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+        else {
+            for (const auto suffix : {L"\\shell\\open\\command", L"\\shell\\open", L"\\shell", L""})
+                ::RegDeleteKeyW(HKEY_CURRENT_USER, (key + suffix).c_str());
+        }
+    }
+    ::RegCloseKey(protocol);
+}
+
 static void register_download_host(bool uninstall, const std::wstring &install_root)
 {
     wchar_t executable[MAX_PATH] = {};
@@ -387,6 +439,7 @@ static int handle_squirrel_event(int argc, wchar_t **argv)
     if ((installed || updated || uninstall) && squirrel_paths(exe_name, root)) {
         register_squirrel_command(root, uninstall);
         register_download_host(uninstall, root);
+        register_model_protocol(uninstall, root);
         // An install makes both shortcuts. An update keeps only the places that still hold this
         // application's shortcut, new or legacy, so a shortcut the person deleted stays deleted.
         std::wstring locations;
