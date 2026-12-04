@@ -1,0 +1,7 @@
+{
+  "name": "io.github.ding_ding_projects.bambustudio_md3",
+  "description": "Send model downloads to Bambu Studio MD3",
+  "path": "bambu-download-host.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://beapempohkjjpcjdfojdlngcbamofiok/"]
+}

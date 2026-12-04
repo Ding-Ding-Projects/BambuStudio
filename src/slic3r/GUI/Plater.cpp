@@ -75,6 +75,9 @@
 #include <wx/filename.h>
 #include <wx/dnd.h>
 #include <wx/progdlg.h>
+#include <wx/uri.h>
+#include "../../browser_handoff/Protocol.hpp"
+#include <deque>
 #include <wx/timer.h>
 #include <wx/gauge.h>
 #include <wx/wupdlock.h>
@@ -12699,6 +12702,9 @@ public:
 // Plater / private
 struct Plater::priv
 {
+    std::deque<wxString> pending_model_downloads;
+    bool handling_model_download = false;
+
 private:
     Camera camera;
 public:
@@ -24708,9 +24714,14 @@ void Plater::priv::on_plate_selected(SimpleEvent&)
 
 void Plater::priv::on_action_request_model_id(wxCommandEvent& evt)
 {
-    BOOST_LOG_TRIVIAL(debug) << "received import model id event\n" ;
-    if (q != nullptr) {
-        q->import_model_id(evt.GetString());
+    if (!q || handling_model_download)
+        return;
+    handling_model_download = true;
+    ScopeGuard finished([this] { handling_model_download = false; });
+    while (!pending_model_downloads.empty()) {
+        wxString next = std::move(pending_model_downloads.front());
+        pending_model_downloads.pop_front();
+        q->import_model_id(next);
     }
 }
 
@@ -29669,315 +29680,124 @@ void Plater::import_model_id(wxString download_info)
 {
     BOOST_LOG_TRIVIAL(trace) << "start downloading";
 
-    wxString download_origin_url = download_info;
-    wxString download_url;
-    wxString filename;
-    wxString separator = "&name=";
+    const wxString separator = "&name=";
+    const size_t name_pos = download_info.find(separator);
+    const wxString download_url = download_info.substr(0, name_pos);
+    const wxURI uri(download_url);
+    if ((!uri.GetScheme().IsSameAs("http", false) && !uri.GetScheme().IsSameAs("https", false)) ||
+        uri.GetServer().empty() || !uri.GetUserInfo().empty())
+        return;
 
-    try
-    {
-        size_t namePos = download_info.Find(separator);
-        if (namePos != wxString::npos) {
-            download_url = download_info.Mid(0, namePos);
-            filename = fs::path(download_info.Mid(namePos + separator.Length()).wc_str()).filename().wstring();
-
-        }
-        else {
-            fs::path download_path = fs::path(download_origin_url.wx_str());
-            download_url = download_origin_url;
-            filename = download_path.filename().string();
-        }
-
-    }
-    catch (const std::exception& error){
-        BOOST_LOG_TRIVIAL(trace) << error.what();
-    }
-
-    bool download_ok = false;
-    int retry_count = 0;
-    const int max_retries = 3;
-
-    /* jump to 3D eidtor */
-    wxGetApp().mainframe->select_tab((size_t)MainFrame::TabPosition::tp3DEditor);
-
-    /* prepare progress dialog */
-    bool cont = true;
-    bool cont_dlg = true;
-    bool cancel = false;
-    wxString msg;
-    wxString dlg_title = _L("Importing Model");
-
-    int percent = 0;
-    ProgressDialog dlg(dlg_title,
-        wxString(' ', 100) + "\n\n\n\n",
-        100,    // range
-        this,   // parent
-        wxPD_CAN_ABORT |
-        wxPD_APP_MODAL |
-        wxPD_AUTO_HIDE |
-        wxPD_SMOOTH);
-    // The wait loop below blocks the main thread; yield so the Cancel click gets processed.
-    dlg.EnableYield(true);
-
-    boost::filesystem::path target_path;
-
-    //reset params
-    p->project.reset();
-
-    /* prepare project and profile */
-    boost::thread import_thread = Slic3r::create_thread([&percent, &cont, &cancel, &retry_count, max_retries, &msg, &target_path, &download_ok, download_url, &filename] {
-
-        NetworkAgent* m_agent = Slic3r::GUI::wxGetApp().getAgent();
-        if (!m_agent) return;
-
-        int res = 0;
-        //unsigned int http_code;
-        std::string http_body;
-
-        msg = _L("prepare 3mf file...");
-
-        //gets the number of files with the same name
-        std::vector<wxString>   vecFiles;
-        bool                    is_already_exist = false;
-
-
-        target_path = fs::path(wxGetApp().app_config->get("download_path"));
-
-        try
-        {
-            vecFiles.clear();
-            wxString extension = fs::path(filename.wx_str()).extension().c_str();
-
-
-            //check file suffix
-            if (!extension.Contains(".3mf") && !extension.Contains(".3MF")) {
-                msg = _L("Download failed, unknown file format.");
-                return;
-            }
-
-            auto name = filename.substr(0, filename.length() - extension.length() - 1);
-
-            for (const auto& iter : boost::filesystem::directory_iterator(target_path))
-            {
-                if (boost::filesystem::is_directory(iter.path()))
-                    continue;
-
-                wxString sFile = iter.path().filename().wstring();
-                if (strstr(sFile.c_str(), name.c_str()) != NULL) {
-                    vecFiles.push_back(sFile);
-                }
-
-                if (sFile == filename) is_already_exist = true;
-            }
-        }
-        catch (const std::exception& error) {
-            BOOST_LOG_TRIVIAL(trace) << error.what();
-        }
-
-        //update filename
-        if (is_already_exist && vecFiles.size() >= 1) {
-            wxString extension = fs::path(filename.wx_str()).extension().c_str();
-            wxString name = filename.substr(0, filename.length() - extension.length());
-            filename = wxString::Format("%s(%d)%s", name, vecFiles.size() + 1, extension).ToStdString();
-        }
-
-
-        msg = _L("downloading project ...");
-
-        //target_path = wxStandardPaths::Get().GetTempDir().utf8_str().data();
-
-
-        //target_path = wxGetApp().get_local_models_path().c_str();
-        boost::uuids::uuid uuid = boost::uuids::random_generator()();
-        std::string unique = to_string(uuid).substr(0, 6);
-
-        if (filename.empty()) {
-            filename = "untitled.3mf";
-        }
-
-        //target_path /= (boost::format("%1%_%2%.3mf") % filename % unique).str();
-        target_path /= fs::path(filename.wc_str());
-
-        fs::path tmp_path = target_path;
-        tmp_path += ".download";
-
-        auto filesize = 0;
-        bool size_limit = false;
-        auto http = Http::get(download_url.ToStdString());
-
-        while (cont && retry_count < max_retries) {
-            retry_count++;
-            http.on_progress([&percent, &cont, &msg, &filesize, &size_limit](Http::Progress progress, bool& cancel) {
-
-                    if (!cont) cancel = true;
-                    if (progress.dltotal != 0) {
-
-                        if (filesize == 0) {
-                            filesize = progress.dltotal;
-                            double megabytes = static_cast<double>(progress.dltotal) / (1024 * 1024);
-                            //The maximum size of a 3mf file is 500mb
-                            if (megabytes > 500) {
-                                cont = false;
-                                size_limit = true;
-                            }
-                        }
-                        percent = progress.dlnow * 100 / progress.dltotal;
-                    }
-
-                    if (size_limit) {
-                        msg = _L("Download failed, File size exception.");
-                    }
-                    else {
-                        msg = wxString::Format(_L("Project downloaded %d%%"), percent);
-                    }
-                })
-                .on_error([&msg, &cont, &retry_count, max_retries](std::string body, std::string error, unsigned http_status) {
-                    (void)body;
-                    BOOST_LOG_TRIVIAL(error) << format("Error getting: `%1%`: HTTP %2%, %3%",
-                        body,
-                        http_status,
-                        error);
-
-                    if (retry_count == max_retries) {
-                        msg = _L("Importing to Bambu Studio failed. Please download the file and manually import it.");
-                        cont = false;
-                    }
-                })
-                .on_complete([&cont, &download_ok, tmp_path, target_path](std::string body, unsigned /* http_status */) {
-                        try {
-                            // Verify downloaded data is not empty
-                            if (body.empty()) {
-                                BOOST_LOG_TRIVIAL(error) << "Downloaded file is empty";
-                                cont = false;
-                                download_ok = false;
-                                return;
-                            }
-
-                            BOOST_LOG_TRIVIAL(info) << "Writing downloaded data to temp file: " << PathSanitizer::sanitize(tmp_path);
-
-                            // Write to temporary file
-                            fs::fstream file(tmp_path, std::ios::out | std::ios::binary | std::ios::trunc);
-                            if (!file.is_open()) {
-                                BOOST_LOG_TRIVIAL(error) << "Failed to open temp file: " << PathSanitizer::sanitize(tmp_path);
-                                cont = false;
-                                download_ok = false;
-                                return;
-                            }
-
-                            file.write(body.c_str(), body.size());
-                            if (!file) {
-                                BOOST_LOG_TRIVIAL(error) << "Failed to write temp file: " << PathSanitizer::sanitize(tmp_path);
-                                file.close();
-                                cont = false;
-                                download_ok = false;
-                                return;
-                            }
-                            file.close();
-
-                            BOOST_LOG_TRIVIAL(info) << "Temp file written successfully, size: " << body.size() << " bytes";
-
-                            // Verify target directory exists
-                            auto target_dir = target_path.parent_path();
-                            if (!fs::exists(target_dir)) {
-                                BOOST_LOG_TRIVIAL(warning) << "Target directory does not exist: " << PathSanitizer::sanitize(target_dir);
-                                try {
-                                    fs::create_directories(target_dir);
-                                    BOOST_LOG_TRIVIAL(info) << "Created target directory: " << PathSanitizer::sanitize(target_dir);
-                                }
-                                catch (const std::exception& e) {
-                                    BOOST_LOG_TRIVIAL(error) << "Failed to create target directory: " << e.what();
-                                    if (fs::exists(tmp_path)) {
-                                        try { fs::remove(tmp_path); } catch (...) {
-                                            BOOST_LOG_TRIVIAL(warning) << current_exception_message();
-                                        }
-                                    }
-                                    cont = false;
-                                    download_ok = false;
-                                    return;
-                                }
-                            }
-
-                            // Remove existing target file if it exists (to avoid cross-platform rename issues)
-                            if (fs::exists(target_path)) {
-                                BOOST_LOG_TRIVIAL(warning) << "Target file already exists, will be overwritten: " << PathSanitizer::sanitize(target_path);
-                                try {
-                                    fs::remove(target_path);
-                                } catch (const std::exception& e) {
-                                    BOOST_LOG_TRIVIAL(error) << "Failed to remove existing target file: " << e.what();
-                                    if (fs::exists(tmp_path)) {
-                                        try { fs::remove(tmp_path); } catch (...) {
-                                            BOOST_LOG_TRIVIAL(warning) << current_exception_message();
-                                        }
-                                    }
-                                    cont = false;
-                                    download_ok = false;
-                                    return;
-                                }
-                            }
-
-                            // Atomic rename operation
-                            BOOST_LOG_TRIVIAL(info) << "Renaming temp file to target: " << PathSanitizer::sanitize(tmp_path) << " -> " << PathSanitizer::sanitize(target_path);
-                            fs::rename(tmp_path, target_path);
-
-                            BOOST_LOG_TRIVIAL(info) << "File renamed successfully: " << PathSanitizer::sanitize(target_path);
-                            cont = false;
-                            download_ok = true;
-                        }
-                        catch (const std::exception& e) {
-                            BOOST_LOG_TRIVIAL(error) << "Exception during file operations: " << e.what();
-                            BOOST_LOG_TRIVIAL(error) << "Temp path: " << PathSanitizer::sanitize(tmp_path);
-                            BOOST_LOG_TRIVIAL(error) << "Target path: " << PathSanitizer::sanitize(target_path);
-
-                            // Clean up temp file
-                            try {
-                                if (fs::exists(tmp_path)) {
-                                    fs::remove(tmp_path);
-                                    BOOST_LOG_TRIVIAL(info) << "Cleaned up temp file: " << PathSanitizer::sanitize(tmp_path);
-                                }
-                            }
-                            catch (const std::exception& cleanup_error) {
-                                BOOST_LOG_TRIVIAL(error) << "Failed to clean up temp file: " << cleanup_error.what();
-                            }
-
-                            cont = false;
-                            download_ok = false;
-                        }
-                }).perform_sync();
-
-                // for break while
-                //cont = false;
-        }
-
-    });
-
-    while (cont && cont_dlg) {
-        wxMilliSleep(50);
-        cont_dlg = dlg.Update(percent, msg);
-        if (!cont_dlg) {
-            cont = cont_dlg;
-            cancel = true;
-        }
-
-        if (download_ok)
-            break;
-    }
-
-    if (import_thread.joinable())
-        import_thread.join();
-
-    dlg.Hide();
-
-#ifdef _WIN32
-    dlg.Close();
-#endif
-
-    if (cancel && !download_ok) {
-        BOOST_LOG_TRIVIAL(info) << "download canceled by user";
+    const wxString suggested = name_pos == wxString::npos ? uri.GetPath().AfterLast('/') :
+        download_info.Mid(name_pos + separator.length());
+    wxString filename = wxFileName(suggested).GetFullName();
+    if (filename.empty())
+        filename = "untitled.3mf";
+    const wxString suffix = wxFileName(filename).GetExt();
+    if (!BrowserHandoff::supported_name(into_u8(filename))) {
+        MessageDialog(this, _L("Download failed, unknown file format."), _L("Start download"), wxOK).ShowModal();
         return;
     }
 
+    wxFileDialog destination(this, _L("Start download") + " - " + uri.GetServer(),
+        from_u8(wxGetApp().app_config->get("download_path")), filename,
+        _L("Model files") + " (*." + suffix + ")|*." + suffix, wxFD_SAVE | wxSTAY_ON_TOP);
+    if (destination.ShowModal() != wxID_OK)
+        return;
+    const fs::path target_path(destination.GetPath().wc_str());
+    if (fs::exists(target_path) || !wxFileName(destination.GetPath()).GetExt().IsSameAs(suffix, false)) {
+        MessageDialog(this, _L("Choose an unused filename with the original model extension."), _L("Start download"), wxOK).ShowModal();
+        return;
+    }
+
+    wxGetApp().mainframe->select_tab((size_t)MainFrame::TabPosition::tp3DEditor);
+    ProgressDialog dlg(_L("Downloading"), filename, 100, this,
+        wxPD_CAN_ABORT | wxPD_APP_MODAL | wxPD_AUTO_HIDE | wxPD_SMOOTH);
+    dlg.EnableYield(true);
+    std::atomic<int> percent{0};
+    std::atomic<bool> done{false}, canceled{false};
+    bool paused = false;
+    std::mutex pause_mutex;
+    std::condition_variable resume;
+    auto *pause_button = dlg.AddFooterButton(new Button(&dlg, _L("Pause")));
+    pause_button->Bind(wxEVT_BUTTON, [&](wxCommandEvent &) {
+        std::lock_guard<std::mutex> lock(pause_mutex);
+        paused = !paused;
+        pause_button->SetLabel(paused ? _L("Resume") : _L("Pause"));
+        resume.notify_all();
+    });
+    dlg.Layout();
+    dlg.Fit();
+
+    bool download_ok = false;
+    const std::string address = into_u8(download_url);
+    auto worker = Slic3r::create_thread([&] {
+        fs::path partial = target_path;
+        partial += "." + to_string(boost::uuids::random_generator()()) + ".download";
+        try {
+            for (int attempt = 0; attempt < 3 && !download_ok && !canceled; ++attempt) {
+                auto http = Http::get(address);
+                http.verbose(false).size_limit(500u * 1024u * 1024u).timeout_connect(15).timeout_max(600)
+                    .on_progress([&](Http::Progress progress, bool &abort) {
+                        std::unique_lock<std::mutex> lock(pause_mutex);
+                        resume.wait(lock, [&] { return !paused || canceled.load(); });
+                        abort = canceled.load();
+                        if (progress.dltotal)
+                            percent = static_cast<int>(std::min(99.0, 100.0 * progress.dlnow / progress.dltotal));
+                    })
+                    .on_complete([&](std::string body, unsigned) {
+                        if (canceled || body.empty())
+                            return;
+                        fs::fstream file(partial, std::ios::binary | std::ios::out | std::ios::trunc);
+                        file.write(body.data(), body.size());
+                        file.close();
+                        if (!file || canceled)
+                            return;
+#ifdef _WIN32
+                        // MoveFileW refuses a destination created since the chooser closed.
+                        download_ok = ::MoveFileW(partial.wstring().c_str(), target_path.wstring().c_str()) != 0;
+#else
+                        fs::create_hard_link(partial, target_path);
+                        download_ok = true;
+#endif
+                    }).perform_sync();
+            }
+        } catch (const std::exception &) {
+            download_ok = false;
+        }
+        boost::system::error_code ignored;
+        fs::remove(partial, ignored);
+        done = true;
+    });
+    while (!done) {
+        if (!dlg.Update(percent.load(), filename)) {
+            {
+                std::lock_guard<std::mutex> lock(pause_mutex);
+                canceled = true;
+            }
+            resume.notify_all();
+            break;
+        }
+        wxMilliSleep(50);
+    }
+    worker.join();
+    dlg.Hide();
+    if (canceled && !download_ok)
+        return;
+    const wxString msg = _L("Download failed. Check the connection and choose an unused destination.");
     if (download_ok) {
         BOOST_LOG_TRIVIAL(trace) << "import_model_id: target_path = " << PathSanitizer::sanitize(target_path);
+
+        MessageDialog complete(this, wxString(target_path.wstring()) + "\n\n" + _L("Open this model?"),
+            _L("Download complete"), wxYES_NO | wxSTAY_ON_TOP);
+        complete.SetWindowStyleFlag(complete.GetWindowStyleFlag() | wxSTAY_ON_TOP);
+        if (complete.ShowModal() != wxID_YES)
+            return;
+
+        if (!suffix.IsSameAs("3mf", false)) {
+            load_files(std::vector<fs::path>{target_path}, LoadStrategy::LoadModel);
+            return;
+        }
 
         // Native OpenGL preview of the downloaded MakerWorld model. Give the
         // user an interactive look before the model is imported into Prepare.
@@ -30031,11 +29851,14 @@ void Plater::download_project(const wxString& project_id)
     return;
 }
 
-void Plater::request_model_download(wxString url)
+bool Plater::request_model_download(wxString url)
 {
-    wxCommandEvent* event = new wxCommandEvent(EVT_IMPORT_MODEL_ID);
-    event->SetString(url);
-    wxQueueEvent(this, event);
+    if (p->pending_model_downloads.size() >= 32)
+        return false;
+    p->pending_model_downloads.push_back(std::move(url));
+    if (p->pending_model_downloads.size() == 1 && !p->handling_model_download)
+        wxQueueEvent(this, new wxCommandEvent(EVT_IMPORT_MODEL_ID));
+    return true;
 }
 
 void Plater::request_download_project(std::string project_id)
