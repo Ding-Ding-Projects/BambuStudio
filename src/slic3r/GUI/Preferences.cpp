@@ -1,3 +1,5 @@
+#include <wx/filename.h>
+#include <wx/msgdlg.h>
 #include <wx/wrapsizer.h>
 #include "Preferences.hpp"
 #include "PreferencesRemake/PreferenceFormats.hpp"
@@ -1610,7 +1612,8 @@ wxBoxSizer *PreferencesDialog::create_item_checkbox(wxString title, wxWindow *pa
 
 wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding_left, std::string param)
 {
-    wxString download_path = wxString::FromUTF8(app_config->get("download_path"));
+    const bool save_folder = param == "preferred_save_folder";
+    wxString download_path = wxString::FromUTF8(app_config->get(param));
     auto item_panel = new wxWindow(parent, wxID_ANY);
     item_panel->SetBackgroundColour(StateColor::semantic(MD3::Role::Surface));
 
@@ -1618,7 +1621,7 @@ wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding
     sizer->AddSpacer(FromDIP(ITEM_LEFT_PADDING));
     sizer->SetMinSize(wxSize(-1, FromDIP(ITEM_MIN_HEIGHT)));
 
-    auto m_staticTextTitle = new Label(item_panel, _L("Download path"));
+    auto m_staticTextTitle = new Label(item_panel, save_folder ? _L("Default save folder") : _L("Download path"));
     m_staticTextTitle->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurface));
     m_staticTextTitle->SetFont(::Label::Body_13);
     m_staticTextTitle->Wrap(-1);
@@ -1638,23 +1641,33 @@ wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding
     m_button_download->SetVariant(Button::Variant::Outlined);
     m_button_download->SetButtonSize(Button::Size::Small);
 
-    m_button_download->Bind(wxEVT_BUTTON, [this, m_staticTextPath, item_panel](auto& e) {
-        wxString defaultPath = wxT("/");
-        wxDirDialog dialog(this, _L("Choose Download Directory"), defaultPath, wxDD_NEW_DIR_BUTTON);
-
-        if (dialog.ShowModal() == wxID_OK) {
-            wxString download_path = dialog.GetPath();
-            std::string download_path_str = download_path.ToUTF8().data();
-            app_config->set("download_path", download_path_str);
-            m_staticTextPath->GetTextCtrl()->SetValue(download_path);
-            item_panel->Layout();
+    m_button_download->Bind(wxEVT_BUTTON, [this, m_staticTextPath, item_panel, param, save_folder](auto&) {
+        wxDirDialog dialog(this, save_folder ? _L("Choose default save folder") : _L("Choose Download Directory"),
+                           m_staticTextPath->GetTextCtrl()->GetValue(), wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
+        if (dialog.ShowModal() != wxID_OK)
+            return;
+        const wxString path = dialog.GetPath();
+        if (!wxFileName::IsDirWritable(path)) {
+            wxMessageBox(_L("Choose a writable folder."), _L("Folder unavailable"), wxOK | wxICON_WARNING, this);
+            return;
         }
-        });
+        app_config->set(param, std::string(path.ToUTF8()));
+        m_staticTextPath->GetTextCtrl()->SetValue(path);
+        item_panel->Layout();
+    });
 
     sizer->Add(m_staticTextTitle, wxSizerFlags().CenterVertical().Border(wxRIGHT, FromDIP(8)));
     sizer->Add(m_staticTextPath, wxSizerFlags().CenterVertical().Proportion(1).Border(wxRIGHT, FromDIP(8)));
     sizer->Add(m_button_download, wxSizerFlags().CenterVertical().Border(wxRIGHT, FromDIP(ITEM_RIGHT_PADDING)));
 
+    if (save_folder) {
+        auto *reset = new Button(item_panel, _L("Reset"));
+        reset->Bind(wxEVT_BUTTON, [this, param, m_staticTextPath](auto&) {
+            app_config->set(param, "");
+            m_staticTextPath->GetTextCtrl()->Clear();
+        });
+        sizer->Add(reset, wxSizerFlags().CenterVertical());
+    }
     item_panel->SetSizer(sizer);
     item_panel->Layout();
 
@@ -4451,6 +4464,7 @@ wxWindow *PreferencesDialog::create_general_tab()
     sizer->Add(item_auto_update, flags);
     sizer->Add(item_priv_policy, flags);
     sizer->Add(item_downloads, flags);
+    sizer->Add(create_item_downloads(scrolled, 50, "preferred_save_folder"), flags);
     sizer->Add(item_external_editor, flags);
     sizer->Add(item_external_editor_path, flags);
 

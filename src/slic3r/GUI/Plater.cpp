@@ -18591,8 +18591,11 @@ wxString Plater::priv::get_export_file(GUI::FileType file_type)
 
     std::string out_dir = (boost::filesystem::path(output_file).parent_path()).string();
 
-    wxFileDialog dlg(q, dlg_title,
-        is_shapes_dir(out_dir) ? from_u8(wxGetApp().app_config->get_last_dir()) : from_path(output_file.parent_path()), from_path(output_file.filename()),
+    const auto preferred_dir = wxGetApp().app_config->preferred_save_folder();
+    const wxString initial_dir = preferred_dir.empty()
+        ? (is_shapes_dir(out_dir) ? from_u8(wxGetApp().app_config->get_last_dir()) : from_path(output_file.parent_path()))
+        : from_u8(preferred_dir);
+    wxFileDialog dlg(q, dlg_title, initial_dir, from_path(output_file.filename()),
         wildcard, wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxPD_APP_MODAL);
 
     int result = dlg.ShowModal();
