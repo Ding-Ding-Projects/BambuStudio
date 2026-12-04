@@ -1,0 +1,12 @@
+# Profile and save folders
+
+In Preferences, the General settings show the active profile location. A regular installation also shows the default location and controls to switch profiles.
+
+* **Copy profile to another folder** opens a directory picker. Choose a private parent directory with enough free space. The application reserves a new child named `BambuStudio-profile` there. The profile contains private settings, printer connection information and possibly login data. Choose a local, user-controlled destination.
+* Close all instances, including older versions or sessions using an explicit data directory. The next regular startup copies files and verifies their contents before selecting the new location. Managed instances share a lock, so another managed instance still running defers the operation. Installed builds with restart support can reopen through the ordinary close and unsaved-work flow.
+* **Use previous profile after restart** selects the recorded prior location. **Use default profile after restart** returns to the original default folder. Changes made to either profile after copying belong to that profile. Source and destination directories are retained.
+* An existing destination is never overwritten. A failed or interrupted copy keeps the original active. The next startup reports the conflict if an interrupted copy already reserved the destination. Inspect the partial directory and select another destination for a retry. An unavailable selected profile offers a return to the default.
+* Portable and explicit `--datadir` launches keep their supplied location and do not consume a pending switch. Only regular installations display the switch controls.
+* **Default save folder** sets the initial location in project Save As and supported export dialogs. It never moves saved projects. **Reset** restores the ordinary location selection. Choosing another directory in an individual dialog affects that save only while a default is set.
+
+Existing local Git directories are included in the verified profile copy. This feature does not create tracking repositories, stage profile files or configure remotes. Linked paths and non-regular entries are rejected. A standalone C++ fixture verifies copied bytes, Git history, nested directories, refusal to overwrite and retention of interrupted copies. Desktop interaction, restart and rollback require a native build check.

@@ -25,6 +25,11 @@
 namespace Slic3r {
 namespace GUI {
 
+int startup_message(const wxString &text, const wxString &caption, long style)
+{
+    return wxMessageBox(text, caption, style);
+}
+
 int GUI_Run(GUI_InitParams &params)
 {
 #if __APPLE__
@@ -85,14 +90,14 @@ int GUI_Run(GUI_InitParams &params)
         // already been torn down, so the styled dialog shell (mainframe parent,
         // GUI_App fonts/dark-mode state) cannot be constructed safely. The
         // native message box is the only reliable reporter at this point.
-        wxMessageBox(boost::nowide::widen(ex.what()), _L("Bambu Studio GUI initialization failed"), wxICON_STOP);
+        startup_message(boost::nowide::widen(ex.what()), _L("Bambu Studio GUI initialization failed"), wxICON_STOP);
 
     } catch (const std::exception &ex) {
         if (is_log_trivial_valid()) {
             BOOST_LOG_TRIVIAL(error) << ex.what() << std::endl; // boost log not initialized yet 
         }
         // Intentionally NOT the MD3 MessageDialog — see the rationale above.
-        wxMessageBox(format_wxstr(_L("Fatal error, exception caught: %1%"), ex.what()), _L("Bambu Studio GUI initialization failed"), wxICON_STOP);
+        startup_message(format_wxstr(_L("Fatal error, exception caught: %1%"), ex.what()), _L("Bambu Studio GUI initialization failed"), wxICON_STOP);
     }
     // error
     return 1;
