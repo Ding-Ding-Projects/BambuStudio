@@ -84,6 +84,7 @@ private:
     wxWeakRef<wxWindow> m_anchor;
     wxTextCtrl* m_answer{};
     Label* m_status{};
+    wxTimer m_wait_timer;
     // Mutual exclusion and arrow-key navigation for the kit radio rows.
     RadioGroup m_policy_group;
     RadioGroup m_duration_group;

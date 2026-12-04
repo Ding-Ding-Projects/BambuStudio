@@ -105,7 +105,7 @@ void AuthenticatorPanel::refresh_codes(){if(!IsShownOnScreen()){m_code->SetLabel
 
 void LockWizard::Open(wxWindow* anchor,std::shared_ptr<ElementLock> lock,wxString target,wxString recovery,Hooks hooks){auto dialog=new LockWizard(anchor,std::move(lock),std::move(target),std::move(recovery),std::move(hooks));dialog->Show();}
 LockWizard::LockWizard(wxWindow* anchor,std::shared_ptr<ElementLock> lock,wxString target,wxString recovery,Hooks hooks)
-    :wxDialog(anchor,wxID_ANY,target,wxDefaultPosition,wxDefaultSize,wxBORDER_NONE|wxRESIZE_BORDER),m_lock(std::move(lock)),m_hooks(std::move(hooks)),m_anchor(anchor){
+    :wxDialog(anchor,wxID_ANY,target,wxDefaultPosition,wxDefaultSize,wxBORDER_NONE|wxRESIZE_BORDER),m_lock(std::move(lock)),m_hooks(std::move(hooks)),m_anchor(anchor),m_wait_timer(this){
     require_hooks(m_hooks);if(!m_lock||!anchor||recovery.empty())throw Failure(Error::InvalidInput);
     auto root=new wxBoxSizer(wxVERTICAL);root->Add(new MD3DialogCaption(this,target),0,wxEXPAND);auto scroll=new MD3ScrolledWindow(this);scroll->SetScrollRate(0,FromDIP(12));auto body=new wxBoxSizer(wxVERTICAL);
     auto search_field=search(scroll,body,m_hooks,L("Search lock settings"),[]{});
@@ -119,6 +119,12 @@ LockWizard::LockWizard(wxWindow* anchor,std::shared_ptr<ElementLock> lock,wxStri
         action(scroll,body,m_hooks,L("Zero"),[this]{if(m_lock->expected(now())==Factor::Pin&&m_answer->GetValue().size()<32)m_answer->AppendText("0");});
         action(scroll,body,m_hooks,L("Backspace"),[this]{auto n=m_answer->GetLastPosition();if(n>0)m_answer->Remove(n-1,n);});
         action(scroll,body,m_hooks,L("Clear answer"),[this]{m_answer->ChangeValue({});});
+        Bind(wxEVT_TIMER, [this, search_field](wxTimerEvent&) {
+            if (search_field->GetValue().empty())
+                safely([this] { refresh_prompt(); });
+            else
+                m_wait_timer.StartOnce(1000);
+        }, m_wait_timer.GetId());
         auto submit=[this]{safely([this]{auto answer=secret(m_answer);if(m_lock->submit(answer,now(),seconds())){m_hooks.notify(text(m_hooks,L("Unlocked. Activate the target again to use it.")));close();}else refresh_prompt();});};
         action(scroll,body,m_hooks,L("Submit answer"),submit);m_answer->Bind(wxEVT_TEXT_ENTER,[submit](wxCommandEvent&){submit();});refresh_prompt();
         action(scroll,body,m_hooks,L("Lock again"),[this]{m_lock->relock();refresh_prompt();});
@@ -146,8 +152,23 @@ LockWizard::LockWizard(wxWindow* anchor,std::shared_ptr<ElementLock> lock,wxStri
     Bind(wxEVT_CLOSE_WINDOW,[this](wxCloseEvent&){close();});Bind(wxEVT_BUTTON,[this](wxCommandEvent&){close();},wxID_CANCEL);register_all(this,m_hooks,"local-security.lock-wizard");
 }
 void LockWizard::safely(const std::function<void()>& fn){try{fn();}catch(const Failure& e){m_status->SetLabel(failure(m_hooks,e));}catch(...){m_status->SetLabel(text(m_hooks,L("The local operation did not complete. No success was recorded.")));}}
-void LockWizard::refresh_prompt(){auto state=m_lock->attempts(now());if(state.wait_seconds){m_status->SetLabel(wxString::Format("%u ",state.wait_seconds)+text(m_hooks,L("seconds before another attempt. The recovery folder remains available.")));return;}auto f=m_lock->expected(now());m_status->SetLabel(text(m_hooks,!f?L("Already unlocked."):*f==Factor::Pin?L("Enter this element's PIN."):*f==Factor::Password?L("Enter this element's password."):L("Enter this element's current TOTP code.")));}
-void LockWizard::close(){m_lock->cancel();if(m_answer)m_answer->ChangeValue({});if(m_anchor)m_anchor->SetFocus();Destroy();}
+void LockWizard::refresh_prompt()
+{
+    const auto current = now();
+    const auto state = m_lock->attempts(current);
+    if (state.wait_seconds) {
+        m_status->SetLabel(wxString::Format("%u ", state.wait_seconds) +
+            text(m_hooks, L("seconds before another attempt. The recovery folder remains available.")));
+        m_wait_timer.StartOnce(1000);
+        return;
+    }
+    const auto factor = m_lock->expected(current);
+    m_status->SetLabel(text(m_hooks, !factor ? L("Already unlocked.") :
+        *factor == Factor::Pin ? L("Enter this element's PIN.") :
+        *factor == Factor::Password ? L("Enter this element's password.") :
+        L("Enter this element's current TOTP code.")));
+}
+void LockWizard::close(){m_wait_timer.Stop();m_lock->cancel();if(m_answer)m_answer->ChangeValue({});if(m_anchor)m_anchor->SetFocus();Destroy();}
 
 SupportTicketsPanel::SupportTicketsPanel(wxWindow* parent,std::shared_ptr<SupportTickets> store,std::filesystem::path folder,Hooks hooks)
     :wxPanel(parent),m_store(std::move(store)),m_folder(std::move(folder)),m_hooks(std::move(hooks)){
