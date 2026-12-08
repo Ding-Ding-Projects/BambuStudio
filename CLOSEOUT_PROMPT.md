@@ -1,13 +1,28 @@
-Monitor scrolling
+# Bambu Studio continuation
 
-The Status page scrolls the visible strips and repairs composited controls after the gesture settles. The camera schedules painting through the UI loop. The device option card checks passed. Verify scrolling with the live camera, wheel and scrollbar, and with locked and unlocked controls in a native build. Frame timings remain unmeasured.
+Continue from main after 5616723da. Changes in this session:
 
-Print melodies and modeless tools
+- Send print job dialog: Options and Melodies tabs. Melodies holds the lubricate tune and one row
+  per print phase (`phase_melodies`), each with Default, Silent or any tune and a Preview on an
+  idle printer. Choices are held until one Reslice in the "Changes will need reslice" bar; Send
+  waits for it. Design: `design/send-dialog-2026-12/`.
+- Queue: while the printer is busy and a door monitor is saved, a Queue button uploads the plate
+  3MF with the dialog's print options to the monitor (`DoorChime/DoorMonitorQueue.cpp`); the
+  monitor (version 1.4.0 or later) starts it when the printer is free.
+- Print melodies: Twinkle, Twinkle, Little Star plays its full 42 notes; seven Christmas carols
+  added; per-phase cues in the generated G-code.
+- Device page: camera band and progress card rebuilt (no white tiles or grey pills, one live
+  badge, labelled Play/Stop and Parts Skip, one "0%" label). Design:
+  `design/graphite-shell/DeviceCamera.dc.html`.
+- Top bar printer switcher selects the printer everywhere and reports connect failures without a
+  modal.
 
-Work was made directly on main. The print picker has 32 audible choices and Silent. Bed heating, chamber heating and AMS material selection have distinct cues in sliced Bambu Lab command paths. The Melody creator, Filament scanner and Smart home tools can open alongside the workspace.
+Verified: the lubricate routine test (31 templates, 231 assertions) and the untranslated literals
+check. Not verified: a native build of these changes (the continuous integration Windows build for
+5616723da was still running at handoff), any pixels from the built application, melody playback
+and Preview on a printer, and a Queue upload to a running monitor. Not built yet: the Open queue
+action after queueing, and the board's red stage label and amber paused progress bar.
 
-Verification covered generated commands across 31 templates with 209 native assertions, plus five menu and localization tests. Physical playback, manual device operations and native window interaction were not verified. Continue desktop verification by opening each tool twice, interacting with the main frame, closing with each available control and reopening. Verify cue timing on supported hardware using a reviewed slice.
-
-## Current desktop integration handoff
-
-Continue from main after 27430095c. Verify the integrated desktop build and installer, test custom start playback on a supported printer, and check the hosted setup and server targets when available. Preserve account-free desktop onboarding. Use the feature inventory and Settings consumer map to distinguish delivered behavior from source-only coverage. Outstanding implementation includes custom logo import and cropping, unlock challenges, and automatic history for new profiles.
+Two merged, clean helper worktrees remain under `.claude/worktrees/` (branches
+`worktree-agent-a2c0fdd7f7cb7aa43` and `worktree-agent-a7a43063ee6bffbbd`, both ancestors of main);
+remove them after the usual archive step.
