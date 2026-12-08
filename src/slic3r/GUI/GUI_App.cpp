@@ -2968,28 +2968,42 @@ void GUI_App::init_networking_callbacks()
                                 event.SetString(obj->get_dev_id());
                                 obj->record_user_access_dev_ip();// only record access_dev_ip when lan mode
                                 GUI::wxGetApp().app_config->set_str("access_code", obj->get_dev_id(), obj->get_access_code());
-                            } else if (state == ConnectStatus::ConnectStatusFailed) {
-                                m_device_manager->erase_local_machine(obj->get_dev_id());
-                                m_device_manager->set_selected_machine("");
-                                wxString text;
-                                if (msg == "5") {
-                                    obj->set_access_code("");
-                                    obj->erase_user_access_code();
-                                    obj->erase_user_access_dev_ip();
-                                    text = wxString::Format(_L("Incorrect password"));
-                                    wxGetApp().show_dialog(text);
+                            } else if (state == ConnectStatus::ConnectStatusFailed || state == ConnectStatus::ConnectStatusLost) {
+                                // Switching printers disconnects the previous LAN printer, and that
+                                // disconnect is reported here as a failure for the OLD printer. Only
+                                // the selected printer's own link may clear the selection or raise an
+                                // alert; a report about any other printer is just logged.
+                                const MachineObject* selected    = m_device_manager->get_selected_machine();
+                                const bool           is_selected = selected && selected->get_dev_id() == obj->get_dev_id();
+                                event.SetInt(-1);
+                                if (!is_selected) {
+                                    BOOST_LOG_TRIVIAL(info) << "on_local_connect: ignoring state " << state << " for a printer that is not selected";
+                                } else if (state == ConnectStatus::ConnectStatusFailed) {
+                                    m_device_manager->erase_local_machine(obj->get_dev_id());
+                                    m_device_manager->set_selected_machine("");
+                                    wxString text;
+                                    if (msg == "5") {
+                                        obj->set_access_code("");
+                                        obj->erase_user_access_code();
+                                        obj->erase_user_access_dev_ip();
+                                        text = _L("Incorrect access code. Enter it again to connect.");
+                                    } else {
+                                        // The printer name only; the access code is never part of this text.
+                                        text = wxString::Format(_L("Could not connect to %s (code %s). Check that the printer is on and on the same network."),
+                                                                from_u8(obj->get_dev_name()), msg);
+                                    }
+                                    // A connect failure is reported without blocking the user.
+                                    if (Plater* plater = wxGetApp().plater()) {
+                                        if (NotificationManager* manager = plater->get_notification_manager()) {
+                                            manager->push_notification(NotificationType::CustomNotification,
+                                                                       NotificationManager::NotificationLevel::WarningNotificationLevel,
+                                                                       into_u8(text));
+                                        }
+                                    }
                                 } else {
-                                    text = wxString::Format(_L("Connect %s failed! [SN:%s, code=%s]"), from_u8(obj->get_dev_name()), obj->get_dev_id(), msg);
-                                    wxGetApp().show_dialog(text);
+                                    m_device_manager->set_selected_machine("");
+                                    BOOST_LOG_TRIVIAL(info) << "set_on_local_connect_fn: state = lost";
                                 }
-                                event.SetInt(-1);
-                            } else if (state == ConnectStatus::ConnectStatusLost) {
-                                //obj->set_access_code("");
-                                //obj->erase_user_access_code();
-                                //m_device_manager->localMachineList.erase(obj->get_dev_id());
-                                m_device_manager->set_selected_machine("");
-                                event.SetInt(-1);
-                                BOOST_LOG_TRIVIAL(info) << "set_on_local_connect_fn: state = lost";
                             } else {
                                 event.SetInt(-1);
                                 BOOST_LOG_TRIVIAL(info) << "set_on_local_connect_fn: state = " << state;

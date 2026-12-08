@@ -6834,8 +6834,10 @@ void MainFrame::jump_to_monitor(std::string dev_id)
 
 void MainFrame::select_device(std::string dev_id)
 {
+    // Same path the Device page uses, but run now so the sidebar, Device page and
+    // title bar chip all show the new printer when the pick returns.
     if (!dev_id.empty() && m_monitor)
-        ((MonitorPanel*)m_monitor)->select_machine(dev_id);
+        ((MonitorPanel*)m_monitor)->select_machine_now(dev_id);
 }
 
 void MainFrame::jump_to_multipage()
