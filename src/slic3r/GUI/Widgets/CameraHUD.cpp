@@ -35,6 +35,11 @@ constexpr int    kHudHeight   = 44;
 constexpr int    kTempChipPadX  = 10; // kit temp-chip horizontal padding
 constexpr int    kTempChipPillH = 26; // minimum height; measured text may grow it
 constexpr int    kTempChipGap   = 6;  // gap between the nozzle / bed chips
+constexpr int    kTempChipPadIconX = 7;  // left padding when a leading icon is shown
+constexpr int    kTempChipIconPx   = 16; // leading icon size, logical px
+constexpr int    kTempChipIconGap  = 5;  // gap between the icon and the value
+
+bool has_temp_icon(uint32_t glyph) { return glyph != 0 && MaterialIcon::available(); }
 
 // "°C" as a UTF-8 unit suffix. Kept split ("\xC2\xB0" "C") so the trailing 'C'
 // is not swallowed into the \x hex escape.
@@ -379,12 +384,13 @@ void CameraHUD::CameraHUDChip::on_paint(wxPaintEvent &)
     gc->SetAntialiasMode(wxANTIALIAS_DEFAULT);
     const wxSize sz = GetClientSize();
 
-    const wxColour behind = GetParent() ? GetParent()->GetBackgroundColour() : CameraHUD::CardBg();
+    // Always the band colour, never the parent's current window colour: the
+    // band is dark chrome, and a recoloured parent would show square corners.
     gc->SetPen(*wxTRANSPARENT_PEN);
-    gc->SetBrush(wxBrush(behind));
+    gc->SetBrush(wxBrush(CameraHUD::CardBg()));
     gc->DrawRectangle(0, 0, sz.x, sz.y);
 
-    const wxColour bg = !IsEnabled()                     ? CameraHUD::CardBg()
+    const wxColour bg = !IsEnabled()                    ? CameraHUD::CardBg()
                         : (m_hover || m_keyboard_pressed) ? CameraHUD::ChipHover()
                                                           : CameraHUD::ChipBg();
     gc->SetBrush(wxBrush(bg));
@@ -421,8 +427,9 @@ void CameraHUD::CameraHUDChip::on_paint(wxPaintEvent &)
 // ===========================================================================
 // CameraHUDTempChip
 // ===========================================================================
-CameraHUD::CameraHUDTempChip::CameraHUDTempChip(wxWindow *parent)
+CameraHUD::CameraHUDTempChip::CameraHUDTempChip(wxWindow *parent, uint32_t glyph)
     : wxWindow(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE)
+    , m_glyph(glyph)
 {
     SetBackgroundStyle(wxBG_STYLE_PAINT);
 #ifdef __WINDOWS__
@@ -457,7 +464,9 @@ wxSize CameraHUD::CameraHUDTempChip::DoGetBestSize() const
     int      tw = 0, th = 0;
     wxString probe = m_text.empty() ? wxString("000") + wxString::FromUTF8("\xC2\xB0" "C") : m_text;
     GetTextExtent(probe, &tw, &th, nullptr, nullptr, &::Label::Mono_13);
-    return wxSize(tw + 2 * FromDIP(kTempChipPadX), std::max(FromDIP(kTempChipPillH), th + FromDIP(8)));
+    const int icon_w = has_temp_icon(m_glyph) ? FromDIP(kTempChipIconPx + kTempChipIconGap) : 0;
+    const int pad_l  = has_temp_icon(m_glyph) ? FromDIP(kTempChipPadIconX) : FromDIP(kTempChipPadX);
+    return wxSize(pad_l + icon_w + tw + FromDIP(kTempChipPadX), std::max(FromDIP(kTempChipPillH), th + FromDIP(8)));
 }
 
 void CameraHUD::CameraHUDTempChip::on_paint(wxPaintEvent &)
@@ -470,12 +479,11 @@ void CameraHUD::CameraHUDTempChip::on_paint(wxPaintEvent &)
     gc->SetAntialiasMode(wxANTIALIAS_DEFAULT);
     const wxSize sz = GetClientSize();
 
-    // Fill with the band colour first, then lay a translucent-black pill exactly
-    // like the LIVE badge (kit rgba(0,0,0,.55)), so the chip reads over the
-    // fixed-dark strip in both app themes.
-    const wxColour behind = GetParent() ? GetParent()->GetBackgroundColour() : CameraHUD::CardBg();
+    // Fill with the band colour first, then a fully rounded tonal pill in the
+    // same ChipBg tone as the round control chips, so every element of the band
+    // reads as one family (design/graphite-shell/DeviceCamera.dc.html).
     gc->SetPen(*wxTRANSPARENT_PEN);
-    gc->SetBrush(wxBrush(behind));
+    gc->SetBrush(wxBrush(CameraHUD::CardBg()));
     gc->DrawRectangle(0, 0, sz.x, sz.y);
 
     if (m_text.empty())
@@ -483,19 +491,27 @@ void CameraHUD::CameraHUDTempChip::on_paint(wxPaintEvent &)
 
     const double pillH  = sz.y;
     const double pillY  = (sz.y - pillH) / 2.0;
-    const double radius = FromDIP(10);
-    const wxColour pill_bg = CameraHUD::HighContrastActive()
-                                 ? wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE)
-                                 : wxColour(0, 0, 0, 140);
-    gc->SetBrush(wxBrush(pill_bg));
-    gc->DrawRoundedRectangle(0, pillY, sz.x, pillH, radius);
+    gc->SetBrush(wxBrush(CameraHUD::ChipBg()));
+    gc->DrawRoundedRectangle(0, pillY, sz.x, pillH, pillH / 2.0);
 
-    // The pill spans the whole (best-fitted) chip; centre the mono value so a
-    // minor DC/gc metric difference never clips it.
+    double x = FromDIP(kTempChipPadX);
+    if (has_temp_icon(m_glyph)) {
+        x = FromDIP(kTempChipPadIconX);
+        // The variable icon face must not reach GDI+ as a font; composite a
+        // plain-GDI raster at device resolution, as the control chips do.
+        const double   ds = GetDPIScaleFactor() > 0.0 ? GetDPIScaleFactor() : 1.0;
+        const wxBitmap gb = MaterialIcon::bitmapPx(m_glyph, kTempChipIconPx, CameraHUD::GlyphMuted(), ds);
+        gc->DrawBitmap(gb, x, pillY + (pillH - gb.GetHeight()) / 2.0, gb.GetWidth(), gb.GetHeight());
+        x += FromDIP(kTempChipIconPx + kTempChipIconGap);
+    }
+
     gc->SetFont(::Label::Mono_13, CameraHUD::Glyph());
     wxDouble tw = 0, thd = 0, desc = 0, lead = 0;
     gc->GetTextExtent(m_text, &tw, &thd, &desc, &lead);
-    gc->DrawText(m_text, (sz.x - tw) / 2.0, pillY + (pillH - thd) / 2.0);
+    // Keep the value inside the pill even if the gc metrics differ slightly
+    // from the DC metrics used for the best size.
+    x = std::min(x, std::max(0.0, sz.x - FromDIP(kTempChipPadX) - tw));
+    gc->DrawText(m_text, x, pillY + (pillH - thd) / 2.0);
 }
 
 // ===========================================================================
@@ -518,8 +534,10 @@ CameraHUD::CameraHUD(wxWindow *parent)
     // Nozzle / bed temperature chips, immediately right of the LIVE badge (the
     // kit groups the temp readouts with the live/status chrome). Hidden until a
     // printer is connected and StatusPanel feeds SetTemperatures().
-    m_nozzle_chip = new CameraHUDTempChip(this);
-    m_bed_chip    = new CameraHUDTempChip(this);
+    m_nozzle_chip = new CameraHUDTempChip(this, MaterialIcon::ModeHeat);
+    m_bed_chip    = new CameraHUDTempChip(this, MaterialIcon::Thermostat);
+    m_nozzle_chip->SetToolTip(_L("Nozzle temperature"));
+    m_bed_chip->SetToolTip(_L("Bed temperature"));
     m_nozzle_chip->Hide();
     m_bed_chip->Hide();
     hsizer->Add(m_nozzle_chip, 0, wxALIGN_CENTER_VERTICAL);
@@ -562,9 +580,9 @@ CameraHUD::CameraHUD(wxWindow *parent)
         MD3::PopupMenuBelow(m_zoom_percent, &menu);
     });
     zoom_sizer->Add(m_zoom_out, 0, wxALIGN_CENTER_VERTICAL);
-    zoom_sizer->Add(m_zoom_percent, 0, wxALIGN_CENTER_VERTICAL);
+    zoom_sizer->Add(m_zoom_percent, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(4));
     zoom_sizer->Add(m_zoom_in, 0, wxALIGN_CENTER_VERTICAL);
-    zoom_sizer->Add(m_zoom_reset, 0, wxALIGN_CENTER_VERTICAL);
+    zoom_sizer->Add(m_zoom_reset, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
     m_zoom_out->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent &) { change_zoom(1.0 / 1.2); });
     m_zoom_in->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent &) { change_zoom(1.2); });
     m_zoom_reset->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent &) {
@@ -574,7 +592,7 @@ CameraHUD::CameraHUD(wxWindow *parent)
 
     m_setting_chip    = new CameraHUDChip(this, MaterialIcon::Settings, "camera_setting");
     m_fullscreen_chip = new CameraHUDChip(this, MaterialIcon::Fullscreen, "camera_fullscreen");
-    hsizer->Add(m_setting_chip, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
+    hsizer->Add(m_setting_chip, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(10)); // wider gap separates the status glyphs from the controls
     hsizer->Add(m_fullscreen_chip, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
     hsizer->AddSpacer(FromDIP(12));
 
@@ -721,11 +739,13 @@ void CameraHUD::style_zoom_percent()
     m_zoom_percent->SetBackgroundColor(StateColor(std::make_pair(ChipPress(), (int) StateColor::Pressed),
                                                   std::make_pair(ChipHover(), (int) StateColor::Hovered),
                                                   std::make_pair(ChipBg(), (int) StateColor::Normal)));
+    // A hairline OutlineVariant ring marks the percentage as a value between the
+    // round zoom chips instead of a flat grey block (DeviceCamera.dc.html).
     m_zoom_percent->SetBorderColor(StateColor(std::make_pair(FocusRing(), (int) StateColor::Focused),
-                                              std::make_pair(ChipBg(), (int) StateColor::Normal)));
+                                              std::make_pair(Border(), (int) StateColor::Normal)));
     m_zoom_percent->SetTextColor(StateColor(std::make_pair(GlyphMuted(), (int) StateColor::Disabled),
                                             std::make_pair(Glyph(), (int) StateColor::Normal)));
-    m_zoom_percent->SetCornerRadius(MD3::Metrics::soft_radius(FromDIP(kChipDIP)));
+    m_zoom_percent->SetCornerRadius(FromDIP(kChipDIP) / 2.0);
     m_zoom_percent->SetMinSize(wxSize(FromDIP(60), FromDIP(kChipDIP)));
 }
 
@@ -831,11 +851,13 @@ void CameraHUD::on_paint(wxPaintEvent &)
         const double pillY = (sz.y - pillH) / 2.0;
         const double pillW = padX + dotR * 2.0 + gap + tw + padX;
 
-        // Semi-transparent black pill in normal themes; the current system button
-        // surface in Windows high contrast.
+        // A faint live-red tint in normal themes, so the badge reads as the one
+        // live indicator rather than another grey block; the current system
+        // button surface in Windows high contrast.
         const wxColour badge_bg = HighContrastActive()
                                       ? wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE)
-                                      : wxColour(0, 0, 0, 140);
+                                      : wxColour(MD3::Viewport::live.Red(), MD3::Viewport::live.Green(),
+                                                 MD3::Viewport::live.Blue(), 41);
         gc->SetBrush(wxBrush(badge_bg));
         gc->DrawRoundedRectangle(pillX, pillY, pillW, pillH, pillH / 2.0);
 

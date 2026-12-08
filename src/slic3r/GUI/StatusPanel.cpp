@@ -152,6 +152,19 @@ static void set_button_action_label(Button *button, const wxString &label)
         button->SetName(label);
 }
 
+// The parts skip button always names its action; a non-zero count of skipped
+// parts follows the name, e.g. "Parts Skip (3)".
+static void update_partskip_label(Button *button, int skipped_count)
+{
+    wxString label = _L("Parts Skip");
+    if (skipped_count > 0)
+        label += " " + wxString::Format(_L("(%d)"), skipped_count);
+    if (button->GetLabel() != label) {
+        button->SetLabel(label);
+        if (wxWindow *parent = button->GetParent()) parent->Layout();
+    }
+}
+
 // Kit icons-assets shared-dialog-action-icons (star->star): the 5-star rating
 // row (PrintingTaskPanel::m_score_star, ScoreDialog::m_score_star) expresses
 // lit/idle state through colour on the single 'star' Material Symbol glyph
@@ -354,6 +367,12 @@ static bool is_semantic_color(const wxColour &color, MD3::Role role, MD3::ColorS
 static void recolor_device_surface_tree(wxWindow *window)
 {
     if (!window) return;
+
+    // The camera band is dark camera chrome in every normal theme. Its dark
+    // SurfaceContainerLowest background matches the semantic test below, so
+    // recolouring it would repaint the band and its status icons with the light
+    // card colour (white tiles and grey pills in the light theme).
+    if (dynamic_cast<CameraHUD *>(window)) return;
 
     if (auto *line = dynamic_cast<StaticLine *>(window)) line->SetLineColour(device_divider_color());
 
@@ -1311,6 +1330,11 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     wxBoxSizer *bSizer_task_name     = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bSizer_task_name_hor = new wxBoxSizer(wxHORIZONTAL);
     wxPanel    *task_name_panel      = new wxPanel(parent);
+    // The card colour is applied to this panel only after create_panel()
+    // returns, too late for children to inherit it, so every text holder in the
+    // card takes the card surface explicitly. Without it the job title and the
+    // stage label showed the default grey panel colour behind their text.
+    task_name_panel->SetBackgroundColour(device_card_color());
 
     m_staticText_title = new Label(task_name_panel, _L("N/A"), wxALIGN_LEFT | wxST_ELLIPSIZE_END);
     m_staticText_title->SetMinSize(wxSize(0, -1));
@@ -1322,6 +1346,7 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_staticText_title->SetFont(::Label::Body_13);
 #endif
     m_staticText_title->SetForegroundColour(device_text_color());
+    m_staticText_title->SetBackgroundColour(device_card_color());
 
     m_bitmap_static_use_time = new wxStaticBitmap(task_name_panel, wxID_ANY, m_bitmap_use_time.bmp(), wxDefaultPosition, wxSize(FromDIP(16), FromDIP(16)));
 
@@ -1361,6 +1386,7 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_staticText_subtitle->SetFont(::Label::Body_11);
 #endif
     m_staticText_subtitle->SetForegroundColour(device_secondary_text_color());
+    m_staticText_subtitle->SetBackgroundColour(device_card_color());
 
     auto progress_lr_panel = new wxPanel(parent, wxID_ANY);
     progress_lr_panel->SetBackgroundColour(device_card_color());
@@ -1400,16 +1426,19 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_stopping_icon->SetToolTip(_L("Stopping"));
     m_stopping_icon->Hide();
 
-    m_button_partskip = new Button(progress_lr_panel, wxEmptyString, "print_control_partskip_disable", 0, 20, wxID_ANY);
+    // MD3 parts skip: a labelled outlined pill at the same size as Pause and
+    // Stop (design/graphite-shell/DeviceCamera.dc.html). It used to be a bare
+    // square outline with a raster icon and no text. The label also carries the
+    // skipped-part count, see update_partskip_label().
+    m_button_partskip = new Button(progress_lr_panel, _L("Parts Skip"), "", wxBORDER_NONE, 0, wxID_ANY);
+    m_button_partskip->SetVariant(Button::Variant::Outlined);
+    m_button_partskip->SetButtonSize(Button::Size::Large);
+    m_button_partskip->SetColorScheme(MD3::ColorScheme::Device);
+    m_button_partskip->SetGlyph(MaterialIcon::SkipNext);
+    m_button_partskip->SetCanFocus(true);
     m_button_partskip->Enable(false);
     m_button_partskip->Hide();
-    m_button_partskip->SetVariant(Button::Variant::Outlined);
-    m_button_partskip->SetIcon("print_control_partskip_disable");
-    m_button_partskip->SetFont(Label::Body_12);
-    m_button_partskip->SetCornerRadius(0);
-    m_button_partskip->SetToolTip(_L("Parts Skip"));
-    m_button_partskip->Bind(wxEVT_ENTER_WINDOW, [this](auto &e) { m_button_partskip->SetIcon("print_control_partskip_hover"); });
-    m_button_partskip->Bind(wxEVT_LEAVE_WINDOW, [this](auto &e) { m_button_partskip->SetIcon("print_control_partskip"); });
+    set_button_action_label(m_button_partskip, _L("Parts Skip"));
 
     // MD3 pause/resume: a tonal (Device secondary-container) pill carrying a
     // live Material Symbols glyph. The glyph toggles Pause <-> PlayArrow with the
@@ -1443,27 +1472,22 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     wxBoxSizer *sizer_percent = new wxBoxSizer(wxVERTICAL);
     sizer_percent->Add(0, 0, 1, wxEXPAND, 0);
 
-    wxBoxSizer *sizer_percent_icon = new wxBoxSizer(wxVERTICAL);
-    sizer_percent_icon->Add(0, 0, 1, wxEXPAND, 0);
-
-    m_staticText_progress_percent = new Label(penel_text, "0");
+    // The percent sign is part of the same label so it shares the number's
+    // baseline; as a separate smaller label it sat low and detached ("0 %").
+    m_staticText_progress_percent = new Label(penel_text, "0%");
     // Signature Device percentage: Roboto Mono 28px / 600, teal.
     m_staticText_progress_percent->SetFont(device_mono_font(28.0, 600));
     m_staticText_progress_percent->SetMaxSize(wxSize(-1, FromDIP(34)));
     m_staticText_progress_percent->SetForegroundColour(device_primary_color());
 
+    // Kept for the existing update call sites but never shown; the sign is
+    // drawn by m_staticText_progress_percent itself.
     m_staticText_progress_percent_icon = new Label(penel_text, "%");
     m_staticText_progress_percent_icon->SetFont(::Label::Mono_11);
-    m_staticText_progress_percent_icon->SetMaxSize(wxSize(-1, FromDIP(13)));
     m_staticText_progress_percent_icon->SetForegroundColour(device_primary_color());
+    m_staticText_progress_percent_icon->Hide();
 
     sizer_percent->Add(m_staticText_progress_percent, 0, 0, 0);
-
-#ifdef __WXOSX_MAC__
-    sizer_percent_icon->Add(m_staticText_progress_percent_icon, 0, wxBOTTOM, FromDIP(2));
-#else
-    sizer_percent_icon->Add(m_staticText_progress_percent_icon, 0, 0, 0);
-#endif
 
     m_staticText_progress_left = new Label(penel_text, L("N/A"));
     m_staticText_progress_left->Wrap(-1);
@@ -1483,7 +1507,6 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_staticTextPauses->Hide();
 
     bSizer_text->Add(sizer_percent, 0, wxEXPAND, 0);
-    bSizer_text->Add(sizer_percent_icon, 0, wxEXPAND, 0);
     bSizer_text->Add(0, 0, 1, wxEXPAND, 0);
     bSizer_text->Add(m_staticTextPauses, 0, wxALIGN_CENTER_VERTICAL | wxALL, 0);
     bSizer_text->Add(m_staticText_layers, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(20));
@@ -1491,6 +1514,7 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     bSizer_text->Add(m_staticText_progress_left, 0, wxALIGN_CENTER_VERTICAL | wxALL, 0);
 
     m_printing_stage_panel                     = new wxPanel(penel_finish_time);
+    m_printing_stage_panel->SetBackgroundColour(device_card_color());
     wxBoxSizer *printingstage_vertical_sizer   = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *printingstage_horizontal_sizer = new wxBoxSizer(wxHORIZONTAL);
 
@@ -1509,6 +1533,7 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_printing_stage_value->SetFont(::Label::Body_11);
 #endif
     m_printing_stage_value->SetForegroundColour(device_secondary_text_color());
+    m_printing_stage_value->SetBackgroundColour(device_card_color());
 
     m_printing_stage_value->Bind(wxEVT_LEFT_UP, &PrintingTaskPanel::on_stage_clicked, this);
 
@@ -1581,6 +1606,7 @@ void PrintingTaskPanel::create_panel(wxWindow *parent)
     m_staticText_finish_time->Wrap(-1);
     m_staticText_finish_time->SetFont(Label::Body_14);
     m_staticText_finish_time->SetForegroundColour(device_secondary_text_color());
+    m_staticText_finish_time->SetBackgroundColour(device_card_color());
     m_staticText_finish_time->SetToolTip(_L("The estimated printing time for \nmulti-color models may be inaccurate."));
     m_staticText_finish_day = new RectTextPanel(penel_finish_time);
     m_staticText_finish_day->SetMinSize(FromDIP(wxSize(20, 20)));
@@ -1854,6 +1880,7 @@ void PrintingTaskPanel::msw_rescale()
     // the MD3 variant survives a monitor-DPI or live theme change.
     m_button_pause_resume->Rescale();
     m_button_abort->Rescale();
+    m_button_partskip->Rescale();
     m_bitmap_thumbnail->SetSize(TASK_THUMBNAIL_SIZE);
     // If the idle placeholder is on screen, re-blit the freshly rebuilt tile
     // (init_bitmaps runs just before this in both the DPI and theme paths) so a
@@ -1952,11 +1979,9 @@ void PrintingTaskPanel::enable_partskip_button(MachineObject *obj, bool enable)
 
     if (!enable || in_calibration_mode) {
         m_button_partskip->Enable(false);
-        m_button_partskip->SetLabel("");
-        m_button_partskip->SetIcon("print_control_partskip_disable");
+        update_partskip_label(m_button_partskip, 0);
     } else if (obj && obj->is_support_brtc) {
         m_button_partskip->Enable(true);
-        m_button_partskip->SetIcon("print_control_partskip");
     }
 }
 
@@ -2091,7 +2116,7 @@ void PrintingTaskPanel::on_stage_clicked(wxMouseEvent &event)
 
 void PrintingTaskPanel::update_progress_percent(wxString percent, wxString icon)
 {
-    m_staticText_progress_percent->SetLabelText(percent);
+    m_staticText_progress_percent->SetLabelText(percent + icon);
     m_staticText_progress_percent_icon->SetLabelText(icon);
 }
 
@@ -2691,6 +2716,9 @@ void StatusBasePanel::show_camera_fullscreen()
 
     m_media_ctrl->Reparent(m_camera_fullscreen_frame->video_parent());
     m_camera_fullscreen_frame->attach_media(m_media_ctrl);
+#ifndef __WXMAC__
+    m_media_ctrl->SetLiveBadgesVisible(true);
+#endif
 
     Layout();
     Refresh();
@@ -2709,6 +2737,9 @@ void StatusBasePanel::close_camera_fullscreen()
     frame->detach_media();
 
     m_media_ctrl->Reparent(this);
+#ifndef __WXMAC__
+    m_media_ctrl->SetLiveBadgesVisible(false);
+#endif
     if (m_camera_placeholder) {
         m_camera_media_sizer->Replace(m_camera_placeholder, m_media_ctrl);
         m_camera_placeholder->Destroy();
@@ -2845,6 +2876,11 @@ wxBoxSizer *StatusBasePanel::create_monitoring_page()
 
     m_media_ctrl = new wxMediaCtrl3(this);
     m_camera_hud->AttachMedia(m_media_ctrl);
+#ifndef __WXMAC__
+    // The camera band above already shows the LIVE badge and the zoom; the
+    // picture keeps its own badges only in full screen, where the band is absent.
+    m_media_ctrl->SetLiveBadgesVisible(false);
+#endif
     m_media_ctrl->SetMinSize(wxSize(PAGE_MIN_WIDTH, FromDIP(288)));
 
     m_media_play_ctrl = new MediaPlayCtrl(this, m_media_ctrl, wxDefaultPosition, wxSize(-1, FromDIP(40)));
@@ -6168,10 +6204,7 @@ void StatusPanel::update_partskip_subtask(MachineObject *obj)
             part_cnt = obj->m_partskip_ids.size();
             BOOST_LOG_TRIVIAL(info) << "part skip: recv printer normal data.";
         }
-        if (part_cnt > 0)
-            partskip_button->SetLabel(wxString::Format(_L("(%d)"), part_cnt));
-        else
-            partskip_button->SetLabel("");
+        update_partskip_label(partskip_button, part_cnt);
     }
 
     if (m_partskip_dlg && m_partskip_dlg->IsShown()) { m_partskip_dlg->UpdatePartsStateFromPrinter(obj); }

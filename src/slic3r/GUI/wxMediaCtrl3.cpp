@@ -380,7 +380,7 @@ void wxMediaCtrl3::paintEvent(wxPaintEvent &evt)
     if (is_idle) {
         if (!m_watermark_text.empty())
             draw_status_badge(m_watermark_text, wxColour(0xCE, 0xCE, 0xCE), true, false);
-    } else {
+    } else if (m_live_badges_visible) {
         draw_status_badge(m_live_badge_text, wxColour(76, 217, 100), true, false);
         if (GetZoom() > 1.0)
             draw_status_badge(wxString::Format(_L("Zoom %.1fx"), GetZoom()), wxColour(), false, true);
@@ -440,6 +440,14 @@ void wxMediaCtrl3::SuppressPauseIcon(bool suppress)
     if (m_suppress_pause_icon == suppress)
         return;
     m_suppress_pause_icon = suppress;
+    Refresh();
+}
+
+void wxMediaCtrl3::SetLiveBadgesVisible(bool visible)
+{
+    if (m_live_badges_visible == visible)
+        return;
+    m_live_badges_visible = visible;
     Refresh();
 }
 
