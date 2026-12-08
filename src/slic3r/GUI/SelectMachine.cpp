@@ -4156,7 +4156,8 @@ void SelectMachineDialog::update_reslice_bar()
         const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
         const auto before = parse_phase_melodies(saved ? saved->value : std::string());
         for (const PrintPhase &phase : print_phases()) {
-            const auto a = before.find(phase.id), b = m_pending_phase_melodies.find(phase.id);
+            const auto a = before.find(phase.id);
+            const auto b = m_pending_phase_melodies.find(phase.id);
             const std::string va = a == before.end() ? std::string() : a->second;
             const std::string vb = b == m_pending_phase_melodies.end() ? std::string() : b->second;
             if (va != vb) ++count;

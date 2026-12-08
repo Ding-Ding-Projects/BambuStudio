@@ -14427,6 +14427,11 @@ msgstr "確認要使用佢哋嗎？\n"
 msgid "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines."
 msgstr "啟用熱預處理時，持續時間會依模型位置自動調整以獲得最佳第一層品質；離中心越遠，所需時間越長。白色方框標示邊界線。"
 
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines. To disable the guidelines and this warning, go to Preferences > 3D."
+msgstr "啟用熱預處理時，持續時間會依模型位置自動調整以獲得最佳第一層品質；離中心越遠，所需時間越長。白色方框標示邊界線。如要停用指引同呢個警告，請去「偏好設定 > 3D」。"
+
 #. reviewed-category: navigation
 #. review-status: agent-drafted
 msgid "Send G-code"
@@ -44331,6 +44336,8 @@ msgstr "完整顯示：成個標誌都睇到"
 msgid "Fill: stretch to fit"
 msgstr "填滿：拉伸圖像以配合尺寸"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Cover: crop to fill"
 msgstr "填滿：裁剪到填滿為止"
 
@@ -64588,60 +64595,98 @@ msgstr "請揀一個有效嘅執行檔。"
 msgid "External editor saved."
 msgstr "已儲存外部編輯器設定。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Did you clean the mess yet?"
 msgstr "執咗啲嘢未？"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Your brother's expectations are sky high. Even an atom growing wrong will start a war!"
 msgstr "你兄弟要求高到上天，連一粒原子生錯咗都會開戰！"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Cleaned"
 msgstr "執好咗"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Remind me in 3 hours"
 msgstr "三個鐘後再提"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Housekeeping reminders"
 msgstr "執拾提醒"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Show an occasional reminder while working."
 msgstr "工作期間偶爾提醒你執拾。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Reminder interval"
 msgstr "提醒間隔"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Time between housekeeping reminders"
 msgstr "兩次執拾提醒之間隔幾耐"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "3 hours"
 msgstr "3 個鐘"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "6 hours"
 msgstr "6 個鐘"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "12 hours"
 msgstr "12 個鐘"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "24 hours"
 msgstr "24 個鐘"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Start download"
 msgstr "開始下載"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Model files"
 msgstr "模型檔案"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Choose an unused filename with the original model extension."
 msgstr "請揀未使用嘅檔名，並保留原有模型副檔名。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Download complete"
 msgstr "下載完成"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Open this model?"
 msgstr "開啟呢個模型？"
 
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
 msgid "Download failed. Check the connection and choose an unused destination."
 msgstr "下載失敗。請檢查連線，再揀未使用嘅儲存位置。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Estimated remaining: %.0f s"
 msgstr "估計仲要 %.0f 秒"
 
@@ -64649,152 +64694,252 @@ msgstr "估計仲要 %.0f 秒"
 msgid "Hide the thermal guidelines"
 msgstr "隱藏熱床區域指引"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Upcoming update progress"
 msgstr "即將推出嘅更新進度"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "View the current release build and its stages"
 msgstr "查看目前發佈建置同各階段進度"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Update coming soon"
 msgstr "更新即將推出"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "View build progress"
 msgstr "查看建置進度"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "The update progress view is unavailable."
 msgstr "暫時未能顯示更新進度。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
 msgstr "暫時冇更新嘅已發佈版本。可以喺「說明」開啟「即將推出嘅更新進度」，查看等候發佈嘅建置。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Jingle Bells"
 msgstr "叮叮噹"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "We Wish You a Merry Christmas"
 msgstr "祝你聖誕快樂"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Deck the Halls"
 msgstr "佈置大廳"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Silent Night"
 msgstr "平安夜"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Joy to the World"
 msgstr "普世歡騰"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "O Christmas Tree"
 msgstr "聖誕樹"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Good King Wenceslas"
 msgstr "好國王溫塞斯拉斯"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Print start"
 msgstr "開始打印"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Bed and hotend detection"
 msgstr "熱床同熱端偵測"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Bed heating"
 msgstr "熱床加熱"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Hotend heating"
 msgstr "熱端加熱"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Chamber heating"
 msgstr "機箱加熱"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Filament load and ink dispense"
 msgstr "上料同出墨"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Nozzle cleaning"
 msgstr "清潔噴嘴"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Bed leveling"
 msgstr "熱床調平"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Vibration and motor noise calibration"
 msgstr "震動同摩打噪音校準"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "First layer begins"
 msgstr "開始印第一層"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Melodies"
 msgstr "旋律"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Melodies (%d)"
 msgstr "旋律（%d）"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Print job sections"
 msgstr "打印工作分頁"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Queue"
 msgstr "排隊"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Hand this job to the door monitor. It starts the print by itself as soon as the printer is idle, and tries again if the start fails."
 msgstr "將呢份工交畀門監察器。打印機一得閒佢就會自己開始打印，開唔到會再試。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Melody for each print phase"
 msgstr "每個打印階段嘅旋律"
 
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
 msgid "The printer plays the chosen tune when the print reaches each phase. Default keeps the tune it plays today. Changes apply when you reslice."
 msgstr "打印去到每個階段，打印機就會播你揀嘅旋律。揀「預設」就照播而家嗰首。改動要重新切片先生效。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Play this tune on the selected printer now. Works while the printer is idle."
 msgstr "即刻喺所選打印機播呢首旋律。打印機閒置時先用得。"
 
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
 msgid "The preview plays on the printer, so it needs a connected printer that is not printing."
 msgstr "預覽係喺打印機度播，所以要有一部已連線、又冇打印緊嘅打印機。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Default (%s)"
 msgstr "預設（%s）"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Changes will need reslice"
 msgstr "改動需要重新切片"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Changes will need reslice (%d changes)"
 msgstr "改動需要重新切片（%d 項改動）"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Reslice"
 msgstr "重新切片"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Apply every melody change and slice the plate again, then come back here to send it."
 msgstr "套用所有旋律改動，再重新切片打印板，之後返嚟呢度傳送。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Melody changes need a reslice before the job can be sent."
 msgstr "旋律改咗，要重新切片先可以傳送。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Plays while the bed moves in lubricate mode. Changes apply when you reslice."
 msgstr "潤滑模式下熱床移動時播放。改動要重新切片先生效。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Plays once at the start of the print. Changes apply when you reslice."
 msgstr "打印開始時播一次。改動要重新切片先生效。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Run the bed and the toolhead through their full travel right after the printer homes. The change applies when you reslice."
 msgstr "打印機歸位之後，即刻將熱床同工具頭行勻成個行程。改動要重新切片先生效。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Choose the filament for every color before queueing the job."
 msgstr "排隊之前，請為每隻顏色揀好耗材。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Queued on the door monitor, number %d in line. It starts by itself when the printer is free."
 msgstr "已經喺門監察器排隊，排第 %d。打印機一得閒就會自己開始。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "Set up the door monitor first, from the Door chime card on the Device page."
 msgstr "請先喺「裝置」頁嘅門鈴卡設定門監察器。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "The sliced file could not be read. Slice the plate again."
 msgstr "讀唔到切片檔案。請重新切片打印板。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "The door monitor did not accept the saved password. Set the password again from the Door chime card."
 msgstr "門監察器唔接受已儲存嘅密碼。請喺門鈴卡再設定一次密碼。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "This door monitor has no print queue yet. Update it to version 1.4.0 or later."
 msgstr "呢個門監察器仲未有打印隊列。請更新到 1.4.0 或之後嘅版本。"
 
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "The print file is too large for the door monitor."
 msgstr "打印檔案太大，門監察器收唔到。"
 
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
 msgid "The door monitor could not be reached. Check that it is running and on this network."
 msgstr "連唔到門監察器。請檢查佢係咪運行緊，同埋喺同一個網絡。"
 
+#. reviewed-category: preferences
+#. review-status: agent-drafted
 msgid "The door monitor refused the job."
 msgstr "門監察器拒絕咗呢份工。"

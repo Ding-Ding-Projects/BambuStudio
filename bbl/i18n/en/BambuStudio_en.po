@@ -41653,3 +41653,222 @@ msgstr "Chamber bloom"
 
 msgid "Spool dance"
 msgstr "Spool dance"
+
+msgid "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines."
+msgstr "When thermal preconditioning is enabled, duration auto-adjusts to the model's position for optimal first-layer quality; the farther from the center, the longer it takes. White boxes mark the boundary lines."
+
+msgid "Choose a valid executable file."
+msgstr "Choose a valid executable file."
+
+msgid "External editor saved."
+msgstr "External editor saved."
+
+msgid "Did you clean the mess yet?"
+msgstr "Did you clean the mess yet?"
+
+msgid "Your brother's expectations are sky high. Even an atom growing wrong will start a war!"
+msgstr "Your brother's expectations are sky high. Even an atom growing wrong will start a war!"
+
+msgid "Cleaned"
+msgstr "Cleaned"
+
+msgid "Remind me in 3 hours"
+msgstr "Remind me in 3 hours"
+
+msgid "Housekeeping reminders"
+msgstr "Housekeeping reminders"
+
+msgid "Show an occasional reminder while working."
+msgstr "Show an occasional reminder while working."
+
+msgid "Reminder interval"
+msgstr "Reminder interval"
+
+msgid "Time between housekeeping reminders"
+msgstr "Time between housekeeping reminders"
+
+msgid "3 hours"
+msgstr "3 hours"
+
+msgid "6 hours"
+msgstr "6 hours"
+
+msgid "12 hours"
+msgstr "12 hours"
+
+msgid "24 hours"
+msgstr "24 hours"
+
+msgid "Start download"
+msgstr "Start download"
+
+msgid "Model files"
+msgstr "Model files"
+
+msgid "Choose an unused filename with the original model extension."
+msgstr "Choose an unused filename with the original model extension."
+
+msgid "Download complete"
+msgstr "Download complete"
+
+msgid "Open this model?"
+msgstr "Open this model?"
+
+msgid "Download failed. Check the connection and choose an unused destination."
+msgstr "Download failed. Check the connection and choose an unused destination."
+
+msgid "Estimated remaining: %.0f s"
+msgstr "Estimated remaining: %.0f s"
+
+msgid "Hide the thermal guidelines"
+msgstr "Hide the thermal guidelines"
+
+msgid "Upcoming update progress"
+msgstr "Upcoming update progress"
+
+msgid "View the current release build and its stages"
+msgstr "View the current release build and its stages"
+
+msgid "Update coming soon"
+msgstr "Update coming soon"
+
+msgid "View build progress"
+msgstr "View build progress"
+
+msgid "The update progress view is unavailable."
+msgstr "The update progress view is unavailable."
+
+msgid "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
+msgstr "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
+
+msgid "Jingle Bells"
+msgstr "Jingle Bells"
+
+msgid "We Wish You a Merry Christmas"
+msgstr "We Wish You a Merry Christmas"
+
+msgid "Deck the Halls"
+msgstr "Deck the Halls"
+
+msgid "Silent Night"
+msgstr "Silent Night"
+
+msgid "Joy to the World"
+msgstr "Joy to the World"
+
+msgid "O Christmas Tree"
+msgstr "O Christmas Tree"
+
+msgid "Good King Wenceslas"
+msgstr "Good King Wenceslas"
+
+msgid "Print start"
+msgstr "Print start"
+
+msgid "Bed and hotend detection"
+msgstr "Bed and hotend detection"
+
+msgid "Bed heating"
+msgstr "Bed heating"
+
+msgid "Hotend heating"
+msgstr "Hotend heating"
+
+msgid "Chamber heating"
+msgstr "Chamber heating"
+
+msgid "Filament load and ink dispense"
+msgstr "Filament load and ink dispense"
+
+msgid "Nozzle cleaning"
+msgstr "Nozzle cleaning"
+
+msgid "Bed leveling"
+msgstr "Bed leveling"
+
+msgid "Vibration and motor noise calibration"
+msgstr "Vibration and motor noise calibration"
+
+msgid "First layer begins"
+msgstr "First layer begins"
+
+msgid "Melodies"
+msgstr "Melodies"
+
+msgid "Melodies (%d)"
+msgstr "Melodies (%d)"
+
+msgid "Print job sections"
+msgstr "Print job sections"
+
+msgid "Queue"
+msgstr "Queue"
+
+msgid "Hand this job to the door monitor. It starts the print by itself as soon as the printer is idle, and tries again if the start fails."
+msgstr "Hand this job to the door monitor. It starts the print by itself as soon as the printer is idle, and tries again if the start fails."
+
+msgid "Melody for each print phase"
+msgstr "Melody for each print phase"
+
+msgid "The printer plays the chosen tune when the print reaches each phase. Default keeps the tune it plays today. Changes apply when you reslice."
+msgstr "The printer plays the chosen tune when the print reaches each phase. Default keeps the tune it plays today. Changes apply when you reslice."
+
+msgid "Play this tune on the selected printer now. Works while the printer is idle."
+msgstr "Play this tune on the selected printer now. Works while the printer is idle."
+
+msgid "The preview plays on the printer, so it needs a connected printer that is not printing."
+msgstr "The preview plays on the printer, so it needs a connected printer that is not printing."
+
+msgid "Default (%s)"
+msgstr "Default (%s)"
+
+msgid "Changes will need reslice"
+msgstr "Changes will need reslice"
+
+msgid "Changes will need reslice (%d changes)"
+msgstr "Changes will need reslice (%d changes)"
+
+msgid "Reslice"
+msgstr "Reslice"
+
+msgid "Apply every melody change and slice the plate again, then come back here to send it."
+msgstr "Apply every melody change and slice the plate again, then come back here to send it."
+
+msgid "Melody changes need a reslice before the job can be sent."
+msgstr "Melody changes need a reslice before the job can be sent."
+
+msgid "Plays while the bed moves in lubricate mode. Changes apply when you reslice."
+msgstr "Plays while the bed moves in lubricate mode. Changes apply when you reslice."
+
+msgid "Plays once at the start of the print. Changes apply when you reslice."
+msgstr "Plays once at the start of the print. Changes apply when you reslice."
+
+msgid "Run the bed and the toolhead through their full travel right after the printer homes. The change applies when you reslice."
+msgstr "Run the bed and the toolhead through their full travel right after the printer homes. The change applies when you reslice."
+
+msgid "Choose the filament for every color before queueing the job."
+msgstr "Choose the filament for every color before queueing the job."
+
+msgid "Queued on the door monitor, number %d in line. It starts by itself when the printer is free."
+msgstr "Queued on the door monitor, number %d in line. It starts by itself when the printer is free."
+
+msgid "Set up the door monitor first, from the Door chime card on the Device page."
+msgstr "Set up the door monitor first, from the Door chime card on the Device page."
+
+msgid "The sliced file could not be read. Slice the plate again."
+msgstr "The sliced file could not be read. Slice the plate again."
+
+msgid "The door monitor did not accept the saved password. Set the password again from the Door chime card."
+msgstr "The door monitor did not accept the saved password. Set the password again from the Door chime card."
+
+msgid "This door monitor has no print queue yet. Update it to version 1.4.0 or later."
+msgstr "This door monitor has no print queue yet. Update it to version 1.4.0 or later."
+
+msgid "The print file is too large for the door monitor."
+msgstr "The print file is too large for the door monitor."
+
+msgid "The door monitor could not be reached. Check that it is running and on this network."
+msgstr "The door monitor could not be reached. Check that it is running and on this network."
+
+msgid "The door monitor refused the job."
+msgstr "The door monitor refused the job."

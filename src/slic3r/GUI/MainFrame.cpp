@@ -5003,7 +5003,7 @@ static wxMenu* generate_help_menu()
         }));
     add_group(_L("Updates and about"));
     append_menu_item(helpMenu, wxID_ANY, _L("Upcoming update progress"), _L("View the current release build and its stages"),
-        [this](wxCommandEvent&) { show_update_build_progress(); });
+        [](wxCommandEvent&) { if (auto *frame = wxGetApp().mainframe) frame->show_update_build_progress(); });
     // Check New Version
     append_menu_item(helpMenu, wxID_ANY, _L("Check for Update"), _L("Check for Update"),
         [](wxCommandEvent&) {
