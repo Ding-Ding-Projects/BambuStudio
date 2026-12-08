@@ -88,6 +88,9 @@ public:
     void SetConstrainByAspectRatio(bool constrain) { m_constrain_by_aspect_ratio = constrain; }
     bool GetConstrainByAspectRatio() const { return m_constrain_by_aspect_ratio; }
     void SuppressPauseIcon(bool suppress);
+    // The Live and zoom badges drawn on the picture. Off while the picture is
+    // docked under the camera band, which already shows both; on in full screen.
+    void SetLiveBadgesVisible(bool visible);
     void SetTrackChannel(const BambuLiveViewTrack::ChannelInfo& info);
 
     void UpdateSessionStat();
@@ -132,6 +135,7 @@ private:
     wxSize   m_idle_image_size = wxDefaultSize;
     wxString m_watermark_text;
     wxString m_live_badge_text;
+    bool     m_live_badges_visible = true;
     wxBitmap m_pause_bitmap;     // cached rasterized pause icon (UI thread only)
     wxSize   m_pause_bitmap_size;
     bool     m_suppress_pause_icon = false; // hide the pause placeholder from INITIALIZING onward

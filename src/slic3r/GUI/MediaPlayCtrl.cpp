@@ -70,6 +70,17 @@ static const char* determine_end_reason(bool user_triggered, int failed_code, co
     return "unknown";
 }
 
+// The play/stop toggle shows its current action as glyph and text.
+static void set_play_button_state(Button *button, bool playing)
+{
+    button->SetGlyph(playing ? MaterialIcon::Stop : MaterialIcon::PlayArrow);
+    const wxString label = playing ? _L("Stop") : _L("Play");
+    if (button->GetLabel() != label) {
+        button->SetLabel(label);
+        if (wxWindow *parent = button->GetParent()) parent->Layout();
+    }
+}
+
 MediaPlayCtrl::MediaPlayCtrl(wxWindow *parent, wxMediaCtrl3 *media_ctrl, const wxPoint &pos, const wxSize &size)
     : wxPanel(parent, wxID_ANY, pos, size)
     , m_media_ctrl(media_ctrl)
@@ -140,11 +151,14 @@ MediaPlayCtrl::MediaPlayCtrl(wxWindow *parent, wxMediaCtrl3 *media_ctrl, const w
     });
     m_media_ctrl->SetIdleImage(from_u8(resources_dir() + "/images/liveview_bg.png"));
 
-    m_button_play = new Button(this, "", "", wxBORDER_NONE);
-    // MD3: draw the play/stop affordance as a Material Symbols glyph (coloured by
-    // the button's text role) instead of the legacy media_play/media_stop PNGs.
+    // MD3: a labelled tonal button (design/graphite-shell/DeviceCamera.dc.html).
+    // The bare stop glyph alone read as an unlabeled square under the picture,
+    // so the button now carries its action as text beside the glyph.
+    m_button_play = new Button(this, _L("Play"), "", wxBORDER_NONE);
+    m_button_play->SetVariant(Button::Variant::Tonal);
+    m_button_play->SetButtonSize(Button::Size::Small);
+    m_button_play->SetColorScheme(MD3::ColorScheme::Device);
     m_button_play->SetGlyph(MaterialIcon::PlayArrow);
-    m_button_play->SetIconButton(Button::IconShape::Square, 32);
     // a11y: the play/stop toggle is the camera strip's only actionable control.
     // Keep it in the keyboard tab order (Button already maps Space/Enter to a
     // synthetic click via keyDownUp) and give the icon-only control an accessible
@@ -277,10 +291,11 @@ MediaPlayCtrl::MediaPlayCtrl(wxWindow *parent, wxMediaCtrl3 *media_ctrl, const w
     });
 
     wxBoxSizer * sizer = new wxBoxSizer(wxHORIZONTAL);
-    sizer->Add(m_button_play, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(4));
+    // The status text sits next to the button it describes, as on the board.
+    sizer->Add(m_button_play, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(6));
+    sizer->Add(m_label_status, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
     sizer->Add(m_label_stat, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(12));
     sizer->AddStretchSpacer(1);
-    sizer->Add(m_label_status, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(12));
     sizer->Add(m_button_camera_switch, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
     sizer->Add(m_button_fullscreen, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
     SetSizer(sizer);
@@ -671,7 +686,7 @@ void MediaPlayCtrl::Play()
 
         m_url = url;
         load();
-        m_button_play->SetGlyph(MaterialIcon::Stop);
+        set_play_button_state(m_button_play, true);
         return;
     }
 
@@ -695,7 +710,7 @@ void MediaPlayCtrl::Play()
     m_disable_lan = false;
     m_failed_code = 0;
     m_last_state  = MEDIASTATE_INITIALIZING;
-    m_button_play->SetGlyph(MaterialIcon::Stop);
+    set_play_button_state(m_button_play, true);
     if (m_media_ctrl) m_media_ctrl->SuppressPauseIcon(true);
 
     if (!m_remote_proto) { // not support tutk
@@ -772,7 +787,7 @@ void MediaPlayCtrl::Stop(wxString const &msg, wxString const &msg2)
         ++m_callback_generation;
         m_pending_start_liveview_json.clear();
         m_media_ctrl->InvalidateBestSize();
-        m_button_play->SetGlyph(MaterialIcon::PlayArrow);
+        set_play_button_state(m_button_play, false);
         m_button_camera_switch->Disable();
         m_button_fullscreen->Disable();
         boost::unique_lock lock(m_mutex);

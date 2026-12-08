@@ -77,16 +77,16 @@ public:
         bool           m_keyboard_pressed{false};
     };
 
-    // A small custom-painted temperature pill (e.g. "220°C") shown in the band.
-    // Mirrors the MD3 kit's camera-card temperature chips (Device.jsx:26-29):
-    // Roboto Mono 11.5, white text, translucent-black pill (r10) over the
-    // fixed-dark strip. Its width auto-fits the value; StatusPanel feeds it once
-    // per refresh via CameraHUD::SetTemperatures and it hides when no printer is
-    // connected. Fixed-dark like the rest of the band, so it needs no re-tint.
+    // A small custom-painted temperature pill (e.g. "220°C") shown in the band,
+    // drawn as design/graphite-shell/DeviceCamera.dc.html specifies: a tonal
+    // ChipBg pill (the same tone as the round control chips) with a leading
+    // Material Symbol and the value in Roboto Mono. Its width auto-fits the
+    // value; StatusPanel feeds it once per refresh via
+    // CameraHUD::SetTemperatures and it hides when no printer is connected.
     class CameraHUDTempChip : public wxWindow
     {
     public:
-        explicit CameraHUDTempChip(wxWindow *parent);
+        explicit CameraHUDTempChip(wxWindow *parent, uint32_t glyph = 0);
         ~CameraHUDTempChip() override = default;
 
         // Set the pill text; re-fits the pill and re-lays out the band when the
@@ -101,6 +101,7 @@ public:
         void on_paint(wxPaintEvent &evt);
 
         wxString m_text;
+        uint32_t m_glyph{0};
     };
 
     explicit CameraHUD(wxWindow *parent);
