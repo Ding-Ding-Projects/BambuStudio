@@ -28,13 +28,26 @@ On printers with two toolheads (H2D, H2C) the X and Y range is limited to the ar
 can reach (`extruder_printable_area`), so neither toolhead runs into its travel limit. On the H2C
 that keeps X between 30 and 320 mm.
 
+## Melodies for each print phase
+
+The **Melodies** tab of the **Send print job** dialog also has one row per print phase: print
+start, homing, bed and hotend detection, bed heating, hotend heating, chamber heating, filament
+load and ink dispense, nozzle offset calibration, dynamic flow calibration, nozzle cleaning, bed
+leveling, vibration calibration and the first layer. Each row offers **Default** (the tune that
+phase plays today, named in the row), **Silent** or any tune, and a **Preview** button that plays
+the tune on the selected printer while it is idle. The choices are saved in the process option
+`phase_melodies`. Choosing does not slice again on every click: the dialog collects the changes,
+the tab shows how many there are, and the single **Reslice** button applies them all and slices
+once. Closing the dialog without reslicing drops them.
+
 ## At the start of every print
 
 The option is `lubricate_mode` on the process settings **Others** page, in the **Special mode**
 group, under **Express print mode**. It is on by default and saved with the process preset. The
-**Send print job** dialog shows it too, as **Lubricate before printing** above the melody list;
-turning it on or off there writes the process preset and slices the plate again, so the G-code
-sent to the printer always matches the switch. A plate sliced before it was turned on has no
+**Send print job** dialog shows it too, on its **Melodies** tab, as **Lubricate before printing**
+above the melody list. A change there is held until **Reslice** in the "Changes will need reslice"
+bar writes the process preset and slices the plate again once, and Send waits until then, so the
+G-code sent to the printer always matches the switch. A plate sliced before it was turned on has no
 routine until it is sliced again, and a file sliced in another slicer or started from the
 printer screen never has one.
 

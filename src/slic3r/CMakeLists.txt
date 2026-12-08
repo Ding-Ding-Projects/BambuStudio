@@ -1201,6 +1201,8 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/DoorChime/DoorChimeCard.hpp
     GUI/DoorChime/DoorMonitorSetup.cpp
     GUI/DoorChime/DoorMonitorSetup.hpp
+    GUI/DoorChime/DoorMonitorQueue.cpp
+    GUI/DoorChime/DoorMonitorQueue.hpp
     GUI/PrintCooldown/PrintCooldown.hpp
     GUI/PrintCooldown/PrintCooldownService.cpp
     GUI/PrintCooldown/PrintCooldownService.hpp

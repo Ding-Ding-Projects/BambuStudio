@@ -18,3 +18,15 @@ Design for three changes to the Send print job dialog (`src/slic3r/GUI/SelectMac
   Tweak and reduced motion stop all of it.
 - `frames/`: light and dark renders with motion off.
 - A sticky note beside the board says what to try.
+
+## Built, 8 December 2026
+
+- The Melodies and Options tabs are a `TabCtrl` above two cards; the Job content (printer,
+  plate, filament mapping) stays above the tabs instead of becoming a third tab, so the existing
+  mapping layout is unchanged.
+- Melody choices are held in the dialog; the "Changes will need reslice" bar sits under the
+  scroll area so it stays in view, and its **Reslice** applies every change with one slice.
+- **Queue** (`DoorChime/DoorMonitorQueue.cpp`) shows only while the printer is busy and a door
+  monitor is saved. After a successful upload the dialog closes and a notification gives the
+  place in line; the board's **Open queue** snackbar action is not built yet.
+- Not built locally (no build tree here); compiled only by the continuous integration build.

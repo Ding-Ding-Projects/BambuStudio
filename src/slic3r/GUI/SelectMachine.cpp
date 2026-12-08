@@ -30,6 +30,11 @@
 #include "Widgets/RadioBox.hpp"
 #include "Widgets/Label.hpp"
 #include "Widgets/SearchField.hpp"
+#include "Widgets/ComboBox.hpp"
+#include "Widgets/TabCtrl.hpp"
+#include "DoorChime/DoorMonitorQueue.hpp"
+#include "NotificationManager.hpp"
+#include <wx/weakref.h>
 #include "Widgets/ListBox.hpp"
 #include "Widgets/SwitchButton.hpp"
 #include "BilingualDecorator.hpp"
@@ -973,7 +978,6 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
     m_options_line_panel->Fit();
 
     options_sizer->Add(m_sizer_options, 0, wxEXPAND, 0);
-    options_sizer->Add(create_lubricate_melody_panel(m_options_other), 0, wxEXPAND | wxTOP, FromDIP(8));
     options_sizer->Add(0, 0, 1, wxTOP, FromDIP(8));
     options_sizer->Add(m_pa_value_panel);
     options_sizer->Add(0, 0, 1, wxTOP, FromDIP(12));
@@ -989,6 +993,29 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
     m_options_other->SetSizer(options_card_sizer);
     m_options_other->Layout();
     m_options_other->Fit();
+
+    // Melodies: a card of its own beside the options card. The tabs above them
+    // show one at a time, so neither list makes the dialog scroll far
+    // (design/send-dialog-2026-12/boards/SendDialog.dc.html).
+    m_melody_card = new StaticBox(m_scroll_area, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
+    auto *melody_sizer = new wxBoxSizer(wxVERTICAL);
+    melody_sizer->Add(create_lubricate_melody_panel(m_melody_card), 0, wxEXPAND);
+    melody_sizer->Add(create_phase_melody_panel(m_melody_card), 0, wxEXPAND | wxTOP, FromDIP(16));
+    auto *melody_card_sizer = new wxBoxSizer(wxVERTICAL);
+    melody_card_sizer->Add(melody_sizer, 0, wxEXPAND | wxALL, FromDIP(12));
+    m_melody_card->SetSizer(melody_card_sizer);
+    m_melody_card->Hide();
+
+    m_send_tabs = new ::TabCtrl(m_scroll_area, wxID_ANY);
+    m_send_tabs->SetNavItemStyle(true);
+    m_send_tabs->AppendItem(_L("Options"));
+    m_send_tabs->AppendItem(_L("Melodies"));
+    m_send_tabs->SelectItem(0);
+    m_send_tabs->SetName(_L("Print job sections"));
+    m_send_tabs->Bind(wxEVT_TAB_SEL_CHANGED, [this](wxCommandEvent &e) {
+        m_send_tab = e.GetInt() == 1 ? 1 : 0;
+        apply_send_tab();
+    });
 
     m_checkbox_list["timelapse"]     = option_timelapse;
     m_checkbox_list["bed_leveling"]  = option_auto_bed_level;
@@ -1032,6 +1059,16 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
     m_button_add_to_queue->Bind(wxEVT_BUTTON, &SelectMachineDialog::on_add_to_queue_btn, this);
     action_sizer->Add(m_button_add_to_queue, 0, wxRIGHT, FromDIP(8));
 #endif
+    // Shown while the printer is busy and a Printer Door Monitor is set up: the
+    // monitor holds the job and starts it when the printer is free.
+    m_button_monitor_queue = new Button(m_panel_prepare, _L("Queue"));
+    m_button_monitor_queue->SetVariant(Button::Variant::Filled);
+    m_button_monitor_queue->SetButtonSize(Button::Size::Large);
+    m_button_monitor_queue->SetGlyph(MaterialIcon::Schedule);
+    m_button_monitor_queue->SetToolTip(_L("Hand this job to the door monitor. It starts the print by itself as soon as the printer is idle, and tries again if the start fails."));
+    m_button_monitor_queue->Bind(wxEVT_BUTTON, &SelectMachineDialog::on_monitor_queue_btn, this);
+    m_button_monitor_queue->Hide();
+    action_sizer->Add(m_button_monitor_queue, 0, wxRIGHT, FromDIP(8));
     action_sizer->Add(m_button_ensure, 0);
 
     m_sizer_pcont->Add(0, 0, 1, wxEXPAND, 0);
@@ -1188,7 +1225,10 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
     m_scroll_sizer->Add(m_warn_when_drying_sizer, 0, wxLEFT|wxRIGHT, FromDIP(15));
     m_scroll_sizer->Add(sizer_split_options, 1, wxEXPAND|wxLEFT|wxRIGHT, FromDIP(15));
     m_scroll_sizer->Add(0, 0, 0, wxTOP, FromDIP(10));
+    m_scroll_sizer->Add(m_send_tabs, 0, wxEXPAND|wxLEFT|wxRIGHT, FromDIP(15));
+    m_scroll_sizer->Add(0, 0, 0, wxTOP, FromDIP(8));
     m_scroll_sizer->Add(m_options_other, 0, wxEXPAND|wxLEFT|wxRIGHT, FromDIP(15));
+    m_scroll_sizer->Add(m_melody_card, 0, wxEXPAND|wxLEFT|wxRIGHT, FromDIP(15));
     m_scroll_sizer->Add(0, 0, 0, wxTOP, FromDIP(30));
 
     show_print_failed_info(false);
@@ -1197,6 +1237,7 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
 
     wxBoxSizer *sizer_main = new wxBoxSizer(wxVERTICAL);
     sizer_main->Add(m_scroll_area, 1, wxEXPAND, 0);
+    sizer_main->Add(create_reslice_bar(this), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(12));
     sizer_main->Add(m_simplebook, 0, wxALIGN_CENTER, 0);
     sizer_main->Add(0, 0, 0, wxTOP, FromDIP(10));
     sizer_main->Add(m_sw_print_failed_info, 0, wxALIGN_CENTER, 0);
@@ -2463,6 +2504,7 @@ void SelectMachineDialog::show_status(PrintDialogStatus status, std::vector<wxSt
     m_pre_print_checker.add(status, msg, tips, wiki_url, style, link_label);
 
     update_add_to_queue_button_state(status);
+    update_monitor_queue_button(status);
 }
 
 void SelectMachineDialog::init_timer()
@@ -3142,6 +3184,8 @@ void SelectMachineDialog::update_option_opts(MachineObject *obj)
             m_lubricate_panel->Show(m_print_type == FROM_NORMAL);
             refresh_lubricate_melody_list();
         }
+        refresh_phase_melody_rows();
+        apply_send_tab();
         update_options_layout();
         return;
     }
@@ -3153,6 +3197,8 @@ void SelectMachineDialog::update_option_opts(MachineObject *obj)
         m_lubricate_panel->Show(m_print_type == FROM_NORMAL);
         refresh_lubricate_melody_list();
     }
+    refresh_phase_melody_rows();
+    apply_send_tab();
 
     /*timelapse*/
     m_checkbox_list["timelapse"]->Show();
@@ -3822,7 +3868,7 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
     m_lubricate_switch = new ::SwitchButton(m_lubricate_panel);
     m_lubricate_switch->SetMinSize(wxSize(FromDIP(44), FromDIP(24)));
     m_lubricate_switch->SetToolTip(_L("Run the bed and the toolhead through their full travel right after the printer homes. "
-                                      "Changing it slices the plate again."));
+                                      "The change applies when you reslice."));
     m_lubricate_switch->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent &event) {
         on_lubricate_mode_toggled();
         event.Skip(); // the switch redraws itself in its own handler
@@ -3862,9 +3908,11 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
     const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
     const auto *chosen  = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
     const auto *enabled = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
-    const std::string current = lubricate_melody(chosen ? chosen->value : std::string()).id;
+    const std::string current = lubricate_melody(m_pending_lubricate_melody ? *m_pending_lubricate_melody
+                                                                            : (chosen ? chosen->value : std::string())).id;
+    const bool mode_on = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (enabled && enabled->value);
     m_lubricate_panel->Enable(can_slice_again_from_dialog());
-    if (m_lubricate_switch) m_lubricate_switch->SetValue(enabled && enabled->value);
+    if (m_lubricate_switch) m_lubricate_switch->SetValue(mode_on);
 
     // One pass per melody: a regex pass shares one short wall-clock budget across
     // every candidate and lets all the rest through once it runs out, which on a
@@ -3896,10 +3944,10 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
 
     if (m_lubricate_ids.empty())
         m_lubricate_note->SetLabel(_L("No melody matches the search."));
-    else if (enabled && enabled->value)
-        m_lubricate_note->SetLabel(_L("Plays while the bed moves in lubricate mode. Changing it slices the plate again."));
+    else if (mode_on)
+        m_lubricate_note->SetLabel(_L("Plays while the bed moves in lubricate mode. Changes apply when you reslice."));
     else
-        m_lubricate_note->SetLabel(_L("Plays once at the start of the print. Changing it slices the plate again."));
+        m_lubricate_note->SetLabel(_L("Plays once at the start of the print. Changes apply when you reslice."));
     m_lubricate_panel->Layout();
 }
 
@@ -3912,14 +3960,11 @@ void SelectMachineDialog::on_lubricate_melody_selected()
 
     const PresetBundle *bundle = wxGetApp().preset_bundle;
     const auto *chosen = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("lubricate_melody") : nullptr;
-    if (chosen && chosen->value == id) return;
-
-    if (Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT)) {
-        DynamicPrintConfig cfg;
-        cfg.set_key_value("lubricate_melody", new ConfigOptionString(id));
-        tab->load_config(cfg);
-        slice_again_from_dialog();
-    }
+    // Held until Reslice; choosing the saved value again clears the change.
+    if (chosen && chosen->value == id) m_pending_lubricate_melody.reset();
+    else m_pending_lubricate_melody = id;
+    refresh_phase_melody_rows(); // phase defaults follow the lubricate melody
+    update_reslice_bar();
 }
 
 void SelectMachineDialog::on_lubricate_mode_toggled()
@@ -3928,14 +3973,353 @@ void SelectMachineDialog::on_lubricate_mode_toggled()
     const bool on = m_lubricate_switch->GetValue();
     const PresetBundle *bundle = wxGetApp().preset_bundle;
     const auto *enabled = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionBool>("lubricate_mode") : nullptr;
-    if (enabled && enabled->value == on) return;
+    if (enabled && enabled->value == on) m_pending_lubricate_mode.reset();
+    else m_pending_lubricate_mode = on;
+    refresh_lubricate_melody_list();
+    refresh_phase_melody_rows();
+    update_reslice_bar();
+}
 
-    if (Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT)) {
-        DynamicPrintConfig cfg;
-        cfg.set_key_value("lubricate_mode", new ConfigOptionBool(on));
-        tab->load_config(cfg);
-        slice_again_from_dialog();
+// ---- Melodies tab ----------------------------------------------------------------
+
+wxPanel *SelectMachineDialog::create_phase_melody_panel(wxWindow *parent)
+{
+    auto *panel = new wxPanel(parent, wxID_ANY);
+    panel->SetBackgroundColour(parent->GetBackgroundColour());
+    auto *sizer = new wxBoxSizer(wxVERTICAL);
+
+    auto *title = new Label(panel, _L("Melody for each print phase"));
+    title->SetFont(Label::Head_14);
+    auto *intro = new Label(panel, _L("The printer plays the chosen tune when the print reaches each phase. "
+                                      "Default keeps the tune it plays today. Changes apply when you reslice."));
+    intro->SetFont(Label::Body_12);
+    intro->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
+    intro->Wrap(FromDIP(560));
+    sizer->Add(title, 0, wxBOTTOM, FromDIP(4));
+    sizer->Add(intro, 0, wxEXPAND | wxBOTTOM, FromDIP(10));
+
+    // The choice list: Default first, then Silent and every tune. Built once and
+    // shared by every row; the Default row text names the tune it stands for.
+    m_phase_melody_ids.clear();
+    m_phase_melody_ids.emplace_back(std::string());
+    for (const LubricateMelody &melody : lubricate_melodies()) m_phase_melody_ids.emplace_back(melody.id);
+
+    auto *grid = new wxFlexGridSizer(0, 3, FromDIP(6), FromDIP(10));
+    grid->AddGrowableCol(1, 1);
+    m_phase_choices.clear();
+    for (const PrintPhase &phase : print_phases()) {
+        // The lubricate tune is the list above, chosen with lubricate mode.
+        if (std::string(phase.id) == "lubricate") continue;
+        const std::string phase_id = phase.id;
+        auto *name = new Label(panel, _(wxString::FromUTF8(phase.name)));
+        name->SetFont(Label::Body_14);
+        name->SetMinSize(wxSize(FromDIP(170), -1));
+
+        auto *choice = new ::ComboBox(panel, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(-1, FromDIP(30)), 0, nullptr, wxCB_READONLY);
+        choice->SetName(_(wxString::FromUTF8(phase.name)));
+        choice->Bind(wxEVT_COMBOBOX, [this, phase_id, choice](wxCommandEvent &) { on_phase_melody_chosen(phase_id, choice->GetSelection()); });
+
+        auto *preview = new Button(panel, _L("Preview"));
+        preview->SetVariant(Button::Variant::Text);
+        preview->SetButtonSize(Button::Size::Small);
+        preview->SetGlyph(MaterialIcon::PlayArrow);
+        preview->SetToolTip(_L("Play this tune on the selected printer now. Works while the printer is idle."));
+        preview->Bind(wxEVT_BUTTON, [this, choice](wxCommandEvent &) {
+            MachineObject *obj = get_current_machine();
+            if (obj == nullptr || !obj->is_connected() || obj->is_in_printing()) {
+                MessageDialog(this, _L("The preview plays on the printer, so it needs a connected printer that is not printing."),
+                              _L("Preview"), wxOK | wxICON_INFORMATION).ShowModal();
+                return;
+            }
+            const int index = choice->GetSelection();
+            std::string id = index > 0 && index < int(m_phase_melody_ids.size()) ? m_phase_melody_ids[index] : std::string();
+            if (id.empty()) {
+                // Default: play what the default stands for.
+                for (const auto &row : m_phase_choices)
+                    if (row.second == choice) {
+                        PhaseMelodyContext context;
+                        const PresetBundle *bundle = wxGetApp().preset_bundle;
+                        const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
+                        const auto *saved_melody = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
+                        const auto *saved_mode   = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
+                        context.lubricate_melody = m_pending_lubricate_melody ? *m_pending_lubricate_melody : (saved_melody ? saved_melody->value : std::string());
+                        context.lubricate_mode   = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (saved_mode && saved_mode->value);
+                        id = phase_melody_id(context, row.first);
+                    }
+            }
+            const std::string gcode = start_melody_gcode(id);
+            if (!gcode.empty()) obj->publish_gcode(gcode + "M18\n");
+        });
+
+        grid->Add(name, 0, wxALIGN_CENTER_VERTICAL);
+        grid->Add(choice, 1, wxEXPAND | wxALIGN_CENTER_VERTICAL);
+        grid->Add(preview, 0, wxALIGN_CENTER_VERTICAL);
+        m_phase_choices.emplace_back(phase_id, choice);
     }
+    sizer->Add(grid, 0, wxEXPAND);
+    panel->SetSizer(sizer);
+    refresh_phase_melody_rows();
+    return panel;
+}
+
+void SelectMachineDialog::refresh_phase_melody_rows()
+{
+    if (m_phase_choices.empty()) return;
+    const PresetBundle *bundle = wxGetApp().preset_bundle;
+    const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
+    const auto *saved_phases = process ? process->option<ConfigOptionString>("phase_melodies") : nullptr;
+    const auto *saved_melody = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
+    const auto *saved_mode   = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
+
+    // What each phase plays when left on Default, with the lubricate choices as they will be.
+    PhaseMelodyContext defaults;
+    defaults.lubricate_melody = m_pending_lubricate_melody ? *m_pending_lubricate_melody : (saved_melody ? saved_melody->value : std::string());
+    defaults.lubricate_mode   = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (saved_mode && saved_mode->value);
+    const std::map<std::string, std::string> chosen =
+        m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_phases ? saved_phases->value : std::string());
+
+    auto display = [](const LubricateMelody &melody) {
+        const wxString name   = _(wxString::FromUTF8(melody.name));
+        const wxString second = I18N::bilingual_secondary(name);
+        return second.empty() ? name : name + wxS(" · ") + second;
+    };
+    for (auto &row : m_phase_choices) {
+        ::ComboBox *choice = row.second;
+        choice->Freeze();
+        choice->Clear();
+        const LubricateMelody &fallback = lubricate_melody(phase_melody_id(defaults, row.first));
+        choice->Append(wxString::Format(_L("Default (%s)"), display(fallback)));
+        for (const LubricateMelody &melody : lubricate_melodies()) choice->Append(display(melody));
+        int selection = 0;
+        const auto it = chosen.find(row.first);
+        if (it != chosen.end())
+            for (size_t i = 1; i < m_phase_melody_ids.size(); ++i)
+                if (m_phase_melody_ids[i] == lubricate_melody(it->second).id) { selection = int(i); break; }
+        choice->SetSelection(selection);
+        choice->Enable(can_slice_again_from_dialog());
+        choice->Thaw();
+    }
+}
+
+void SelectMachineDialog::on_phase_melody_chosen(const std::string &phase_id, int choice)
+{
+    if (!can_slice_again_from_dialog()) return;
+    if (!m_pending_phases_changed) {
+        const PresetBundle *bundle = wxGetApp().preset_bundle;
+        const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
+        m_pending_phase_melodies = parse_phase_melodies(saved ? saved->value : std::string());
+    }
+    if (choice <= 0 || choice >= int(m_phase_melody_ids.size())) m_pending_phase_melodies.erase(phase_id);
+    else m_pending_phase_melodies[phase_id] = m_phase_melody_ids[choice];
+
+    // Back to exactly what is saved means nothing is pending.
+    const PresetBundle *bundle = wxGetApp().preset_bundle;
+    const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
+    m_pending_phases_changed = serialize_phase_melodies(m_pending_phase_melodies) != serialize_phase_melodies(parse_phase_melodies(saved ? saved->value : std::string()));
+    update_reslice_bar();
+}
+
+wxPanel *SelectMachineDialog::create_reslice_bar(wxWindow *parent)
+{
+    m_reslice_bar = new wxPanel(parent, wxID_ANY);
+    m_reslice_bar->SetBackgroundColour(StateColor::semantic(MD3::Role::InverseSurface));
+    auto *row = new wxBoxSizer(wxHORIZONTAL);
+    m_reslice_label = new Label(m_reslice_bar, _L("Changes will need reslice"));
+    m_reslice_label->SetFont(Label::Body_14);
+    m_reslice_label->SetForegroundColour(StateColor::semantic(MD3::Role::InverseOn));
+    m_reslice_label->SetBackgroundColour(StateColor::semantic(MD3::Role::InverseSurface));
+    m_reslice_button = new Button(m_reslice_bar, _L("Reslice"));
+    m_reslice_button->SetVariant(Button::Variant::Tonal);
+    m_reslice_button->SetButtonSize(Button::Size::Small);
+    m_reslice_button->SetGlyph(MaterialIcon::Refresh);
+    m_reslice_button->SetToolTip(_L("Apply every melody change and slice the plate again, then come back here to send it."));
+    m_reslice_button->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { apply_melody_changes_and_reslice(); });
+    row->Add(m_reslice_label, 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(16));
+    row->Add(m_reslice_button, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(6));
+    m_reslice_bar->SetSizer(row);
+    m_reslice_bar->Hide();
+    return m_reslice_bar;
+}
+
+bool SelectMachineDialog::melody_changes_pending() const
+{
+    return m_pending_phases_changed || m_pending_lubricate_melody.has_value() || m_pending_lubricate_mode.has_value();
+}
+
+void SelectMachineDialog::update_reslice_bar()
+{
+    if (!m_reslice_bar) return;
+    const bool pending = melody_changes_pending();
+    int count = (m_pending_lubricate_melody ? 1 : 0) + (m_pending_lubricate_mode ? 1 : 0);
+    if (m_pending_phases_changed) {
+        const PresetBundle *bundle = wxGetApp().preset_bundle;
+        const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
+        const auto before = parse_phase_melodies(saved ? saved->value : std::string());
+        for (const PrintPhase &phase : print_phases()) {
+            const auto a = before.find(phase.id), b = m_pending_phase_melodies.find(phase.id);
+            const std::string va = a == before.end() ? std::string() : a->second;
+            const std::string vb = b == m_pending_phase_melodies.end() ? std::string() : b->second;
+            if (va != vb) ++count;
+        }
+    }
+    m_reslice_label->SetLabel(count > 1 ? wxString::Format(_L("Changes will need reslice (%d changes)"), count) : _L("Changes will need reslice"));
+    if (m_send_tabs) m_send_tabs->SetItemText(1, count > 0 ? wxString::Format(_L("Melodies (%d)"), count) : _L("Melodies"));
+    if (m_reslice_bar->IsShown() != pending) {
+        m_reslice_bar->Show(pending);
+        Layout();
+    }
+    // Send waits for the reslice; once nothing is pending the normal checks decide again.
+    if (pending) {
+        Enable_Send_Button(false);
+        if (m_button_monitor_queue && m_button_monitor_queue->IsShown()) {
+            m_button_monitor_queue->Hide();
+            m_panel_prepare->Layout();
+        }
+    } else {
+        update_show_status();
+    }
+}
+
+void SelectMachineDialog::apply_melody_changes_and_reslice()
+{
+    if (!melody_changes_pending() || !can_slice_again_from_dialog()) return;
+    Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT);
+    if (!tab) return;
+    DynamicPrintConfig cfg;
+    if (m_pending_lubricate_melody) cfg.set_key_value("lubricate_melody", new ConfigOptionString(*m_pending_lubricate_melody));
+    if (m_pending_lubricate_mode) cfg.set_key_value("lubricate_mode", new ConfigOptionBool(*m_pending_lubricate_mode));
+    if (m_pending_phases_changed) cfg.set_key_value("phase_melodies", new ConfigOptionString(serialize_phase_melodies(m_pending_phase_melodies)));
+    m_pending_lubricate_melody.reset();
+    m_pending_lubricate_mode.reset();
+    m_pending_phases_changed = false;
+    m_pending_phase_melodies.clear();
+    tab->load_config(cfg);
+    slice_again_from_dialog(); // one slice for every change together
+}
+
+void SelectMachineDialog::apply_send_tab()
+{
+    if (!m_send_tabs || !m_melody_card) return;
+    const bool melodies_ok   = m_print_type == FROM_NORMAL;
+    const bool show_melodies = melodies_ok && m_send_tab == 1;
+    m_send_tabs->Show(melodies_ok);
+    m_options_other->Show(!show_melodies);
+    m_melody_card->Show(show_melodies);
+    if (m_scroll_area) m_scroll_area->Layout();
+    update_scroll_area_size();
+}
+
+// ---- Door monitor queue --------------------------------------------------------
+
+void SelectMachineDialog::update_monitor_queue_button(PrintDialogStatus status)
+{
+    if (!m_button_monitor_queue) return;
+    const bool show = m_print_type == FROM_NORMAL && status == PrintDialogStatus::PrintStatusInPrinting &&
+                      DoorMonitor::queue_configured() && !melody_changes_pending();
+    m_button_monitor_queue->Enable(!m_monitor_queue_busy);
+    if (m_button_monitor_queue->IsShown() != show) {
+        m_button_monitor_queue->Show(show);
+        m_panel_prepare->Layout();
+    }
+}
+
+void SelectMachineDialog::on_monitor_queue_btn(wxCommandEvent &)
+{
+    if (m_monitor_queue_busy || m_print_type != FROM_NORMAL || m_is_in_sending_mode) return;
+    MachineObject *obj = get_current_machine();
+    if (obj == nullptr) return;
+    if (!DevMappingUtil::is_valid_mapping_result(obj, m_ams_mapping_result)) {
+        MessageDialog(this, _L("Choose the filament for every color before queueing the job."), _L("Queue"), wxOK | wxICON_WARNING).ShowModal();
+        return;
+    }
+    std::string ams_mapping_array, ams_mapping_array2, ams_mapping_info;
+    get_ams_mapping_result(ams_mapping_array, ams_mapping_array2, ams_mapping_info);
+    if (!s_is_ams_mapping_result_valid(ams_mapping_array, ams_mapping_array2)) {
+        MessageDialog(this, _L("The current filament mapping is invalid and the print would fail. Please select the filaments manually again."),
+                      _L("Warning"), wxOK | wxICON_WARNING).ShowModal();
+        return;
+    }
+
+    // The same file a normal send would upload.
+    m_monitor_queue_busy = true;
+    m_button_monitor_queue->Enable(false);
+    const int result = m_plater->send_gcode(m_print_plate_idx, [](int, int, int, bool &) {});
+    PrintPrepareData job_data;
+    m_plater->get_print_job_data(&job_data);
+    if (result < 0 || job_data._3mf_path.empty()) {
+        m_monitor_queue_busy = false;
+        m_button_monitor_queue->Enable(true);
+        MessageDialog(this, _L("Abnormal print file data. Please slice again"), _L("Queue"), wxOK | wxICON_WARNING).ShowModal();
+        return;
+    }
+
+    bool timelapse = m_checkbox_list["timelapse"]->IsShown() && m_checkbox_list["timelapse"]->getValue() == "on";
+    const bool express = express_print_mode_in_preset();
+    const PrintPrepareChoice prepare = apply_express_print_mode(express, PrintPrepareChoice{
+        m_checkbox_list["bed_leveling"]->getValue() == "on",
+        m_checkbox_list["flow_cali"]->getValue() == "on",
+        m_checkbox_list["bed_leveling"]->getValueInt(),
+        m_checkbox_list["flow_cali"]->getValueInt(),
+        m_checkbox_list["nozzle_offset_cali"]->getValueInt()});
+    bool use_ams = false;
+    if (obj->HasAms()) use_ams = _HasAms(m_ams_mapping_result) || !_HasExt(m_ams_mapping_result);
+
+    nlohmann::json print;
+    print["use_ams"]            = use_ams;
+    print["timelapse"]          = timelapse;
+    print["bed_leveling"]       = prepare.bed_leveling_on;
+    print["flow_cali"]          = prepare.flow_cali_on;
+    print["vibration_cali"]     = true;
+    print["layer_inspect"]      = true;
+    print["bed_type"]           = "auto";
+    print["nozzle_offset_cali"] = prepare.nozzle_offset_cali;
+    auto mapping = nlohmann::json::parse(ams_mapping_array, nullptr, false);
+    if (!mapping.is_discarded()) print["ams_mapping"] = mapping;
+    auto mapping2 = nlohmann::json::parse(ams_mapping_array2, nullptr, false);
+    if (!mapping2.is_discarded()) print["ams_mapping2"] = mapping2;
+
+    nlohmann::json meta;
+    if (PartPlate *plate = m_plater->get_partplate_list().get_plate(m_print_plate_idx))
+        if (const GCodeProcessorResult *slice = plate->get_slice_result())
+            meta["minutes"] = int(slice->print_statistics.modes[0].time / 60.0f + 0.5f);
+    meta["printer"] = obj->get_dev_name();
+
+    DoorMonitor::QueueUpload upload;
+    upload.url      = DoorMonitor::monitor_url();
+    upload.password = DoorMonitor::monitor_password();
+    upload.name     = m_current_project_name.utf8_string();
+    upload.plate    = m_print_plate_idx + 1;
+    upload.file     = job_data._3mf_path;
+    upload.params   = nlohmann::json{{"source", "Bambu Studio"}, {"print", print}, {"meta", meta}}.dump();
+
+    wxWeakRef<SelectMachineDialog> self(this);
+    DoorMonitor::upload_to_queue(upload, [self](const DoorMonitor::QueueResult &r) {
+        wxGetApp().CallAfter([self, r]() {
+            if (!self) return;
+            self->m_monitor_queue_busy = false;
+            if (self->m_button_monitor_queue) self->m_button_monitor_queue->Enable(true);
+            using E = DoorMonitor::QueueResult::Error;
+            if (r.error == E::None) {
+                const wxString msg = wxString::Format(_L("Queued on the door monitor, number %d in line. It starts by itself when the printer is free."), r.position);
+                self->EndModal(wxID_CLOSE);
+                if (auto *plater = wxGetApp().plater())
+                    plater->get_notification_manager()->push_notification(NotificationType::CustomNotification,
+                        NotificationManager::NotificationLevel::RegularNotificationLevel, into_u8(msg));
+                return;
+            }
+            wxString why;
+            switch (r.error) {
+            case E::NotConfigured: why = _L("Set up the door monitor first, from the Door chime card on the Device page."); break;
+            case E::NoFile:        why = _L("The sliced file could not be read. Slice the plate again."); break;
+            case E::Unauthorized:  why = _L("The door monitor did not accept the saved password. Set the password again from the Door chime card."); break;
+            case E::Outdated:      why = _L("This door monitor has no print queue yet. Update it to version 1.4.0 or later."); break;
+            case E::TooLarge:      why = _L("The print file is too large for the door monitor."); break;
+            case E::Network:       why = _L("The door monitor could not be reached. Check that it is running and on this network."); break;
+            default:               why = _L("The door monitor refused the job."); break;
+            }
+            MessageDialog(self.get(), why, _L("Queue"), wxOK | wxICON_WARNING).ShowModal();
+        });
+    });
 }
 
 void SelectMachineDialog::save_option_vals()
@@ -5580,11 +5964,13 @@ void SelectMachineDialog::Enable_Refresh_Button(bool en)
 void SelectMachineDialog::Enable_Send_Button(bool en)
 {
     const bool swap_pending = quick_swap_pending();
-    if (swap_pending)
+    const bool melodies_pending = melody_changes_pending();
+    if (swap_pending || melodies_pending)
         en = false;
     // The disabled Send button shows its tooltip on hover; give the reason.
     const wxString send_tip = swap_pending ? m_pre_print_checker.get_pre_state_msg(PrintDialogStatus::PrintStatusQuickSwapPending)
-                                           : wxString();
+                            : melodies_pending ? _L("Melody changes need a reslice before the job can be sent.")
+                                               : wxString();
     if (m_button_ensure->GetToolTipText() != send_tip) {
         if (send_tip.empty())
             m_button_ensure->UnsetToolTip();
@@ -5607,7 +5993,7 @@ void SelectMachineDialog::Enable_Send_Button(bool en)
 void SelectMachineDialog::apply_review_style()
 {
     m_scroll_area->SetBackgroundColour(StateColor::semantic(MD3::Role::Surface));
-    for (auto* card : {m_basic_panel, m_filament_panel, m_filament_left_panel, m_filament_right_panel, m_options_other}) {
+    for (auto* card : {m_basic_panel, m_filament_panel, m_filament_left_panel, m_filament_right_panel, m_options_other, m_melody_card}) {
         card->SetDensity(MD3::Metrics::isCompact() ? StaticBox::Density::Compact : StaticBox::Density::Comfortable);
         card->SetBackgroundColor(MD3::resolve(MD3::Role::SurfaceContainerLowest, false));
         card->SetBorderColor(MD3::resolve(MD3::Role::OutlineVariant, false));
@@ -6996,6 +7382,15 @@ bool SelectMachineDialog::Show(bool show)
     if (show) {
         EnableEditing(true);
         m_options_other->Show();
+        // Choices left unapplied when the dialog last closed are dropped.
+        m_pending_phase_melodies.clear();
+        m_pending_phases_changed = false;
+        m_pending_lubricate_melody.reset();
+        m_pending_lubricate_mode.reset();
+        refresh_lubricate_melody_list();
+        refresh_phase_melody_rows();
+        apply_send_tab();
+        update_reslice_bar();
         m_refresh_timer->Start(LIST_REFRESH_INTERVAL);
         if (m_button_add_to_queue) {
             m_button_add_to_queue->Show(m_print_type == PrintFromType::FROM_NORMAL);

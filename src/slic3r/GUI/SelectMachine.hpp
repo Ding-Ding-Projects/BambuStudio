@@ -24,6 +24,8 @@
 #include <wx/wrapsizer.h>
 #include <wx/srchctrl.h>
 
+#include <map>
+#include <optional>
 #include <unordered_map>
 #include <memory>
 
@@ -65,6 +67,8 @@ namespace Slic3r{
 }
 
 class SwitchButton;
+class ComboBox;
+class TabCtrl;
 
 namespace Slic3r { namespace GUI {
 
@@ -374,6 +378,26 @@ private:
     ListBox*                                 m_lubricate_list{nullptr};
     wxStaticText*                            m_lubricate_note{nullptr};
     std::vector<std::string>                 m_lubricate_ids; // ids shown in the list, in order
+
+    // Options and Melodies tabs (design/send-dialog-2026-12). Melody choices are
+    // held here until Reslice applies them all at once, so choosing does not
+    // slice the plate again on every click.
+    ::TabCtrl*                               m_send_tabs{nullptr};
+    StaticBox*                               m_melody_card{nullptr};
+    wxPanel*                                 m_reslice_bar{nullptr};
+    Label*                                   m_reslice_label{nullptr};
+    Button*                                  m_reslice_button{nullptr};
+    std::vector<std::pair<std::string, ::ComboBox*>> m_phase_choices; // phase id, its choice
+    std::vector<std::string>                 m_phase_melody_ids;      // melody id per choice row; "" is the default
+    std::map<std::string, std::string>       m_pending_phase_melodies; // phase id -> melody id ("" = default)
+    bool                                     m_pending_phases_changed{false};
+    std::optional<std::string>               m_pending_lubricate_melody;
+    std::optional<bool>                      m_pending_lubricate_mode;
+    int                                      m_send_tab{0};
+
+    // Hands the job to the Printer Door Monitor's queue while the printer is busy.
+    Button*                                  m_button_monitor_queue{nullptr};
+    bool                                     m_monitor_queue_busy{false};
 
     std::shared_ptr<int>                m_token = std::make_shared<int>(0);
     std::vector<MachineObject*>         m_list;
@@ -760,6 +784,16 @@ private:
     void on_nozzle_offset_option_changed(wxCommandEvent& event);
     void on_express_option_changed(wxCommandEvent& event);
     wxPanel* create_lubricate_melody_panel(wxWindow* parent);
+    wxPanel* create_phase_melody_panel(wxWindow* parent);
+    wxPanel* create_reslice_bar(wxWindow* parent);
+    void refresh_phase_melody_rows();
+    void on_phase_melody_chosen(const std::string& phase_id, int choice);
+    void apply_send_tab();
+    bool melody_changes_pending() const;
+    void update_reslice_bar();
+    void apply_melody_changes_and_reslice();
+    void on_monitor_queue_btn(wxCommandEvent& event);
+    void update_monitor_queue_button(PrintDialogStatus status);
     void refresh_lubricate_melody_list();
     void on_lubricate_melody_selected();
     void on_lubricate_mode_toggled();

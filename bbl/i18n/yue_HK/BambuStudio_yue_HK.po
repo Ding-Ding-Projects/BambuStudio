@@ -64666,3 +64666,135 @@ msgstr "暫時未能顯示更新進度。"
 
 msgid "No newer published update is available. Open Upcoming update progress in Help to see builds awaiting publication."
 msgstr "暫時冇更新嘅已發佈版本。可以喺「說明」開啟「即將推出嘅更新進度」，查看等候發佈嘅建置。"
+
+msgid "Jingle Bells"
+msgstr "叮叮噹"
+
+msgid "We Wish You a Merry Christmas"
+msgstr "祝你聖誕快樂"
+
+msgid "Deck the Halls"
+msgstr "佈置大廳"
+
+msgid "Silent Night"
+msgstr "平安夜"
+
+msgid "Joy to the World"
+msgstr "普世歡騰"
+
+msgid "O Christmas Tree"
+msgstr "聖誕樹"
+
+msgid "Good King Wenceslas"
+msgstr "好國王溫塞斯拉斯"
+
+msgid "Print start"
+msgstr "開始打印"
+
+msgid "Bed and hotend detection"
+msgstr "熱床同熱端偵測"
+
+msgid "Bed heating"
+msgstr "熱床加熱"
+
+msgid "Hotend heating"
+msgstr "熱端加熱"
+
+msgid "Chamber heating"
+msgstr "機箱加熱"
+
+msgid "Filament load and ink dispense"
+msgstr "上料同出墨"
+
+msgid "Nozzle cleaning"
+msgstr "清潔噴嘴"
+
+msgid "Bed leveling"
+msgstr "熱床調平"
+
+msgid "Vibration and motor noise calibration"
+msgstr "震動同摩打噪音校準"
+
+msgid "First layer begins"
+msgstr "開始印第一層"
+
+msgid "Melodies"
+msgstr "旋律"
+
+msgid "Melodies (%d)"
+msgstr "旋律（%d）"
+
+msgid "Print job sections"
+msgstr "打印工作分頁"
+
+msgid "Queue"
+msgstr "排隊"
+
+msgid "Hand this job to the door monitor. It starts the print by itself as soon as the printer is idle, and tries again if the start fails."
+msgstr "將呢份工交畀門監察器。打印機一得閒佢就會自己開始打印，開唔到會再試。"
+
+msgid "Melody for each print phase"
+msgstr "每個打印階段嘅旋律"
+
+msgid "The printer plays the chosen tune when the print reaches each phase. Default keeps the tune it plays today. Changes apply when you reslice."
+msgstr "打印去到每個階段，打印機就會播你揀嘅旋律。揀「預設」就照播而家嗰首。改動要重新切片先生效。"
+
+msgid "Play this tune on the selected printer now. Works while the printer is idle."
+msgstr "即刻喺所選打印機播呢首旋律。打印機閒置時先用得。"
+
+msgid "The preview plays on the printer, so it needs a connected printer that is not printing."
+msgstr "預覽係喺打印機度播，所以要有一部已連線、又冇打印緊嘅打印機。"
+
+msgid "Default (%s)"
+msgstr "預設（%s）"
+
+msgid "Changes will need reslice"
+msgstr "改動需要重新切片"
+
+msgid "Changes will need reslice (%d changes)"
+msgstr "改動需要重新切片（%d 項改動）"
+
+msgid "Reslice"
+msgstr "重新切片"
+
+msgid "Apply every melody change and slice the plate again, then come back here to send it."
+msgstr "套用所有旋律改動，再重新切片打印板，之後返嚟呢度傳送。"
+
+msgid "Melody changes need a reslice before the job can be sent."
+msgstr "旋律改咗，要重新切片先可以傳送。"
+
+msgid "Plays while the bed moves in lubricate mode. Changes apply when you reslice."
+msgstr "潤滑模式下熱床移動時播放。改動要重新切片先生效。"
+
+msgid "Plays once at the start of the print. Changes apply when you reslice."
+msgstr "打印開始時播一次。改動要重新切片先生效。"
+
+msgid "Run the bed and the toolhead through their full travel right after the printer homes. The change applies when you reslice."
+msgstr "打印機歸位之後，即刻將熱床同工具頭行勻成個行程。改動要重新切片先生效。"
+
+msgid "Choose the filament for every color before queueing the job."
+msgstr "排隊之前，請為每隻顏色揀好耗材。"
+
+msgid "Queued on the door monitor, number %d in line. It starts by itself when the printer is free."
+msgstr "已經喺門監察器排隊，排第 %d。打印機一得閒就會自己開始。"
+
+msgid "Set up the door monitor first, from the Door chime card on the Device page."
+msgstr "請先喺「裝置」頁嘅門鈴卡設定門監察器。"
+
+msgid "The sliced file could not be read. Slice the plate again."
+msgstr "讀唔到切片檔案。請重新切片打印板。"
+
+msgid "The door monitor did not accept the saved password. Set the password again from the Door chime card."
+msgstr "門監察器唔接受已儲存嘅密碼。請喺門鈴卡再設定一次密碼。"
+
+msgid "This door monitor has no print queue yet. Update it to version 1.4.0 or later."
+msgstr "呢個門監察器仲未有打印隊列。請更新到 1.4.0 或之後嘅版本。"
+
+msgid "The print file is too large for the door monitor."
+msgstr "打印檔案太大，門監察器收唔到。"
+
+msgid "The door monitor could not be reached. Check that it is running and on this network."
+msgstr "連唔到門監察器。請檢查佢係咪運行緊，同埋喺同一個網絡。"
+
+msgid "The door monitor refused the job."
+msgstr "門監察器拒絕咗呢份工。"

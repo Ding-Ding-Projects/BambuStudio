@@ -109,6 +109,17 @@ not running, the SSH host unreachable without a password prompt, the image not d
 port 8790 already taken, the monitor not getting healthy within 90 seconds, or its page blocked by
 a firewall.
 
+## Queue a job while the printer is busy
+
+When the selected printer is printing and a door monitor is set up, the **Send print job** dialog
+shows a **Queue** button beside the disabled Send. It exports the plate exactly as Send would and
+uploads the 3MF with the dialog's choices (filament mapping, timelapse, bed leveling, flow
+calibration) to the monitor's print queue. The monitor holds the job and starts it by itself once
+the printer is idle and the plate has been cleared, retrying a failed start up to 20 times. A
+notification says the job's place in line; the monitor page's **Queue** tab shows every job and
+its **History** tab keeps every printer state and error. It needs door monitor 1.4.0 or later and
+has not been verified on a physical printer.
+
 ## Files and tests
 
 - `src/slic3r/GUI/DoorChime/DoorChime.hpp`: the chime library, the G-code, the door edge detector
