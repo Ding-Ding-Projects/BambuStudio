@@ -1,0 +1,46 @@
+{
+  "v": 3,
+  "title": "Bambu Studio: send print job, queue and melodies",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T00:00:00Z"
+  },
+  "launch": {
+    "view": "canvas",
+    "page": "send"
+  },
+  "pages": [
+    {
+      "id": "send",
+      "name": "Send print job"
+    }
+  ],
+  "boards": {
+    "SendDialog.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1080,
+      "title": "Send print job: queue when busy, melodies tab, one reslice",
+      "page": "send"
+    }
+  },
+  "notes": {
+    "title-send": {
+      "x": 0,
+      "y": -300,
+      "kind": "title1",
+      "text": "Send print job: queue, melodies and one reslice",
+      "maxW": 1440,
+      "page": "send"
+    },
+    "sticky-send": {
+      "x": 1520,
+      "y": 0,
+      "w": 320,
+      "fill": "teal",
+      "page": "send",
+      "text": "Left: the printer is busy, so the grey Send becomes a filled Queue button (it glows gently) and the info card says the door monitor will send it when the printer is idle and keep retrying.\nMiddle: the Melodies tab lists every phase with its melody and a preview button; changed rows get a dot and the tab a count. A toast says the changes need a reslice and one Reslice button slices once; Send waits.\nRight: queued snackbar with Open queue.\nTry: dark, accent, motion off. Not built yet."
+    }
+  }
+}
