@@ -90,6 +90,15 @@
       "title": "Local tools menu",
       "page": "shell",
       "expand": "fill"
+    },
+    "DeviceCamera.dc.html": {
+      "x": 0,
+      "y": 1100,
+      "w": 1440,
+      "h": 1400,
+      "title": "Device camera bar and print progress card",
+      "page": "device",
+      "expand": "fill"
     }
   },
   "createdOnFiles": {
@@ -229,6 +238,14 @@
       "fill": "teal",
       "page": "shell",
       "text": "Local tools menu in the title bar, between Objects and Calibration, holding the tools that used to sit at the bottom of File. Every feature opens the full feature list.\nTry: accent and motion tweaks.\nBuilt in the application (not yet driven): the menu, as one flat list. Group headings are a proposal. A loaded personal wording file can rename the menu."
+    },
+    "sticky-devicecamera": {
+      "x": 1520,
+      "y": 1100,
+      "w": 320,
+      "fill": "teal",
+      "page": "device",
+      "text": "Camera bar and print progress card, dark and light, with paused, stage-needs-attention, idle and disconnected states.\nTry: accent and motion tweaks.\nChanged in the application source (not yet built or captured): one live badge, band kept dark, labelled playback button, labels on the card surface, percent on the baseline, labelled Parts skip. Not built: the stage error icon and colour, the paused amber progress."
     }
   },
   "order": [
@@ -240,6 +257,7 @@
     "Preview.dc.html",
     "Device.dc.html",
     "DeviceSwitcher.dc.html",
+    "DeviceCamera.dc.html",
     "Dialogs.dc.html",
     "ToolsMenu.dc.html"
   ],

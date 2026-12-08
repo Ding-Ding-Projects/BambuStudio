@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Device camera bar and print progress card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=swap" rel="stylesheet">
+<style>
+/* Dark and light Graphite roles. The camera band is dark camera chrome in both
+   themes; only the page, the playback strip and the progress card follow the theme. */
+.cb{--d3:150ms;--d4:200ms;--d6:300ms;--d8:400ms;--d12:600ms;--e-std:cubic-bezier(.2,0,0,1);--e-emp-dec:cubic-bezier(.05,.7,.1,1);--e-spring:cubic-bezier(.34,1.45,.64,1);
+  --hud:#0a0e0c;--hudchip:#18201c;--hudhov:#1f2823;--hudol:#34413a;--hudtx:#e3ebe5;--hudtx2:#a9b6ad;--live:#ff6b5e;
+  font-family:Roboto,system-ui,sans-serif;background:#0e1311;color:#e3ebe5;padding:28px 32px 36px;box-sizing:border-box}
+.cb *{box-sizing:border-box}
+.cb .dark{--bg:#0e1311;--card:#141a17;--strip:#18201c;--tile:#1f2823;--ol:#34413a;--olv:#28322c;--tx:#e3ebe5;--tx2:#a9b6ad;--sec:#24342b;--onsec:#cde9d6;--err:#ffb4ab;--errc:#93000a;--onerrc:#ffdad6;--warn:#ffb870}
+.cb .light{--bg:#f4f8f5;--card:#ffffff;--strip:#eef3ef;--tile:#e6ece8;--ol:#717973;--olv:#c0c9c2;--tx:#171d1a;--tx2:#404943;--sec:#d0e8d8;--onsec:#0b1f14;--err:#ba1a1a;--errc:#ffdad6;--onerrc:#410002;--warn:#8a5100}
+.cb .ms{font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;white-space:nowrap;font-feature-settings:"liga";-webkit-font-smoothing:antialiased;flex-shrink:0}
+.cb .mono{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
+.cb .row{display:flex;align-items:center;gap:8px}
+.cb .grow{flex:1;min-width:0}
+.cb h1{font-size:22px;font-weight:500;margin:0}
+.cb .lead{font-size:13px;color:#a9b6ad;margin:6px 0 0;max-width:980px;line-height:1.45}
+.cb .cap{font-size:12px;font-weight:500;letter-spacing:.02em;color:#a9b6ad;margin:0 0 8px}
+.cb .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+.cb .page{background:var(--bg);border-radius:28px;padding:14px;color:var(--tx)}
+/* camera card */
+.cb .cam{border-radius:20px;overflow:hidden;background:var(--hud);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.cb .band{display:flex;align-items:center;gap:6px;height:48px;padding:0 10px 0 12px;color:var(--hudtx)}
+.cb .band2{display:flex;align-items:center;gap:6px;height:42px;padding:0 10px 4px;border-bottom:1px solid var(--hudol)}
+.cb .live{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,107,94,.16);color:#ffdad6;font-size:11px;font-weight:600;letter-spacing:.06em}
+.cb .live i{width:7px;height:7px;border-radius:4px;background:var(--live)}
+.cb .pulse{animation:cb-pulse 1.6s var(--e-std) infinite}
+.cb .tchip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 7px;border-radius:14px;background:var(--hudchip);color:var(--hudtx);font-size:12.5px}
+.cb .tchip .ms{font-size:16px;color:#ffb870}
+.cb .sg{display:inline-flex;align-items:center;gap:2px;padding:0 6px}
+.cb .sg .ms{width:28px;text-align:center;font-size:19px;color:var(--hudtx2)}
+.cb .sg .on{color:var(--live)}
+.cb .vr{width:1px;height:20px;background:var(--hudol);margin:0 4px}
+.cb .chip{width:34px;height:34px;border-radius:17px;border:0;padding:0;display:inline-grid;place-items:center;background:var(--hudchip);color:var(--hudtx);cursor:pointer;transition:background-color var(--d4) var(--e-std),transform var(--d4) var(--e-spring)}
+.cb .chip:hover{background:var(--hudhov)}
+.cb .chip:active{transform:scale(.94)}
+.cb .chip .ms{font-size:18px}
+.cb .zoom{display:inline-flex;align-items:center;height:34px;border-radius:17px;background:var(--hudchip);padding:0 2px}
+.cb .zoom button{height:30px;min-width:30px;border:0;border-radius:15px;background:transparent;color:var(--hudtx);display:inline-grid;place-items:center;cursor:pointer;padding:0 8px;transition:background-color var(--d4) var(--e-std)}
+.cb .zoom button:hover{background:var(--hudhov)}
+.cb .zoom .pct{font-family:"Roboto Mono",monospace;font-size:12.5px;min-width:56px;box-shadow:inset 0 0 0 1px var(--hudol)}
+.cb .zoom .ms{font-size:18px}
+.cb .video{height:248px;position:relative;background:radial-gradient(ellipse at 50% 40%,#1a231e,#0b0f0d 70%)}
+.cb .video svg{position:absolute;inset:0;width:100%;height:100%}
+/* playback strip */
+.cb .strip{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px;background:var(--strip);color:var(--tx)}
+.cb .tbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 10px;border-radius:16px;border:0;background:var(--sec);color:var(--onsec);font:500 13px Roboto,sans-serif;cursor:pointer;transition:border-radius var(--d4) var(--e-std)}
+.cb .tbtn:hover{border-radius:10px}
+.cb .tbtn .ms{font-size:18px}
+.cb .stat{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2)}
+.cb .stat i{width:8px;height:8px;border-radius:4px;background:#4cd964}
+.cb .ib{width:36px;height:36px;border-radius:12px;border:0;background:transparent;color:var(--tx2);display:inline-grid;place-items:center;cursor:pointer}
+.cb .ib:hover{background:var(--tile)}
+/* progress card */
+.cb .card{margin-top:12px;background:var(--card);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;box-shadow:inset 0 0 0 1px var(--olv)}
+.cb .thumb{width:72px;height:72px;border-radius:14px;background:var(--tile);display:grid;place-items:center;color:var(--tx2)}
+.cb .thumb .ms{font-size:30px}
+.cb .title{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .meta{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--tx2)}
+.cb .meta .ms{font-size:15px}
+.cb .pcv{display:inline-flex;align-items:baseline;gap:1px;color:var(--pri)}
+.cb .pcv b{font-family:"Roboto Mono",monospace;font-weight:600;font-size:28px;line-height:1}
+.cb .pcv span{font-family:"Roboto Mono",monospace;font-weight:600;font-size:20px}
+.cb .prog{height:8px;border-radius:4px;background:var(--tile);overflow:hidden;margin:8px 0}
+.cb .prog i{display:block;height:100%;border-radius:4px;background:var(--pri);animation:cb-grow var(--d12) var(--e-emp-dec) both}
+.cb .stage{font-size:12px;color:var(--tx2)}
+.cb .stage.err{color:var(--err);display:inline-flex;align-items:center;gap:4px}
+.cb .stage.err .ms{font-size:15px}
+.cb .acts{display:flex;align-items:center;gap:8px}
+.cb .act{height:40px;padding:0 16px 0 12px;border-radius:20px;border:0;display:inline-flex;align-items:center;gap:6px;font:500 13px Roboto,sans-serif;cursor:pointer;transition:border-radius var(--d4) var(--e-std)}
+.cb .act:hover{border-radius:12px}
+.cb .act .ms{font-size:18px}
+.cb .act.out{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ol)}
+.cb .act.ton{background:var(--sec);color:var(--onsec)}
+.cb .act.dng{background:transparent;color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.cb .light .pcv,.cb .light .prog i{filter:brightness(.62) saturate(1.3)}
+.cb .act[disabled]{opacity:.38;cursor:default}
+.cb .states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.cb .states .card{margin-top:0}
+.cb .fix{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cb .fix div{background:#141a17;border-radius:16px;padding:12px 14px;font-size:12.5px;color:#a9b6ad;line-height:1.45}
+.cb .fix b{display:block;color:#e3ebe5;font-weight:500;margin-bottom:4px}
+@keyframes cb-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes cb-grow{from{width:0}}
+@keyframes cb-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cb .rise{animation:cb-rise var(--d8) var(--e-emp-dec) both}
+.cb .rise:nth-child(2){animation-delay:80ms}
+.cb.still *,.cb.still *::before,.cb.still *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.cb *,.cb *::before,.cb *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{margin:0;background:#0e1311}
+</style>
+</helmet>
+<div class="cb {{motionCls}}" style="--pri: {{accent}}; width: 100%">
+  <h1>Device page: camera bar and print progress card</h1>
+  <p class="lead">One live badge, in the camera band. Every control in the band is the same round tonal chip on the dark camera surface; status indicators are plain glyphs with no tile; temperatures are tonal pills with a leading icon. The playback strip labels its button. The progress card text sits directly on the card surface, the percent sign shares the number's baseline, and Parts skip is a labelled outlined button beside Pause and Stop.</p>
+
+  <div class="themes">
+    <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+    <section class="rise" aria-label="{{t.name}} theme, printing">
+      <p class="cap">{{t.name}} theme · printing</p>
+      <div class="page {{t.cls}}">
+        <div class="cam">
+          <div class="band" role="toolbar" aria-label="Camera">
+            <span class="live"><i class="pulse"></i>LIVE</span>
+            <span class="tchip mono" title="Nozzle temperature"><span class="ms" aria-hidden="true">mode_heat</span>220°C</span>
+            <span class="tchip mono" title="Heatbed temperature"><span class="ms" aria-hidden="true">heat</span>55°C</span>
+            <span class="grow"></span>
+            <span class="sg" aria-label="Camera status">
+              <span class="ms" title="Storage">sd_card</span>
+              <span class="ms on" title="Timelapse on">timelapse</span>
+              <span class="ms" title="Video recording off">radio_button_checked</span>
+            </span>
+            <span class="vr"></span>
+            <button class="chip" aria-label="Camera Setting"><span class="ms" aria-hidden="true">settings</span></button>
+            <button class="chip" aria-label="Enter Camera Full Screen"><span class="ms" aria-hidden="true">fullscreen</span></button>
+          </div>
+          <div class="band2">
+            <span class="grow"></span>
+            <span class="zoom" role="group" aria-label="Camera zoom">
+              <button aria-label="Zoom out"><span class="ms" aria-hidden="true">remove</span></button>
+              <button class="pct" aria-label="Camera zoom percentage, 100%">100%</button>
+              <button aria-label="Zoom in"><span class="ms" aria-hidden="true">add</span></button>
+            </span>
+            <button class="chip" aria-label="Reset camera view"><span class="ms" aria-hidden="true">refresh</span></button>
+          </div>
+          <div class="video" aria-label="Camera picture">
+            <svg viewBox="0 0 640 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="140,160 500,160 590,240 50,240" fill="#1b211d"></polygon><rect x="270" y="80" width="100" height="84" rx="8" fill="#2a8a52"></rect><rect x="300" y="24" width="40" height="16" rx="4" fill="#3a463f"></rect><rect x="318" y="40" width="4" height="40" fill="#3a463f"></rect></svg>
+          </div>
+        </div>
+        <div class="strip">
+          <button class="tbtn"><span class="ms" aria-hidden="true">stop</span>Stop</button>
+          <span class="stat"><i class="pulse"></i>Playing...</span>
+          <span class="grow"></span>
+          <button class="ib" aria-label="Enter Camera Full Screen"><span class="ms" aria-hidden="true">fullscreen</span></button>
+        </div>
+        <div class="card">
+          <div class="thumb"><span class="ms" aria-hidden="true">deployed_code</span></div>
+          <div style="min-width: 0">
+            <div class="row"><span class="title grow">self_watering_pot_v3_Large (150%)</span><span class="meta"><span class="ms" aria-hidden="true">schedule</span>5h 12m</span><span class="meta"><span class="ms" aria-hidden="true">scale</span>164 g</span></div>
+            <div class="row" style="margin-top: 8px; align-items: flex-end">
+              <span class="pcv"><b>37</b><span>%</span></span>
+              <span class="grow"></span>
+              <span class="meta mono">Layer 112/301 · 3h 16m left</span>
+            </div>
+            <div class="prog"><i style="width: 37%"></i></div>
+            <div class="row" style="flex-wrap: wrap; row-gap: 8px">
+              <span class="stage grow">Printing</span>
+              <span class="meta">Estimated finish time: 16:52</span>
+            </div>
+            <div class="acts" style="margin-top: 10px; justify-content: flex-end">
+              <button class="act out"><span class="ms" aria-hidden="true">skip_next</span>Parts skip</button>
+              <button class="act ton"><span class="ms" aria-hidden="true">pause</span>Pause</button>
+              <button class="act dng"><span class="ms" aria-hidden="true">stop</span>Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-for>
+  </div>
+
+  <div class="states">
+    <section aria-label="Paused">
+      <p class="cap">Paused (dark)</p>
+      <div class="page dark"><div class="card">
+        <div class="thumb"><span class="ms" aria-hidden="true">deployed_code</span></div>
+        <div style="min-width: 0">
+          <div class="row"><span class="title grow">self_watering_pot_v3_Large (150%)</span><span class="meta"><span class="ms" aria-hidden="true">schedule</span>5h 12m</span></div>
+          <div class="row" style="margin-top: 8px; align-items: flex-end"><span class="pcv" style="color: var(--warn)"><b>37</b><span>%</span></span><span class="grow"></span><span class="meta mono">Layer 112/301</span></div>
+          <div class="prog"><i style="width: 37%; background: var(--warn)"></i></div>
+          <div class="row"><span class="stage grow">Printing paused by user</span><span class="meta">Estimated finish time: N/A</span></div>
+          <div class="acts" style="margin-top: 10px; justify-content: flex-end">
+            <button class="act out"><span class="ms" aria-hidden="true">skip_next</span>Parts skip</button>
+            <button class="act ton"><span class="ms" aria-hidden="true">play_arrow</span>Resume</button>
+            <button class="act dng"><span class="ms" aria-hidden="true">stop</span>Stop</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+    <section aria-label="Stage error">
+      <p class="cap">Stage that needs attention (light)</p>
+      <div class="page light"><div class="card">
+        <div class="thumb"><span class="ms" aria-hidden="true">deployed_code</span></div>
+        <div style="min-width: 0">
+          <div class="row"><span class="title grow">self_watering_pot_v3_Large (150%)</span><span class="meta"><span class="ms" aria-hidden="true">schedule</span>5h 12m</span></div>
+          <div class="row" style="margin-top: 8px; align-items: flex-end"><span class="pcv"><b>0</b><span>%</span></span><span class="grow"></span><span class="meta mono">Layer 0/301</span></div>
+          <div class="prog"><i style="width: 0%"></i></div>
+          <div class="row"><span class="stage err grow"><span class="ms" aria-hidden="true">error</span>Heatbed surface foreign object detection</span><span class="meta">Estimated finish time: N/A</span></div>
+          <div class="acts" style="margin-top: 10px; justify-content: flex-end">
+            <button class="act out" disabled><span class="ms" aria-hidden="true">skip_next</span>Parts skip</button>
+            <button class="act ton"><span class="ms" aria-hidden="true">pause</span>Pause</button>
+            <button class="act dng"><span class="ms" aria-hidden="true">stop</span>Stop</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+    <section aria-label="Idle">
+      <p class="cap">Idle, no job (dark)</p>
+      <div class="page dark">
+        <div class="strip" style="border-radius: 16px"><button class="tbtn"><span class="ms" aria-hidden="true">play_arrow</span>Play</button><span class="stat">Stopped.</span><span class="grow"></span><button class="ib" aria-label="Enter Camera Full Screen" disabled><span class="ms" aria-hidden="true">fullscreen</span></button></div>
+        <div class="card">
+          <div class="thumb"><span class="ms" aria-hidden="true">deployed_code</span></div>
+          <div style="min-width: 0">
+            <div class="row"><span class="title grow" style="color: var(--tx2)">N/A</span></div>
+            <div class="row" style="margin-top: 8px"><span class="pcv" style="color: var(--tx2)"><b>0</b><span>%</span></span></div>
+            <div class="prog"><i style="width: 0%"></i></div>
+            <div class="row"><span class="stage grow">Idle</span><span class="meta">Estimated finish time: N/A</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Light idle camera">
+      <p class="cap">Camera band, printer disconnected (light page)</p>
+      <div class="page light"><div class="cam"><div class="band"><span class="grow"></span><span class="sg"><span class="ms" title="No storage">sd_card</span></span><span class="vr"></span><button class="chip" aria-label="Camera Setting" disabled style="opacity: .38"><span class="ms" aria-hidden="true">settings</span></button><button class="chip" aria-label="Enter Camera Full Screen" disabled style="opacity: .38"><span class="ms" aria-hidden="true">fullscreen</span></button></div></div></div>
+    </section>
+  </div>
+
+  <div class="fix">
+    <div><b>Camera band stays dark</b>The theme recolouring of the Device page must not touch the camera band; that is what turned the status icons into white tiles and the chips into grey blocks.</div>
+    <div><b>One live badge</b>The picture overlay drops its own Live badge and zoom badge while docked under the band. Full screen keeps them, because the band is not shown there.</div>
+    <div><b>Labels on the card</b>Every label in the progress card sits on the card surface colour, in both themes, with no panel colour behind the text.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6fdc98","options":["#6fdc98","#8ab4ff","#ffb870","#e3ebe5"],"section":"Look"},"motion":{"editor":"boolean","default":true,"section":"Look"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? "#6fdc98",
+      motionCls: (this.props.motion ?? true) ? "" : "still",
+      themes: [ { name: 'Dark', cls: 'dark' }, { name: 'Light', cls: 'light' } ]
+    };
+  }
+}
+</script>
+</body>
+</html>
