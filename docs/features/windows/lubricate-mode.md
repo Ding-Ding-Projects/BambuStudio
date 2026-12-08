@@ -65,7 +65,7 @@ list shows whether or not a printer is connected.
 | Two-tone siren | A and E |
 | Rising chirp | C, E, G, high C |
 | Ode to Joy | the first phrase |
-| Twinkle, Twinkle, Little Star | the first phrase |
+| Twinkle, Twinkle, Little Star | the whole song, all six lines |
 | Fur Elise | the opening |
 | Westminster chimes | the first quarter |
 | Silent | no sound |

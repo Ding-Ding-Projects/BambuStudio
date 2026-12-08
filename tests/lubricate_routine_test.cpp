@@ -150,6 +150,10 @@ int main(int argc, char **argv)
     CHECK(twinkle.find("M1006 A37 B40 L99") != std::string::npos);
     CHECK(twinkle.find("M1006 A44 B80 L99") != std::string::npos);
     CHECK(twinkle.find("M1006 A37 B80 L99") < twinkle.find("M1006 W"));
+    // The full song, six lines of seven notes, not only its first phrase.
+    size_t twinkle_notes = 0;
+    for (size_t at = twinkle.find("M1006 A"); at != std::string::npos; at = twinkle.find("M1006 A", at + 1)) ++twinkle_notes;
+    CHECK(twinkle_notes == 42);
     CHECK(start_melody_gcode("truck_backup").find("M1006 A0 B45 L0") != std::string::npos);
     CHECK(start_melody_gcode("silent").empty());
     const std::string finish = ";=====printer finish  sound=========\nM17\nM400 S1\nM1006 S1\nM1006 A20 B7\nM1006 W\nM18\n";

@@ -48,7 +48,9 @@ std::string tune_block(const std::vector<LubricateNote> &notes)
     if (notes.empty())
         return std::string();
     std::string out = "M1006 S1\n";
-    for (int phrase = 0; phrase < 2; ++phrase)
+    // Short jingles play twice; a whole song (20 notes or more) plays once.
+    const int repeats = notes.size() >= 20 ? 1 : 2;
+    for (int phrase = 0; phrase < repeats; ++phrase)
         for (const auto &event : notes)
             out += note(event);
     out += "M1006 W\n";
@@ -79,7 +81,13 @@ const std::vector<LubricateMelody> &lubricate_melodies()
         // Beethoven, Symphony No. 9 (public domain).
         {"ode_to_joy", "Ode to Joy", {{64, 40}, {64, 40}, {65, 40}, {67, 40}, {67, 40}, {65, 40}, {64, 40}, {62, 40}, {60, 40}, {60, 40}, {62, 40}, {64, 40}, {64, 60}, {62, 20}, {62, 80}}},
         // Traditional (public domain).
-        {"twinkle", "Twinkle, Twinkle, Little Star", {{60, 40}, {60, 40}, {67, 40}, {67, 40}, {69, 40}, {69, 40}, {67, 80}, {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 40}, {62, 40}, {60, 80}}},
+        // The whole song: both verses of the refrain and the middle phrase twice.
+        {"twinkle", "Twinkle, Twinkle, Little Star", {{60, 40}, {60, 40}, {67, 40}, {67, 40}, {69, 40}, {69, 40}, {67, 80},
+          {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 40}, {62, 40}, {60, 80},
+          {67, 40}, {67, 40}, {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 80},
+          {67, 40}, {67, 40}, {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 80},
+          {60, 40}, {60, 40}, {67, 40}, {67, 40}, {69, 40}, {69, 40}, {67, 80},
+          {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 40}, {62, 40}, {60, 80}}},
         // Beethoven, Bagatelle No. 25 (public domain).
         {"fur_elise", "Fur Elise", {{76, 20}, {75, 20}, {76, 20}, {75, 20}, {76, 20}, {71, 20}, {74, 20}, {72, 20}, {69, 60}}},
         // The Westminster Quarters (public domain).
