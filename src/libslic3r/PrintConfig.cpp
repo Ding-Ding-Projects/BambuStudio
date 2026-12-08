@@ -4526,6 +4526,14 @@ void PrintConfigDef::init_fff_params()
     def->mode    = comSimple;
     def->set_default_value(new ConfigOptionString("truck_backup"));
 
+    def          = this->add("phase_melodies", coString);
+    def->label   = L("Phase melodies");
+    def->tooltip = L("A melody for each print phase, such as heating, bed leveling, dynamic flow calibration, "
+                     "nozzle offset calibration and filament loading, written as phase=melody pairs separated by "
+                     "semicolons. A phase without a choice keeps its usual sound. Choose them in the print dialog.");
+    def->mode    = comSimple;
+    def->set_default_value(new ConfigOptionString(""));
+
     def          = this->add("enable_order_independent_overlap_carving", coBool);
     def->label   = L("Order-independent overlap carving");
     def->tooltip = L("When enabled, overlapping model parts are carved by bounding-box size so smaller embedded parts are not removed by larger parts due to volume order.");

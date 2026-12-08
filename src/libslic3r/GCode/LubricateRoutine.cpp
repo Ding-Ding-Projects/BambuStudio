@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <map>
+#include <set>
 #include <sstream>
 #include <vector>
 
@@ -138,40 +140,138 @@ std::string start_melody_gcode(const std::string &melody_id)
     return "; start melody: " + std::string(melody.id) + "\nM17\nM400 S1\n" + tune_block(melody.notes);
 }
 
+const std::vector<PrintPhase> &print_phases()
+{
+    // Claim codes are the stage numbers the Bambu Lab start G-code announces with
+    // `M1002 gcode_claim_action : N` before each preparation step.
+    static const std::vector<PrintPhase> phases{
+        {"start", "Print start", "", {}},
+        {"lubricate", "Lubricate mode", "", {}},
+        {"homing", "Homing", "silent", {13}},
+        {"detection", "Bed and hotend detection", "silent", {11, 72, 73, 74, 75}},
+        {"bed_heating", "Bed heating", "amber_oven", {2}},
+        {"hotend_heating", "Hotend heating", "silent", {7}},
+        {"chamber_heating", "Chamber heating", "chamber_bloom", {}},
+        {"filament", "Filament load and ink dispense", "spool_dance", {4}},
+        {"nozzle_calibration", "Nozzle offset calibration", "silent", {39, 54}},
+        {"flow_calibration", "Dynamic flow calibration", "silent", {8}},
+        {"nozzle_cleaning", "Nozzle cleaning", "silent", {14, 49}},
+        {"bed_leveling", "Bed leveling", "silent", {1}},
+        {"vibration", "Vibration and motor noise calibration", "silent", {3, 25}},
+        {"print_begin", "First layer begins", "silent", {0}},
+    };
+    return phases;
+}
+
+std::map<std::string, std::string> parse_phase_melodies(const std::string &text)
+{
+    std::map<std::string, std::string> out;
+    std::istringstream in(text);
+    std::string pair;
+    while (std::getline(in, pair, ';')) {
+        const size_t eq = pair.find('=');
+        if (eq == std::string::npos || eq == 0 || eq + 1 == pair.size()) continue;
+        out[pair.substr(0, eq)] = pair.substr(eq + 1);
+    }
+    return out;
+}
+
+std::string serialize_phase_melodies(const std::map<std::string, std::string> &choices)
+{
+    std::string out;
+    for (const PrintPhase &phase : print_phases()) {
+        const auto it = choices.find(phase.id);
+        if (it == choices.end() || it->second.empty()) continue;
+        if (!out.empty()) out += ';';
+        out += std::string(phase.id) + "=" + it->second;
+    }
+    return out;
+}
+
+std::string phase_melody_id(const PhaseMelodyContext &context, const std::string &phase_id)
+{
+    const auto choices = parse_phase_melodies(context.phase_melodies);
+    const auto it = choices.find(phase_id);
+    if (it != choices.end()) return lubricate_melody(it->second).id;
+    // Unchosen phases keep the behaviour from before per-phase melodies: the lubricate
+    // melody plays at the start (or during lubricate mode) and the three phase cues
+    // follow it, so a silent lubricate melody keeps the whole print quiet.
+    const bool quiet = context.lubricate_melody == "silent";
+    if (phase_id == "lubricate") return lubricate_melody(context.lubricate_melody).id;
+    if (phase_id == "start") return context.lubricate_mode ? std::string("silent") : lubricate_melody(context.lubricate_melody).id;
+    for (const PrintPhase &phase : print_phases())
+        if (phase_id == phase.id) return quiet ? std::string("silent") : std::string(phase.default_melody);
+    return "silent";
+}
+
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
 {
+    PhaseMelodyContext context;
+    context.lubricate_melody = "truck_backup";
+    return add_print_phase_cues(gcode, include_heaters, context);
+}
+
+std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context)
+{
+    std::map<std::string, std::string> chosen;
+    for (const PrintPhase &phase : print_phases()) chosen[phase.id] = phase_melody_id(context, phase.id);
     std::istringstream input(gcode);
     std::string output, line;
-    bool bed = false, chamber = false, loading = false;
+    std::set<std::string> played;
+    bool loading = false;
     while (std::getline(input, line)) {
         std::istringstream fields(line.substr(0, line.find(';')));
         std::string command, arg;
         fields >> command;
         const bool heat_bed = command == "M140" || command == "M190";
         const bool heat_chamber = command == "M141" || command == "M191";
+        const bool heat_hotend = command == "M109";
         bool positive = false;
-        while (fields >> arg) {
-            if (arg[0] != 'S') continue;
-            char *end = nullptr;
-            const double value = std::strtod(arg.c_str() + 1, &end);
-            positive = end != arg.c_str() + 1 && *end == 0 && value > 0;
-            if (command == "M620" && end != arg.c_str() + 1 && std::string(end) == "A")
-                loading = true;
+        int claim = -1;
+        if (command == "M1002") {
+            std::string word, colon;
+            if (fields >> word && word == "gcode_claim_action" && fields >> colon && colon == ":" && fields >> arg) {
+                char *end = nullptr;
+                const long value = std::strtol(arg.c_str(), &end, 10);
+                if (end != arg.c_str() && *end == 0) claim = int(value);
+            }
+        } else {
+            while (fields >> arg) {
+                if (arg[0] != 'S') continue;
+                char *end = nullptr;
+                const double value = std::strtod(arg.c_str() + 1, &end);
+                positive = end != arg.c_str() + 1 && *end == 0 && value > 0;
+                if (command == "M620" && end != arg.c_str() + 1 && std::string(end) == "A")
+                    loading = true;
+            }
         }
         if (command == "M621") loading = false;
-        const char *cue = nullptr;
-        if (include_heaters && heat_bed && positive && !bed) { cue = "amber_oven"; bed = true; }
-        if (include_heaters && heat_chamber && positive && !chamber) { cue = "chamber_bloom"; chamber = true; }
+        std::string phase;
+        if (include_heaters && heat_bed && positive) phase = "bed_heating";
+        else if (include_heaters && heat_chamber && positive) phase = "chamber_heating";
+        else if (include_heaters && heat_hotend && positive) phase = "hotend_heating";
+        else if (claim >= 0 && include_heaters) {
+            for (const PrintPhase &p : print_phases())
+                if (std::find(p.claims.begin(), p.claims.end(), claim) != p.claims.end()) { phase = p.id; break; }
+        }
+        bool filament = false;
         if (loading && command.size() > 1 && command[0] == 'T' &&
             command.find_first_not_of("0123456789", 1) == std::string::npos &&
             std::strtol(command.c_str() + 1, nullptr, 10) < 255) {
-            cue = "spool_dance";
+            phase = "filament";
+            filament = true;
             loading = false;
         }
-        const bool blocking = command == "M190" || command == "M191" || (!command.empty() && command[0] == 'T');
-        if (cue && blocking) output += tune_block(lubricate_melody(cue).notes);
+        // Each preparation phase plays once; the filament cue plays at every load.
+        std::string tune;
+        if (!phase.empty() && (filament || played.insert(phase).second)) {
+            if (filament) played.insert(phase);
+            tune = tune_block(lubricate_melody(chosen[phase]).notes);
+        }
+        const bool blocking = command == "M190" || command == "M191" || command == "M109" || (!command.empty() && command[0] == 'T');
+        if (!tune.empty() && blocking) output += tune;
         output += line + "\n";
-        if (cue && !blocking) output += tune_block(lubricate_melody(cue).notes);
+        if (!tune.empty() && !blocking) output += tune;
     }
     return output;
 }

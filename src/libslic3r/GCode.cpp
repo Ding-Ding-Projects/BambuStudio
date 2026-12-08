@@ -1127,8 +1127,9 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
                 }
             }
             toolchange_gcode_str = gcodegen.placeholder_parser_process("change_filament_gcode", change_filament_gcode, new_filament_id, &config);
-            if (gcodegen.is_BBL_Printer() && gcodegen.config().lubricate_melody.value != "silent")
-                toolchange_gcode_str = add_print_phase_cues(toolchange_gcode_str, false);
+            if (gcodegen.is_BBL_Printer())
+                toolchange_gcode_str = add_print_phase_cues(toolchange_gcode_str, false,
+                    {gcodegen.config().lubricate_melody.value, false, gcodegen.config().phase_melodies.value});
 
             check_add_eol(toolchange_gcode_str);
             toolchange_gcode_str =
@@ -3214,6 +3215,8 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
     update_placeholder_parser_with_variant_params();
 
     std::string machine_start_gcode = this->placeholder_parser_process("machine_start_gcode", print.config().machine_start_gcode.value, initial_extruder_id);
+    const PhaseMelodyContext melody_context{print.config().lubricate_melody.value, print.config().lubricate_mode.value,
+                                            print.config().phase_melodies.value};
     if (print.config().lubricate_mode.value) {
         // Lubricate mode: run every axis through its whole travel right after the printer homes.
         LubricateArea area;
@@ -3235,16 +3238,16 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
         area.max_y  = bed.max.y();
         area.max_z  = print.config().printable_height.value;
         area.buzzer = is_BBL_Printer();
-        area.melody = print.config().lubricate_melody.value;
-        if (area.buzzer) machine_start_gcode = apply_print_start_melody(machine_start_gcode, "silent");
+        area.melody = phase_melody_id(melody_context, "lubricate");
+        if (area.buzzer) machine_start_gcode = apply_print_start_melody(machine_start_gcode, phase_melody_id(melody_context, "start"));
         machine_start_gcode = insert_lubricate_routine(machine_start_gcode, area);
     } else if (is_BBL_Printer()) {
         // Without lubricate mode the chosen melody still plays, once, as the first thing the
         // printer does, in every mode (Express print mode included).
-        machine_start_gcode = apply_print_start_melody(machine_start_gcode, print.config().lubricate_melody.value);
+        machine_start_gcode = apply_print_start_melody(machine_start_gcode, phase_melody_id(melody_context, "start"));
     }
-    if (is_BBL_Printer() && print.config().lubricate_melody.value != "silent")
-        machine_start_gcode = add_print_phase_cues(machine_start_gcode, true);
+    if (is_BBL_Printer())
+        machine_start_gcode = add_print_phase_cues(machine_start_gcode, true, melody_context);
     if (print.config().gcode_flavor != gcfKlipper) {
         // Set bed temperature if the start G-code does not contain any bed temp control G-codes.
         this->_print_first_layer_bed_temperature(file, print, machine_start_gcode, initial_extruder_id, true);
@@ -8869,8 +8872,9 @@ std::string GCode::set_extruder(unsigned int new_filament_id, double print_z, bo
     std::string toolchange_gcode_parsed;
     if (!change_filament_gcode.empty()) {
         toolchange_gcode_parsed = placeholder_parser_process("change_filament_gcode", change_filament_gcode, new_filament_id, &dyn_config);
-        if (is_BBL_Printer() && m_config.lubricate_melody.value != "silent")
-            toolchange_gcode_parsed = add_print_phase_cues(toolchange_gcode_parsed, false);
+        if (is_BBL_Printer())
+            toolchange_gcode_parsed = add_print_phase_cues(toolchange_gcode_parsed, false,
+                {m_config.lubricate_melody.value, false, m_config.phase_melodies.value});
         check_add_eol(toolchange_gcode_parsed);
         gcode += toolchange_gcode_parsed;
 

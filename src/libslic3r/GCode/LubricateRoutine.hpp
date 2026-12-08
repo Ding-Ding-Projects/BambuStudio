@@ -1,6 +1,7 @@
 #ifndef slic3r_GCode_LubricateRoutine_hpp_
 #define slic3r_GCode_LubricateRoutine_hpp_
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -52,7 +53,34 @@ std::string without_vendor_melody(const std::string &gcode, bool finish);
 bool has_creator_melody(const std::string &gcode);
 std::string apply_print_start_melody(const std::string &gcode, const std::string &melody_id);
 
+// A print phase that can have its own melody, chosen in the print dialog.
+struct PrintPhase
+{
+    const char      *id;             // key in the `phase_melodies` option
+    const char      *name;           // English display name, translated by the GUI
+    const char      *default_melody; // melody id when nothing is chosen ("" for start and lubricate)
+    std::vector<int> claims;         // `M1002 gcode_claim_action` stage numbers that begin the phase
+};
+const std::vector<PrintPhase> &print_phases();
+
+// `phase_melodies` holds "phase=melody;phase=melody". Unknown phases are ignored.
+std::map<std::string, std::string> parse_phase_melodies(const std::string &text);
+std::string serialize_phase_melodies(const std::map<std::string, std::string> &choices);
+
+struct PhaseMelodyContext
+{
+    std::string lubricate_melody; // the `lubricate_melody` option
+    bool        lubricate_mode = false;
+    std::string phase_melodies;   // the `phase_melodies` option
+};
+// The melody id that plays for a phase, falling back to the behaviour before
+// per-phase melodies when the phase has no choice of its own.
+std::string phase_melody_id(const PhaseMelodyContext &context, const std::string &phase_id);
+
+// Plays each phase's melody where that phase begins: heater commands, claim
+// markers, and every filament load. Silent phases add nothing.
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters);
+std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context);
 
 // The routine on its own. It assumes a homed machine and leaves it homed again
 // with `rehome` (a whole G28 line), or with a plain G28 when that is empty.

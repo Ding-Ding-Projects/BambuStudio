@@ -174,6 +174,23 @@ int main(int argc, char **argv)
           "M620 S3A\n" + spool + "T3\nM621 S3A\nT2\n");
     CHECK(add_print_phase_cues("; M140 S60\nM620 M\nT0\nM141 S0\n", true) ==
           "; M140 S60\nM620 M\nT0\nM141 S0\n");
+    {
+        // Per-phase melodies: a chosen phase plays once at its claim marker, others stay quiet.
+        const std::string start = "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n";
+        PhaseMelodyContext chosen{"truck_backup", false, "flow_calibration=twinkle;bed_leveling=ode_to_joy"};
+        const std::string twinkle_tune = tune_block(lubricate_melody("twinkle").notes);
+        const std::string ode = tune_block(lubricate_melody("ode_to_joy").notes);
+        CHECK(add_print_phase_cues(start, true, chosen) ==
+              "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\n" + twinkle_tune +
+              "M1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n" + ode);
+        CHECK(phase_melody_id(chosen, "homing") == "silent");
+        CHECK(phase_melody_id(chosen, "bed_heating") == "amber_oven");
+        CHECK(phase_melody_id({"silent", false, ""}, "bed_heating") == "silent");
+        CHECK(phase_melody_id({"truck_backup", true, ""}, "start") == "silent");
+        CHECK(phase_melody_id({"truck_backup", false, "start=twinkle"}, "start") == "twinkle");
+        CHECK(serialize_phase_melodies(parse_phase_melodies("bed_leveling=ode_to_joy;start=twinkle;bogus")) ==
+              "start=twinkle;bed_leveling=ode_to_joy");
+    }
     plain_assertions();
     std::cout << "lubricate routine: " << templates << " templates, " << assertions << " assertions passed\n";
     return 0;

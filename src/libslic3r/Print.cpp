@@ -189,6 +189,7 @@ bool Print::invalidate_state_by_config_options(const ConfigOptionResolver & /* n
         "express_print_mode",
         "lubricate_mode",
         "lubricate_melody",
+        "phase_melodies",
         "filament_start_gcode",
         "change_filament_gcode",
         "wipe",
