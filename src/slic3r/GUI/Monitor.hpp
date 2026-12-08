@@ -156,6 +156,8 @@ public:
     // Does not force creation; may return nullptr before first ensure_content().
     StatusPanel* get_status_panel() { return m_status_info_panel; }
 	void select_machine(std::string machine_sn);
+    // Selects the machine immediately, so every consumer is refreshed before the caller continues.
+    void select_machine_now(const std::string& machine_sn);
     void on_timer(wxTimerEvent& event);
     void on_select_printer(wxCommandEvent& event);
     void on_printer_clicked(wxMouseEvent &event);

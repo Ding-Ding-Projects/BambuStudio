@@ -51,6 +51,8 @@ public:
     void OnPrinterChip(wxAuiToolBarEvent& event);
     // Shows the title bar update chip while a downloaded update waits for a restart.
     void SetUpdateReady(bool ready);
+    // Redraws the printer switcher chip now instead of waiting for its timer.
+    void RefreshPrinterChip() { refresh_printer_chip(true); }
 
     wxAuiToolBarItem* FindToolByCurrentPosition();
 

@@ -112,6 +112,9 @@ MonitorPanel::MonitorPanel(wxWindow* parent, wxWindowID id, const wxPoint& pos, 
     // on first Show so MainFrame startup stays fast and notebook page is stable.
     PERF_TRACE("startup.monitor.ctor");
     SetBackgroundColour(*wxWHITE);
+    // Bound here and not in ensure_content(): a pick made from the title bar before the
+    // Device page was ever shown must still reach the handler instead of being dropped.
+    Bind(wxEVT_COMMAND_CHOICE_SELECTED, &MonitorPanel::on_select_printer, this);
 }
 
 void MonitorPanel::ensure_content()
@@ -144,8 +147,6 @@ void MonitorPanel::ensure_content()
 
     Bind(wxEVT_TIMER, &MonitorPanel::on_timer, this);
     Bind(wxEVT_SIZE, &MonitorPanel::on_size, this);
-    Bind(wxEVT_COMMAND_CHOICE_SELECTED, &MonitorPanel::on_select_printer, this);
-
     m_select_machine.Bind(EVT_FINISHED_UPDATE_MACHINE_LIST, [this](wxCommandEvent& e) {
         if (m_side_tools)
             m_side_tools->start_interval();
@@ -481,6 +482,13 @@ void MonitorPanel::on_timer(wxTimerEvent& event)
     }
 }
 
+void MonitorPanel::select_machine_now(const std::string& machine_sn)
+{
+    wxCommandEvent event(wxEVT_COMMAND_CHOICE_SELECTED);
+    event.SetString(machine_sn);
+    on_select_printer(event);
+}
+
 void MonitorPanel::on_select_printer(wxCommandEvent& event)
 {
     Slic3r::DeviceManager* dev = Slic3r::GUI::wxGetApp().getDeviceManager();
@@ -516,6 +524,11 @@ void MonitorPanel::on_select_printer(wxCommandEvent& event)
         on_activate();
 
     Layout();
+
+    // The title bar chip follows the selection at once, not on its next timer tick.
+    if (auto* mf = GUI::wxGetApp().mainframe)
+        if (auto* topbar = mf->topbar())
+            topbar->RefreshPrinterChip();
 }
 
 void MonitorPanel::on_printer_clicked(wxMouseEvent &event)
