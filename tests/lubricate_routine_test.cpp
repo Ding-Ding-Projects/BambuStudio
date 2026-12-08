@@ -191,6 +191,14 @@ int main(int argc, char **argv)
         CHECK(serialize_phase_melodies(parse_phase_melodies("bed_leveling=ode_to_joy;start=twinkle;bogus")) ==
               "start=twinkle;bed_leveling=ode_to_joy");
     }
+    {
+        // Christmas carols are in the library and play their scored notes.
+        for (const char *id : {"jingle_bells", "merry_christmas", "deck_the_halls", "silent_night",
+                               "joy_to_the_world", "o_christmas_tree", "good_king_wenceslas"}) {
+            CHECK(std::string(lubricate_melody(id).id) == id);
+            CHECK(!lubricate_melody(id).notes.empty());
+        }
+    }
     plain_assertions();
     std::cout << "lubricate routine: " << templates << " templates, " << assertions << " assertions passed\n";
     return 0;

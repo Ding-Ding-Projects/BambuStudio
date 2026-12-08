@@ -48,7 +48,7 @@ X2D) gets `G28 ; home before lubricate mode` in front of the routine.
 
 ## The melody
 
-The print picker has 32 audible melodies and Silent. Each audible score plays twice per sequence. On supported Bambu Lab profiles, Amber oven accompanies the first positive bed-heating command, Chamber bloom accompanies the first positive chamber-heating command, and Spool dance precedes an AMS filament selection during startup or a sliced material change. Silent disables all three cues. The cues follow sliced commands, so independent manual operations on the machine do not trigger them.
+The print picker has 39 audible melodies and Silent, seven of them Christmas carols. A short score plays twice per sequence; a whole song of 20 notes or more plays once. On supported Bambu Lab profiles, Amber oven accompanies the first positive bed-heating command, Chamber bloom accompanies the first positive chamber-heating command, and Spool dance precedes an AMS filament selection during startup or a sliced material change. Silent disables all three cues. The cues follow sliced commands, so independent manual operations on the machine do not trigger them.
 
 Each preset carries pitches and individual durations. The longer cadence notes in Twinkle and Ode to Joy are held for their scored time. Truck backing up keeps a silent interval between its beeps. The same score drives the start-only and lubrication sequences. One selected start tune replaces the factory start jingle. Silent suppresses the factory start jingle. An explicitly composed start sequence takes priority over the automatic start-only tune. The factory finish sound remains available unless the user adds a composed finish sequence.
 
@@ -66,6 +66,13 @@ list shows whether or not a printer is connected.
 | Rising chirp | C, E, G, high C |
 | Ode to Joy | the first phrase |
 | Twinkle, Twinkle, Little Star | the whole song, all six lines |
+| Jingle Bells | the chorus |
+| We Wish You a Merry Christmas | the first verse |
+| Deck the Halls | the first two lines |
+| Silent Night | the first verse |
+| Joy to the World | the first line |
+| O Christmas Tree | the first line |
+| Good King Wenceslas | the first line |
 | Fur Elise | the opening |
 | Westminster chimes | the first quarter |
 | Silent | no sound |
