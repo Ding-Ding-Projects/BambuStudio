@@ -8,7 +8,7 @@
 - [x] Derive the complete browser listening catalog from those native scores and provide stage and collection filters.
 - [ ] Verify the redesigned picker and individual assignment in the resulting executable. Keep the older 95-tune verification as historical evidence.
 - [ ] Measure orbit, zoom and general interaction against the official Windows build and verify focused performance changes.
-- [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage.
+- [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage. The path-drop control is an unintegrated draft.
 
 ## Seasonal print melodies
 

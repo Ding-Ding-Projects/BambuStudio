@@ -1,5 +1,11 @@
 # Bambu Studio handoff
 
+## Preservation handoff, 9 December 2026
+
+The expanded melody guide is live with 283 audible tunes across 18 stages. The native catalog, revised picker, upstream 02.09.02.65 merge and feature inventory are on main. The 95-tune release has separate runtime evidence. The expanded native build and its individual-selection acceptance were still in progress at handoff.
+
+One incomplete path-drop control is preserved in `src/slic3r/GUI/Widgets/PathDrop.hpp`. It has no production consumer. The other six newly applicable tool workflows, measured improvement to viewport interaction and full physical playback acceptance remain open. [Continuation and exact build references](CLOSEOUT_PROMPT.md) · [Live melody guide](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs).
+
 ## Current print, documentation and upstream work
 
 The native source integrates Bambu Studio 02.09.02.65 and its upstream master history at `b35a464a4`. The four functional updates cover AMS capacity, filament-map normalization, startup DPI and opening models from print history. The print-history origin checks passed 55 assertions locally.

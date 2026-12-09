@@ -1,26 +1,21 @@
 # Bambu Studio continuation
 
-Work on main. Pull first and push each verified milestone. The native print-melody catalog contains 283 scores across 18 stages. The current source integrates upstream v02.09.02.65 at b35a464a4. Run the native lubrication fixture and print-dialog checks, and use the existing cube fixture to verify a single-song change through Reslice and reopening. The previous 95-tune build's H2C exports and native interaction are recorded in docs/evidence/seasonal-print-melodies. Physical playback remains tracked in issue 65. Keep new feature coverage evidence honest, including platform-dependent operations and pending real acceptance.
+Continue on main. Pull before editing, push coherent milestones, and verify an actual Windows workflow run for each major milestone. Work directly without starting further worker sessions. The work below is an incomplete handoff.
 
-Earlier print setup and device work:
+## Preserved product work
 
-- Queue: while the printer is busy and a door monitor is saved, a Queue button uploads the plate
-  3MF with the dialog's print options to the monitor (`DoorChime/DoorMonitorQueue.cpp`); the
-  monitor (version 1.4.0 or later) starts it when the printer is free.
-- Print melodies: Twinkle, Twinkle, Little Star plays its full 42 notes; seven Christmas carols
-  added; per-phase cues in the generated G-code.
-- Device page: camera band and progress card rebuilt (no white tiles or grey pills, one live
-  badge, labelled Play/Stop and Parts Skip, one "0%" label). Design:
-  `design/graphite-shell/DeviceCamera.dc.html`.
-- Top bar printer switcher selects the printer everywhere and reports connect failures without a
-  modal.
+- `7db142c66` adds 140 original alternatives and 28 traditional children's scores. Alternate names share one score and one owner.
+- `72e0ef53f` adds first layer complete, planned pause, mid-print material change and print finished. There are now 283 audible tunes, 18 stages and 30 children's entries. Stage ownership and relative pitch sequence checks cover the entire collection.
+- `c8de99a39` adds native single-row selection, keyboard and double-click assignment, current-stage feedback and a compact filtered list. Test individual selection through Reslice in the matching executable before claiming end-to-end verification of this redesign.
+- `b35a464a4` merges upstream `v02.09.02.65` and includes upstream master `2273faba1`. The upstream web origin fixture passed 55 assertions. The merged dual-extruder capacity fixture still needs an integrated native run.
+- `7f5c592f8` updates the native feature inventory, Settings crosswalk and bilingual articles. The matrix covers 135 identities and 1,215 surface records. Coverage is not implementation proof.
+- `4020c42c5` updates the README and online guide. The published [interactive melody catalog](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) includes 283 tunes, 18 stages and 30 children's entries. The site suite passed 88 checks. The native melody fixture passed 13,530 assertions over 31 printer templates. MSVC accepted the changed print dialog and G-code sources.
 
-Verified: the lubricate routine test (31 templates, 231 assertions) and the untranslated literals
-check. Not verified: a native build of these changes (the continuous integration Windows build for
-5616723da was still running at handoff), any pixels from the built application, melody playback
-and Preview on a printer, and a Queue upload to a running monitor. Not built yet: the Open queue
-action after queueing, and the board's red stage label and amber paused progress bar.
+The previously published [md3-v351](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v351) contains the original 95-tune implementation from `27b0605f6`. That release has four real H2C export checks and a successful native Spring assignment/reslice/reopen check. See [the source-bound evidence](docs/evidence/seasonal-print-melodies/README.md). Physical buzzer verification remains open in [issue 65](https://github.com/Ding-Ding-Projects/BambuStudio/issues/65).
 
-Two merged, clean helper worktrees remain under `.claude/worktrees/` (branches
-`worktree-agent-a2c0fdd7f7cb7aa43` and `worktree-agent-a7a43063ee6bffbbd`, both ancestors of main);
-remove them after the usual archive step.
+## Unfinished implementation and acceptance
+
+1. The newly requested standalone tools must be implemented independently. Preserve the current truthful status in [required feature coverage](docs/features/required-features/README.md). A draft native path-drop control is preserved in `src/slic3r/GUI/Widgets/PathDrop.hpp`. It is not integrated into a field or runtime-tested. Remote packing, the virtual-machine manager, visual installer and web application builders, visitor allowlist approval and local installer release publication still need implementation and real acceptance.
+2. Measure the reported visual lag in Prepare while rotating, zooming and editing models, and during ordinary navigation. Compare this fork with official `02.09.02.65` using the same model, renderer, viewport, scale and input trace. Record actual frame and input timings before and after a narrowly justified change. The official portable build was acquired. No frame-rate improvement has been demonstrated.
+3. Run and inspect the expanded native picker on a matching package, including selecting one children's tune, using its named assignment action, reslicing and reopening. Verify each new optional stage using real output appropriate to the event. Keep prior 95-tune evidence bound to its original build. The hosted design-board update and expanded-build screenshot acceptance remain open.
+4. Read the [upstream integration build](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48424475765), [native discovery build](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48425777474) and [guide milestone build](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48426178517). Separate milestone builds also exist for [repertoire](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48426437862), [stage routing](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48426447170) and [picker](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/48426456626). At this handoff those runs were in progress. Bind any later release and installed update to its actual commit and version.
