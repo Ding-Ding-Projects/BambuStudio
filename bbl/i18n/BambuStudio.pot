@@ -40645,3 +40645,36 @@ msgstr ""
 
 msgid "Wren Call"
 msgstr ""
+
+msgid "%d tunes"
+msgstr ""
+
+msgid "%s currently uses %s"
+msgstr ""
+
+msgid "1 tune"
+msgstr ""
+
+msgid "Apply %s to %d stages"
+msgstr ""
+
+msgid "Assigned to %s"
+msgstr ""
+
+msgid "Children's songs"
+msgstr ""
+
+msgid "Choose a tune"
+msgstr ""
+
+msgid "No tunes found. Try another search or clear the filters."
+msgstr ""
+
+msgid "Stage"
+msgstr ""
+
+msgid "The finish sound comes from the printer preset. Choose a tune to preview it."
+msgstr ""
+
+msgid "Use for %s"
+msgstr ""

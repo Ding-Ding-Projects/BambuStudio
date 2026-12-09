@@ -36,6 +36,7 @@
 #include "NotificationManager.hpp"
 #include <wx/weakref.h>
 #include "Widgets/ListBox.hpp"
+#include "Widgets/MelodyCatalogList.hpp"
 #include "Widgets/SwitchButton.hpp"
 #include "BilingualDecorator.hpp"
 #include "libslic3r/GCode/LubricateRoutine.hpp"
@@ -3897,7 +3898,7 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
     // Regex mode, case and whole-word changes from the builder popover re-run the filter.
     m_lubricate_search->SetOnRegexToggle([this](bool) { refresh_lubricate_melody_list(); });
 
-    auto *filters = new wxBoxSizer(wxHORIZONTAL);
+    auto *filters = new wxWrapSizer(wxHORIZONTAL);
     auto make_filter = [&](const wxString &name, const wxString &first) {
         auto *filter = new ::ComboBox(m_lubricate_panel, wxID_ANY, wxEmptyString, wxDefaultPosition,
                                       wxSize(FromDIP(140), FromDIP(32)), 0, nullptr, wxCB_READONLY);
@@ -3905,52 +3906,112 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
         filter->Append(first);
         filter->SetSelection(0);
         filter->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent &) { refresh_lubricate_melody_list(); });
-        filters->Add(filter, 1, wxEXPAND);
+        auto *field = new wxBoxSizer(wxVERTICAL);
+        auto *caption = new Label(m_lubricate_panel, name);
+        caption->SetFont(Label::Body_12);
+        field->Add(caption, 0, wxBOTTOM, FromDIP(2));
+        filter->SetMinSize(wxSize(FromDIP(168), FromDIP(32)));
+        field->Add(filter, 0, wxEXPAND);
+        filters->Add(field, 0, wxRIGHT | wxBOTTOM, FromDIP(8));
         return filter;
     };
-    m_catalog_stage = make_filter(_L("Stage filter"), _L("All stages"));
+    m_catalog_stage = make_filter(_L("Stage"), _L("All stages"));
     for (const auto &phase : print_phases()) m_catalog_stage->Append(_(wxString::FromUTF8(phase.name)));
-    filters->AddSpacer(FromDIP(8));
-    m_catalog_theme = make_filter(_L("Theme filter"), _L("All themes"));
-    m_catalog_theme->Append(_L("Year-round"));
-    for (const auto &theme : melody_themes()) m_catalog_theme->Append(_(wxString::FromUTF8(theme.name)));
 
-    m_lubricate_list = new ListBox(m_lubricate_panel, wxID_ANY, wxSize(-1, FromDIP(160)));
-    m_lubricate_list->SetFont(Label::Body_14);
+    m_catalog_theme = make_filter(_L("Theme"), _L("All themes"));
+    m_catalog_theme->Append(_L("Year-round"));
+    m_catalog_theme_ids = {"", "classic"};
+    for (const auto &theme : melody_themes()) {
+        m_catalog_theme->Append(_(wxString::FromUTF8(theme.name)));
+        m_catalog_theme_ids.emplace_back(theme.id);
+    }
+
+    auto *collection = new wxBoxSizer(wxHORIZONTAL);
+    m_catalog_children = new ::CheckBox(m_lubricate_panel, wxID_ANY);
+    m_catalog_children->SetName(_L("Children's songs"));
+    m_catalog_children->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent &event) {
+        refresh_lubricate_melody_list();
+        event.Skip();
+    });
+    auto *children_label = new Label(m_lubricate_panel, _L("Children's songs"));
+    children_label->Bind(wxEVT_LEFT_UP, [this](wxMouseEvent &) {
+        m_catalog_children->SetValue(!m_catalog_children->GetValue());
+        refresh_lubricate_melody_list();
+    });
+    collection->Add(m_catalog_children, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(6));
+    collection->Add(children_label, 0, wxALIGN_CENTER_VERTICAL);
+    collection->AddStretchSpacer();
+    m_clear_catalog_filters = new Button(m_lubricate_panel, _L("Clear filters"));
+    m_clear_catalog_filters->SetVariant(Button::Variant::Text);
+    m_clear_catalog_filters->SetButtonSize(Button::Size::Small);
+    m_clear_catalog_filters->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
+        m_lubricate_search->SetValue(wxEmptyString);
+        m_catalog_stage->SetSelection(0);
+        m_catalog_theme->SetSelection(0);
+        m_catalog_children->SetValue(false);
+        refresh_lubricate_melody_list();
+    });
+    collection->Add(m_clear_catalog_filters, 0, wxALIGN_CENTER_VERTICAL);
+
+    m_catalog_count = new Label(m_lubricate_panel);
+    m_catalog_count->SetFont(Label::Body_12);
+    m_catalog_count->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
+    m_lubricate_list = new MelodyCatalogList(m_lubricate_panel);
     m_lubricate_list->SetName(_L("Melody catalog"));
     m_lubricate_list->Bind(wxEVT_LISTBOX, [this](wxCommandEvent &) { refresh_catalog_controls(); });
+    m_lubricate_list->Bind(wxEVT_LEFT_DCLICK, [this](wxMouseEvent &event) {
+        const int row = m_lubricate_list->RowAt(event.GetY());
+        if (row == wxNOT_FOUND) return;
+        m_lubricate_list->SetSelection(row);
+        assign_catalog_tune();
+    });
+    m_lubricate_list->Bind(wxEVT_CHAR_HOOK, [this](wxKeyEvent &event) {
+        if (event.GetKeyCode() == WXK_RETURN || event.GetKeyCode() == WXK_NUMPAD_ENTER)
+            assign_catalog_tune();
+        else
+            event.Skip();
+    });
 
-    auto *actions = new wxBoxSizer(wxHORIZONTAL);
-    m_use_catalog_tune = new Button(m_lubricate_panel, _L("Use tune for stage"));
-    m_use_catalog_tune->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
-        int index = m_lubricate_list->GetSelection();
-        if (!can_slice_again_from_dialog() || index < 0 || index >= int(m_lubricate_ids.size())) return;
-        const auto &tune = lubricate_melody(m_lubricate_ids[index]);
-        auto choices = m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_melody_context().phase_melodies);
-        choices[tune.phase_id] = tune.id;
+    auto *actions = new wxWrapSizer(wxHORIZONTAL);
+    m_use_catalog_tune = new Button(m_lubricate_panel, _L("Choose a tune"));
+    m_use_catalog_tune->SetVariant(Button::Variant::Filled);
+    m_use_catalog_tune->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { assign_catalog_tune(); });
+    actions->Add(m_use_catalog_tune, 0, wxRIGHT | wxBOTTOM, FromDIP(8));
+    m_apply_catalog_theme = new Button(m_lubricate_panel, _L("Apply seasonal theme"));
+    m_apply_catalog_theme->SetVariant(Button::Variant::Outlined);
+    m_apply_catalog_theme->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
+        if (!can_slice_again_from_dialog()) return;
+        const auto theme_id = catalog_theme_id();
+        auto choices = melody_theme_choices(theme_id);
+        if (choices.empty()) return;
         stage_melody_choices(std::move(choices));
     });
-    actions->Add(m_use_catalog_tune, 0, wxRIGHT, FromDIP(8));
-    m_apply_catalog_theme = new Button(m_lubricate_panel, _L("Apply seasonal theme"));
-    m_apply_catalog_theme->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
-        const int index = m_catalog_theme->GetSelection() - 2;
-        if (!can_slice_again_from_dialog() || index < 0 || index >= int(melody_themes().size())) return;
-        auto choices = melody_theme_choices(melody_themes()[index].id);
-        if (!choices.empty()) stage_melody_choices(std::move(choices));
-    });
-    actions->Add(m_apply_catalog_theme);
+    actions->Add(m_apply_catalog_theme, 0, wxBOTTOM, FromDIP(8));
 
+    m_catalog_feedback = new Label(m_lubricate_panel);
+    m_catalog_feedback->SetFont(Label::Head_14);
     m_lubricate_note = new Label(m_lubricate_panel);
     m_lubricate_note->SetFont(Label::Body_12);
     m_lubricate_note->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
 
     sizer->Add(title, 0, wxBOTTOM, FromDIP(6));
-    sizer->Add(mode_row, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
     sizer->Add(m_lubricate_search, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
     sizer->Add(filters, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
-    sizer->Add(m_lubricate_list, 0, wxEXPAND | wxBOTTOM, FromDIP(4));
-    sizer->Add(actions, 0, wxBOTTOM, FromDIP(4));
-    sizer->Add(m_lubricate_note, 0, wxEXPAND);
+    sizer->Add(collection, 0, wxEXPAND | wxBOTTOM, FromDIP(4));
+    sizer->Add(m_catalog_count, 0, wxBOTTOM, FromDIP(4));
+    sizer->Add(m_lubricate_list, 0, wxEXPAND | wxBOTTOM, FromDIP(8));
+    sizer->Add(m_catalog_feedback, 0, wxEXPAND);
+    sizer->Add(m_lubricate_note, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
+    sizer->Add(actions, 0, wxEXPAND);
+    sizer->Add(mode_row, 0, wxEXPAND | wxTOP, FromDIP(6));
+    m_lubricate_panel->Bind(wxEVT_SIZE, [this](wxSizeEvent &event) {
+        const int width = event.GetSize().x;
+        if (width > 0) {
+            for (Label *line : {m_catalog_feedback, m_lubricate_note})
+                if (line->GetWrapWidth() != width) line->Wrap(width);
+        }
+        event.Skip();
+    });
     m_lubricate_panel->SetSizer(sizer);
     m_lubricate_panel->Hide();
     refresh_lubricate_melody_list();
@@ -3963,10 +4024,8 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
     const int old = m_lubricate_list->GetSelection();
     const std::string selected = old >= 0 && old < int(m_lubricate_ids.size()) ? m_lubricate_ids[old] : std::string();
     const int stage_index = m_catalog_stage->GetSelection() - 1;
-    const int theme_index = m_catalog_theme->GetSelection();
-    std::string theme_filter;
-    if (theme_index == 1) theme_filter = "classic";
-    if (theme_index >= 2 && theme_index - 2 < int(melody_themes().size())) theme_filter = melody_themes()[theme_index - 2].id;
+    const std::string theme_filter = catalog_theme_id();
+    const bool children_only = m_catalog_children->GetValue();
     auto matches = [this](const wxString &text) {
         ::SearchField::MatchPass match(m_lubricate_search->GetValue(), m_lubricate_search->IsRegexEnabled(),
                                        m_lubricate_search->IsCaseSensitive(), m_lubricate_search->IsWholeWord(),
@@ -3981,6 +4040,7 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
         if (stage_index >= 0 && stage_index < int(print_phases().size()) && std::string(phase.id) != print_phases()[stage_index].id) continue;
         for (const auto &melody : lubricate_melodies()) {
             if (std::string(melody.id) == "silent" || std::string(phase.id) != melody.phase_id) continue;
+            if (children_only && !melody.childrens_song) continue;
             if (!theme_filter.empty() && theme_filter != melody.theme_id) continue;
             wxString theme_name = _L("Year-round");
             wxString english_theme = wxS("Year-round");
@@ -3993,7 +4053,13 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
             const wxString english = wxString::FromUTF8(melody.name);
             const wxString stage = wxString::FromUTF8(phase.name);
             const wxString row = melody_display_name(_(english)) + wxS("\n") + melody_display_name(_(stage)) + wxS(" · ") + melody_display_name(theme_name);
-            if (!m_lubricate_search->GetValue().empty() && !matches(row) && !matches(english + wxS(" · ") + stage + wxS(" · ") + english_theme)) continue;
+            if (!m_lubricate_search->GetValue().empty() && !matches(row) && !matches(english + wxS(" · ") + stage + wxS(" · ") + english_theme)) {
+                const bool alias_match = std::any_of(melody.alternate_names.begin(), melody.alternate_names.end(), [&](const char *alias) {
+                    const wxString original = wxString::FromUTF8(alias);
+                    return matches(original) || matches(melody_display_name(_(original)));
+                });
+                if (!alias_match) continue;
+            }
             rows.push_back(row);
             m_lubricate_ids.emplace_back(melody.id);
             if (selected == melody.id) selection = int(m_lubricate_ids.size()) - 1;
@@ -4001,21 +4067,104 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
     }
     m_lubricate_list->Set(rows);
     m_lubricate_list->SetSelection(selection);
+    m_lubricate_list->FitResults();
     m_lubricate_list->Thaw();
-    m_lubricate_note->SetLabel(m_lubricate_ids.empty() ? _L("No melody matches the search.") :
-                               _L("Select a tune, then use it for its stage. Changes apply when you reslice."));
+    m_catalog_count->SetLabel(rows.size() == 1 ? _L("1 tune") : wxString::Format(_L("%d tunes"), int(rows.size())));
+    m_clear_catalog_filters->Enable(children_only || stage_index >= 0 || !theme_filter.empty() || !m_lubricate_search->GetValue().empty());
     refresh_catalog_controls();
     m_lubricate_panel->Layout();
+    if (m_melody_card && m_melody_card->GetSizer()) {
+        m_melody_card->Layout();
+        m_scroll_area->Layout();
+        m_scroll_area->FitInside();
+    }
+}
+
+std::string SelectMachineDialog::catalog_theme_id() const
+{
+    const int index = m_catalog_theme->GetSelection();
+    return index >= 0 && index < int(m_catalog_theme_ids.size()) ? m_catalog_theme_ids[index] : std::string();
+}
+
+void SelectMachineDialog::assign_catalog_tune()
+{
+    const int index = m_lubricate_list->GetSelection();
+    if (!can_slice_again_from_dialog() || index < 0 || index >= int(m_lubricate_ids.size())) return;
+    const auto &tune = lubricate_melody(m_lubricate_ids[index]);
+    if (!is_phase_melody(tune.phase_id, tune.id)) return;
+    refresh_catalog_controls();
+    if (!m_use_catalog_tune->IsEnabled()) return;
+    auto choices = m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_melody_context().phase_melodies);
+    m_lubricate_list->SetFocus();
+    choices[tune.phase_id] = tune.id;
+    stage_melody_choices(std::move(choices));
 }
 
 void SelectMachineDialog::refresh_catalog_controls()
 {
     if (!m_lubricate_list) return;
+    const wxSize previous_size = m_lubricate_panel->GetBestSize();
     const bool editable = can_slice_again_from_dialog();
     m_lubricate_panel->Enable(editable);
-    m_lubricate_switch->SetValue(m_pending_lubricate_mode.value_or(saved_melody_context().lubricate_mode));
-    m_use_catalog_tune->Enable(editable && m_lubricate_list->GetSelection() != wxNOT_FOUND);
-    m_apply_catalog_theme->Enable(editable && m_catalog_theme->GetSelection() >= 2);
+    auto context = saved_melody_context();
+    if (m_pending_lubricate_mode) context.lubricate_mode = *m_pending_lubricate_mode;
+    if (m_pending_phases_changed) context.phase_melodies = serialize_phase_melodies(m_pending_phase_melodies);
+    m_lubricate_switch->SetValue(context.lubricate_mode);
+    const int index = m_lubricate_list->GetSelection();
+    const bool selected = index >= 0 && index < int(m_lubricate_ids.size());
+    wxString active, detail, primary = _L("Choose a tune");
+    bool assigned = false;
+    if (selected) {
+        const auto &tune = lubricate_melody(m_lubricate_ids[index]);
+        const auto &phases = print_phases();
+        const auto phase = std::find_if(phases.begin(), phases.end(), [&](const PrintPhase &p) { return std::string(p.id) == tune.phase_id; });
+        if (phase != phases.end()) {
+            const wxString stage = _(wxString::FromUTF8(phase->name));
+            const std::string current = phase_melody_id(context, phase->id);
+            const auto choices = parse_phase_melodies(context.phase_melodies);
+            const bool stock = std::string(phase->id) == "print_finish" && !choices.count(phase->id);
+            const wxString current_name = stock ? _L("Printer preset") : _(wxString::FromUTF8(lubricate_melody(current).name));
+            active = melody_display_name(_(wxString::FromUTF8(tune.name)));
+            assigned = !stock && current == tune.id;
+            detail = wxString::Format(_L("%s currently uses %s"), stage, current_name);
+            primary = wxString::Format(assigned ? _L("Assigned to %s") : _L("Use for %s"), stage);
+        }
+    } else {
+        detail = m_lubricate_ids.empty() ? _L("No tunes found. Try another search or clear the filters.") :
+                                          _L("Select a tune, then use it for its stage. Changes apply when you reslice.");
+    }
+    auto set_label = [](wxWindow *window, const wxString &text) {
+        if (window->GetLabel() != text) window->SetLabel(text);
+    };
+    auto set_detail = [this](Label *line, const wxString &text) {
+        if (line->GetUnwrappedLabel() != text) {
+            line->SetLabel(text);
+            const int width = m_lubricate_panel->GetClientSize().x;
+            if (width > 0) line->Wrap(width);
+        }
+    };
+    set_detail(m_catalog_feedback, active);
+    m_catalog_feedback->Show(!active.empty());
+    set_detail(m_lubricate_note, detail);
+    m_use_catalog_tune->Show(!m_lubricate_ids.empty());
+    set_label(m_use_catalog_tune, primary);
+    m_use_catalog_tune->Enable(editable && selected && !assigned);
+    const auto id = catalog_theme_id();
+    const auto &themes = melody_themes();
+    const auto theme = std::find_if(themes.begin(), themes.end(), [&](const MelodyTheme &item) { return item.id == id; });
+    const bool seasonal = theme != themes.end();
+    if (seasonal) {
+        const wxString name = _(wxString::FromUTF8(theme->name));
+        set_label(m_apply_catalog_theme, wxString::Format(_L("Apply %s to %d stages"), name, int(melody_theme_choices(id).size())));
+    }
+    m_apply_catalog_theme->Show(seasonal);
+    m_apply_catalog_theme->Enable(editable && seasonal);
+    m_lubricate_panel->Layout();
+    if (m_melody_card && m_melody_card->GetSizer() && m_lubricate_panel->GetBestSize() != previous_size) {
+        m_melody_card->Layout();
+        m_scroll_area->Layout();
+        m_scroll_area->FitInside();
+    }
 }
 
 void SelectMachineDialog::on_lubricate_mode_toggled()
@@ -4087,6 +4236,11 @@ wxPanel *SelectMachineDialog::create_phase_melody_panel(wxWindow *parent)
             auto context = saved_melody_context();
             if (m_pending_lubricate_mode) context.lubricate_mode = *m_pending_lubricate_mode;
             if (m_pending_phases_changed) context.phase_melodies = serialize_phase_melodies(m_pending_phase_melodies);
+            if (phase_id == "print_finish" && !parse_phase_melodies(context.phase_melodies).count(phase_id)) {
+                MessageDialog(this, _L("The finish sound comes from the printer preset. Choose a tune to preview it."),
+                              _L("Preview"), wxOK | wxICON_INFORMATION).ShowModal();
+                return;
+            }
             const std::string gcode = start_melody_gcode(phase_melody_id(context, phase_id));
             if (!gcode.empty()) obj->publish_gcode(gcode + "M18\n");
         });
@@ -4113,7 +4267,8 @@ void SelectMachineDialog::refresh_phase_melody_rows()
         const auto &ids = m_phase_melody_ids.at(row.first);
         auto *choice = row.second;
         const auto &fallback = lubricate_melody(phase_melody_id(defaults, row.first));
-        const wxString label = wxString::Format(_L("Default (%s)"), melody_display_name(_(wxString::FromUTF8(fallback.name))));
+        const wxString fallback_name = row.first == "print_finish" ? _L("Printer preset") : melody_display_name(_(wxString::FromUTF8(fallback.name)));
+        const wxString label = wxString::Format(_L("Default (%s)"), fallback_name);
         const bool label_changed = choice->GetString(0) != label;
         if (label_changed) choice->SetString(0, label);
         int selection = 0;
@@ -4143,6 +4298,7 @@ void SelectMachineDialog::stage_melody_choices(std::map<std::string, std::string
     m_pending_phase_melodies = std::move(choices);
     m_pending_phases_changed = m_pending_phase_melodies != parse_phase_melodies(saved_melody_context().phase_melodies);
     refresh_phase_melody_rows();
+    refresh_catalog_controls();
     update_reslice_bar();
 }
 

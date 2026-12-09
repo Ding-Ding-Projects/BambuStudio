@@ -277,8 +277,16 @@ const checks = {
     const dialog = src['SelectMachine.cpp'];
     const catalog = block(dialog, 'wxPanel *SelectMachineDialog::create_lubricate_melody_panel');
     assert.match(catalog, /m_lubricate_list->Bind\(wxEVT_LISTBOX, \[this\]\(wxCommandEvent &\) \{ refresh_catalog_controls\(\); \}\);/);
-    order(catalog, ['m_use_catalog_tune->Bind', 'choices[tune.phase_id] = tune.id;', 'stage_melody_choices(std::move(choices));',
-      'm_apply_catalog_theme->Bind', 'melody_theme_choices(melody_themes()[index].id)', 'stage_melody_choices(std::move(choices));']);
+    order(catalog, ['wxEVT_LEFT_DCLICK', 'RowAt(event.GetY())', 'm_lubricate_list->SetSelection(row);', 'assign_catalog_tune();']);
+    order(catalog, ['wxEVT_CHAR_HOOK', 'WXK_RETURN', 'WXK_NUMPAD_ENTER', 'assign_catalog_tune();', 'else', 'event.Skip();']);
+    order(catalog, ['m_use_catalog_tune->Bind', 'assign_catalog_tune();', 'm_apply_catalog_theme->Bind', 'catalog_theme_id()', 'melody_theme_choices(theme_id)', 'stage_melody_choices(std::move(choices));']);
+    const assign = block(dialog, 'void SelectMachineDialog::assign_catalog_tune()');
+    order(assign, ['can_slice_again_from_dialog()', 'is_phase_melody(tune.phase_id, tune.id)', 'm_lubricate_list->SetFocus()', 'choices[tune.phase_id] = tune.id;', 'stage_melody_choices(std::move(choices));']);
+    const filter = block(dialog, 'void SelectMachineDialog::refresh_lubricate_melody_list()');
+    order(filter, ['m_catalog_children->GetValue()', 'children_only && !melody.childrens_song', 'melody.alternate_names.begin()', 'matches(melody_display_name(_(original)))', 'selected == melody.id', 'm_lubricate_list->SetSelection(selection)', 'm_lubricate_list->FitResults()']);
+    assert.doesNotMatch(filter, /stage_melody_choices|assign_catalog_tune|load_config|slice_again_from_dialog/);
+    const status = block(dialog, 'void SelectMachineDialog::refresh_catalog_controls()');
+    order(status, ['phase_melody_id(context, phase->id)', 'Assigned to %s', 'Use for %s', 'm_use_catalog_tune->Enable(editable && selected && !assigned)', 'Apply %s to %d stages']);
     const rows = block(dialog, 'wxPanel *SelectMachineDialog::create_phase_melody_panel');
     order(rows, ['for (const PrintPhase &phase : print_phases())', 'if (!is_phase_melody(phase_id, melody.id)) continue;', 'ids.emplace_back(melody.id);']);
     assert.doesNotMatch(rows, /== "lubricate"\) continue;/);
@@ -344,6 +352,8 @@ test('each contract rejects the defect it pins', () => {
     ['staleSliceLabelsTranslated', 'bilingual_registry_tests.cpp', 'REQUIRE(registry.lookup(message + " " + action).empty());', 'REQUIRE(!registry.lookup(message).empty());'],
     ['sendNeverSilent', 'SelectMachine.cpp', '        add_quick_swap_pending_notice();\n        update_print_status_msg();\n        return;', '        return;'],
     ['sendNeverSilent', 'SelectMachine.cpp', '            apply_quick_swap();\n', ''],
+    ['stageMelodyCatalog', 'SelectMachine.cpp', 'if (children_only && !melody.childrens_song) continue;', ''],
+    ['stageMelodyCatalog', 'SelectMachine.cpp', 'm_lubricate_list->SetSelection(row);', ''],
     ['stageMelodyCatalog', 'SelectMachine.cpp', 'if (!is_phase_melody(phase_id, melody.id)) continue;', ''],
     ['timelapseRow', 'SelectMachine.cpp', '    update_row_height();\n    update_title_display();', '    update_title_display();'],
     ['timelapseRow', 'SelectMachine.cpp', 'm_timelapse_folder_btn->SetBackgroundColour(StateColor::semantic(MD3::Role::SurfaceContainerLowest));\n    m_timelapse_folder_btn->SetToolTip',

@@ -66338,3 +66338,58 @@ msgstr "冬夜星光"
 #. review-status: agent-drafted
 msgid "Wren Call"
 msgstr "鷦鷯啼聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "%d tunes"
+msgstr "%d 首樂曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "%s currently uses %s"
+msgstr "%s 而家使用%s"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "1 tune"
+msgstr "1 首樂曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Apply %s to %d stages"
+msgstr "將%s套用至 %d 個階段"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Assigned to %s"
+msgstr "已用於%s"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Children's songs"
+msgstr "兒歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Choose a tune"
+msgstr "揀一首樂曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "No tunes found. Try another search or clear the filters."
+msgstr "搵唔到樂曲。試下其他關鍵字，或者清除篩選。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Stage"
+msgstr "階段"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The finish sound comes from the printer preset. Choose a tune to preview it."
+msgstr "完成提示聲由打印機預設提供。請揀一首樂曲試聽。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Use for %s"
+msgstr "用於%s"

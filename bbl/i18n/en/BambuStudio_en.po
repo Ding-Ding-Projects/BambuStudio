@@ -42709,3 +42709,36 @@ msgstr "Winter Starlight"
 
 msgid "Wren Call"
 msgstr "Wren Call"
+
+msgid "%d tunes"
+msgstr "%d tunes"
+
+msgid "%s currently uses %s"
+msgstr "%s currently uses %s"
+
+msgid "1 tune"
+msgstr "1 tune"
+
+msgid "Apply %s to %d stages"
+msgstr "Apply %s to %d stages"
+
+msgid "Assigned to %s"
+msgstr "Assigned to %s"
+
+msgid "Children's songs"
+msgstr "Children's songs"
+
+msgid "Choose a tune"
+msgstr "Choose a tune"
+
+msgid "No tunes found. Try another search or clear the filters."
+msgstr "No tunes found. Try another search or clear the filters."
+
+msgid "Stage"
+msgstr "Stage"
+
+msgid "The finish sound comes from the printer preset. Choose a tune to preview it."
+msgstr "The finish sound comes from the printer preset. Choose a tune to preview it."
+
+msgid "Use for %s"
+msgstr "Use for %s"

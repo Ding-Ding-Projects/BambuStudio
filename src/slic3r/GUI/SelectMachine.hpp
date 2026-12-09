@@ -73,6 +73,7 @@ class TabCtrl;
 namespace Slic3r { namespace GUI {
 
 class ListBox;
+class MelodyCatalogList;
 
 std::string get_nozzle_volume_type_cloud_string(NozzleVolumeType nozzle_volume_type);
 void        print_ams_mapping_result(std::vector<FilamentInfo> &result);
@@ -375,8 +376,8 @@ private:
     wxPanel*                                 m_lubricate_panel{nullptr};
     ::SwitchButton*                          m_lubricate_switch{nullptr};
     ::SearchField*                           m_lubricate_search{nullptr};
-    ListBox*                                 m_lubricate_list{nullptr};
-    wxStaticText*                            m_lubricate_note{nullptr};
+    MelodyCatalogList*                       m_lubricate_list{nullptr};
+    Label*                                   m_lubricate_note{nullptr};
     std::vector<std::string>                 m_lubricate_ids; // ids shown in the list, in order
 
     // Options and Melodies tabs (design/send-dialog-2026-12). Melody choices are
@@ -393,6 +394,11 @@ private:
     bool                                     m_pending_phases_changed{false};
     ::ComboBox*                              m_catalog_stage{nullptr};
     ::ComboBox*                              m_catalog_theme{nullptr};
+    ::CheckBox*                              m_catalog_children{nullptr};
+    Label*                                   m_catalog_count{nullptr};
+    Label*                                   m_catalog_feedback{nullptr};
+    Button*                                  m_clear_catalog_filters{nullptr};
+    std::vector<std::string>                 m_catalog_theme_ids;
     Button*                                  m_use_catalog_tune{nullptr};
     Button*                                  m_apply_catalog_theme{nullptr};
     std::optional<bool>                      m_pending_lubricate_mode;
@@ -799,6 +805,8 @@ private:
     void update_monitor_queue_button(PrintDialogStatus status);
     void refresh_lubricate_melody_list();
     void refresh_catalog_controls();
+    void assign_catalog_tune();
+    std::string catalog_theme_id() const;
     void stage_melody_choices(std::map<std::string, std::string> choices);
     void on_lubricate_mode_toggled();
     void on_pa_value_switch_changed(wxCommandEvent &event);
