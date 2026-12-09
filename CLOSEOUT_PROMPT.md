@@ -1,6 +1,6 @@
 # Bambu Studio continuation
 
-Continue from main. The Melodies tab now has 95 stage-owned scores and a searchable catalog. Applying Spring, Summer, Autumn or Winter fills all 14 stage rows. Per-row changes, Silent and Default still work and one Reslice stores the pending score in the process preset. A saved wrong-stage ID falls back to the stage default. Consult the stage table in docs/features/windows/lubricate-mode.md and run the native tests/lubricate_routine.test.mjs fixture in a developer shell. Physical playback has not been verified.
+Continue from main. The Melodies tab now has 95 stage-owned scores and a searchable catalog. Applying Spring, Summer, Autumn or Winter fills all 14 stage rows. Per-row changes, Silent and Default still work and one Reslice stores the pending score in the process preset. A saved wrong-stage ID falls back to the stage default. The catalog also rejects a repeated pitch contour across stages even when the key, timing, rests or repeated notes differ. Consult the stage table in docs/features/windows/lubricate-mode.md and run the native tests/lubricate_routine.test.mjs fixture in a developer shell. Physical playback has not been verified.
 
 Earlier print setup and device work:
 

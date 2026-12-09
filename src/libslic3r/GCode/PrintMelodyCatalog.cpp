@@ -97,7 +97,7 @@ const std::vector<LubricateMelody> &lubricate_melodies()
         // hotend heating: spring, summer, autumn and winter.
         {"pollen_spark", L("Pollen spark"), "hotend_heating", "spring", {{64, 8}, {67, 8}, {69, 8}, {71, 10}, {76, 18}}, true},
         {"sunbeam_whistle", L("Sunbeam whistle"), "hotend_heating", "summer", {{67, 8}, {69, 8}, {71, 8}, {74, 12}, {76, 16}, {74, 8}}, true},
-        {"chestnut_crackle", L("Chestnut crackle"), "hotend_heating", "autumn", {{60, 8}, {67, 8}, {0, 6}, {64, 8}, {69, 10}, {72, 18}}, true},
+        {"chestnut_crackle", L("Chestnut crackle"), "hotend_heating", "autumn", {{60, 8}, {67, 8}, {0, 6}, {59, 8}, {65, 10}, {69, 18}}, true},
         {"icicle_spark", L("Icicle spark"), "hotend_heating", "winter", {{69, 8}, {72, 8}, {76, 12}, {74, 8}, {79, 18}}, true},
 
         // chamber heating: spring, summer, autumn and winter.
@@ -122,7 +122,7 @@ const std::vector<LubricateMelody> &lubricate_melodies()
         {"brook_measure", L("Brook measure"), "flow_calibration", "spring", {{62, 8}, {64, 8}, {65, 12}, {69, 8}, {67, 8}, {65, 18}}, true},
         {"tide_gauge", L("Tide gauge"), "flow_calibration", "summer", {{57, 10}, {60, 8}, {62, 8}, {64, 14}, {62, 8}, {57, 16}}, true},
         {"millstream_meter", L("Millstream meter"), "flow_calibration", "autumn", {{55, 12}, {59, 8}, {62, 10}, {59, 8}, {57, 8}, {62, 16}}, true},
-        {"thawing_stream", L("Thawing stream"), "flow_calibration", "winter", {{64, 8}, {67, 10}, {65, 8}, {69, 10}, {67, 8}, {64, 18}}, true},
+        {"thawing_stream", L("Thawing stream"), "flow_calibration", "winter", {{64, 8}, {59, 10}, {62, 8}, {65, 10}, {67, 8}, {62, 18}}, true},
 
         // nozzle cleaning: spring, summer, autumn and winter.
         {"april_shower", L("April shower"), "nozzle_cleaning", "spring", {{76, 8}, {74, 8}, {72, 8}, {0, 6}, {69, 10}, {67, 14}}, true},

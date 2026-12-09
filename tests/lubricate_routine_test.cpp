@@ -92,6 +92,7 @@ static void catalog_assertions()
         "bed_leveling", "vibration", "print_begin"};
     const std::set<std::string> seasons{"spring", "summer", "autumn", "winter"};
     std::set<std::string> ids, titles, sounds, actual_stages, actual_seasons, seasonal_scores;
+    std::map<std::vector<int>, std::string> pitch_owners;
     for (const auto &phase : print_phases()) actual_stages.insert(phase.id);
     CHECK(actual_stages == stages);
     for (const auto &score : lubricate_melodies()) {
@@ -104,10 +105,20 @@ static void catalog_assertions()
         if (silent) continue;
         CHECK(stages.count(score.phase_id) == 1);
         CHECK(std::string(score.theme_id) == "classic" || seasons.count(score.theme_id) == 1);
+        std::vector<int> intervals;
+        int first_pitch = 0, previous_pitch = 0;
         for (const auto &note : score.notes) {
             CHECK(note.midi == 0 || (note.midi >= 24 && note.midi <= 95));
             CHECK(note.ticks > 0 && note.ticks <= 255);
+            // Re-timing, adding rests or transposing a phrase does not give it a new stage owner.
+            if (note.midi == 0 || note.midi == previous_pitch) continue;
+            if (first_pitch == 0) first_pitch = note.midi;
+            intervals.push_back(note.midi - first_pitch);
+            previous_pitch = note.midi;
         }
+        CHECK(!intervals.empty());
+        const auto owner = pitch_owners.emplace(intervals, score.phase_id);
+        CHECK(owner.second || owner.first->second == score.phase_id);
         // Compare the actual commands, excluding the name comment. Renaming an identical score cannot pass.
         CHECK(sounds.insert(tune_block(score.notes)).second);
         if (score.theme_pick) CHECK(seasonal_scores.insert(score.id).second);
