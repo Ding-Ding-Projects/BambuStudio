@@ -1,0 +1,391 @@
+{
+  "sourceCommit": "27b0605f692819cce4384db73042c88c7af4016c",
+  "workflowRun": 48405096397,
+  "portableArtifactId": 16336804597,
+  "executableSHA256": "45fc4d60e8c86c6b44bf04549b2b22738f7a39b3141dfdcd0aeeb2e5ad3ea2ed",
+  "applicationLibrarySHA256": "7bce5b4dcb002e728316897eb9a12244b913256136562255ce72ca3495b3f8ca",
+  "model": "Bambu Lab H2C, 0.4 mm nozzle",
+  "fixture": "tests/automation-fixtures/cube.stl",
+  "method": "Offline slice with persisted process settings. Positions are one-based line numbers of complete M1006 note blocks in the exported plate G-code.",
+  "onPrinterPlayback": "unverified",
+  "exports": [
+    {
+      "theme": "spring",
+      "filament": "Bambu PLA Basic",
+      "archiveBytes": 52100,
+      "archiveSHA256": "82a234ea38afb94fd35b6a795f9f19393a460dc95c950355a47d1a7c6f2129c9",
+      "gcodeLines": 6751,
+      "stages": {
+        "start": {
+          "melody": "dawn_chorus",
+          "lineNumbers": [
+            658
+          ]
+        },
+        "lubricate": {
+          "melody": "rainwheel",
+          "lineNumbers": [
+            835,
+            864
+          ]
+        },
+        "homing": {
+          "melody": "swallow_returns",
+          "lineNumbers": [
+            761
+          ]
+        },
+        "detection": {
+          "melody": "dewdrop_echo",
+          "lineNumbers": [
+            801
+          ]
+        },
+        "bed_heating": {
+          "melody": "sunlit_greenhouse",
+          "lineNumbers": [
+            1055
+          ]
+        },
+        "hotend_heating": {
+          "melody": "pollen_spark",
+          "lineNumbers": [
+            1105
+          ]
+        },
+        "chamber_heating": {
+          "melody": "warm_conservatory",
+          "lineNumbers": []
+        },
+        "filament": {
+          "melody": "maypole_ribbon",
+          "lineNumbers": [
+            964,
+            978,
+            1283
+          ]
+        },
+        "nozzle_calibration": {
+          "melody": "compass_rose",
+          "lineNumbers": [
+            1019
+          ]
+        },
+        "flow_calibration": {
+          "melody": "brook_measure",
+          "lineNumbers": [
+            1090
+          ]
+        },
+        "nozzle_cleaning": {
+          "melody": "april_shower",
+          "lineNumbers": [
+            1177
+          ]
+        },
+        "bed_leveling": {
+          "melody": "meadow_terraces",
+          "lineNumbers": [
+            1233
+          ]
+        },
+        "vibration": {
+          "melody": "woodpecker_roll",
+          "lineNumbers": [
+            1312
+          ]
+        },
+        "print_begin": {
+          "melody": "first_blossom",
+          "lineNumbers": [
+            1440
+          ]
+        }
+      }
+    },
+    {
+      "theme": "summer",
+      "filament": "Bambu PLA Basic",
+      "archiveBytes": 52113,
+      "archiveSHA256": "fe7273eb589eb037f5e91535889ba9ab3b5f703c53c9dd11540d543830fb2bb4",
+      "gcodeLines": 6749,
+      "stages": {
+        "start": {
+          "melody": "boardwalk_fanfare",
+          "lineNumbers": [
+            658
+          ]
+        },
+        "lubricate": {
+          "melody": "pedal_boat",
+          "lineNumbers": [
+            835,
+            864
+          ]
+        },
+        "homing": {
+          "melody": "porch_swing",
+          "lineNumbers": [
+            761
+          ]
+        },
+        "detection": {
+          "melody": "firefly_signal",
+          "lineNumbers": [
+            801
+          ]
+        },
+        "bed_heating": {
+          "melody": "sunbaked_tile",
+          "lineNumbers": [
+            1055
+          ]
+        },
+        "hotend_heating": {
+          "melody": "sunbeam_whistle",
+          "lineNumbers": [
+            1105
+          ]
+        },
+        "chamber_heating": {
+          "melody": "glasshouse_noon",
+          "lineNumbers": []
+        },
+        "filament": {
+          "melody": "beach_ball_bounce",
+          "lineNumbers": [
+            964,
+            978,
+            1283
+          ]
+        },
+        "nozzle_calibration": {
+          "melody": "sundial_notch",
+          "lineNumbers": [
+            1019
+          ]
+        },
+        "flow_calibration": {
+          "melody": "tide_gauge",
+          "lineNumbers": [
+            1090
+          ]
+        },
+        "nozzle_cleaning": {
+          "melody": "foam_brush",
+          "lineNumbers": [
+            1179
+          ]
+        },
+        "bed_leveling": {
+          "melody": "sandbar_steps",
+          "lineNumbers": [
+            1233
+          ]
+        },
+        "vibration": {
+          "melody": "cicada_trill",
+          "lineNumbers": [
+            1312
+          ]
+        },
+        "print_begin": {
+          "melody": "kite_launch",
+          "lineNumbers": [
+            1440
+          ]
+        }
+      }
+    },
+    {
+      "theme": "autumn",
+      "filament": "Bambu PLA Basic",
+      "archiveBytes": 52080,
+      "archiveSHA256": "eb87ef19a4585e1d058094fdd94c76bba596bd3fad2881a6d6d4fcd733763667",
+      "gcodeLines": 6757,
+      "stages": {
+        "start": {
+          "melody": "orchard_overture",
+          "lineNumbers": [
+            658
+          ]
+        },
+        "lubricate": {
+          "melody": "cider_press",
+          "lineNumbers": [
+            833,
+            862
+          ]
+        },
+        "homing": {
+          "melody": "homeward_geese",
+          "lineNumbers": [
+            761
+          ]
+        },
+        "detection": {
+          "melody": "acorn_tap",
+          "lineNumbers": [
+            801
+          ]
+        },
+        "bed_heating": {
+          "melody": "ember_quilt",
+          "lineNumbers": [
+            1057
+          ]
+        },
+        "hotend_heating": {
+          "melody": "chestnut_crackle",
+          "lineNumbers": [
+            1107
+          ]
+        },
+        "chamber_heating": {
+          "melody": "harvest_hearth",
+          "lineNumbers": []
+        },
+        "filament": {
+          "melody": "harvest_reel",
+          "lineNumbers": [
+            962,
+            978,
+            1287
+          ]
+        },
+        "nozzle_calibration": {
+          "melody": "equinox_needle",
+          "lineNumbers": [
+            1021
+          ]
+        },
+        "flow_calibration": {
+          "melody": "millstream_meter",
+          "lineNumbers": [
+            1092
+          ]
+        },
+        "nozzle_cleaning": {
+          "melody": "broom_dance",
+          "lineNumbers": [
+            1181
+          ]
+        },
+        "bed_leveling": {
+          "melody": "terraced_harvest",
+          "lineNumbers": [
+            1237
+          ]
+        },
+        "vibration": {
+          "melody": "rattling_reeds",
+          "lineNumbers": [
+            1318
+          ]
+        },
+        "print_begin": {
+          "melody": "golden_furrow",
+          "lineNumbers": [
+            1446
+          ]
+        }
+      }
+    },
+    {
+      "theme": "winter",
+      "filament": "Bambu ASA",
+      "archiveBytes": 52064,
+      "archiveSHA256": "ff8e6390c6eb9467f5c9a7064f1d29f2ce2e3249eb041a84a5fccbcba14da706",
+      "gcodeLines": 6755,
+      "stages": {
+        "start": {
+          "melody": "solstice_bells",
+          "lineNumbers": [
+            658
+          ]
+        },
+        "lubricate": {
+          "melody": "sled_runners",
+          "lineNumbers": [
+            827,
+            857
+          ]
+        },
+        "homing": {
+          "melody": "hearth_call",
+          "lineNumbers": [
+            753
+          ]
+        },
+        "detection": {
+          "melody": "tracks_in_snow",
+          "lineNumbers": [
+            793
+          ]
+        },
+        "bed_heating": {
+          "melody": "fireside_kettle",
+          "lineNumbers": [
+            1049
+          ]
+        },
+        "hotend_heating": {
+          "melody": "icicle_spark",
+          "lineNumbers": [
+            1114
+          ]
+        },
+        "chamber_heating": {
+          "melody": "cabin_glow",
+          "lineNumbers": [
+            1066
+          ]
+        },
+        "filament": {
+          "melody": "mitten_stitch",
+          "lineNumbers": [
+            958,
+            972,
+            1294
+          ]
+        },
+        "nozzle_calibration": {
+          "melody": "north_star_fix",
+          "lineNumbers": [
+            1013
+          ]
+        },
+        "flow_calibration": {
+          "melody": "thawing_stream",
+          "lineNumbers": [
+            1099
+          ]
+        },
+        "nozzle_cleaning": {
+          "melody": "frost_sweep",
+          "lineNumbers": [
+            1185
+          ]
+        },
+        "bed_leveling": {
+          "melody": "frozen_lake",
+          "lineNumbers": [
+            1243
+          ]
+        },
+        "vibration": {
+          "melody": "skater_tremolo",
+          "lineNumbers": [
+            1323
+          ]
+        },
+        "print_begin": {
+          "melody": "first_snowfall",
+          "lineNumbers": [
+            1453
+          ]
+        }
+      }
+    }
+  ]
+}

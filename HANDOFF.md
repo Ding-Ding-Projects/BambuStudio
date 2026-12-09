@@ -2,7 +2,7 @@
 
 ## Seasonal print melodies
 
-Print setup includes a searchable 95-tune catalog. Each of the 56 new scores belongs to one season and one print stage. Seasonal selection stages all 14 assignments, with individual overrides and a single reslice. The catalog and resolver live in `src/libslic3r/GCode/PrintMelodyCatalog.cpp`. Slicing, the stage preview and Device maintenance resolve the same saved choices. The native fixture checks the commands and each sequence of relative pitches across stages, ignoring tempo, rests and repeated notes. It passes 4,346 assertions and reads 31 Bambu Lab start templates. Hardware playback remains unverified. [Stage and season catalog](docs/features/windows/lubricate-mode.md#melody-catalog-by-stage).
+Print setup includes a searchable 95-tune catalog. Each of the 56 new scores belongs to one season and one print stage. Seasonal selection stages all 14 assignments, with individual overrides and a single reslice. The catalog and resolver live in `src/libslic3r/GCode/PrintMelodyCatalog.cpp`. Slicing, the stage preview and Device maintenance resolve the same saved choices. The native fixture checks the commands and each sequence of relative pitches across stages, ignoring tempo, rests and repeated notes. It passes 4,346 assertions and reads 31 Bambu Lab start templates. A Windows build from `27b0605f6` exported all four H2C seasonal sets and retained all 14 Spring assignments after one reslice in native print setup. Hardware playback remains unverified. [Runtime verification](docs/evidence/seasonal-print-melodies/README.md) · [Stage and season catalog](docs/features/windows/lubricate-mode.md#melody-catalog-by-stage).
 
 ## Desktop feature integration
 

@@ -5,6 +5,7 @@
 - [x] Give each of the 95 catalog tunes one print stage and verify four complete seasonal sets against the emitted buzzer commands.
 - [x] Verify that moving a score into another key, retiming it, or inserting rests cannot give its note sequence to a second stage.
 - [x] Check that saved cross-stage assignments fall back to the owning stage's default and that explicit silence survives.
+- [x] Export an H2C cube with every season in the Windows build and verify the Spring stage selections survive one reslice in native print setup.
 - [ ] Listen to the seasonal lubrication and bed-heating cues on a physical printer.
 
 ## Desktop feature integration
