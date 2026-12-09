@@ -760,12 +760,12 @@
     {
       "route": "device/door-chime.md",
       "title": "Door chimes",
-      "sha256": "1d1273bac7406bcdfd73a4a19bdff125cba25d14c0e06d3f6055b87ff88c678c"
+      "sha256": "edf47a119bfa564fab6eb68bdfd73b176050d96780315d374a5de019f1436c03"
     },
     {
       "route": "device/door-chime.yue_HK.md",
       "title": "門鈴",
-      "sha256": "928471d84cb8f2f5e7c235ef929db06caf18a5e52f8c6bde6ecbad6f319d062f"
+      "sha256": "4bfc8495218a4974b8457e0ddf5f1c6d13a66c96e22c3098712f041833c370fe"
     },
     {
       "route": "device/farm-lan.md",
@@ -1840,12 +1840,12 @@
     {
       "route": "windows/lubricate-mode.md",
       "title": "Lubricate mode and print melodies",
-      "sha256": "0c90b217ef6d3f6409cd87db96385d1682765dcc7625d3a4bb3bee240f258f99"
+      "sha256": "d15debafc8da1d290c9ff300cdb105ed1483684593094417286d20b22442957c"
     },
     {
       "route": "windows/lubricate-mode.yue_HK.md",
       "title": "潤滑模式同打印旋律",
-      "sha256": "35df3e250836f27e08efe71c26c081a55f0a5631c346e67d69884222358465f8"
+      "sha256": "4b30a263b0628ee538861e0c93f795be884b15b28151c3912ea05833ad924bcb"
     },
     {
       "route": "windows/material-context-menus.md",
@@ -2435,7 +2435,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "e7600f1a6c3bb2a5775f4adb571d74b79c92507dc532de953f40d24842dd1ad9",
+  "bundle_sha256": "efc50f0eee55801e9fbda0e5796fe33d2392966ed9ec6578ae9a03b5400f967b",
   "unavailable_references": [
     {
       "source": "api/README.md",

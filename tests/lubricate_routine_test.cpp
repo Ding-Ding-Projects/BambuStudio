@@ -5,6 +5,7 @@
 //   g++ -std=c++17 -I. tests/lubricate_routine_test.cpp -o lrt && ./lrt
 // tests/lubricate_routine.test.mjs compiles and runs it.
 #undef NDEBUG
+#include "../src/libslic3r/GCode/PrintMelodyCatalog.cpp"
 #include "../src/libslic3r/GCode/LubricateRoutine.cpp"
 #include "../src/slic3r/GUI/Melody/MelodyModel.hpp"
 #include <cassert>
@@ -12,6 +13,7 @@
 #include <fstream>
 #include <iostream>
 #include <iterator>
+#include <set>
 #include <string>
 
 using namespace Slic3r;
@@ -83,6 +85,77 @@ static void h2c_assertions(const std::string &start)
     CHECK(opens == closes);
 }
 
+static void catalog_assertions()
+{
+    const std::set<std::string> stages{"start", "lubricate", "homing", "detection", "bed_heating", "hotend_heating",
+        "chamber_heating", "filament", "nozzle_calibration", "flow_calibration", "nozzle_cleaning",
+        "bed_leveling", "vibration", "print_begin"};
+    const std::set<std::string> seasons{"spring", "summer", "autumn", "winter"};
+    std::set<std::string> ids, titles, sounds, actual_stages, actual_seasons, seasonal_scores;
+    for (const auto &phase : print_phases()) actual_stages.insert(phase.id);
+    CHECK(actual_stages == stages);
+    for (const auto &score : lubricate_melodies()) {
+        CHECK(ids.insert(score.id).second);
+        CHECK(titles.insert(score.name).second);
+        const bool silent = std::string(score.id) == "silent";
+        CHECK(score.notes.empty() == silent);
+        for (const auto &stage : stages)
+            CHECK(is_phase_melody(stage, score.id) == (silent || stage == score.phase_id));
+        if (silent) continue;
+        CHECK(stages.count(score.phase_id) == 1);
+        CHECK(std::string(score.theme_id) == "classic" || seasons.count(score.theme_id) == 1);
+        for (const auto &note : score.notes) {
+            CHECK(note.midi == 0 || (note.midi >= 24 && note.midi <= 95));
+            CHECK(note.ticks > 0 && note.ticks <= 255);
+        }
+        // Compare the actual commands, excluding the name comment. Renaming an identical score cannot pass.
+        CHECK(sounds.insert(tune_block(score.notes)).second);
+        if (score.theme_pick) CHECK(seasonal_scores.insert(score.id).second);
+    }
+    CHECK(sounds.size() >= 95);
+    for (const auto &theme : melody_themes()) {
+        CHECK(actual_seasons.insert(theme.id).second);
+        const auto choices = melody_theme_choices(theme.id);
+        CHECK(choices.size() == stages.size());
+        const auto saved = serialize_phase_melodies(choices);
+        CHECK(parse_phase_melodies(saved) == choices);
+        const PhaseMelodyContext context{"silent", true, saved};
+        CHECK(resolved_phase_melodies(context) == choices);
+        for (const auto &stage : stages) {
+            CHECK(choices.count(stage) == 1);
+            const auto &id = choices.at(stage);
+            CHECK(is_phase_melody(stage, id));
+            CHECK(phase_melody_id(context, stage) == id);
+            CHECK(seasonal_scores.erase(id) == 1);
+            CHECK(std::string(lubricate_melody(id).theme_id) == theme.id);
+        }
+        // Exercise the same score encoders used by the slicer on real stage commands.
+        const std::string bed = tune_block(lubricate_melody(choices.at("bed_heating")).notes);
+        const std::string lubrication = tune_block(lubricate_melody(choices.at("lubricate")).notes);
+        auto area = h2c_area();
+        area.melody = phase_melody_id(context, "lubricate");
+        const auto routine = lubricate_routine_gcode(area);
+        CHECK(routine.find(lubrication) != std::string::npos && routine.find(bed) == std::string::npos);
+        CHECK(add_print_phase_cues("M140 S60\nM190 S60\n", true, context) == "M140 S60\n" + bed + "M190 S60\n");
+        CHECK(apply_print_start_melody("G28\n", choices.at("start")) == start_melody_gcode(choices.at("start")) + "G28\n");
+    }
+    CHECK(actual_seasons == seasons && seasonal_scores.empty());
+    CHECK(melody_theme_choices("unknown").empty());
+    CHECK(start_melody_gcode("unknown").empty());
+    CHECK(!is_phase_melody("missing", "silent"));
+    CHECK(phase_melody_id({"truck_backup", false, ""}, "start") == "copper_sunrise");
+    CHECK(phase_melody_id({"twinkle", false, ""}, "start") == "twinkle");
+    CHECK(phase_melody_id({"twinkle", false, ""}, "lubricate") == "truck_backup");
+    const PhaseMelodyContext old{"amber_oven", false, "lubricate=amber_oven;bed_heating=amber_oven;homing=unknown;lost=truck_backup"};
+    CHECK(phase_melody_id(old, "lubricate") == "truck_backup");
+    CHECK(phase_melody_id(old, "bed_heating") == "amber_oven");
+    CHECK(phase_melody_id(old, "homing") == "silent");
+    CHECK(serialize_phase_melodies(parse_phase_melodies(old.phase_melodies)) == "bed_heating=amber_oven");
+    CHECK(serialize_phase_melodies({{"lubricate","amber_oven"}, {"bed_heating","truck_backup"}}).empty());
+    CHECK(phase_melody_id({"silent", false, "bed_heating=cinder_glow"}, "bed_heating") == "cinder_glow");
+    CHECK(phase_melody_id({"truck_backup", true, "lubricate=silent"}, "lubricate") == "silent");
+}
+
 static void plain_assertions()
 {
     // Without a homing window the routine follows the last homing line, as before.
@@ -145,6 +218,7 @@ int main(int argc, char **argv)
         if (name.find("H2C") != std::string::npos) h2c_assertions(start);
     }
     CHECK(templates >= 10);
+    catalog_assertions();
     const auto twinkle = start_melody_gcode("twinkle");
     CHECK(twinkle.find("M17\nM400 S1\nM1006 S1\n") != std::string::npos);
     CHECK(twinkle.find("M1006 A37 B40 L99") != std::string::npos);
@@ -177,11 +251,11 @@ int main(int argc, char **argv)
     {
         // Per-phase melodies: a chosen phase plays once at its claim marker, others stay quiet.
         const std::string start = "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n";
-        PhaseMelodyContext chosen{"truck_backup", false, "flow_calibration=twinkle;bed_leveling=ode_to_joy"};
-        const std::string twinkle_tune = tune_block(lubricate_melody("twinkle").notes);
+        PhaseMelodyContext chosen{"truck_backup", false, "flow_calibration=pocket_waltz;bed_leveling=ode_to_joy"};
+        const std::string flow_tune = tune_block(lubricate_melody("pocket_waltz").notes);
         const std::string ode = tune_block(lubricate_melody("ode_to_joy").notes);
         CHECK(add_print_phase_cues(start, true, chosen) ==
-              "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\n" + twinkle_tune +
+              "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\n" + flow_tune +
               "M1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n" + ode);
         CHECK(phase_melody_id(chosen, "homing") == "silent");
         CHECK(phase_melody_id(chosen, "bed_heating") == "amber_oven");

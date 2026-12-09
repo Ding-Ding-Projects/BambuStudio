@@ -1,29 +1,9 @@
 #ifndef slic3r_GCode_LubricateRoutine_hpp_
 #define slic3r_GCode_LubricateRoutine_hpp_
 
-#include <map>
-#include <string>
-#include <vector>
+#include "PrintMelodyCatalog.hpp"
 
 namespace Slic3r {
-
-struct LubricateNote
-{
-    int midi; // 0 is a rest
-    int ticks; // hundredths of a second
-};
-
-struct LubricateMelody
-{
-    const char      *id;   // stored in the `lubricate_melody` option
-    const char      *name; // English display name, translated by the GUI
-    std::vector<LubricateNote> notes;
-};
-
-// The melody library, the default (truck backing up) first.
-const std::vector<LubricateMelody> &lubricate_melodies();
-// The melody with this id, or the default when the id is unknown or empty.
-const LubricateMelody &lubricate_melody(const std::string &id);
 
 // Lubricate mode: run the motion system through its whole travel so fresh grease
 // spreads along the rails, lead screws and bearings. The bed travels from near the
@@ -43,8 +23,8 @@ struct LubricateArea
     std::string melody;
 };
 
-// The whole melody once, for a print start without lubricate mode, so the
-// chosen tune plays on every print. Empty for Silent.
+// Encode a catalog score for a start sequence or an idle-printer preview.
+// Silent and unknown IDs produce no commands.
 std::string start_melody_gcode(const std::string &melody_id);
 
 // Remove only a named vendor sound sequence. Leave positioning, synchronization,
@@ -52,30 +32,6 @@ std::string start_melody_gcode(const std::string &melody_id);
 std::string without_vendor_melody(const std::string &gcode, bool finish);
 bool has_creator_melody(const std::string &gcode);
 std::string apply_print_start_melody(const std::string &gcode, const std::string &melody_id);
-
-// A print phase that can have its own melody, chosen in the print dialog.
-struct PrintPhase
-{
-    const char      *id;             // key in the `phase_melodies` option
-    const char      *name;           // English display name, translated by the GUI
-    const char      *default_melody; // melody id when nothing is chosen ("" for start and lubricate)
-    std::vector<int> claims;         // `M1002 gcode_claim_action` stage numbers that begin the phase
-};
-const std::vector<PrintPhase> &print_phases();
-
-// `phase_melodies` holds "phase=melody;phase=melody". Unknown phases are ignored.
-std::map<std::string, std::string> parse_phase_melodies(const std::string &text);
-std::string serialize_phase_melodies(const std::map<std::string, std::string> &choices);
-
-struct PhaseMelodyContext
-{
-    std::string lubricate_melody; // the `lubricate_melody` option
-    bool        lubricate_mode = false;
-    std::string phase_melodies;   // the `phase_melodies` option
-};
-// The melody id that plays for a phase, falling back to the behaviour before
-// per-phase melodies when the phase has no choice of its own.
-std::string phase_melody_id(const PhaseMelodyContext &context, const std::string &phase_id);
 
 // Plays each phase's melody where that phase begins: heater commands, claim
 // markers, and every filament load. Silent phases add nothing.

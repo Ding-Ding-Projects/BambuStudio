@@ -3242,8 +3242,7 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
         if (area.buzzer) machine_start_gcode = apply_print_start_melody(machine_start_gcode, phase_melody_id(melody_context, "start"));
         machine_start_gcode = insert_lubricate_routine(machine_start_gcode, area);
     } else if (is_BBL_Printer()) {
-        // Without lubricate mode the chosen melody still plays, once, as the first thing the
-        // printer does, in every mode (Express print mode included).
+        // Print start has its own score even when the lubrication routine is skipped.
         machine_start_gcode = apply_print_start_melody(machine_start_gcode, phase_melody_id(melody_context, "start"));
     }
     if (is_BBL_Printer())

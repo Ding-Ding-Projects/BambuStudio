@@ -1,10 +1,8 @@
 # Lubricate mode and print melodies
 
-Lubricate mode runs the bed and the toolhead through their full travel so fresh grease spreads
-along the rails and lead screws. It runs at the start of every print while the option is on, and
-on demand from the Device page. While the bed moves, a Bambu Lab printer beeps like a truck
-backing up, or plays another tune chosen in the print dialog. The chosen tune also plays at the
-start of every print when lubricate mode is off, in every mode, Express print mode included.
+Lubricate mode moves the bed and toolhead through their full travel to spread fresh grease. It runs
+before a print when enabled, or on demand from the Device page. The lubrication cue plays before
+each travel cycle. Print start and bed heating each have their own cue.
 
 The Bambu Lab H2C is the printer this was written for, and every example below uses its start
 G-code.
@@ -30,15 +28,51 @@ that keeps X between 30 and 320 mm.
 
 ## Melodies for each print phase
 
-The **Melodies** tab of the **Send print job** dialog also has one row per print phase: print
-start, homing, bed and hotend detection, bed heating, hotend heating, chamber heating, filament
-load and ink dispense, nozzle offset calibration, dynamic flow calibration, nozzle cleaning, bed
-leveling, vibration calibration and the first layer. Each row offers **Default** (the tune that
-phase plays today, named in the row), **Silent** or any tune, and a **Preview** button that plays
-the tune on the selected printer while it is idle. The choices are saved in the process option
-`phase_melodies`. Choosing does not slice again on every click: the dialog collects the changes,
-the tab shows how many there are, and the single **Reslice** button applies them all and slices
-once. Closing the dialog without reslicing drops them.
+Open **Send print job → Melodies** after slicing a plate. The **Melody catalog** has 95 audible scores for 14 stages.
+Every audible score belongs to one stage. For example, **Rainwheel** belongs to lubrication and **Sunlit greenhouse** belongs to bed heating. Both appear in Spring.
+
+1. Filter by stage or theme, or search by name. The search field also offers regular expressions. Browsing preserves your assignments.
+2. Select a tune and choose **Use tune for stage** to assign it to its owner. Each stage row also offers its own tunes, **Default** and **Silent**. The **Preview** button plays the pending choice on a connected, idle printer.
+3. To set all 14 stages at once, choose **Spring**, **Summer**, **Autumn** or **Winter** in the theme filter and press **Apply seasonal theme**. This replaces the pending stage assignments. You can still change or silence individual rows.
+4. Press **Reslice** once to save the choices to the process preset and regenerate the plate. Review the reopened setup before pressing **Send**. Closing before reslicing discards pending edits.
+
+## Melody catalog by stage
+
+The first table lists the four seasonal sets. The second lists the 39 earlier tunes, all still available under their owning stages. The Winter filter includes the Christmas carols.
+
+| Stage | Spring | Summer | Autumn | Winter |
+| --- | --- | --- | --- | --- |
+| Print start | Dawn chorus | Boardwalk fanfare | Orchard overture | Solstice bells |
+| Lubricate mode | Rainwheel | Pedal boat | Cider press | Sled runners |
+| Homing | Swallow returns | Porch swing | Homeward geese | Hearth call |
+| Bed and hotend detection | Dewdrop echo | Firefly signal | Acorn tap | Tracks in snow |
+| Bed heating | Sunlit greenhouse | Sunbaked tile | Ember quilt | Fireside kettle |
+| Hotend heating | Pollen spark | Sunbeam whistle | Chestnut crackle | Icicle spark |
+| Chamber heating | Warm conservatory | Glasshouse noon | Harvest hearth | Cabin glow |
+| Filament load and ink dispense | Maypole ribbon | Beach ball bounce | Harvest reel | Mitten stitch |
+| Nozzle offset calibration | Compass rose | Sundial notch | Equinox needle | North star fix |
+| Dynamic flow calibration | Brook measure | Tide gauge | Millstream meter | Thawing stream |
+| Nozzle cleaning | April shower | Foam brush | Broom dance | Frost sweep |
+| Bed leveling | Meadow terraces | Sandbar steps | Terraced harvest | Frozen lake |
+| Vibration and motor noise calibration | Woodpecker roll | Cicada trill | Rattling reeds | Skater tremolo |
+| First layer begins | First blossom | Kite launch | Golden furrow | First snowfall |
+
+| Stage | Earlier melodies in the catalog |
+| --- | --- |
+| Print start | Rising chirp · Twinkle, Twinkle, Little Star · Joy to the World · Copper sunrise |
+| Lubricate mode | Truck backing up · Two-tone siren · Deck the Halls · Midnight shuttle |
+| Homing | Good King Wenceslas · Westminster chimes · Harbor lights |
+| Bed and hotend detection | Lantern walk · Orbit bells |
+| Bed heating | O Christmas Tree · Cinder glow · Amber oven |
+| Hotend heating | Glass elevator · Sunlit arcade |
+| Chamber heating | Silent Night · Cloud staircase · Chamber bloom |
+| Filament load and ink dispense | Jingle Bells · Painted wheel · Spool dance |
+| Nozzle offset calibration | Fur Elise · Marble steps · Beacon call |
+| Dynamic flow calibration | Pocket waltz · Ribbon reel |
+| Nozzle cleaning | Brass buttons · Snow lantern |
+| Bed leveling | Ode to Joy · River ferry · Rain on glass |
+| Vibration and motor noise calibration | Clockwork swing · Blue comet |
+| First layer begins | We Wish You a Merry Christmas · Paper kite · Garden gate |
 
 ## At the start of every print
 
@@ -59,45 +93,13 @@ pass, so the routine runs on a homed machine. The H2C homes Z inside `M1009 Q1 L
 closing line and homes again inside the same pair, as the start G-code does. A start G-code with no plain `G28` (the P2S and the
 X2D) gets `G28 ; home before lubricate mode` in front of the routine.
 
-## The melody
+## Playback and older presets
 
-The print picker has 39 audible melodies and Silent, seven of them Christmas carols. A short score plays twice per sequence; a whole song of 20 notes or more plays once. On supported Bambu Lab profiles, Amber oven accompanies the first positive bed-heating command, Chamber bloom accompanies the first positive chamber-heating command, and Spool dance precedes an AMS filament selection during startup or a sliced material change. Silent disables all three cues. The cues follow sliced commands, so independent manual operations on the machine do not trigger them.
+Short cues repeat twice per sequence. Scores of 20 notes or more play once. A rest keeps its scored duration. Lubrication plays before each of its two cycles. On compatible printers, heater cues follow the first positive heating command or matching stage marker. The filament cue also plays during a sliced material change.
 
-Each preset carries pitches and individual durations. The longer cadence notes in Twinkle and Ode to Joy are held for their scored time. Truck backing up keeps a silent interval between its beeps. The same score drives the start-only and lubrication sequences. One selected start tune replaces the factory start jingle. Silent suppresses the factory start jingle. An explicitly composed start sequence takes priority over the automatic start-only tune. The factory finish sound remains available unless the user adds a composed finish sequence.
+Existing presets keep stage assignments when the tune belongs to that stage. Unknown IDs and tunes assigned to another stage use the stage default. For example, an older preset that assigned **Amber oven** to both lubrication and bed heating keeps **Amber oven** for bed heating. Lubrication returns to its own default, normally **Truck backing up**. **Silent** can be used for any number of stages. A legacy silent preset keeps unassigned stages quiet.
 
-The process option `lubricate_melody` holds the tune. It is chosen in the **Send print job**
-dialog, under the print options, in a list with a search field. The field takes plain text, or a
-regular expression with the `.*` toggle, and opens the shared regex builder from its tune button;
-it matches both the shown name and the English name. Choosing a different tune in single-plate setup saves the process preset and starts a fresh slice.
-After a successful slice, print setup reopens for review. Press **Send** to submit. The
-list shows whether or not a printer is connected.
-
-| Melody | Notes |
-| --- | --- |
-| Truck backing up (default) | B with a rest after it, four times |
-| Two-tone siren | A and E |
-| Rising chirp | C, E, G, high C |
-| Ode to Joy | the first phrase |
-| Twinkle, Twinkle, Little Star | the whole song, all six lines |
-| Jingle Bells | the chorus |
-| We Wish You a Merry Christmas | the first verse |
-| Deck the Halls | the first two lines |
-| Silent Night | the first verse |
-| Joy to the World | the first line |
-| O Christmas Tree | the first line |
-| Good King Wenceslas | the first line |
-| Fur Elise | the opening |
-| Westminster chimes | the first quarter |
-| Silent | no sound |
-
-The notes use the buzzer note numbers the Bambu Lab start tunes use (about 48 to 61); rests are
-queued as silence so the rhythm holds. With lubricate mode on, the tune plays in full before each
-of the two cycles. With it off, the whole tune plays once before the start G-code on Bambu Lab
-printers. Silent turns both off.
-
-Earlier builds queued one note, with its own `M1006 S1` and `M1006 W`, before every 25 mm bed
-segment and used note numbers about two octaves higher. On a real H2C that sounded like random
-beeps and made the bed stop and start every segment; the routine above replaces it.
+With the usual defaults, lubrication uses **Truck backing up** and bed heating uses **Amber oven**. When lubrication is enabled, print start defaults to silence. When it is disabled, print start uses its own score, normally **Copper sunrise**. An explicitly composed start sequence takes precedence. A composed finish sequence continues to control the finish sound independently.
 
 ## From the Device page
 

@@ -64943,3 +64943,353 @@ msgstr "連唔到門監察器。請檢查佢係咪運行緊，同埋喺同一個
 #. review-status: agent-drafted
 msgid "The door monitor refused the job."
 msgstr "門監察器拒絕咗呢份工。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Dawn chorus"
+msgstr "破曉和鳴"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Boardwalk fanfare"
+msgstr "海濱號角"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Orchard overture"
+msgstr "果園序曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Solstice bells"
+msgstr "冬至鐘聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Rainwheel"
+msgstr "雨中水車"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pedal boat"
+msgstr "腳踏小艇"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cider press"
+msgstr "蘋果榨汁機"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sled runners"
+msgstr "雪橇滑行"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Swallow returns"
+msgstr "家燕歸巢"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Porch swing"
+msgstr "門廊鞦韆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Homeward geese"
+msgstr "雁群歸家"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Hearth call"
+msgstr "爐邊呼喚"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Dewdrop echo"
+msgstr "露珠回聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Firefly signal"
+msgstr "螢火蟲訊號"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Acorn tap"
+msgstr "橡果輕敲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Tracks in snow"
+msgstr "雪地足跡"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sunlit greenhouse"
+msgstr "暖春溫室"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sunbaked tile"
+msgstr "盛夏暖磚"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ember quilt"
+msgstr "餘燼暖被"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Fireside kettle"
+msgstr "爐邊水壺"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pollen spark"
+msgstr "花粉火花"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sunbeam whistle"
+msgstr "陽光口哨"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Chestnut crackle"
+msgstr "栗子劈啪聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Icicle spark"
+msgstr "冰柱火花"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm conservatory"
+msgstr "春日暖房"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Glasshouse noon"
+msgstr "溫室正午"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harvest hearth"
+msgstr "豐收爐火"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cabin glow"
+msgstr "木屋暖光"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Maypole ribbon"
+msgstr "五月柱彩帶"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Beach ball bounce"
+msgstr "沙灘波彈跳"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harvest reel"
+msgstr "秋收舞曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Mitten stitch"
+msgstr "手套針步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Compass rose"
+msgstr "羅盤微調"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sundial notch"
+msgstr "日晷刻度"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Equinox needle"
+msgstr "秋分指針"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "North star fix"
+msgstr "北極星定位"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Brook measure"
+msgstr "溪流節拍"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Tide gauge"
+msgstr "潮汐標尺"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Millstream meter"
+msgstr "磨坊水拍"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Thawing stream"
+msgstr "融雪小溪"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "April shower"
+msgstr "四月驟雨"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Foam brush"
+msgstr "浪花輕掃"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Broom dance"
+msgstr "掃帚舞步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frost sweep"
+msgstr "掃霜小調"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Meadow terraces"
+msgstr "草甸梯田"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sandbar steps"
+msgstr "沙洲腳步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Terraced harvest"
+msgstr "梯田秋收"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frozen lake"
+msgstr "結冰湖面"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Woodpecker roll"
+msgstr "啄木鳥鼓點"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cicada trill"
+msgstr "蟬鳴顫音"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Rattling reeds"
+msgstr "蘆葦沙響"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Skater tremolo"
+msgstr "溜冰顫音"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First blossom"
+msgstr "初綻春花"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Kite launch"
+msgstr "放飛風箏"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Golden furrow"
+msgstr "金色犁溝"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First snowfall"
+msgstr "初雪"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Melody catalog"
+msgstr "旋律目錄"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "All stages"
+msgstr "所有階段"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "All themes"
+msgstr "所有主題"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Year-round"
+msgstr "全年"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Use tune for stage"
+msgstr "為呢個階段選用旋律"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Apply seasonal theme"
+msgstr "套用季節主題"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Select a tune, then use it for its stage. Changes apply when you reslice."
+msgstr "揀一首旋律，再套用到佢所屬嘅階段。重新切片就會生效。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Stage filter"
+msgstr "按階段篩選"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Theme filter"
+msgstr "按主題篩選"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Spring"
+msgstr "春季"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Summer"
+msgstr "夏季"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Autumn"
+msgstr "秋季"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Winter"
+msgstr "冬季"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
+msgstr "潤滑階段嘅預設旋律。你可以喺打印對話框嘅「旋律」分頁為每個階段揀歌，或者套用季節主題。"

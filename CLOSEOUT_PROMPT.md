@@ -1,11 +1,9 @@
 # Bambu Studio continuation
 
-Continue from main after 5616723da. Changes in this session:
+Continue from main. The Melodies tab now has 95 stage-owned scores and a searchable catalog. Applying Spring, Summer, Autumn or Winter fills all 14 stage rows. Per-row changes, Silent and Default still work and one Reslice stores the pending score in the process preset. A saved wrong-stage ID falls back to the stage default. Consult the stage table in docs/features/windows/lubricate-mode.md and run the native tests/lubricate_routine.test.mjs fixture in a developer shell. Physical playback has not been verified.
 
-- Send print job dialog: Options and Melodies tabs. Melodies holds the lubricate tune and one row
-  per print phase (`phase_melodies`), each with Default, Silent or any tune and a Preview on an
-  idle printer. Choices are held until one Reslice in the "Changes will need reslice" bar; Send
-  waits for it. Design: `design/send-dialog-2026-12/`.
+Earlier print setup and device work:
+
 - Queue: while the printer is busy and a door monitor is saved, a Queue button uploads the plate
   3MF with the dialog's print options to the monitor (`DoorChime/DoorMonitorQueue.cpp`); the
   monitor (version 1.4.0 or later) starts it when the printer is free.

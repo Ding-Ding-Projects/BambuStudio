@@ -72,144 +72,12 @@ bool is_full_homing_line(const std::string &line)
 
 } // namespace
 
-const std::vector<LubricateMelody> &lubricate_melodies()
-{
-    // Explicit MIDI pitches and centisecond durations retain the score across both print paths.
-    static const std::vector<LubricateMelody> melodies{
-        // The beeper of a reversing truck: beep, pause, beep.
-        {"truck_backup", "Truck backing up", {{71, 30}, {0, 45}, {71, 30}, {0, 45}, {71, 30}, {0, 45}, {71, 30}, {0, 45}}},
-        {"two_tone_siren", "Two-tone siren", {{69, 30}, {64, 30}, {69, 30}, {64, 30}, {69, 30}, {64, 30}}},
-        {"rising_chirp", "Rising chirp", {{60, 12}, {64, 12}, {67, 12}, {72, 24}, {0, 18}, {60, 12}, {64, 12}, {67, 12}, {72, 24}}},
-        // Beethoven, Symphony No. 9 (public domain).
-        {"ode_to_joy", "Ode to Joy", {{64, 40}, {64, 40}, {65, 40}, {67, 40}, {67, 40}, {65, 40}, {64, 40}, {62, 40}, {60, 40}, {60, 40}, {62, 40}, {64, 40}, {64, 60}, {62, 20}, {62, 80}}},
-        // Traditional (public domain).
-        // The whole song: both verses of the refrain and the middle phrase twice.
-        {"twinkle", "Twinkle, Twinkle, Little Star", {{60, 40}, {60, 40}, {67, 40}, {67, 40}, {69, 40}, {69, 40}, {67, 80},
-          {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 40}, {62, 40}, {60, 80},
-          {67, 40}, {67, 40}, {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 80},
-          {67, 40}, {67, 40}, {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 80},
-          {60, 40}, {60, 40}, {67, 40}, {67, 40}, {69, 40}, {69, 40}, {67, 80},
-          {65, 40}, {65, 40}, {64, 40}, {64, 40}, {62, 40}, {62, 40}, {60, 80}}},
-        // Christmas carols, traditional (public domain).
-        {"jingle_bells", "Jingle Bells", {{64, 25}, {64, 25}, {64, 50}, {64, 25}, {64, 25}, {64, 50}, {64, 25}, {67, 25}, {60, 37}, {62, 12}, {64, 100}, {65, 25}, {65, 25}, {65, 37}, {65, 12}, {65, 25}, {64, 25}, {64, 25}, {64, 12}, {64, 12}, {64, 25}, {62, 25}, {62, 25}, {64, 25}, {62, 50}, {67, 50}, {64, 25}, {64, 25}, {64, 50}, {64, 25}, {64, 25}, {64, 50}, {64, 25}, {67, 25}, {60, 37}, {62, 12}, {64, 100}, {65, 25}, {65, 25}, {65, 37}, {65, 12}, {65, 25}, {64, 25}, {64, 25}, {64, 12}, {64, 12}, {67, 25}, {67, 25}, {65, 25}, {62, 25}, {60, 100}}},
-        {"merry_christmas", "We Wish You a Merry Christmas", {{62, 30}, {67, 30}, {67, 15}, {69, 15}, {67, 15}, {66, 15}, {64, 30}, {60, 30}, {64, 30}, {69, 30}, {69, 15}, {71, 15}, {69, 15}, {67, 15}, {66, 30}, {62, 30}, {66, 30}, {71, 30}, {71, 15}, {72, 15}, {71, 15}, {69, 15}, {67, 30}, {64, 30}, {62, 15}, {62, 15}, {64, 30}, {69, 30}, {66, 30}, {67, 60}}},
-        {"deck_the_halls", "Deck the Halls", {{67, 37}, {65, 12}, {64, 25}, {62, 25}, {60, 25}, {62, 25}, {64, 25}, {60, 25}, {62, 12}, {64, 12}, {65, 12}, {62, 12}, {64, 37}, {62, 12}, {60, 25}, {59, 25}, {60, 50}, {67, 37}, {65, 12}, {64, 25}, {62, 25}, {60, 25}, {62, 25}, {64, 25}, {60, 25}, {62, 12}, {64, 12}, {65, 12}, {62, 12}, {64, 37}, {62, 12}, {60, 25}, {59, 25}, {60, 50}}},
-        {"silent_night", "Silent Night", {{67, 45}, {69, 15}, {67, 30}, {64, 90}, {67, 45}, {69, 15}, {67, 30}, {64, 90}, {74, 60}, {74, 30}, {71, 90}, {72, 60}, {72, 30}, {67, 90}, {69, 60}, {69, 30}, {72, 45}, {71, 15}, {69, 30}, {67, 45}, {69, 15}, {67, 30}, {64, 90}, {69, 60}, {69, 30}, {72, 45}, {71, 15}, {69, 30}, {67, 45}, {69, 15}, {67, 30}, {64, 90}, {74, 60}, {74, 30}, {77, 45}, {74, 15}, {71, 30}, {72, 90}, {76, 90}, {72, 45}, {67, 15}, {64, 30}, {67, 45}, {65, 15}, {62, 30}, {60, 120}}},
-        {"joy_to_the_world", "Joy to the World", {{72, 50}, {71, 37}, {69, 12}, {67, 75}, {65, 25}, {64, 50}, {62, 50}, {60, 75}, {67, 25}, {69, 75}, {69, 25}, {71, 75}, {71, 25}, {72, 100}}},
-        {"o_christmas_tree", "O Christmas Tree", {{62, 25}, {67, 37}, {67, 12}, {67, 50}, {69, 25}, {71, 37}, {71, 12}, {71, 50}, {71, 25}, {69, 25}, {71, 25}, {72, 50}, {66, 50}, {69, 50}, {67, 50}}},
-        {"good_king_wenceslas", "Good King Wenceslas", {{67, 25}, {67, 25}, {67, 25}, {69, 25}, {67, 25}, {67, 25}, {62, 50}, {64, 25}, {62, 25}, {64, 25}, {66, 25}, {67, 50}, {67, 50}}},
-        // Beethoven, Bagatelle No. 25 (public domain).
-        {"fur_elise", "Fur Elise", {{76, 20}, {75, 20}, {76, 20}, {75, 20}, {76, 20}, {71, 20}, {74, 20}, {72, 20}, {69, 60}}},
-        // The Westminster Quarters (public domain).
-        {"westminster", "Westminster chimes", {{64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55}, {55, 55}, {62, 55}, {64, 55}, {60, 110}}},
-        {"copper_sunrise", "Copper sunrise", {{60, 24}, {64, 36}, {67, 18}, {71, 42}, {72, 24}, {67, 36}, {64, 18}, {62, 72}}},
-        {"lantern_walk", "Lantern walk", {{62, 36}, {65, 18}, {69, 42}, {65, 24}, {67, 36}, {64, 18}, {62, 42}, {57, 72}}},
-        {"glass_elevator", "Glass elevator", {{64, 18}, {67, 42}, {71, 24}, {74, 36}, {71, 18}, {76, 42}, {74, 24}, {67, 72}}},
-        {"river_ferry", "River ferry", {{55, 42}, {62, 24}, {59, 36}, {64, 18}, {62, 42}, {57, 24}, {59, 36}, {55, 72}}},
-        {"paper_kite", "Paper kite", {{67, 24}, {69, 36}, {72, 18}, {76, 42}, {74, 24}, {71, 36}, {69, 18}, {67, 72}}},
-        {"midnight_shuttle", "Midnight shuttle", {{57, 36}, {60, 18}, {64, 42}, {63, 24}, {64, 36}, {67, 18}, {60, 42}, {57, 72}}},
-        {"brass_buttons", "Brass buttons", {{65, 18}, {65, 42}, {60, 24}, {67, 36}, {69, 18}, {67, 42}, {64, 24}, {65, 72}}},
-        {"orbit_bells", "Orbit bells", {{72, 42}, {67, 24}, {74, 36}, {69, 18}, {76, 42}, {71, 24}, {79, 36}, {72, 72}}},
-        {"pocket_waltz", "Pocket waltz", {{60, 24}, {67, 36}, {64, 18}, {62, 42}, {69, 24}, {65, 36}, {64, 18}, {60, 42}, {67, 72}}},
-        {"rain_on_glass", "Rain on glass", {{76, 36}, {72, 18}, {69, 42}, {74, 24}, {71, 36}, {67, 18}, {64, 42}, {69, 72}}},
-        {"marble_steps", "Marble steps", {{55, 18}, {59, 42}, {62, 24}, {60, 36}, {64, 18}, {67, 42}, {65, 24}, {62, 72}}},
-        {"harbor_lights", "Harbor lights", {{62, 42}, {69, 24}, {67, 36}, {65, 18}, {62, 42}, {64, 24}, {60, 36}, {57, 72}}},
-        {"sunlit_arcade", "Sunlit arcade", {{64, 24}, {71, 36}, {76, 18}, {74, 42}, {67, 24}, {72, 36}, {71, 18}, {64, 72}}},
-        {"painted_wheel", "Painted wheel", {{69, 36}, {72, 18}, {76, 42}, {72, 24}, {74, 36}, {69, 18}, {65, 42}, {67, 72}}},
-        {"clockwork_swing", "Clockwork swing", {{60, 18}, {63, 42}, {67, 24}, {70, 36}, {69, 18}, {65, 42}, {63, 24}, {60, 72}}},
-        {"blue_comet", "Blue comet", {{71, 42}, {74, 24}, {78, 36}, {81, 18}, {78, 42}, {76, 24}, {73, 36}, {71, 72}}},
-        {"garden_gate", "Garden gate", {{65, 24}, {69, 36}, {72, 18}, {69, 42}, {67, 24}, {62, 36}, {64, 18}, {65, 72}}},
-        {"snow_lantern", "Snow lantern", {{74, 36}, {69, 18}, {65, 42}, {67, 24}, {72, 36}, {71, 18}, {67, 42}, {62, 72}}},
-        {"beacon_call", "Beacon call", {{67, 18}, {72, 42}, {67, 24}, {74, 36}, {67, 18}, {76, 42}, {74, 24}, {72, 72}}},
-        {"ribbon_reel", "Ribbon reel", {{62, 42}, {65, 24}, {67, 36}, {69, 18}, {72, 42}, {69, 24}, {67, 36}, {65, 18}, {62, 72}}},
-        {"cinder_glow", "Cinder glow", {{55, 24}, {58, 36}, {62, 18}, {65, 42}, {63, 24}, {62, 36}, {58, 18}, {55, 72}}},
-        {"cloud_staircase", "Cloud staircase", {{60, 36}, {62, 18}, {65, 42}, {69, 24}, {67, 36}, {71, 18}, {74, 42}, {72, 72}}},
-        {"amber_oven", "Amber oven", {{60, 18}, {64, 42}, {67, 24}, {72, 36}, {71, 18}, {67, 42}, {64, 24}, {60, 72}}},
-        {"chamber_bloom", "Chamber bloom", {{55, 42}, {62, 24}, {67, 36}, {69, 18}, {74, 42}, {69, 24}, {67, 36}, {62, 72}}},
-        {"spool_dance", "Spool dance", {{72, 24}, {67, 36}, {69, 18}, {64, 42}, {67, 24}, {62, 36}, {64, 18}, {60, 72}}},
-        {"silent", "Silent", {}},
-    };
-    return melodies;
-}
-
-const LubricateMelody &lubricate_melody(const std::string &id)
-{
-    for (const LubricateMelody &m : lubricate_melodies())
-        if (id == m.id)
-            return m;
-    return lubricate_melodies().front();
-}
-
 std::string start_melody_gcode(const std::string &melody_id)
 {
     const LubricateMelody &melody = lubricate_melody(melody_id);
     if (melody.notes.empty())
         return std::string();
     return "; start melody: " + std::string(melody.id) + "\nM17\nM400 S1\n" + tune_block(melody.notes);
-}
-
-const std::vector<PrintPhase> &print_phases()
-{
-    // Claim codes are the stage numbers the Bambu Lab start G-code announces with
-    // `M1002 gcode_claim_action : N` before each preparation step.
-    static const std::vector<PrintPhase> phases{
-        {"start", "Print start", "", {}},
-        {"lubricate", "Lubricate mode", "", {}},
-        {"homing", "Homing", "silent", {13}},
-        {"detection", "Bed and hotend detection", "silent", {11, 72, 73, 74, 75}},
-        {"bed_heating", "Bed heating", "amber_oven", {2}},
-        {"hotend_heating", "Hotend heating", "silent", {7}},
-        {"chamber_heating", "Chamber heating", "chamber_bloom", {}},
-        {"filament", "Filament load and ink dispense", "spool_dance", {4}},
-        {"nozzle_calibration", "Nozzle offset calibration", "silent", {39, 54}},
-        {"flow_calibration", "Dynamic flow calibration", "silent", {8}},
-        {"nozzle_cleaning", "Nozzle cleaning", "silent", {14, 49}},
-        {"bed_leveling", "Bed leveling", "silent", {1}},
-        {"vibration", "Vibration and motor noise calibration", "silent", {3, 25}},
-        {"print_begin", "First layer begins", "silent", {0}},
-    };
-    return phases;
-}
-
-std::map<std::string, std::string> parse_phase_melodies(const std::string &text)
-{
-    std::map<std::string, std::string> out;
-    std::istringstream in(text);
-    std::string pair;
-    while (std::getline(in, pair, ';')) {
-        const size_t eq = pair.find('=');
-        if (eq == std::string::npos || eq == 0 || eq + 1 == pair.size()) continue;
-        out[pair.substr(0, eq)] = pair.substr(eq + 1);
-    }
-    return out;
-}
-
-std::string serialize_phase_melodies(const std::map<std::string, std::string> &choices)
-{
-    std::string out;
-    for (const PrintPhase &phase : print_phases()) {
-        const auto it = choices.find(phase.id);
-        if (it == choices.end() || it->second.empty()) continue;
-        if (!out.empty()) out += ';';
-        out += std::string(phase.id) + "=" + it->second;
-    }
-    return out;
-}
-
-std::string phase_melody_id(const PhaseMelodyContext &context, const std::string &phase_id)
-{
-    const auto choices = parse_phase_melodies(context.phase_melodies);
-    const auto it = choices.find(phase_id);
-    if (it != choices.end()) return lubricate_melody(it->second).id;
-    // Unchosen phases keep the behaviour from before per-phase melodies: the lubricate
-    // melody plays at the start (or during lubricate mode) and the three phase cues
-    // follow it, so a silent lubricate melody keeps the whole print quiet.
-    const bool quiet = context.lubricate_melody == "silent";
-    if (phase_id == "lubricate") return lubricate_melody(context.lubricate_melody).id;
-    if (phase_id == "start") return context.lubricate_mode ? std::string("silent") : lubricate_melody(context.lubricate_melody).id;
-    for (const PrintPhase &phase : print_phases())
-        if (phase_id == phase.id) return quiet ? std::string("silent") : std::string(phase.default_melody);
-    return "silent";
 }
 
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
@@ -221,8 +89,7 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
 
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context)
 {
-    std::map<std::string, std::string> chosen;
-    for (const PrintPhase &phase : print_phases()) chosen[phase.id] = phase_melody_id(context, phase.id);
+    const auto chosen = resolved_phase_melodies(context);
     std::istringstream input(gcode);
     std::string output, line;
     std::set<std::string> played;
@@ -274,7 +141,7 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
         std::string tune;
         if (!phase.empty() && (filament || played.insert(phase).second)) {
             if (filament) played.insert(phase);
-            tune = tune_block(lubricate_melody(chosen[phase]).notes);
+            tune = tune_block(lubricate_melody(chosen.at(phase)).notes);
         }
         const bool blocking = command == "M190" || command == "M191" || command == "M109" || (!command.empty() && command[0] == 'T');
         if (!tune.empty() && blocking) output += tune;
@@ -347,7 +214,7 @@ std::string apply_print_start_melody(const std::string &gcode, const std::string
         }
         return prepared;
     }
-    return start_melody_gcode(melody_id) + prepared;
+    return start_melody_gcode(is_phase_melody("start", melody_id) ? melody_id : "silent") + prepared;
 }
 
 std::string lubricate_routine_gcode(const LubricateArea &area, const std::string &rehome)
@@ -362,7 +229,7 @@ std::string lubricate_routine_gcode(const LubricateArea &area, const std::string
         out << "; lubricate mode skipped: the printable area is too small\n";
         return out.str();
     }
-    const LubricateMelody &melody = lubricate_melody(area.melody);
+    const LubricateMelody &melody = lubricate_melody(phase_melody_id({area.melody, true, {}}, "lubricate"));
     const std::string      tune   = area.buzzer ? tune_block(melody.notes) : std::string();
     out << "; lubricate melody: " << melody.id << "\n";
     out << "G90\n";

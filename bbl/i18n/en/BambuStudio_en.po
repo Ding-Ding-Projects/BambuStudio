@@ -41872,3 +41872,213 @@ msgstr "The door monitor could not be reached. Check that it is running and on t
 
 msgid "The door monitor refused the job."
 msgstr "The door monitor refused the job."
+
+msgid "Dawn chorus"
+msgstr "Dawn chorus"
+
+msgid "Boardwalk fanfare"
+msgstr "Boardwalk fanfare"
+
+msgid "Orchard overture"
+msgstr "Orchard overture"
+
+msgid "Solstice bells"
+msgstr "Solstice bells"
+
+msgid "Rainwheel"
+msgstr "Rainwheel"
+
+msgid "Pedal boat"
+msgstr "Pedal boat"
+
+msgid "Cider press"
+msgstr "Cider press"
+
+msgid "Sled runners"
+msgstr "Sled runners"
+
+msgid "Swallow returns"
+msgstr "Swallow returns"
+
+msgid "Porch swing"
+msgstr "Porch swing"
+
+msgid "Homeward geese"
+msgstr "Homeward geese"
+
+msgid "Hearth call"
+msgstr "Hearth call"
+
+msgid "Dewdrop echo"
+msgstr "Dewdrop echo"
+
+msgid "Firefly signal"
+msgstr "Firefly signal"
+
+msgid "Acorn tap"
+msgstr "Acorn tap"
+
+msgid "Tracks in snow"
+msgstr "Tracks in snow"
+
+msgid "Sunlit greenhouse"
+msgstr "Sunlit greenhouse"
+
+msgid "Sunbaked tile"
+msgstr "Sunbaked tile"
+
+msgid "Ember quilt"
+msgstr "Ember quilt"
+
+msgid "Fireside kettle"
+msgstr "Fireside kettle"
+
+msgid "Pollen spark"
+msgstr "Pollen spark"
+
+msgid "Sunbeam whistle"
+msgstr "Sunbeam whistle"
+
+msgid "Chestnut crackle"
+msgstr "Chestnut crackle"
+
+msgid "Icicle spark"
+msgstr "Icicle spark"
+
+msgid "Warm conservatory"
+msgstr "Warm conservatory"
+
+msgid "Glasshouse noon"
+msgstr "Glasshouse noon"
+
+msgid "Harvest hearth"
+msgstr "Harvest hearth"
+
+msgid "Cabin glow"
+msgstr "Cabin glow"
+
+msgid "Maypole ribbon"
+msgstr "Maypole ribbon"
+
+msgid "Beach ball bounce"
+msgstr "Beach ball bounce"
+
+msgid "Harvest reel"
+msgstr "Harvest reel"
+
+msgid "Mitten stitch"
+msgstr "Mitten stitch"
+
+msgid "Compass rose"
+msgstr "Compass rose"
+
+msgid "Sundial notch"
+msgstr "Sundial notch"
+
+msgid "Equinox needle"
+msgstr "Equinox needle"
+
+msgid "North star fix"
+msgstr "North star fix"
+
+msgid "Brook measure"
+msgstr "Brook measure"
+
+msgid "Tide gauge"
+msgstr "Tide gauge"
+
+msgid "Millstream meter"
+msgstr "Millstream meter"
+
+msgid "Thawing stream"
+msgstr "Thawing stream"
+
+msgid "April shower"
+msgstr "April shower"
+
+msgid "Foam brush"
+msgstr "Foam brush"
+
+msgid "Broom dance"
+msgstr "Broom dance"
+
+msgid "Frost sweep"
+msgstr "Frost sweep"
+
+msgid "Meadow terraces"
+msgstr "Meadow terraces"
+
+msgid "Sandbar steps"
+msgstr "Sandbar steps"
+
+msgid "Terraced harvest"
+msgstr "Terraced harvest"
+
+msgid "Frozen lake"
+msgstr "Frozen lake"
+
+msgid "Woodpecker roll"
+msgstr "Woodpecker roll"
+
+msgid "Cicada trill"
+msgstr "Cicada trill"
+
+msgid "Rattling reeds"
+msgstr "Rattling reeds"
+
+msgid "Skater tremolo"
+msgstr "Skater tremolo"
+
+msgid "First blossom"
+msgstr "First blossom"
+
+msgid "Kite launch"
+msgstr "Kite launch"
+
+msgid "Golden furrow"
+msgstr "Golden furrow"
+
+msgid "First snowfall"
+msgstr "First snowfall"
+
+msgid "Melody catalog"
+msgstr "Melody catalog"
+
+msgid "All stages"
+msgstr "All stages"
+
+msgid "All themes"
+msgstr "All themes"
+
+msgid "Year-round"
+msgstr "Year-round"
+
+msgid "Use tune for stage"
+msgstr "Use tune for stage"
+
+msgid "Apply seasonal theme"
+msgstr "Apply seasonal theme"
+
+msgid "Select a tune, then use it for its stage. Changes apply when you reslice."
+msgstr "Select a tune, then use it for its stage. Changes apply when you reslice."
+
+msgid "Stage filter"
+msgstr "Stage filter"
+
+msgid "Theme filter"
+msgstr "Theme filter"
+
+msgid "Spring"
+msgstr "Spring"
+
+msgid "Summer"
+msgstr "Summer"
+
+msgid "Autumn"
+msgstr "Autumn"
+
+msgid "Winter"
+msgstr "Winter"
+
+msgid "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
+msgstr "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."

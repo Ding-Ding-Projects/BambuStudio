@@ -1,5 +1,11 @@
 # Roadmap
 
+## Seasonal print melodies
+
+- [x] Give each of the 95 catalog tunes one print stage and verify four complete seasonal sets against the emitted buzzer commands.
+- [x] Check that saved cross-stage assignments fall back to the owning stage's default and that explicit silence survives.
+- [ ] Listen to the seasonal lubrication and bed-heating cues on a physical printer.
+
 ## Desktop feature integration
 
 - [x] Record the desktop account-setup waiver and validate the 128-entry applicability inventory.

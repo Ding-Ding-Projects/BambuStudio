@@ -88,6 +88,20 @@ test('every preset the model ships is shown with a translated name', async () =>
   }
 });
 
+test('print catalog tunes, seasons and stage names are registered in all three message catalogs', async () => {
+  const source = await read('src/libslic3r/GCode/PrintMelodyCatalog.cpp');
+  const labels = [...source.matchAll(/\bL\("([^"]+)"\)/g)].map(match => match[1]);
+  assert.ok(labels.length >= 95 + 14 + 4, 'cover the original and seasonal scores, stage names and season filters');
+  for (const file of ['BambuStudio.pot', 'en/BambuStudio_en.po', 'yue_HK/BambuStudio_yue_HK.po']) {
+    const entries = parsePo(await read('bbl/i18n/' + file));
+    for (const label of labels) {
+      assert.ok(entries.has(label), file + ' is missing ' + label);
+      // The English catalog uses an empty override to display its source text.
+      if (file.startsWith('yue_HK/')) assert.ok(entries.get(label), file + ' has no translation for ' + label);
+    }
+  }
+});
+
 test('the dialog plays through the printer gcode route, guards an active print, and is reachable from the Tools menu', async () => {
   const dialog = stripComments(await read(DIALOG));
   assert.match(dialog, /if \(obj->is_in_printing\(\)\) \{ update_status\(_L\("The printer is printing\. Play the melody when it is idle\."\), true\); return; \}/);

@@ -1,5 +1,9 @@
 # Bambu Studio handoff
 
+## Seasonal print melodies
+
+Print setup includes a searchable 95-tune catalog. Each of the 56 new scores belongs to one season and one print stage. Seasonal selection stages all 14 assignments, with individual overrides and a single reslice. The catalog and resolver live in `src/libslic3r/GCode/PrintMelodyCatalog.cpp`. Slicing, the stage preview and Device maintenance resolve the same saved choices. The native fixture checks the emitted note sequences and reads 31 Bambu Lab start templates. Hardware playback remains unverified. [Stage and season catalog](docs/features/windows/lubricate-mode.md#melody-catalog-by-stage).
+
 ## Desktop feature integration
 
 The start-melody sequencing fix is in 97e7d9f41 and the upstream 2.9.2 reconciliation is in eb62e5bd2. Desktop onboarding excludes account setup. Profile migration and rollback, settings quick-add, update progress, rich text, documentation workspaces, type generation, interactive setup, command discovery, reminders and phone documentation are integrated. See the required-feature inventory for per-surface limits. The inventory check covers 128 identities and 1,152 surface records. Installed desktop and hardware verification remain open.

@@ -39757,3 +39757,264 @@ msgstr ""
 
 msgid "Spool dance"
 msgstr ""
+
+msgid "Dawn chorus"
+msgstr ""
+
+msgid "Boardwalk fanfare"
+msgstr ""
+
+msgid "Orchard overture"
+msgstr ""
+
+msgid "Solstice bells"
+msgstr ""
+
+msgid "Rainwheel"
+msgstr ""
+
+msgid "Pedal boat"
+msgstr ""
+
+msgid "Cider press"
+msgstr ""
+
+msgid "Sled runners"
+msgstr ""
+
+msgid "Swallow returns"
+msgstr ""
+
+msgid "Porch swing"
+msgstr ""
+
+msgid "Homeward geese"
+msgstr ""
+
+msgid "Hearth call"
+msgstr ""
+
+msgid "Dewdrop echo"
+msgstr ""
+
+msgid "Firefly signal"
+msgstr ""
+
+msgid "Acorn tap"
+msgstr ""
+
+msgid "Tracks in snow"
+msgstr ""
+
+msgid "Sunlit greenhouse"
+msgstr ""
+
+msgid "Sunbaked tile"
+msgstr ""
+
+msgid "Ember quilt"
+msgstr ""
+
+msgid "Fireside kettle"
+msgstr ""
+
+msgid "Pollen spark"
+msgstr ""
+
+msgid "Sunbeam whistle"
+msgstr ""
+
+msgid "Chestnut crackle"
+msgstr ""
+
+msgid "Icicle spark"
+msgstr ""
+
+msgid "Warm conservatory"
+msgstr ""
+
+msgid "Glasshouse noon"
+msgstr ""
+
+msgid "Harvest hearth"
+msgstr ""
+
+msgid "Cabin glow"
+msgstr ""
+
+msgid "Maypole ribbon"
+msgstr ""
+
+msgid "Beach ball bounce"
+msgstr ""
+
+msgid "Harvest reel"
+msgstr ""
+
+msgid "Mitten stitch"
+msgstr ""
+
+msgid "Compass rose"
+msgstr ""
+
+msgid "Sundial notch"
+msgstr ""
+
+msgid "Equinox needle"
+msgstr ""
+
+msgid "North star fix"
+msgstr ""
+
+msgid "Brook measure"
+msgstr ""
+
+msgid "Tide gauge"
+msgstr ""
+
+msgid "Millstream meter"
+msgstr ""
+
+msgid "Thawing stream"
+msgstr ""
+
+msgid "April shower"
+msgstr ""
+
+msgid "Foam brush"
+msgstr ""
+
+msgid "Broom dance"
+msgstr ""
+
+msgid "Frost sweep"
+msgstr ""
+
+msgid "Meadow terraces"
+msgstr ""
+
+msgid "Sandbar steps"
+msgstr ""
+
+msgid "Terraced harvest"
+msgstr ""
+
+msgid "Frozen lake"
+msgstr ""
+
+msgid "Woodpecker roll"
+msgstr ""
+
+msgid "Cicada trill"
+msgstr ""
+
+msgid "Rattling reeds"
+msgstr ""
+
+msgid "Skater tremolo"
+msgstr ""
+
+msgid "First blossom"
+msgstr ""
+
+msgid "Kite launch"
+msgstr ""
+
+msgid "Golden furrow"
+msgstr ""
+
+msgid "First snowfall"
+msgstr ""
+
+msgid "Melody catalog"
+msgstr ""
+
+msgid "All stages"
+msgstr ""
+
+msgid "All themes"
+msgstr ""
+
+msgid "Year-round"
+msgstr ""
+
+msgid "Use tune for stage"
+msgstr ""
+
+msgid "Apply seasonal theme"
+msgstr ""
+
+msgid "Select a tune, then use it for its stage. Changes apply when you reslice."
+msgstr ""
+
+msgid "Stage filter"
+msgstr ""
+
+msgid "Theme filter"
+msgstr ""
+
+msgid "Spring"
+msgstr ""
+
+msgid "Summer"
+msgstr ""
+
+msgid "Autumn"
+msgstr ""
+
+msgid "Winter"
+msgstr ""
+
+msgid "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
+msgstr ""
+
+msgid "Jingle Bells"
+msgstr ""
+
+msgid "We Wish You a Merry Christmas"
+msgstr ""
+
+msgid "Deck the Halls"
+msgstr ""
+
+msgid "Silent Night"
+msgstr ""
+
+msgid "Joy to the World"
+msgstr ""
+
+msgid "O Christmas Tree"
+msgstr ""
+
+msgid "Good King Wenceslas"
+msgstr ""
+
+msgid "Print start"
+msgstr ""
+
+msgid "Bed and hotend detection"
+msgstr ""
+
+msgid "Bed heating"
+msgstr ""
+
+msgid "Hotend heating"
+msgstr ""
+
+msgid "Chamber heating"
+msgstr ""
+
+msgid "Filament load and ink dispense"
+msgstr ""
+
+msgid "Nozzle cleaning"
+msgstr ""
+
+msgid "Bed leveling"
+msgstr ""
+
+msgid "Vibration and motor noise calibration"
+msgstr ""
+
+msgid "First layer begins"
+msgstr ""
