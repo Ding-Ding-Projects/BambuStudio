@@ -388,10 +388,13 @@ private:
     Label*                                   m_reslice_label{nullptr};
     Button*                                  m_reslice_button{nullptr};
     std::vector<std::pair<std::string, ::ComboBox*>> m_phase_choices; // phase id, its choice
-    std::vector<std::string>                 m_phase_melody_ids;      // melody id per choice row; "" is the default
+    std::map<std::string, std::vector<std::string>> m_phase_melody_ids;      // melody id per choice row; "" is the default
     std::map<std::string, std::string>       m_pending_phase_melodies; // phase id -> melody id ("" = default)
     bool                                     m_pending_phases_changed{false};
-    std::optional<std::string>               m_pending_lubricate_melody;
+    ::ComboBox*                              m_catalog_stage{nullptr};
+    ::ComboBox*                              m_catalog_theme{nullptr};
+    Button*                                  m_use_catalog_tune{nullptr};
+    Button*                                  m_apply_catalog_theme{nullptr};
     std::optional<bool>                      m_pending_lubricate_mode;
     int                                      m_send_tab{0};
 
@@ -795,7 +798,8 @@ private:
     void on_monitor_queue_btn(wxCommandEvent& event);
     void update_monitor_queue_button(PrintDialogStatus status);
     void refresh_lubricate_melody_list();
-    void on_lubricate_melody_selected();
+    void refresh_catalog_controls();
+    void stage_melody_choices(std::map<std::string, std::string> choices);
     void on_lubricate_mode_toggled();
     void on_pa_value_switch_changed(wxCommandEvent &event);
 

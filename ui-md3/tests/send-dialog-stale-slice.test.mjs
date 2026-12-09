@@ -184,7 +184,7 @@ const checks = {
   sliceAgainOwnControl(src) {
     const dialog = src['SelectMachine.cpp'];
     const show = block(dialog, 'void SelectMachineDialog::show_status(');
-    assert.match(show, /if \(status == PrintDialogStatus::PrintStatusPlateNeedsSlicing && can_slice_again_from_dialog\(\)\)\s*style = style \| prePrintInfoStyle::BtnSliceAgain;\s*m_pre_print_checker\.add\(status, msg, tips, wiki_url, style(?:, link_label)?\);\s*(?:update_add_to_queue_button_state\(status\);\s*)?\}$/,
+    assert.match(show, /if \(status == PrintDialogStatus::PrintStatusPlateNeedsSlicing && can_slice_again_from_dialog\(\)\)\s*style = style \| prePrintInfoStyle::BtnSliceAgain;\s*m_pre_print_checker\.add\(status, msg, tips, wiki_url, style(?:, link_label)?\);\s*(?:update_add_to_queue_button_state\(status\);\s*)?(?:update_monitor_queue_button\(status\);\s*)?\}$/,
       'the stale-slice message is added as itself, flagged for its action');
     assert.doesNotMatch(show, /add_with_link\(/, 'show_status never joins a message and an action into one label');
     assert.doesNotMatch(dialog, /_L\("Slice again"\)/, 'the dialog never puts the action text into a message');
@@ -255,7 +255,7 @@ const checks = {
     assert.doesNotMatch(ok, /m_pending_filaments_map != m_filaments_map\)\s*return;/, 'no silent return');
 
     const enable = block(dialog, 'void SelectMachineDialog::Enable_Send_Button(bool en)');
-    assert.match(enable, /const bool swap_pending = quick_swap_pending\(\);\s*if \(swap_pending\)\s*en = false;/);
+    assert.match(enable, /const bool swap_pending = quick_swap_pending\(\);\s*const bool melodies_pending = melody_changes_pending\(\);\s*if \(swap_pending \|\| melodies_pending\)\s*en = false;/);
     assert.match(enable, /get_pre_state_msg\(PrintDialogStatus::PrintStatusQuickSwapPending\)/, 'the disabled Send button carries the reason');
     assert.match(enable, /SetToolTip\(send_tip\)/);
 
@@ -271,10 +271,24 @@ const checks = {
     order(refresh, ['button->Bind(wxEVT_BUTTON', 'm_pending_filaments_map[id] =', 'apply_quick_swap();']);
     const apply = block(dialog, 'void SelectMachineDialog::apply_quick_swap()');
     order(apply, ['validate_print_setup_filament_maps(', 'EndModal(wxID_CLOSE)', 'apply_print_setup_filament_maps(', 'request_slice_and_print(true)']);
-    for (const method of ['on_lubricate_melody_selected', 'on_lubricate_mode_toggled']) {
-      const edit = block(dialog, 'void SelectMachineDialog::' + method + '()');
-      order(edit, ['can_slice_again_from_dialog()', 'tab->load_config(cfg);', 'slice_again_from_dialog();']);
-    }
+  },
+
+  stageMelodyCatalog(src) {
+    const dialog = src['SelectMachine.cpp'];
+    const catalog = block(dialog, 'wxPanel *SelectMachineDialog::create_lubricate_melody_panel');
+    assert.match(catalog, /m_lubricate_list->Bind\(wxEVT_LISTBOX, \[this\]\(wxCommandEvent &\) \{ refresh_catalog_controls\(\); \}\);/);
+    order(catalog, ['m_use_catalog_tune->Bind', 'choices[tune.phase_id] = tune.id;', 'stage_melody_choices(std::move(choices));',
+      'm_apply_catalog_theme->Bind', 'melody_theme_choices(melody_themes()[index].id)', 'stage_melody_choices(std::move(choices));']);
+    const rows = block(dialog, 'wxPanel *SelectMachineDialog::create_phase_melody_panel');
+    order(rows, ['for (const PrintPhase &phase : print_phases())', 'if (!is_phase_melody(phase_id, melody.id)) continue;', 'ids.emplace_back(melody.id);']);
+    assert.doesNotMatch(rows, /== "lubricate"\) continue;/);
+    order(rows, ['obj == nullptr || !obj->is_connected() || obj->is_in_printing()', 'phase_melody_id(context, phase_id)', 'obj->publish_gcode']);
+    const staging = block(dialog, 'void SelectMachineDialog::stage_melody_choices');
+    order(staging, ['m_pending_phase_melodies = std::move(choices);', 'refresh_phase_melody_rows();', 'update_reslice_bar();']);
+    for (const path of [catalog, rows, staging, block(dialog, 'void SelectMachineDialog::on_lubricate_mode_toggled()')])
+      assert.doesNotMatch(path, /load_config\(|slice_again_from_dialog\(\);/);
+    const reslice = block(dialog, 'void SelectMachineDialog::apply_melody_changes_and_reslice()');
+    order(reslice, ['can_slice_again_from_dialog()', 'serialize_phase_melodies(m_pending_phase_melodies)', 'tab->load_config(cfg);', 'slice_again_from_dialog();']);
   },
 
   timelapseRow(src) {
@@ -330,6 +344,7 @@ test('each contract rejects the defect it pins', () => {
     ['staleSliceLabelsTranslated', 'bilingual_registry_tests.cpp', 'REQUIRE(registry.lookup(message + " " + action).empty());', 'REQUIRE(!registry.lookup(message).empty());'],
     ['sendNeverSilent', 'SelectMachine.cpp', '        add_quick_swap_pending_notice();\n        update_print_status_msg();\n        return;', '        return;'],
     ['sendNeverSilent', 'SelectMachine.cpp', '            apply_quick_swap();\n', ''],
+    ['stageMelodyCatalog', 'SelectMachine.cpp', 'if (!is_phase_melody(phase_id, melody.id)) continue;', ''],
     ['timelapseRow', 'SelectMachine.cpp', '    update_row_height();\n    update_title_display();', '    update_title_display();'],
     ['timelapseRow', 'SelectMachine.cpp', 'm_timelapse_folder_btn->SetBackgroundColour(StateColor::semantic(MD3::Role::SurfaceContainerLowest));\n    m_timelapse_folder_btn->SetToolTip',
       'm_timelapse_folder_btn->SetBackgroundColour(ThemeColor::White);\n    m_timelapse_folder_btn->SetToolTip'],

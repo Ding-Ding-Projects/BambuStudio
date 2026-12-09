@@ -3182,7 +3182,7 @@ void SelectMachineDialog::update_option_opts(MachineObject *obj)
         /*the melody is a process preset value, so it can be chosen before a printer is selected*/
         if (m_lubricate_panel) {
             m_lubricate_panel->Show(m_print_type == FROM_NORMAL);
-            refresh_lubricate_melody_list();
+            refresh_catalog_controls();
         }
         refresh_phase_melody_rows();
         apply_send_tab();
@@ -3195,7 +3195,7 @@ void SelectMachineDialog::update_option_opts(MachineObject *obj)
     /*lubricate melody: also a process preset value, so a normal send only*/
     if (m_lubricate_panel) {
         m_lubricate_panel->Show(m_print_type == FROM_NORMAL);
-        refresh_lubricate_melody_list();
+        refresh_catalog_controls();
     }
     refresh_phase_melody_rows();
     apply_send_tab();
@@ -3848,17 +3848,34 @@ void SelectMachineDialog::on_express_option_changed(wxCommandEvent &event)
     CallAfter([this] { update_by_obj(get_current_machine()); });
 }
 
+namespace {
+wxString melody_display_name(const wxString &name)
+{
+    const wxString second = I18N::bilingual_secondary(name);
+    return second.empty() ? name : name + wxS(" · ") + second;
+}
+
+PhaseMelodyContext saved_melody_context()
+{
+    PhaseMelodyContext context;
+    const auto *bundle = wxGetApp().preset_bundle;
+    if (!bundle) return context;
+    const auto &config = bundle->prints.get_edited_preset().config;
+    if (const auto *value = config.option<ConfigOptionString>("lubricate_melody")) context.lubricate_melody = value->value;
+    if (const auto *value = config.option<ConfigOptionBool>("lubricate_mode")) context.lubricate_mode = value->value;
+    if (const auto *value = config.option<ConfigOptionString>("phase_melodies")) context.phase_melodies = value->value;
+    return context;
+}
+} // namespace
+
 wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
 {
     m_lubricate_panel = new wxPanel(parent, wxID_ANY);
     m_lubricate_panel->SetBackgroundColour(parent->GetBackgroundColour());
     auto *sizer = new wxBoxSizer(wxVERTICAL);
 
-    auto *title = new Label(m_lubricate_panel, _L("Lubricate melody"));
+    auto *title = new Label(m_lubricate_panel, _L("Melody catalog"));
     title->SetFont(Label::Head_14);
-    title->SetToolTip(_L("The tune the printer buzzer plays at the start of every print, in every mode. With lubricate "
-                         "mode on it plays one note per bed segment while the bed moves; otherwise the whole tune "
-                         "plays once before the printer starts. Choose it in the print dialog. Default: truck backing up."));
 
     // Lubricate mode itself, so it can be seen and changed where the print is sent.
     auto *mode_row   = new wxBoxSizer(wxHORIZONTAL);
@@ -3880,11 +3897,48 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
     // Regex mode, case and whole-word changes from the builder popover re-run the filter.
     m_lubricate_search->SetOnRegexToggle([this](bool) { refresh_lubricate_melody_list(); });
 
-    // The kit list paints the rounded selected and hover rows; tall enough for most of the tunes.
-    m_lubricate_list = new ListBox(m_lubricate_panel, wxID_ANY, wxSize(-1, FromDIP(200)));
+    auto *filters = new wxBoxSizer(wxHORIZONTAL);
+    auto make_filter = [&](const wxString &name, const wxString &first) {
+        auto *filter = new ::ComboBox(m_lubricate_panel, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                                      wxSize(FromDIP(140), FromDIP(32)), 0, nullptr, wxCB_READONLY);
+        filter->SetName(name);
+        filter->Append(first);
+        filter->SetSelection(0);
+        filter->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent &) { refresh_lubricate_melody_list(); });
+        filters->Add(filter, 1, wxEXPAND);
+        return filter;
+    };
+    m_catalog_stage = make_filter(_L("Stage filter"), _L("All stages"));
+    for (const auto &phase : print_phases()) m_catalog_stage->Append(_(wxString::FromUTF8(phase.name)));
+    filters->AddSpacer(FromDIP(8));
+    m_catalog_theme = make_filter(_L("Theme filter"), _L("All themes"));
+    m_catalog_theme->Append(_L("Year-round"));
+    for (const auto &theme : melody_themes()) m_catalog_theme->Append(_(wxString::FromUTF8(theme.name)));
+
+    m_lubricate_list = new ListBox(m_lubricate_panel, wxID_ANY, wxSize(-1, FromDIP(160)));
     m_lubricate_list->SetFont(Label::Body_14);
-    m_lubricate_list->SetName(_L("Lubricate melody"));
-    m_lubricate_list->Bind(wxEVT_LISTBOX, [this](wxCommandEvent &) { on_lubricate_melody_selected(); });
+    m_lubricate_list->SetName(_L("Melody catalog"));
+    m_lubricate_list->Bind(wxEVT_LISTBOX, [this](wxCommandEvent &) { refresh_catalog_controls(); });
+
+    auto *actions = new wxBoxSizer(wxHORIZONTAL);
+    m_use_catalog_tune = new Button(m_lubricate_panel, _L("Use tune for stage"));
+    m_use_catalog_tune->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
+        int index = m_lubricate_list->GetSelection();
+        if (!can_slice_again_from_dialog() || index < 0 || index >= int(m_lubricate_ids.size())) return;
+        const auto &tune = lubricate_melody(m_lubricate_ids[index]);
+        auto choices = m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_melody_context().phase_melodies);
+        choices[tune.phase_id] = tune.id;
+        stage_melody_choices(std::move(choices));
+    });
+    actions->Add(m_use_catalog_tune, 0, wxRIGHT, FromDIP(8));
+    m_apply_catalog_theme = new Button(m_lubricate_panel, _L("Apply seasonal theme"));
+    m_apply_catalog_theme->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) {
+        const int index = m_catalog_theme->GetSelection() - 2;
+        if (!can_slice_again_from_dialog() || index < 0 || index >= int(melody_themes().size())) return;
+        auto choices = melody_theme_choices(melody_themes()[index].id);
+        if (!choices.empty()) stage_melody_choices(std::move(choices));
+    });
+    actions->Add(m_apply_catalog_theme);
 
     m_lubricate_note = new Label(m_lubricate_panel);
     m_lubricate_note->SetFont(Label::Body_12);
@@ -3893,7 +3947,9 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
     sizer->Add(title, 0, wxBOTTOM, FromDIP(6));
     sizer->Add(mode_row, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
     sizer->Add(m_lubricate_search, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
+    sizer->Add(filters, 0, wxEXPAND | wxBOTTOM, FromDIP(6));
     sizer->Add(m_lubricate_list, 0, wxEXPAND | wxBOTTOM, FromDIP(4));
+    sizer->Add(actions, 0, wxBOTTOM, FromDIP(4));
     sizer->Add(m_lubricate_note, 0, wxEXPAND);
     m_lubricate_panel->SetSizer(sizer);
     m_lubricate_panel->Hide();
@@ -3904,19 +3960,13 @@ wxPanel *SelectMachineDialog::create_lubricate_melody_panel(wxWindow *parent)
 void SelectMachineDialog::refresh_lubricate_melody_list()
 {
     if (!m_lubricate_list || !m_lubricate_search) return;
-    const PresetBundle *bundle = wxGetApp().preset_bundle;
-    const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
-    const auto *chosen  = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
-    const auto *enabled = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
-    const std::string current = lubricate_melody(m_pending_lubricate_melody ? *m_pending_lubricate_melody
-                                                                            : (chosen ? chosen->value : std::string())).id;
-    const bool mode_on = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (enabled && enabled->value);
-    m_lubricate_panel->Enable(can_slice_again_from_dialog());
-    if (m_lubricate_switch) m_lubricate_switch->SetValue(mode_on);
-
-    // One pass per melody: a regex pass shares one short wall-clock budget across
-    // every candidate and lets all the rest through once it runs out, which on a
-    // busy machine happened after three or four melodies. Eight passes are cheap.
+    const int old = m_lubricate_list->GetSelection();
+    const std::string selected = old >= 0 && old < int(m_lubricate_ids.size()) ? m_lubricate_ids[old] : std::string();
+    const int stage_index = m_catalog_stage->GetSelection() - 1;
+    const int theme_index = m_catalog_theme->GetSelection();
+    std::string theme_filter;
+    if (theme_index == 1) theme_filter = "classic";
+    if (theme_index >= 2 && theme_index - 2 < int(melody_themes().size())) theme_filter = melody_themes()[theme_index - 2].id;
     auto matches = [this](const wxString &text) {
         ::SearchField::MatchPass match(m_lubricate_search->GetValue(), m_lubricate_search->IsRegexEnabled(),
                                        m_lubricate_search->IsCaseSensitive(), m_lubricate_search->IsWholeWord(),
@@ -3924,47 +3974,48 @@ void SelectMachineDialog::refresh_lubricate_melody_list()
         return match.matches(text);
     };
     m_lubricate_list->Freeze();
-    m_lubricate_list->Clear();
+    std::vector<wxString> rows;
+    int selection = wxNOT_FOUND;
     m_lubricate_ids.clear();
-    for (const LubricateMelody &melody : lubricate_melodies()) {
-        const wxString english = wxString::FromUTF8(melody.name);
-        const wxString name    = _(english);
-        // Match the translated name and the English one, so either language finds it.
-        if (!matches(name) && (name == english || !matches(english)))
-            continue;
-        // List values are left alone by the bilingual decorator, and every row has room
-        // for both names, so bilingual mode shows "English · 廣東話" here itself.
-        const wxString second = I18N::bilingual_secondary(name);
-        m_lubricate_list->Append(second.empty() ? name : name + wxS(" · ") + second);
-        m_lubricate_ids.emplace_back(melody.id);
-        if (current == melody.id)
-            m_lubricate_list->SetSelection(int(m_lubricate_ids.size()) - 1);
+    for (const auto &phase : print_phases()) {
+        if (stage_index >= 0 && stage_index < int(print_phases().size()) && std::string(phase.id) != print_phases()[stage_index].id) continue;
+        for (const auto &melody : lubricate_melodies()) {
+            if (std::string(melody.id) == "silent" || std::string(phase.id) != melody.phase_id) continue;
+            if (!theme_filter.empty() && theme_filter != melody.theme_id) continue;
+            wxString theme_name = _L("Year-round");
+            wxString english_theme = wxS("Year-round");
+            for (const auto &theme : melody_themes())
+                if (std::string(theme.id) == melody.theme_id) {
+                    english_theme = wxString::FromUTF8(theme.name);
+                    theme_name = _(english_theme);
+                    break;
+                }
+            const wxString english = wxString::FromUTF8(melody.name);
+            const wxString stage = wxString::FromUTF8(phase.name);
+            const wxString row = melody_display_name(_(english)) + wxS("\n") + melody_display_name(_(stage)) + wxS(" · ") + melody_display_name(theme_name);
+            if (!m_lubricate_search->GetValue().empty() && !matches(row) && !matches(english + wxS(" · ") + stage + wxS(" · ") + english_theme)) continue;
+            rows.push_back(row);
+            m_lubricate_ids.emplace_back(melody.id);
+            if (selected == melody.id) selection = int(m_lubricate_ids.size()) - 1;
+        }
     }
+    m_lubricate_list->Set(rows);
+    m_lubricate_list->SetSelection(selection);
     m_lubricate_list->Thaw();
-
-    if (m_lubricate_ids.empty())
-        m_lubricate_note->SetLabel(_L("No melody matches the search."));
-    else if (mode_on)
-        m_lubricate_note->SetLabel(_L("Plays while the bed moves in lubricate mode. Changes apply when you reslice."));
-    else
-        m_lubricate_note->SetLabel(_L("Plays once at the start of the print. Changes apply when you reslice."));
+    m_lubricate_note->SetLabel(m_lubricate_ids.empty() ? _L("No melody matches the search.") :
+                               _L("Select a tune, then use it for its stage. Changes apply when you reslice."));
+    refresh_catalog_controls();
     m_lubricate_panel->Layout();
 }
 
-void SelectMachineDialog::on_lubricate_melody_selected()
+void SelectMachineDialog::refresh_catalog_controls()
 {
-    if (!m_lubricate_list || !can_slice_again_from_dialog()) return;
-    const int index = m_lubricate_list->GetSelection();
-    if (index == wxNOT_FOUND || index >= int(m_lubricate_ids.size())) return;
-    const std::string &id = m_lubricate_ids[index];
-
-    const PresetBundle *bundle = wxGetApp().preset_bundle;
-    const auto *chosen = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("lubricate_melody") : nullptr;
-    // Held until Reslice; choosing the saved value again clears the change.
-    if (chosen && chosen->value == id) m_pending_lubricate_melody.reset();
-    else m_pending_lubricate_melody = id;
-    refresh_phase_melody_rows(); // phase defaults follow the lubricate melody
-    update_reslice_bar();
+    if (!m_lubricate_list) return;
+    const bool editable = can_slice_again_from_dialog();
+    m_lubricate_panel->Enable(editable);
+    m_lubricate_switch->SetValue(m_pending_lubricate_mode.value_or(saved_melody_context().lubricate_mode));
+    m_use_catalog_tune->Enable(editable && m_lubricate_list->GetSelection() != wxNOT_FOUND);
+    m_apply_catalog_theme->Enable(editable && m_catalog_theme->GetSelection() >= 2);
 }
 
 void SelectMachineDialog::on_lubricate_mode_toggled()
@@ -3975,7 +4026,7 @@ void SelectMachineDialog::on_lubricate_mode_toggled()
     const auto *enabled = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionBool>("lubricate_mode") : nullptr;
     if (enabled && enabled->value == on) m_pending_lubricate_mode.reset();
     else m_pending_lubricate_mode = on;
-    refresh_lubricate_melody_list();
+    refresh_catalog_controls();
     refresh_phase_melody_rows();
     update_reslice_bar();
 }
@@ -3998,24 +4049,26 @@ wxPanel *SelectMachineDialog::create_phase_melody_panel(wxWindow *parent)
     sizer->Add(title, 0, wxBOTTOM, FromDIP(4));
     sizer->Add(intro, 0, wxEXPAND | wxBOTTOM, FromDIP(10));
 
-    // The choice list: Default first, then Silent and every tune. Built once and
-    // shared by every row; the Default row text names the tune it stands for.
     m_phase_melody_ids.clear();
-    m_phase_melody_ids.emplace_back(std::string());
-    for (const LubricateMelody &melody : lubricate_melodies()) m_phase_melody_ids.emplace_back(melody.id);
-
     auto *grid = new wxFlexGridSizer(0, 3, FromDIP(6), FromDIP(10));
     grid->AddGrowableCol(1, 1);
     m_phase_choices.clear();
     for (const PrintPhase &phase : print_phases()) {
-        // The lubricate tune is the list above, chosen with lubricate mode.
-        if (std::string(phase.id) == "lubricate") continue;
         const std::string phase_id = phase.id;
         auto *name = new Label(panel, _(wxString::FromUTF8(phase.name)));
         name->SetFont(Label::Body_14);
         name->SetMinSize(wxSize(FromDIP(170), -1));
 
         auto *choice = new ::ComboBox(panel, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(-1, FromDIP(30)), 0, nullptr, wxCB_READONLY);
+        auto &ids = m_phase_melody_ids[phase_id];
+        ids.emplace_back();
+        choice->Append(wxEmptyString); // The resolved Default label is set during refresh.
+        for (const auto &melody : lubricate_melodies()) {
+            if (!is_phase_melody(phase_id, melody.id)) continue;
+            ids.emplace_back(melody.id);
+            choice->Append(melody_display_name(_(wxString::FromUTF8(melody.name))));
+        }
+        choice->SetMinSize(wxSize(FromDIP(135), FromDIP(30)));
         choice->SetName(_(wxString::FromUTF8(phase.name)));
         choice->Bind(wxEVT_COMBOBOX, [this, phase_id, choice](wxCommandEvent &) { on_phase_melody_chosen(phase_id, choice->GetSelection()); });
 
@@ -4024,30 +4077,17 @@ wxPanel *SelectMachineDialog::create_phase_melody_panel(wxWindow *parent)
         preview->SetButtonSize(Button::Size::Small);
         preview->SetGlyph(MaterialIcon::PlayArrow);
         preview->SetToolTip(_L("Play this tune on the selected printer now. Works while the printer is idle."));
-        preview->Bind(wxEVT_BUTTON, [this, choice](wxCommandEvent &) {
+        preview->Bind(wxEVT_BUTTON, [this, phase_id](wxCommandEvent &) {
             MachineObject *obj = get_current_machine();
             if (obj == nullptr || !obj->is_connected() || obj->is_in_printing()) {
                 MessageDialog(this, _L("The preview plays on the printer, so it needs a connected printer that is not printing."),
                               _L("Preview"), wxOK | wxICON_INFORMATION).ShowModal();
                 return;
             }
-            const int index = choice->GetSelection();
-            std::string id = index > 0 && index < int(m_phase_melody_ids.size()) ? m_phase_melody_ids[index] : std::string();
-            if (id.empty()) {
-                // Default: play what the default stands for.
-                for (const auto &row : m_phase_choices)
-                    if (row.second == choice) {
-                        PhaseMelodyContext context;
-                        const PresetBundle *bundle = wxGetApp().preset_bundle;
-                        const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
-                        const auto *saved_melody = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
-                        const auto *saved_mode   = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
-                        context.lubricate_melody = m_pending_lubricate_melody ? *m_pending_lubricate_melody : (saved_melody ? saved_melody->value : std::string());
-                        context.lubricate_mode   = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (saved_mode && saved_mode->value);
-                        id = phase_melody_id(context, row.first);
-                    }
-            }
-            const std::string gcode = start_melody_gcode(id);
+            auto context = saved_melody_context();
+            if (m_pending_lubricate_mode) context.lubricate_mode = *m_pending_lubricate_mode;
+            if (m_pending_phases_changed) context.phase_melodies = serialize_phase_melodies(m_pending_phase_melodies);
+            const std::string gcode = start_melody_gcode(phase_melody_id(context, phase_id));
             if (!gcode.empty()) obj->publish_gcode(gcode + "M18\n");
         });
 
@@ -4065,57 +4105,44 @@ wxPanel *SelectMachineDialog::create_phase_melody_panel(wxWindow *parent)
 void SelectMachineDialog::refresh_phase_melody_rows()
 {
     if (m_phase_choices.empty()) return;
-    const PresetBundle *bundle = wxGetApp().preset_bundle;
-    const DynamicPrintConfig *process = bundle ? &bundle->prints.get_edited_preset().config : nullptr;
-    const auto *saved_phases = process ? process->option<ConfigOptionString>("phase_melodies") : nullptr;
-    const auto *saved_melody = process ? process->option<ConfigOptionString>("lubricate_melody") : nullptr;
-    const auto *saved_mode   = process ? process->option<ConfigOptionBool>("lubricate_mode") : nullptr;
-
-    // What each phase plays when left on Default, with the lubricate choices as they will be.
-    PhaseMelodyContext defaults;
-    defaults.lubricate_melody = m_pending_lubricate_melody ? *m_pending_lubricate_melody : (saved_melody ? saved_melody->value : std::string());
-    defaults.lubricate_mode   = m_pending_lubricate_mode ? *m_pending_lubricate_mode : (saved_mode && saved_mode->value);
-    const std::map<std::string, std::string> chosen =
-        m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_phases ? saved_phases->value : std::string());
-
-    auto display = [](const LubricateMelody &melody) {
-        const wxString name   = _(wxString::FromUTF8(melody.name));
-        const wxString second = I18N::bilingual_secondary(name);
-        return second.empty() ? name : name + wxS(" · ") + second;
-    };
-    for (auto &row : m_phase_choices) {
-        ::ComboBox *choice = row.second;
-        choice->Freeze();
-        choice->Clear();
-        const LubricateMelody &fallback = lubricate_melody(phase_melody_id(defaults, row.first));
-        choice->Append(wxString::Format(_L("Default (%s)"), display(fallback)));
-        for (const LubricateMelody &melody : lubricate_melodies()) choice->Append(display(melody));
+    auto defaults = saved_melody_context();
+    const auto chosen = m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(defaults.phase_melodies);
+    defaults.phase_melodies.clear();
+    if (m_pending_lubricate_mode) defaults.lubricate_mode = *m_pending_lubricate_mode;
+    for (const auto &row : m_phase_choices) {
+        const auto &ids = m_phase_melody_ids.at(row.first);
+        auto *choice = row.second;
+        const auto &fallback = lubricate_melody(phase_melody_id(defaults, row.first));
+        const wxString label = wxString::Format(_L("Default (%s)"), melody_display_name(_(wxString::FromUTF8(fallback.name))));
+        const bool label_changed = choice->GetString(0) != label;
+        if (label_changed) choice->SetString(0, label);
         int selection = 0;
-        const auto it = chosen.find(row.first);
-        if (it != chosen.end())
-            for (size_t i = 1; i < m_phase_melody_ids.size(); ++i)
-                if (m_phase_melody_ids[i] == lubricate_melody(it->second).id) { selection = int(i); break; }
-        choice->SetSelection(selection);
+        auto found = chosen.find(row.first);
+        if (found != chosen.end()) {
+            auto it = std::find(ids.begin(), ids.end(), found->second);
+            if (it != ids.end()) selection = int(it - ids.begin());
+        }
+        if (choice->GetSelection() != selection || (label_changed && selection == 0)) choice->SetSelection(selection);
         choice->Enable(can_slice_again_from_dialog());
-        choice->Thaw();
     }
 }
 
 void SelectMachineDialog::on_phase_melody_chosen(const std::string &phase_id, int choice)
 {
     if (!can_slice_again_from_dialog()) return;
-    if (!m_pending_phases_changed) {
-        const PresetBundle *bundle = wxGetApp().preset_bundle;
-        const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
-        m_pending_phase_melodies = parse_phase_melodies(saved ? saved->value : std::string());
-    }
-    if (choice <= 0 || choice >= int(m_phase_melody_ids.size())) m_pending_phase_melodies.erase(phase_id);
-    else m_pending_phase_melodies[phase_id] = m_phase_melody_ids[choice];
+    const auto &ids = m_phase_melody_ids.at(phase_id);
+    if (choice < 0 || choice >= int(ids.size())) return;
+    auto choices = m_pending_phases_changed ? m_pending_phase_melodies : parse_phase_melodies(saved_melody_context().phase_melodies);
+    if (choice == 0) choices.erase(phase_id);
+    else choices[phase_id] = ids[choice];
+    stage_melody_choices(std::move(choices));
+}
 
-    // Back to exactly what is saved means nothing is pending.
-    const PresetBundle *bundle = wxGetApp().preset_bundle;
-    const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
-    m_pending_phases_changed = serialize_phase_melodies(m_pending_phase_melodies) != serialize_phase_melodies(parse_phase_melodies(saved ? saved->value : std::string()));
+void SelectMachineDialog::stage_melody_choices(std::map<std::string, std::string> choices)
+{
+    m_pending_phase_melodies = std::move(choices);
+    m_pending_phases_changed = m_pending_phase_melodies != parse_phase_melodies(saved_melody_context().phase_melodies);
+    refresh_phase_melody_rows();
     update_reslice_bar();
 }
 
@@ -4143,14 +4170,14 @@ wxPanel *SelectMachineDialog::create_reslice_bar(wxWindow *parent)
 
 bool SelectMachineDialog::melody_changes_pending() const
 {
-    return m_pending_phases_changed || m_pending_lubricate_melody.has_value() || m_pending_lubricate_mode.has_value();
+    return m_pending_phases_changed || m_pending_lubricate_mode.has_value();
 }
 
 void SelectMachineDialog::update_reslice_bar()
 {
     if (!m_reslice_bar) return;
     const bool pending = melody_changes_pending();
-    int count = (m_pending_lubricate_melody ? 1 : 0) + (m_pending_lubricate_mode ? 1 : 0);
+    int count = (m_pending_lubricate_mode ? 1 : 0);
     if (m_pending_phases_changed) {
         const PresetBundle *bundle = wxGetApp().preset_bundle;
         const auto *saved = bundle ? bundle->prints.get_edited_preset().config.option<ConfigOptionString>("phase_melodies") : nullptr;
@@ -4187,10 +4214,8 @@ void SelectMachineDialog::apply_melody_changes_and_reslice()
     Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT);
     if (!tab) return;
     DynamicPrintConfig cfg;
-    if (m_pending_lubricate_melody) cfg.set_key_value("lubricate_melody", new ConfigOptionString(*m_pending_lubricate_melody));
     if (m_pending_lubricate_mode) cfg.set_key_value("lubricate_mode", new ConfigOptionBool(*m_pending_lubricate_mode));
     if (m_pending_phases_changed) cfg.set_key_value("phase_melodies", new ConfigOptionString(serialize_phase_melodies(m_pending_phase_melodies)));
-    m_pending_lubricate_melody.reset();
     m_pending_lubricate_mode.reset();
     m_pending_phases_changed = false;
     m_pending_phase_melodies.clear();
@@ -7386,7 +7411,6 @@ bool SelectMachineDialog::Show(bool show)
         // Choices left unapplied when the dialog last closed are dropped.
         m_pending_phase_melodies.clear();
         m_pending_phases_changed = false;
-        m_pending_lubricate_melody.reset();
         m_pending_lubricate_mode.reset();
         refresh_lubricate_melody_list();
         refresh_phase_melody_rows();
