@@ -24,6 +24,8 @@ vocabulary-hash-lock roadmap-checklist feature-docs postman-collections wiki-doc
 closeout-prompt discussion-records project-board operational-skill instruction-prompt-banner
 instruction-single-file-editions project-profile roblox-model-catalogue roblox-visual-realism
 settings-quick-add data-folder-choice dockview-workspace quicktype-studio rich-text-editor interactive-setup first-account-owner install-on-path update-coming-soon clean-mess-reminder phone-documentation-pdf
+path-drop-helper remote-quick-pack virtual-machine-manager installer-builder container-web-app-builder
+minecraft-whitelist-approval local-installer-release
 `.trim().split(/\s+/);
 const EXPECTED_SURFACES = ['native-application', 'embedded-owned-views', 'embedded-third-party-views',
   'lan-sender', 'lan-hosting-setup', 'build-companion', 'documentation-companion', 'public-documentation', 'repository-delivery'];
@@ -33,7 +35,7 @@ const EXPECTED_LEGACY = ['critic-accessibility-and-sizing', 'critic-article-stru
   'discord-embed', 'landing-and-docs-site', 'line-count', 'readme-and-recording'];
 const EXPECTED_NATIVE_IDS = 'shell prepare preview print monitor farm home-web ink-web printer-web project calibration preferences parameters wizard menus appearance-editor palette regex notifications history documentation changelog import-export model-creator smart-home schedules confirmations canonical-tools'.split(' ');
 const PORTABLE_CLASSES = ['lan-hosting-setup', 'build-companion', 'documentation-companion'];
-const STATES = new Set(['unknown', 'unverified', 'partial', 'source-verified']);
+const STATES = new Set(['unknown', 'unverified', 'unbuilt', 'partial', 'source-verified']);
 const APPLICABILITY = new Set(['applicable', 'conditional', 'not-applicable', 'suspended', 'external-owner',
   'covered-at-delivery-boundary', 'evidence-owner', 'owned-equivalent-required', 'scope-review-needed']);
 function fail(code) { throw new Error(code); }
@@ -42,8 +44,8 @@ function exact(actual, expected, code) {
       expected.some(id => !actual.includes(id))) fail(code);
 }
 export function validate(data) {
-  if (EXPECTED_IDS.length !== 128 || new Set(EXPECTED_IDS).size !== 128) fail('invalid_expected_identity_contract');
-  if (data.schemaVersion !== 1 || data.completionClaim !== false || data.expectedFeatureCount !== 128) fail('invalid_inventory_header');
+  if (new Set(EXPECTED_IDS).size !== EXPECTED_IDS.length) fail('invalid_expected_identity_contract');
+  if (data.schemaVersion !== 1 || data.completionClaim !== false || data.expectedFeatureCount !== EXPECTED_IDS.length) fail('invalid_inventory_header');
   exact(data.features?.map(row => row.id), EXPECTED_IDS, 'identity_inventory_mismatch');
   exact(data.surfaces?.map(row => row.id), EXPECTED_SURFACES, 'surface_inventory_mismatch');
   exact(data.legacyCrosswalks?.map(row => row.legacyFamilyId), EXPECTED_LEGACY, 'legacy_inventory_mismatch');
@@ -70,6 +72,16 @@ export function validate(data) {
           typeof item.reason !== 'string' || item.reason.trim().length < 30) fail('invalid_surface_record');
     }
   }
+  exact(data.relatedSourceAnchors?.map(anchor => anchor.featureId),
+    ['path-drop-helper', 'remote-quick-pack', 'installer-builder', 'container-web-app-builder',
+      'minecraft-whitelist-approval', 'local-installer-release'], 'related_source_anchor_omission');
+  for (const anchor of data.relatedSourceAnchors) {
+    if (!/^[a-f0-9]{40}$/.test(anchor.sourceCommit) || !anchor.scope?.trim() ||
+        !/^(src|scripts)\/[a-zA-Z0-9_./-]+$|^build-installer\.bat$/.test(anchor.path) ||
+        anchor.path.split('/').includes('..') ||
+        !fs.existsSync(new URL('../../' + anchor.path, import.meta.url)) ||
+        anchor.runtimeStatus !== 'unverified') fail('invalid_related_source_anchor');
+  }
   for (const row of data.legacyCrosswalks) {
     if (!Array.isArray(row.featureIds) || !row.featureIds.length || row.featureIds.some(id => !EXPECTED_IDS.includes(id)) ||
         typeof row.rationale !== 'string' || row.rationale.length < 30) fail('invalid_legacy_crosswalk');
@@ -79,7 +91,9 @@ export function validate(data) {
         unit.runtimeStatus !== 'unverified-for-complete-contract' || unit.featureIds.some(id => !EXPECTED_IDS.includes(id)) ||
         unit.surfaces.some(id => !EXPECTED_SURFACES.includes(id))) fail('invalid_source_unit');
   }
-  return { features: data.features.length, surfaceClasses: data.surfaces.length, nativeIndividuals: data.nativeIndividualSurfaces.length,
+  const states = Object.fromEntries([...STATES].map(state => [state, 0]));
+  for (const {status} of data.features) states[status]++;
+  return { states, features: data.features.length, surfaceClasses: data.surfaces.length, nativeIndividuals: data.nativeIndividualSurfaces.length,
     surfaceRecords: data.features.reduce((count, row) => count + row.surfaceCoverage.length, 0), crosswalks: data.legacyCrosswalks.length };
 }
 const filename = process.argv.find(arg => arg.endsWith('.json')) || fileURLToPath(new URL('../../design/required-feature-coverage.json', import.meta.url));
@@ -95,7 +109,10 @@ if (process.argv.includes('--self-test')) {
     ['portable_exception_gap', value => delete value.features.find(row => row.id === 'squirrel-installer').surfaceCoverage.find(row => row.surfaceId === 'build-companion').alternativeObligation],
     ['website_drop_exception_gap', value => value.features.find(row => row.id === 'vocabulary-drop-apply').surfaceCoverage.find(row => row.surfaceId === 'public-documentation').applicability = 'applicable'],
     ['inherited_historical_status', value => value.features[0].surfaceCoverage[1].status = 'partial'],
-    ['unproven_third_party_exemption', value => value.features[0].surfaceCoverage[2].applicability = 'owned-equivalent-required']
+    ['unproven_third_party_exemption', value => value.features[0].surfaceCoverage[2].applicability = 'owned-equivalent-required'],
+    ['related_source_anchor_omission', value => value.relatedSourceAnchors.pop()],
+    ['invalid_related_source_anchor', value => value.relatedSourceAnchors[0].path = 'src/removed-source.cpp'],
+    ['invalid_related_source_anchor', value => value.relatedSourceAnchors[0].runtimeStatus = 'verified']
   ];
   for (const [expected, mutate] of cases) {
     const broken = structuredClone(input); mutate(broken);
@@ -103,6 +120,8 @@ if (process.argv.includes('--self-test')) {
     try { validate(broken); } catch (error) { observed = error.message; }
     if (observed !== expected) fail('negative_mutation_not_rejected:' + expected);
   }
-  console.log('PASS: nine independent omission and claim mutations rejected; original inventory remains valid.');
+  console.log(`PASS: ${cases.length} independent omission and claim mutations rejected; original inventory remains valid.`);
 }
 console.log('PASS: ' + result.features + ' identities, ' + result.surfaceClasses + ' surface classes, ' + result.nativeIndividuals + ' historical individual surfaces, ' + result.surfaceRecords + ' surface records, ' + result.crosswalks + ' legacy crosswalks. Inventory consistency is not runtime acceptance.');
+
+console.log('Feature states: ' + Object.entries(result.states).map(([state, count]) => count + ' ' + state).join(', ') + '.');

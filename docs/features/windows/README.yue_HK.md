@@ -1,6 +1,6 @@
 ---
 translation-of: README.md
-source-sha256: a371fa9f2fee1357e04fab5ab922150ffabb2f89454feb96c82fdbf500b76a9d
+source-sha256: 893d814fcda8428760b4d5b5eb3309eb3e91629e095fc2649158af8b7e297e6f
 review-status: agent-drafted
 ---
 
@@ -43,6 +43,7 @@ review-status: agent-drafted
 - [板打印動作同材料對應](print-actions.md)
 - [快速開印模式](express-print-mode.md)：跳過可選嘅開印前準備，保留加熱、歸零、入墨、清料線同等溫。
 - [潤滑模式同打印旋律](lubricate-mode.md)：開印時或者喺 Device 頁將熱床同打印頭行晒全程，配貨車倒後嘀嘀聲，或者喺打印對話框揀第二首歌。
+- [打印階段曲目總表](print-stage-melody-catalog.yue_HK.md)
 - [LAN 場發送同設備資格](lan-farm-sending.md)
 - [AI 打印機監察（本地模型）](ai-printer-watch.md)
 - [AI 墨水掃描器（QR 手機上傳 → AMS 插槽）](ai-filament-scanner.md)

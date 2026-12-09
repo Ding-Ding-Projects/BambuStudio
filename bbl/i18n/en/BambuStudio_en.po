@@ -42742,3 +42742,51 @@ msgstr "The finish sound comes from the printer preset. Choose a tune to preview
 
 msgid "Use for %s"
 msgstr "Use for %s"
+
+msgid "Browse remains available in Preferences. Field-specific drop, file-type validation and drop-target priority are pending."
+msgstr "Browse remains available in Preferences. Field-specific drop, file-type validation and drop-target priority are pending."
+
+msgid "Drop a file or folder into a path field"
+msgstr "Drop a file or folder into a path field"
+
+msgid "Guided guest setup, provider integration and recovery are pending."
+msgstr "Guided guest setup, provider integration and recovery are pending."
+
+msgid "Minecraft visitor allowlist approval"
+msgstr "Minecraft visitor allowlist approval"
+
+msgid "Offline documentation, Required-feature coverage"
+msgstr "Offline documentation, Required-feature coverage"
+
+msgid "Publish a locally built installer"
+msgstr "Publish a locally built installer"
+
+msgid "Remote Quick pack"
+msgstr "Remote Quick pack"
+
+msgid "Required-feature coverage"
+msgstr "Required-feature coverage"
+
+msgid "Server operators can edit the allowlist. Visitor self-approval and reconnect verification are pending."
+msgstr "Server operators can edit the allowlist. Visitor self-approval and reconnect verification are pending."
+
+msgid "The LAN model sender has its own setup tool. A visual editor and deployment workflow for new web applications are pending."
+msgstr "The LAN model sender has its own setup tool. A visual editor and deployment workflow for new web applications are pending."
+
+msgid "The build script packages an installer. Release publication with GitHub readback is pending."
+msgstr "The build script packages an installer. Release publication with GitHub readback is pending."
+
+msgid "The project builds its own Squirrel package. A visual editor for building and testing other installers is pending."
+msgstr "The project builds its own Squirrel package. A visual editor for building and testing other installers is pending."
+
+msgid "Virtual disks can pack locally. Encrypted packing on a hosted runner is pending."
+msgstr "Virtual disks can pack locally. Encrypted packing on a hosted runner is pending."
+
+msgid "Virtual machine setup and management"
+msgstr "Virtual machine setup and management"
+
+msgid "Visual installer builder"
+msgstr "Visual installer builder"
+
+msgid "Visual web application builder"
+msgstr "Visual web application builder"

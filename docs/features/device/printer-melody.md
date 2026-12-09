@@ -1,6 +1,14 @@
 # Printer melodies
 
-**File ▸ Melody creator…** composes a tune the printer plays, previews it on this computer, plays it on the connected printer, copies its G-code, puts it into the printer preset's start or end G-code and keeps it as a file. Bambu Lab printers play their start and finish jingles the same way, so the stock tunes are included as presets to start from.
+## Select a built-in stage tune
+
+Open **Send print job → Melodies** to browse 283 scores for 18 stages. The **Children's songs** filter finds familiar songs by title or alternate name. Select one row, then choose **Use for** the named stage, double-click it, or press Enter on the focused result. **Reslice** applies the pending assignments together.
+
+[Complete stage catalog](../windows/print-stage-melody-catalog.md) · [Seasonal recommendations and playback behavior](../windows/lubricate-mode.md) · [Upstream 02.09.02.65 release](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)
+
+## Compose a custom melody
+
+**Tools ▸ Melody creator…** composes a tune the printer plays, previews it on this computer, plays it on the connected printer, copies its G-code, puts it into the printer preset's start or end G-code and keeps it as a file. Bambu Lab printers play their start and finish jingles the same way, so the stock tunes are included as presets to start from.
 
 ## How a printer plays a melody
 

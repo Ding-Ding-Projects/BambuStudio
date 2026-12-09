@@ -48,7 +48,12 @@ function validate(review) {
   for (const [id, entry] of Object.entries(review.addedFeatureIdentities)) {
     const groupIds = review.groups.filter((group) => group.featureIds.includes(id)).map(({ id }) => id);
     assert.deepEqual(entry.settingsGroups, groupIds);
-    assert.equal(entry.status, groupIds.length ? 'source-linked' : 'pending-surface-review');
+    const feature = inventory.features.find(row => row.id === id);
+    const nativeCoverage = feature.surfaceCoverage.find(row => row.surfaceId === 'native-application');
+    const expectedStatus = nativeCoverage?.applicability === 'not-applicable' && groupIds.length === 0 &&
+      id === 'local-installer-release' ? 'not-applicable' :
+      groupIds.length ? 'source-linked' : 'pending-surface-review';
+    assert.equal(entry.status, expectedStatus);
     assert.ok(entry.scope?.trim(), `Missing scope for ${id}`);
   }
 }
@@ -62,6 +67,7 @@ if (process.argv.includes('--self-test')) {
     (review) => { review.groups[0].runtimeStatus = 'verified'; },
     (review) => { delete review.addedFeatureIdentities['data-folder-choice']; },
     (review) => { review.addedFeatureIdentities['clean-mess-reminder'].settingsGroups = []; },
+    (review) => { review.addedFeatureIdentities['path-drop-helper'].status = 'not-applicable'; },
   ];
   for (const mutate of negativeCases) {
     const negative = structuredClone(snapshot.currentReview);

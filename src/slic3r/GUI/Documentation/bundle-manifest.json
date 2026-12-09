@@ -810,12 +810,12 @@
     {
       "route": "device/printer-melody.md",
       "title": "Printer melodies",
-      "sha256": "b71a5d5a4a3492dbfda98cc32bceb9e838fb01e3f94d2c982f3f08f75f22002a"
+      "sha256": "77091e61139825c73ecd349f79b508e128b5b3f58ac4b000cd38b49c9c7ee166"
     },
     {
       "route": "device/printer-melody.yue_HK.md",
       "title": "打印機旋律",
-      "sha256": "6b85dae499151e187b9a8d50de1f65b84c242bac35d1234fb1991fe80f220ea0"
+      "sha256": "e8f26f431e9f07def50b5c21d94083fe021a38f25c471d0c3450c3a70260c078"
     },
     {
       "route": "device/rack-cold-pull.md",
@@ -1450,12 +1450,12 @@
     {
       "route": "required-features/README.md",
       "title": "Required-feature coverage",
-      "sha256": "6f2856564f0f703337d6f3a642619e48d5c98831af05dae25510603d4b796878"
+      "sha256": "29d1568d21bf6d8609735429f44dfa0e0ea2a4b322728d46eb6ced9273df9904"
     },
     {
       "route": "required-features/README.yue_HK.md",
       "title": "必備功能覆蓋範圍",
-      "sha256": "f7be4a56beed42b628d786d6131e072ed6a3695581a025883dbd6441959f6b02"
+      "sha256": "7dfe4fb60df1432bcc4ee3f2beef0c32997a927cf25da628209a77117c8d3621"
     },
     {
       "route": "scheduled-settings/README.md",
@@ -1480,12 +1480,12 @@
     {
       "route": "windows/README.md",
       "title": "Windows features",
-      "sha256": "a371fa9f2fee1357e04fab5ab922150ffabb2f89454feb96c82fdbf500b76a9d"
+      "sha256": "893d814fcda8428760b4d5b5eb3309eb3e91629e095fc2649158af8b7e297e6f"
     },
     {
       "route": "windows/README.yue_HK.md",
       "title": "Windows 功能",
-      "sha256": "6ddc4123ff1f64a6f396edd7facd5433702252d765dc8a96f3496bd0160a5a69"
+      "sha256": "79596df24f046efdc84443bca9a3a925b70d67a994ae5d88650ae899208fd34f"
     },
     {
       "route": "windows/action-sounds.md",
@@ -1840,12 +1840,12 @@
     {
       "route": "windows/lubricate-mode.md",
       "title": "Lubricate mode and print melodies",
-      "sha256": "d15debafc8da1d290c9ff300cdb105ed1483684593094417286d20b22442957c"
+      "sha256": "0f44d1d0dd2b16a42edff507bf3fd4f530df7b6cb2b328523252c084d671b49d"
     },
     {
       "route": "windows/lubricate-mode.yue_HK.md",
       "title": "潤滑模式同打印旋律",
-      "sha256": "4b30a263b0628ee538861e0c93f795be884b15b28151c3912ea05833ad924bcb"
+      "sha256": "3905a26a25365a461a930b423e15549222339ca318d5f889f253f526ac5ea2e4"
     },
     {
       "route": "windows/material-context-menus.md",
@@ -2006,6 +2006,16 @@
       "route": "windows/print-simulation.yue_HK.md",
       "title": "打印模擬播放（進料速率真實）",
       "sha256": "ee9b2ab3b66271a3ef1c9ae29c833155a52d1f5aaa133b85ef5c42ea5ecb7791"
+    },
+    {
+      "route": "windows/print-stage-melody-catalog.md",
+      "title": "Find a melody for your print stage",
+      "sha256": "1539b42f63f659347a81f076ad8c7ecb4b11d14a887bfd1e5407b8a8e6cf8fb4"
+    },
+    {
+      "route": "windows/print-stage-melody-catalog.yue_HK.md",
+      "title": "打印階段曲目總表",
+      "sha256": "a57907f609ede955eaef36a0e2a0a9ed775f2b6aff50d2a50434849f75a82e7f"
     },
     {
       "route": "windows/quiet-workflow.md",
@@ -2435,7 +2445,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "efc50f0eee55801e9fbda0e5796fe33d2392966ed9ec6578ae9a03b5400f967b",
+  "bundle_sha256": "c3550d2e0461c259ee6e84eb8b337a2fed77b7b06f7f100d00b97383d3e5d7fc",
   "unavailable_references": [
     {
       "source": "api/README.md",
@@ -3004,7 +3014,17 @@
     },
     {
       "source": "device/printer-melody.md",
+      "target": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65",
+      "kind": "link"
+    },
+    {
+      "source": "device/printer-melody.md",
       "target": "https://github.com/savecharlie/a1-jukebox/blob/9ccf08892dfb9df1e166c4f66155fbb94a31a685/m1006.py",
+      "kind": "link"
+    },
+    {
+      "source": "device/printer-melody.yue_HK.md",
+      "target": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65",
       "kind": "link"
     },
     {
@@ -3598,8 +3618,18 @@
       "kind": "link"
     },
     {
+      "source": "windows/lubricate-mode.md",
+      "target": "https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs",
+      "kind": "link"
+    },
+    {
       "source": "windows/lubricate-mode.yue_HK.md",
       "target": "../../../design/lubricate-2026-11/captures/README.md",
+      "kind": "link"
+    },
+    {
+      "source": "windows/lubricate-mode.yue_HK.md",
+      "target": "https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs",
       "kind": "link"
     },
     {
@@ -3630,6 +3660,16 @@
     {
       "source": "windows/preferences-provenance.yue_HK.md",
       "target": "../../../design/local-tools-2026-11/README.md",
+      "kind": "link"
+    },
+    {
+      "source": "windows/print-stage-melody-catalog.md",
+      "target": "https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs",
+      "kind": "link"
+    },
+    {
+      "source": "windows/print-stage-melody-catalog.yue_HK.md",
+      "target": "https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs",
       "kind": "link"
     },
     {

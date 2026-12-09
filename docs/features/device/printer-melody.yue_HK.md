@@ -1,12 +1,20 @@
 ---
 translation-of: printer-melody.md
-source-sha256: b71a5d5a4a3492dbfda98cc32bceb9e838fb01e3f94d2c982f3f08f75f22002a
+source-sha256: 77091e61139825c73ecd349f79b508e128b5b3f58ac4b000cd38b49c9c7ee166
 review-status: agent-drafted
 ---
 
 > 英文原文：[Printer melodies](printer-melody.md)
 
 # 打印機旋律
+
+## 揀階段旋律
+
+切好片之後，開 **傳送打印工作 → 旋律**。283 首有聲旋律分屬 18 個階段，可以揀「兒歌」或者用別名搜尋。撳曲目選取，再撳對應階段嘅套用掣、連撳兩下，或者喺曲目上按 Enter。最後撳一次「重新切片」套用全部選擇。
+
+[各階段完整曲目](../windows/print-stage-melody-catalog.yue_HK.md) · [四季配樂同播放方式](../windows/lubricate-mode.yue_HK.md) · [上游 02.09.02.65 版本](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)
+
+## 自行編寫旋律
 
 **檔案 ▸ 旋律製作器…** 可以編寫一段打印機播放嘅旋律、喺呢部電腦預覽、喺已連接嘅打印機播放、複製佢嘅 G-code、放入打印機預設嘅開始或者結束 G-code，以及儲存做檔案。Bambu Lab 打印機嘅開機同完成音樂都係同一個方法播放，所以原廠旋律已經內置做範本。
 

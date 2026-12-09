@@ -4,7 +4,7 @@
   "completionClaim": false,
   "recordCommit": "825d8cc5b17a2899019e2383bae18e4017dfc2d8",
   "purpose": "Identity and surface coverage only. Missing inventory entries are not proof of missing implementation. Historical files remain unchanged.",
-  "expectedFeatureCount": 128,
+  "expectedFeatureCount": 135,
   "surfaces": [
     {
       "id": "native-application",
@@ -11542,6 +11542,592 @@
       "evidence": [
         "30379439c73ce6ace3465ff86fb81f559c117950"
       ]
+    },
+    {
+      "id": "path-drop-helper",
+      "status": "partial",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "applicable",
+          "reason": "The native Preferences file and folder pickers exist. Per-field drop targets, validation and window-wide drop precedence still need implementation.",
+          "status": "partial",
+          "runtimeStatus": "unverified",
+          "evidence": [
+            "7db142c66833832af8a0ddab277191138baf6f1d"
+          ]
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "7db142c66833832af8a0ddab277191138baf6f1d"
+      ]
+    },
+    {
+      "id": "remote-quick-pack",
+      "status": "unbuilt",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "conditional",
+          "reason": "The Windows Virtual Disks panel has local Quick pack. Hosting, encrypted transfer, cancellation and remote cleanup are pending.",
+          "status": "unbuilt",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "applicable",
+          "reason": "Document the workflow and platform support when the product feature is available.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": []
+    },
+    {
+      "id": "virtual-machine-manager",
+      "status": "unbuilt",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "conditional",
+          "reason": "Windows guest management needs provider integration, supported guest setup, and snapshot and recovery acceptance.",
+          "status": "unbuilt",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "applicable",
+          "reason": "Document the workflow and platform support when the product feature is available.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": []
+    },
+    {
+      "id": "installer-builder",
+      "status": "unbuilt",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "conditional",
+          "reason": "The build entry point produces the project installer. A visual editor, multiple format producers, conversion and installation testing remain pending.",
+          "status": "unbuilt",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "applicable",
+          "reason": "Document the workflow and platform support when the product feature is available.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": []
+    },
+    {
+      "id": "container-web-app-builder",
+      "status": "unbuilt",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "applicable",
+          "reason": "The existing LAN setup delivers one service. General visual authoring, project interchange, history and deployment are pending.",
+          "status": "unbuilt",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "applicable",
+          "reason": "This surface owes an interactive browser editor and import or export interchange with the desktop editor.",
+          "status": "unbuilt",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": []
+    },
+    {
+      "id": "minecraft-whitelist-approval",
+      "status": "partial",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "applicable",
+          "reason": "Operators can add and remove native allowlist entries. Server-bound visitor codes, self-approval, and verified ordinary reconnect are pending.",
+          "status": "partial",
+          "runtimeStatus": "unverified",
+          "evidence": [
+            "7db142c66833832af8a0ddab277191138baf6f1d"
+          ]
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "scope-review-needed",
+          "reason": "Individual applicability and current behavior still need review on this surface.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "evidence-owner",
+          "reason": "Implementation, build evidence and acceptance results are tracked by the repository.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "7db142c66833832af8a0ddab277191138baf6f1d"
+      ]
+    },
+    {
+      "id": "local-installer-release",
+      "status": "partial",
+      "completionClaim": false,
+      "surfaceCoverage": [
+        {
+          "surfaceId": "native-application",
+          "applicability": "not-applicable",
+          "reason": "The native application does not publish the project installer. Local invocation and release readback belong to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-owned-views",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "embedded-third-party-views",
+          "applicability": "scope-review-needed",
+          "reason": "Embedded ownership and supported integration need review. Product-owned container responsibilities still apply.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-sender",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "lan-hosting-setup",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "build-companion",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "documentation-companion",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "public-documentation",
+          "applicability": "covered-at-delivery-boundary",
+          "reason": "Local installer publication belongs to the repository build entry point.",
+          "status": "unknown",
+          "runtimeStatus": "unverified",
+          "evidence": []
+        },
+        {
+          "surfaceId": "repository-delivery",
+          "applicability": "applicable",
+          "reason": "The local entry point packages the installer. Publishing a source-bound release, asset verification and release readback are pending.",
+          "status": "partial",
+          "runtimeStatus": "unverified",
+          "evidence": [
+            "7db142c66833832af8a0ddab277191138baf6f1d"
+          ]
+        }
+      ],
+      "historicalReferences": [],
+      "legacyCrosswalkIds": [],
+      "evidence": [
+        "7db142c66833832af8a0ddab277191138baf6f1d"
+      ]
     }
   ],
   "surfaceInventoryScope": {
@@ -12187,6 +12773,50 @@
       "runtimeStatus": "unverified",
       "featureCoverage": "pending",
       "nestedSurfaceInventory": "pending"
+    }
+  ],
+  "relatedSourceAnchors": [
+    {
+      "featureId": "path-drop-helper",
+      "path": "src/slic3r/GUI/Preferences.cpp",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "The native Preferences file and folder pickers exist. Per-field drop targets, validation and window-wide drop precedence still need implementation.",
+      "runtimeStatus": "unverified"
+    },
+    {
+      "featureId": "remote-quick-pack",
+      "path": "src/slic3r/GUI/VirtualDisks/VirtualDisksPanel.cpp",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "The Windows Virtual Disks panel has local Quick pack. Hosting, encrypted transfer, cancellation and remote cleanup are pending.",
+      "runtimeStatus": "unverified"
+    },
+    {
+      "featureId": "installer-builder",
+      "path": "build-installer.bat",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "The build entry point produces the project installer. A visual editor, multiple format producers, conversion and installation testing remain pending.",
+      "runtimeStatus": "unverified"
+    },
+    {
+      "featureId": "container-web-app-builder",
+      "path": "scripts/windows/Build-LanDropSetup.ps1",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "The existing LAN setup delivers one service. General visual authoring, project interchange, history and deployment are pending.",
+      "runtimeStatus": "unverified"
+    },
+    {
+      "featureId": "minecraft-whitelist-approval",
+      "path": "src/slic3r/GUI/GameServers/ServersPanel.cpp",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "Operators can add and remove native allowlist entries. Server-bound visitor codes, self-approval, and verified ordinary reconnect are pending.",
+      "runtimeStatus": "unverified"
+    },
+    {
+      "featureId": "local-installer-release",
+      "path": "scripts/windows/Invoke-BuildEntryPoint.ps1",
+      "sourceCommit": "7db142c66833832af8a0ddab277191138baf6f1d",
+      "scope": "The native application does not publish the project installer. Local invocation and release readback belong to the repository build entry point.",
+      "runtimeStatus": "unverified"
     }
   ]
 }

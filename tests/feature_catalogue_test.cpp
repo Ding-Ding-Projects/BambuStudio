@@ -100,13 +100,25 @@ static void test_filters()
     CHECK(passes_filter(*ready, "records"));
     CHECK(!passes_filter(*ready, "tools"));
     CHECK(!passes_filter(*ready, kNotBuiltFilter));
-    // Every feature in this build is built, so a designed-only row is made up here.
-    Feature not_built = *find("minecraft");
-    not_built.state   = State::NotBuilt;
-    not_built.action  = "";
-    CHECK(passes_filter(not_built, kNotBuiltFilter));
-    CHECK(passes_filter(not_built, "tools"));
-    CHECK(!passes_filter(*find("minecraft"), kNotBuiltFilter));
+    const char *pending_ids[] = {
+        "path-drop-helper", "remote-quick-pack", "virtual-machine-manager", "installer-builder",
+        "container-web-app-builder", "minecraft-whitelist-approval", "local-installer-release",
+    };
+    for (const char *id : pending_ids) {
+        const Feature *pending = find(id);
+        CHECK(pending != nullptr);
+        if (!pending) continue;
+        CHECK(passes_filter(*pending, kNotBuiltFilter));
+        CHECK(parse_action(pending->action).kind == ActionKind::None);
+    }
+    const Feature *coverage = find("required-feature-coverage");
+    CHECK(coverage != nullptr);
+    if (coverage) {
+        CHECK(!passes_filter(*coverage, kNotBuiltFilter));
+        const Action action = parse_action(coverage->action);
+        CHECK(action.kind == ActionKind::Documentation);
+        CHECK(action.target == "required-features/README.md");
+    }
 }
 
 static void test_sorting()
@@ -164,14 +176,12 @@ static void test_sorting()
 static void test_recent()
 {
     CHECK(parse_recent("").empty());
-    // Unknown ids and duplicates are dropped; order kept. (Not-built features are
-    // dropped too; this build has none left to show it with.)
+    // Unknown ids, duplicates and unavailable workflows are dropped.
     const std::vector<std::string> parsed =
-        parse_recent("melody,unknown,melody,minecraft,converter");
+        parse_recent("melody,unknown,melody,remote-quick-pack,minecraft,converter");
     CHECK(parsed.size() == 3);
     CHECK(parsed.size() == 3 && parsed[0] == "melody" && parsed[1] == "minecraft" && parsed[2] == "converter");
     CHECK(serialize_recent(parsed) == "melody,minecraft,converter");
-    CHECK(count_state(State::NotBuilt) == 0);
     CHECK(serialize_recent({}).empty());
 
     // Capped at kRecentLimit.

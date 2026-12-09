@@ -52,6 +52,7 @@ const std::vector<Feature> &features()
         {"live-humidity", "look", 0xF87E /* humidity_percentage */, L("AMS humidity chart"), L("Live charts, AMS humidity"), "", "AMS humidity dry drying moisture percent level chart", Badge::New, State::Ready, "command:live-charts-humidity"},
         {"live-fan", "look", 0xF168 /* mode_fan */, L("Part cooling fan chart"), L("Live charts, Part cooling fan"), "", "fan cooling part speed percent chart", Badge::New, State::Ready, "command:live-charts-fan"},
         // Find and navigate
+        {"path-drop-helper", "find", 0xE312 /* keyboard */, L("Drop a file or folder into a path field"), L("Browse remains available in Preferences. Field-specific drop, file-type validation and drop-target priority are pending."), "", "drag drop path browse folder file extension preferences", Badge::None, State::NotBuilt, ""},
         {"command-palette", "find", 0xEAE7 /* keyboard_command_key */, L("Command palette"), L("Anywhere"), "Ctrl+Shift+F", "search commands run anything", Badge::None, State::Ready, "palette"},
         {"regex-builder", "find", 0xF750 /* regular_expression */, L("Regex builder"), L("The .* button in any search"), "", "regular expression pattern search", Badge::None, State::Ready, "docs:windows/regex-builder.md"},
         {"keyboard-shortcuts", "find", 0xE312 /* keyboard */, L("Keyboard shortcuts"), L("Help, Keyboard Shortcuts"), "Shift+?", "hotkeys keys shortcuts", Badge::None, State::Ready, "command:keyboard-shortcuts"},
@@ -60,6 +61,8 @@ const std::vector<Feature> &features()
         {"info-icons", "find", 0xE88E /* info */, L("Info icons and explanations"), L("Beside every Preferences setting"), "", "help explanation info button reset section import undo history related playground", Badge::New, State::Ready, "command:preferences"},
         {"onboarding", "find", 0xEB9B /* rocket_launch */, L("Practical setup wizard"), L("Help, Set up Bambu Studio"), "", "wizard first run welcome onboarding resume", Badge::New, State::Ready, "command:practical-setup"},
         // Records
+        {"required-feature-coverage", "records", 0xEA19 /* menu_book */, L("Required-feature coverage"), L("Offline documentation, Required-feature coverage"), "", "feature availability status coverage settings inventory", Badge::None, State::Ready, "docs:required-features/README.md"},
+        {"local-installer-release", "records", 0xEF49 /* campaign */, L("Publish a locally built installer"), L("The build script packages an installer. Release publication with GitHub readback is pending."), "", "Squirrel build-installer package publish GitHub release tag assets", Badge::None, State::NotBuilt, ""},
         {"version-history", "records", 0xE28E /* history */, L("Version history"), L("File, Version history"), "", "git snapshots restore project versions", Badge::None, State::Ready, "command:version-history"},
         {"changelog", "records", 0xEF49 /* campaign */, L("What is new"), L("Help, What's new / Changelog"), "", "release notes what is new", Badge::None, State::Ready, "command:changelog"},
         {"config-backup", "records", 0xE864 /* backup */, L("Config profiles and backup"), L("Local tools, Config profiles & backup"), "", "export import profiles backup restore", Badge::None, State::Ready, "command:config-profiles"},
@@ -68,6 +71,10 @@ const std::vector<Feature> &features()
         {"external-editor", "records", 0xE745 /* edit_note */, L("Open in your editor"), L("File, Open in External Editor"), "", "VS Code editor folder open", Badge::None, State::Ready, "command:external-editor"},
         {"status-hub", "records", 0xE9F4 /* hub */, L("Status Hub"), L("Help, Status Hub"), "", "status delivery enrollment", Badge::None, State::Ready, "command:status-hub"},
         // Tools
+        {"remote-quick-pack", "tools", 0xF80E /* hard_drive */, L("Remote Quick pack"), L("Virtual disks can pack locally. Encrypted packing on a hosted runner is pending."), "", "VHDX virtual disk folder remote hosted encrypted split package", Badge::None, State::NotBuilt, ""},
+        {"virtual-machine-manager", "tools", 0xE875 /* dns */, L("Virtual machine setup and management"), L("Guided guest setup, provider integration and recovery are pending."), "", "VMware VirtualBox guest Windows Server Linux provisioning snapshot", Badge::None, State::NotBuilt, ""},
+        {"installer-builder", "tools", 0xF10B /* handyman */, L("Visual installer builder"), L("The project builds its own Squirrel package. A visual editor for building and testing other installers is pending."), "", "package installer MSI WiX NSIS Squirrel editor converter", Badge::None, State::NotBuilt, ""},
+        {"container-web-app-builder", "tools", 0xE1E2 /* wifi_tethering */, L("Visual web application builder"), L("The LAN model sender has its own setup tool. A visual editor and deployment workflow for new web applications are pending."), "", "website browser container Docker Compose design deploy editor", Badge::None, State::NotBuilt, ""},
         {"local-tools", "tools", 0xF10B /* handyman */, L("Local tools page"), L("Title bar, Local tools"), "", "hub all tools pinned pin recent activity history status", Badge::New, State::Ready, "command:local-tools"},
         {"multi-slice", "tools", 0xE53B /* layers */, L("Multi-slice"), L("File, Export, Multi-slice"), "", "several inks PLA ABS PETG one sliced file per ink USB drive batch variants", Badge::New, State::Ready, "command:multi-slice"},
         {"base64", "tools", 0xEAD3 /* data_object */, L("Base64 toolkit"), L("Local tools, Base64 toolkit"), "", "encode decode data URL sha256 b64", Badge::New, State::Ready, "command:base64"},
@@ -83,6 +90,7 @@ const std::vector<Feature> &features()
         {"filament-scanner", "tools", 0xE5FA /* document_scanner */, L("AI filament scanner"), L("Local tools, AI filament scanner"), "", "spool photo AI identify", Badge::None, State::Ready, "command:filament-scanner"},
         {"rack-cold-pull", "tools", 0xE1CA /* ac_unit */, L("Cold pull all rack hotends"), L("Local tools, Cold pull all rack hotends"), "", "H2C rack hotend nozzle clog cold pull maintenance clean", Badge::New, State::Ready, "command:rack-cold-pull"},
         // Safety
+        {"minecraft-whitelist-approval", "safety", 0xE875 /* dns */, L("Minecraft visitor allowlist approval"), L("Server operators can edit the allowlist. Visitor self-approval and reconnect verification are pending."), "", "whitelist allowlist approval server join Minecraft code visitor", Badge::None, State::NotBuilt, ""},
         {"support-tickets", "safety", 0xF0E2 /* support_agent */, L("Local support tickets"), L("Local tools, Local support tickets"), "", "help support local", Badge::None, State::Ready, "command:local-support"},
         {"authenticator", "safety", 0xF045 /* pin */, L("Authenticator and QR pairing"), L("Local tools, Authenticator"), "", "TOTP two factor codes QR", Badge::None, State::Ready, "command:authenticator"},
         {"identity-history", "safety", 0xE90D /* fingerprint */, L("Identity history"), L("Local tools, Identity history"), "", "history password encrypted", Badge::None, State::Ready, "command:identity-history"},

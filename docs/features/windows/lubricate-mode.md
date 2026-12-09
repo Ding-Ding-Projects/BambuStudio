@@ -28,17 +28,18 @@ that keeps X between 30 and 320 mm.
 
 ## Melodies for each print phase
 
-Open **Send print job → Melodies** after slicing a plate. The **Melody catalog** has 95 audible scores for 14 stages.
-Every audible score belongs to one stage. For example, **Rainwheel** belongs to lubrication and **Sunlit greenhouse** belongs to bed heating. Both appear in Spring.
+After slicing a plate, open **Send print job → Melodies**. The catalog has 283 audible tunes for 18 stages. Every tune belongs to one stage. Spring lubrication offers **Rainwheel**, while Spring bed heating offers **Sunlit greenhouse**.
 
-1. Filter by stage or theme, or search by name. The search field also offers regular expressions. Browsing preserves your assignments.
-2. Select a tune and choose **Use tune for stage** to assign it to its owner. Each stage row also offers its own tunes, **Default** and **Silent**. The **Preview** button plays the pending choice on a connected, idle printer.
-3. To set all 14 stages at once, choose **Spring**, **Summer**, **Autumn** or **Winter** in the theme filter and press **Apply seasonal theme**. This replaces the pending stage assignments. You can still change or silence individual rows.
-4. Press **Reslice** once to save the choices to the process preset and regenerate the plate. Review the reopened setup before pressing **Send**. Closing before reslicing discards pending edits.
+1. Choose a stage or theme, select **Children's songs**, or search by title. Searching **ABC Song** finds **Twinkle, Twinkle, Little Star**. **Are You Sleeping?** finds **Frère Jacques**.
+2. Click a result to select it. The radio indicator and the current assignment show what you are changing. Choose **Use for** the named stage, double-click the row, or press Enter on a focused result to stage your choice.
+3. To apply a whole season, choose Spring, Summer, Autumn or Winter and use **Apply** for all 18 stages. Adjust individual rows or choose **Silent** before reslicing.
+4. Press **Reslice** once. The process preset stores the assignments and print setup reopens for review. Press **Send** only when ready. Closing before reslicing discards pending edits. The separate **Preview** action needs a connected, idle printer.
 
 ## Melody catalog by stage
 
-The first table lists the four seasonal sets. The second lists the 39 earlier tunes, all still available under their owning stages. The Winter filter includes the Christmas carols.
+[Find all 283 tunes by stage and collection](print-stage-melody-catalog.md) · [Listen to the browser demo](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
+
+These are the recommended seasonal sets. The catalog also includes 140 original alternatives and 28 newly scored children's songs, including **Mary Had a Little Lamb**, **Old MacDonald Had a Farm**, **Hot Cross Buns** and **Row, Row, Row Your Boat**.
 
 | Stage | Spring | Summer | Autumn | Winter |
 | --- | --- | --- | --- | --- |
@@ -56,23 +57,17 @@ The first table lists the four seasonal sets. The second lists the 39 earlier tu
 | Bed leveling | Meadow terraces | Sandbar steps | Terraced harvest | Frozen lake |
 | Vibration and motor noise calibration | Woodpecker roll | Cicada trill | Rattling reeds | Skater tremolo |
 | First layer begins | First blossom | Kite launch | Golden furrow | First snowfall |
+| First layer complete | First Sprout | First Sunbeam | Acorn Landing | First Frost |
+| Planned pause | Wren Call | A Moment in the Shade | Amber Pause | Snowdrift |
+| Material change | Petal Exchange | Cross Breeze | Russet Turn | Ice Crystal |
+| Print finished | Full Bloom | Sunset Glow | Harvest Home | Winter Starlight |
 
-| Stage | Earlier melodies in the catalog |
-| --- | --- |
-| Print start | Rising chirp · Twinkle, Twinkle, Little Star · Joy to the World · Copper sunrise |
-| Lubricate mode | Truck backing up · Two-tone siren · Deck the Halls · Midnight shuttle |
-| Homing | Good King Wenceslas · Westminster chimes · Harbor lights |
-| Bed and hotend detection | Lantern walk · Orbit bells |
-| Bed heating | O Christmas Tree · Cinder glow · Amber oven |
-| Hotend heating | Glass elevator · Sunlit arcade |
-| Chamber heating | Silent Night · Cloud staircase · Chamber bloom |
-| Filament load and ink dispense | Jingle Bells · Painted wheel · Spool dance |
-| Nozzle offset calibration | Fur Elise · Marble steps · Beacon call |
-| Dynamic flow calibration | Pocket waltz · Ribbon reel |
-| Nozzle cleaning | Brass buttons · Snow lantern |
-| Bed leveling | Ode to Joy · River ferry · Rain on glass |
-| Vibration and motor noise calibration | Clockwork swing · Blue comet |
-| First layer begins | We Wish You a Merry Christmas · Paper kite · Garden gate |
+## Four more points in a print
+
+- **First layer complete** plays at the transition to the next printable height. A one-layer job has no such transition.
+- **Planned pause** plays before a slicer-scheduled pause that emits the supported pause command.
+- **Material change** has its own cue for a mid-print AMS tool selection. Initial filament loading has a separate assignment.
+- **Print finished** uses the printer preset by default. A catalog selection can replace a recognized factory finish sequence. Custom-authored sound takes precedence.
 
 ## At the start of every print
 
@@ -95,7 +90,7 @@ X2D) gets `G28 ; home before lubricate mode` in front of the routine.
 
 ## Playback and older presets
 
-Short cues repeat twice per sequence. Scores of 20 notes or more play once. A rest keeps its scored duration. Lubrication plays before each of its two cycles. On compatible printers, heater cues follow the first positive heating command or matching stage marker. The filament cue also plays during a sliced material change.
+Short cues repeat twice per sequence. Scores of 20 notes or more play once. A rest keeps its scored duration. Lubrication plays before each of its two cycles. On compatible printers, heater cues follow the first positive heating command or matching stage marker. Mid-print AMS changes use the separate material-change cue.
 
 Existing presets keep stage assignments when the tune belongs to that stage. Unknown IDs and tunes assigned to another stage use the stage default. For example, an older preset that assigned **Amber oven** to both lubrication and bed heating keeps **Amber oven** for bed heating. Lubrication returns to its own default, normally **Truck backing up**. **Silent** can be used for any number of stages. A legacy silent preset keeps unassigned stages quiet.
 

@@ -66393,3 +66393,83 @@ msgstr "完成提示聲由打印機預設提供。請揀一首樂曲試聽。"
 #. review-status: agent-drafted
 msgid "Use for %s"
 msgstr "用於%s"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Browse remains available in Preferences. Field-specific drop, file-type validation and drop-target priority are pending."
+msgstr "設定入面仍然可以用「瀏覽」。個別欄位拖放、檔案類型驗證同拖放目標優先次序仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Drop a file or folder into a path field"
+msgstr "拖放檔案或者資料夾到路徑欄位"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Guided guest setup, provider integration and recovery are pending."
+msgstr "引導式客體系統設定、平台整合同復原功能仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Minecraft visitor allowlist approval"
+msgstr "Minecraft 訪客允許名單審批"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Offline documentation, Required-feature coverage"
+msgstr "離線文件，必備功能覆蓋範圍"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Publish a locally built installer"
+msgstr "發佈喺本機建置嘅安裝程式"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Remote Quick pack"
+msgstr "遠端快速打包"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Required-feature coverage"
+msgstr "必備功能覆蓋範圍"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Server operators can edit the allowlist. Visitor self-approval and reconnect verification are pending."
+msgstr "伺服器管理員可以編輯允許名單。訪客自行申請批准同重新連線驗證仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The LAN model sender has its own setup tool. A visual editor and deployment workflow for new web applications are pending."
+msgstr "區域網絡模型傳送工具有自己嘅設定程式。用嚟製作新網頁應用程式嘅視覺編輯器同部署流程仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The build script packages an installer. Release publication with GitHub readback is pending."
+msgstr "建置指令碼可以封裝安裝程式。發佈版本同喺 GitHub 讀返發佈結果嘅功能仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The project builds its own Squirrel package. A visual editor for building and testing other installers is pending."
+msgstr "專案可以建置自己嘅 Squirrel 套件。用嚟建置同測試其他安裝程式嘅視覺編輯器仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Virtual disks can pack locally. Encrypted packing on a hosted runner is pending."
+msgstr "虛擬磁碟可以喺本機打包。透過託管執行器加密打包仍待加入。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Virtual machine setup and management"
+msgstr "虛擬機器設定同管理"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Visual installer builder"
+msgstr "視覺化安裝程式建置工具"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Visual web application builder"
+msgstr "視覺化網頁應用程式建置工具"

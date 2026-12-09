@@ -4238,6 +4238,41 @@
         "settingsGroups": [],
         "status": "pending-surface-review",
         "scope": "PDF delivery belongs to the documentation and release surfaces outside native Preferences."
+      },
+      "path-drop-helper": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "The native Preferences file and folder pickers exist. Per-field drop targets, validation and window-wide drop precedence still need implementation."
+      },
+      "remote-quick-pack": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "The Windows Virtual Disks panel has local Quick pack. Hosting, encrypted transfer, cancellation and remote cleanup are pending."
+      },
+      "virtual-machine-manager": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Windows guest management needs provider integration, supported guest setup, and snapshot and recovery acceptance."
+      },
+      "installer-builder": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "The build entry point produces the project installer. A visual editor, multiple format producers, conversion and installation testing remain pending."
+      },
+      "container-web-app-builder": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "The existing LAN setup delivers one service. General visual authoring, project interchange, history and deployment are pending."
+      },
+      "minecraft-whitelist-approval": {
+        "settingsGroups": [],
+        "status": "pending-surface-review",
+        "scope": "Operators can add and remove native allowlist entries. Server-bound visitor codes, self-approval, and verified ordinary reconnect are pending."
+      },
+      "local-installer-release": {
+        "settingsGroups": [],
+        "status": "not-applicable",
+        "scope": "Publication starts from the local build entry point and has no application preference."
       }
     },
     "openScopes": [
