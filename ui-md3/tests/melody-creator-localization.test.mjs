@@ -90,8 +90,12 @@ test('every preset the model ships is shown with a translated name', async () =>
 
 test('print catalog tunes, seasons and stage names are registered in all three message catalogs', async () => {
   const source = await read('src/libslic3r/GCode/PrintMelodyCatalog.cpp');
-  const labels = [...source.matchAll(/\bL\("([^"]+)"\)/g)].map(match => match[1]);
-  assert.ok(labels.length >= 95 + 14 + 4, 'cover the original and seasonal scores, stage names and season filters');
+  const root = 'src/libslic3r/GCode/';
+  const dataFiles = [...source.matchAll(/^#include "([A-Za-z0-9]+\.inc)"$/gm)].map(match => match[1]);
+  assert.ok(dataFiles.includes('ChildrenSongScores.inc') && dataFiles.includes('AdditionalStageScores.inc'));
+  const texts = [source, ...await Promise.all(dataFiles.map(file => read(root + file)))];
+  const labels = texts.flatMap(text => [...text.matchAll(/\bL\("([^"]+)"\)/g)].map(match => match[1]));
+  assert.ok(labels.length >= 263 + 14 + 4, 'cover the original and seasonal scores, stage names and season filters');
   for (const file of ['BambuStudio.pot', 'en/BambuStudio_en.po', 'yue_HK/BambuStudio_yue_HK.po']) {
     const entries = parsePo(await read('bbl/i18n/' + file));
     for (const label of labels) {

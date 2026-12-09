@@ -65293,3 +65293,928 @@ msgstr "冬季"
 #. review-status: agent-drafted
 msgid "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
 msgstr "潤滑階段嘅預設旋律。你可以喺打印對話框嘅「旋律」分頁為每個階段揀歌，或者套用季節主題。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "ABC Song"
+msgstr "ABC 字母歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Acorn on tin"
+msgstr "橡果敲鐵片"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "All Through the Night"
+msgstr "漫漫長夜"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Alouette"
+msgstr "小雲雀"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Alpine stove"
+msgstr "雪山暖爐"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Are You Sleeping?"
+msgstr "你瞓咗未？"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "B-I-N-G-O"
+msgstr "賓果拼字歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Baa, Baa, Black Sheep"
+msgstr "咩咩黑綿羊"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Barefoot flagstones"
+msgstr "赤腳踩暖石板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Barn door tremor"
+msgstr "穀倉木門顫動"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bearing groove"
+msgstr "軸承節拍"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bed of coals"
+msgstr "一床炭火"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bee on the compass"
+msgstr "指南針上嘅蜜蜂"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bench rattle"
+msgstr "工作枱震響"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bingo"
+msgstr "賓果狗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bingo Was His Name-O"
+msgstr "佢個名叫賓果"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Boardwalk pedal"
+msgstr "木棧道踏板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Brass pennant"
+msgstr "銅號旗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Brother John"
+msgstr "約翰弟兄"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Brush and flick"
+msgstr "刷一刷再撥開"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bubble between lines"
+msgstr "氣泡喺兩線中間"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Budburst overture"
+msgstr "春芽序曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bumblebee wobble"
+msgstr "熊蜂搖搖擺擺"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Buoy ping"
+msgstr "浮標響一聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cabin blanket"
+msgstr "木屋厚氈"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cabin floorboards"
+msgstr "木屋地板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Center mark"
+msgstr "中心刻線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cider through cloth"
+msgstr "棉布濾蘋果酒"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Clear the icy sill"
+msgstr "刮走窗台薄冰"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Closed shutters"
+msgstr "掩埋木窗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Compass through frost"
+msgstr "霜入面嘅指南針"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Conservatory door"
+msgstr "暖房門"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Copper bobbin"
+msgstr "銅線筒"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Creek to the sea"
+msgstr "小溪出海"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Deck boards hum"
+msgstr "甲板木條嗡嗡聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Dickory, Dickory, Dock"
+msgstr "滴答滴答鐘"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Did You Ever See a Lassie?"
+msgstr "你有冇見過個姑娘？"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ding Dong Bell"
+msgstr "叮噹鐘聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Dripping greenhouse"
+msgstr "溫室滴水"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Drumming in the birch"
+msgstr "樺樹上敲鼓聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Dry branch drum"
+msgstr "乾樹枝咚咚聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Fieldstone course"
+msgstr "排齊石牆底層"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Filament forge"
+msgstr "熔絲爐"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Firelit threshold"
+msgstr "火光照門檻"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First pass flourish"
+msgstr "頭一趟起筆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First row of seedlings"
+msgstr "頭一行秧苗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First tracks on fresh snow"
+msgstr "新雪上第一行腳印"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First turn of the plow"
+msgstr "犁田頭一轉"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Flash across the cove"
+msgstr "小海灣閃光"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Flat stones by the pond"
+msgstr "池邊平石"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Flatbed overture"
+msgstr "打印台序曲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Flying kite string"
+msgstr "風箏拉線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Footings on the pier"
+msgstr "碼頭底座"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Footprints to the cabin"
+msgstr "走返木屋嘅腳印"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Fox tracks at the fork"
+msgstr "岔路狐狸腳印"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Free the runner"
+msgstr "雪橇滑槽鬆開"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frere Jacques"
+msgstr "兩隻老虎"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "From barrel to mug"
+msgstr "木桶斟入杯"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frosted doorway"
+msgstr "白霜門口"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frozen wire twang"
+msgstr "凍硬鐵線彈響"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Frère Jacques"
+msgstr "兩隻老虎"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Garden brick"
+msgstr "花園暖磚"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Glass roof at noon"
+msgstr "正午玻璃頂"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Greased axle"
+msgstr "上油車軸"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Griddle embers"
+msgstr "鐵板爐火"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Happy Birthday"
+msgstr "生日快樂歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Happy Birthday to You"
+msgstr "祝你生日快樂"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harbor bunting"
+msgstr "碼頭彩旗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harvest horn"
+msgstr "秋收號角"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Heat-haze glint"
+msgstr "熱浪閃光"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Here We Go Round the Mulberry Bush"
+msgstr "圍住桑樹轉圈圈"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Hickory Dickory Dock"
+msgstr "老鼠爬上鐘"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Home latch"
+msgstr "返屋企門閂"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Hot Cross Buns"
+msgstr "熱辣辣十字包"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Humpty Dumpty"
+msgstr "蛋頭先生"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Hänschen klein"
+msgstr "小漢斯"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ice runner chatter"
+msgstr "冰上滑槽嗒嗒聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Insulated alcove"
+msgstr "保溫小凹室"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "June beetle buzz"
+msgstr "六月金龜振翅"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Lanes of maple"
+msgstr "楓林小路"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Lantern over the ice"
+msgstr "冰面上嘅燈籠"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Laying the orchard path"
+msgstr "鋪果園小路"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Leaves off the doorstep"
+msgstr "掃走門前落葉"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Level the bench"
+msgstr "校平工作枱"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Lightly Row"
+msgstr "輕輕划船"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Little Jack Horner"
+msgstr "小積克賀拿"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "London Bridge"
+msgstr "倫敦鐵橋"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "London Bridge Is Falling Down"
+msgstr "倫敦鐵橋塌落嚟"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Marina mooring"
+msgstr "遊艇返泊位"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Mary Had a Little Lamb"
+msgstr "瑪莉有隻小綿羊"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Meltwater steps"
+msgstr "融雪逐級流"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Metered stream"
+msgstr "定量水流"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Midwinter fanfare"
+msgstr "隆冬號角"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Mill wheel shuffle"
+msgstr "磨坊水輪步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "My Bonnie Lies Over the Ocean"
+msgstr "我心愛嘅人喺海嘅另一邊"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "New shoots in neat rows"
+msgstr "嫩芽排成行"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Oats and Beans"
+msgstr "燕麥同豆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Oats, Peas, Beans and Barley Grow"
+msgstr "燕麥、豌豆、豆同大麥一齊長"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Old MacDonald"
+msgstr "老麥當奴"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Old MacDonald Had a Farm"
+msgstr "老麥當奴有個農場"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Olive press"
+msgstr "橄欖榨油"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Orchard path home"
+msgstr "沿果園路返屋企"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Oven cubby"
+msgstr "焗爐暖格"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Petal ribbon"
+msgstr "花瓣絲帶"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pier plumb line"
+msgstr "碼頭鉛垂線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pier to open water"
+msgstr "離開碼頭出海"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pop Goes the Weasel"
+msgstr "黃鼠狼跳出嚟"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Porch swing return"
+msgstr "返到門廊鞦韆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Probe reply"
+msgstr "探針回音"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pussycat, Pussycat"
+msgstr "貓仔，貓仔"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Radiant plate"
+msgstr "發熱底板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Rain barrel crank"
+msgstr "雨桶搖柄"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Raven answers twice"
+msgstr "烏鴉應兩聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Reel pickup"
+msgstr "線轆起步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Resonance flicker"
+msgstr "共振閃動"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Rising kiln draft"
+msgstr "窯爐暖風升起"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Robin at the sill"
+msgstr "知更鳥叫窗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Rock-a-Bye Baby"
+msgstr "搖呀搖，寶寶瞓覺"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Row, Row, Row Your Boat"
+msgstr "划呀划小船"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Runnel after rain"
+msgstr "雨後小水溝"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Runoff under snow"
+msgstr "融雪暗流"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Russet parade"
+msgstr "秋紅巡遊"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sailmaker's reel"
+msgstr "帆匠線轆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sails catch the wind"
+msgstr "船帆兜住陣風"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Salt off the rail"
+msgstr "抹走欄杆海鹽"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sand off the toes"
+msgstr "拍走腳趾沙"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sandcastle flag"
+msgstr "沙堡旗仔"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sap on the wheel"
+msgstr "轆上樹汁"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Scarf on the needles"
+msgstr "織緊嘅頸巾"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "See-Saw, Margery Daw"
+msgstr "瑪芝玩氹氹板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sextant sighting"
+msgstr "六分儀對星"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Shake the mat"
+msgstr "揈走地氈塵"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Shelter from the rain"
+msgstr "避雨暖棚"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Silk through the reeds"
+msgstr "絲線穿過蘆葦"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Skating laces"
+msgstr "冰鞋鞋帶"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Skating pond survey"
+msgstr "量平溜冰池"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ski wax rag"
+msgstr "滑雪板抹蠟布"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Small signal check"
+msgstr "微訊號檢查"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Snow off the boots"
+msgstr "拍走靴上積雪"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Spark through the frost"
+msgstr "霜入面爆出火花"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sparks on the grill"
+msgstr "烤架火花"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Splash off the sprig"
+msgstr "撥走嫩枝水珠"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Stacked orchard crates"
+msgstr "疊齊果園木箱"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Star through the slit"
+msgstr "窄縫望星"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Steady pour"
+msgstr "穩穩陣陣倒水"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Steam from the chimney"
+msgstr "煙囪冒白氣"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sun on the copper pipe"
+msgstr "陽光照銅喉"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sun warms the dock"
+msgstr "陽光曬暖碼頭"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sunroom breeze"
+msgstr "日光房暖風"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Survey the greenhouse"
+msgstr "量度溫室"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Surveyor's brass rule"
+msgstr "測量員銅尺"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Swallow to the eaves"
+msgstr "燕子歸屋簷"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The Alphabet Song"
+msgstr "字母歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The Farmer in the Dell"
+msgstr "山谷裏嘅農夫"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The Farmer’s in His Den"
+msgstr "農夫喺佢間屋入面"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The Muffin Man"
+msgstr "賣鬆餅嘅人"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The Mulberry Bush"
+msgstr "桑樹叢"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "The still pool"
+msgstr "靜水池"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Thread the spool"
+msgstr "線轆穿線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Three Blind Mice"
+msgstr "三隻盲老鼠"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Three Little Kittens"
+msgstr "三隻小貓"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Through the last gate"
+msgstr "穿過最後道門"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Tidal sluice"
+msgstr "潮汐水閘"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Torch in the orchard"
+msgstr "果園火把"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Trellis square"
+msgstr "校正花棚直角"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Turn the capstan"
+msgstr "齊轉絞盤"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Two Tigers"
+msgstr "兩隻老虎歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Under the new leaves"
+msgstr "嫩葉下嘅回音"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Under-ice echo"
+msgstr "冰底回聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Updraft whistle"
+msgstr "上升暖風哨"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Vernier click"
+msgstr "游標一扣"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Wake-up call"
+msgstr "起身號"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm air settles"
+msgstr "暖氣慢慢聚"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm hearth stone"
+msgstr "爐邊暖石"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm orchard bench"
+msgstr "果園暖長櫈"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm rain spire"
+msgstr "暖雨尖塔"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warm seed tray"
+msgstr "暖笠笠育苗盤"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Warming stone"
+msgstr "暖石板"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Wash the garden trowel"
+msgstr "沖洗花鏟"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Weaver's shuttle"
+msgstr "織布梭"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Whiteout beacon"
+msgstr "雪霧信號燈"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Wipe the tip"
+msgstr "抹乾淨噴嘴"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Workshop return"
+msgstr "返到工房"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Wren call and answer"
+msgstr "鷦鷯一唱一和"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Yankee Doodle"
+msgstr "洋基歌"

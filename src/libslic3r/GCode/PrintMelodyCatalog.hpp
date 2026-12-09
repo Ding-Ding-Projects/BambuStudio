@@ -21,6 +21,8 @@ struct LubricateMelody
     const char      *theme_id; // classic, spring, summer, autumn or winter
     std::vector<LubricateNote> notes;
     bool             theme_pick = false; // the stage's recommended cue in this seasonal set
+    bool             childrens_song = false;
+    std::vector<const char *> alternate_names{}; // searchable titles for the same tune
 };
 
 // The melody library, the default (truck backing up) first.

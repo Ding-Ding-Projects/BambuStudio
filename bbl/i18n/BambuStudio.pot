@@ -40018,3 +40018,558 @@ msgstr ""
 
 msgid "First layer begins"
 msgstr ""
+
+msgid "ABC Song"
+msgstr ""
+
+msgid "Acorn on tin"
+msgstr ""
+
+msgid "All Through the Night"
+msgstr ""
+
+msgid "Alouette"
+msgstr ""
+
+msgid "Alpine stove"
+msgstr ""
+
+msgid "Are You Sleeping?"
+msgstr ""
+
+msgid "B-I-N-G-O"
+msgstr ""
+
+msgid "Baa, Baa, Black Sheep"
+msgstr ""
+
+msgid "Barefoot flagstones"
+msgstr ""
+
+msgid "Barn door tremor"
+msgstr ""
+
+msgid "Bearing groove"
+msgstr ""
+
+msgid "Bed of coals"
+msgstr ""
+
+msgid "Bee on the compass"
+msgstr ""
+
+msgid "Bench rattle"
+msgstr ""
+
+msgid "Bingo"
+msgstr ""
+
+msgid "Bingo Was His Name-O"
+msgstr ""
+
+msgid "Boardwalk pedal"
+msgstr ""
+
+msgid "Brass pennant"
+msgstr ""
+
+msgid "Brother John"
+msgstr ""
+
+msgid "Brush and flick"
+msgstr ""
+
+msgid "Bubble between lines"
+msgstr ""
+
+msgid "Budburst overture"
+msgstr ""
+
+msgid "Bumblebee wobble"
+msgstr ""
+
+msgid "Buoy ping"
+msgstr ""
+
+msgid "Cabin blanket"
+msgstr ""
+
+msgid "Cabin floorboards"
+msgstr ""
+
+msgid "Center mark"
+msgstr ""
+
+msgid "Cider through cloth"
+msgstr ""
+
+msgid "Clear the icy sill"
+msgstr ""
+
+msgid "Closed shutters"
+msgstr ""
+
+msgid "Compass through frost"
+msgstr ""
+
+msgid "Conservatory door"
+msgstr ""
+
+msgid "Copper bobbin"
+msgstr ""
+
+msgid "Creek to the sea"
+msgstr ""
+
+msgid "Deck boards hum"
+msgstr ""
+
+msgid "Dickory, Dickory, Dock"
+msgstr ""
+
+msgid "Did You Ever See a Lassie?"
+msgstr ""
+
+msgid "Ding Dong Bell"
+msgstr ""
+
+msgid "Dripping greenhouse"
+msgstr ""
+
+msgid "Drumming in the birch"
+msgstr ""
+
+msgid "Dry branch drum"
+msgstr ""
+
+msgid "Fieldstone course"
+msgstr ""
+
+msgid "Filament forge"
+msgstr ""
+
+msgid "Firelit threshold"
+msgstr ""
+
+msgid "First pass flourish"
+msgstr ""
+
+msgid "First row of seedlings"
+msgstr ""
+
+msgid "First tracks on fresh snow"
+msgstr ""
+
+msgid "First turn of the plow"
+msgstr ""
+
+msgid "Flash across the cove"
+msgstr ""
+
+msgid "Flat stones by the pond"
+msgstr ""
+
+msgid "Flatbed overture"
+msgstr ""
+
+msgid "Flying kite string"
+msgstr ""
+
+msgid "Footings on the pier"
+msgstr ""
+
+msgid "Footprints to the cabin"
+msgstr ""
+
+msgid "Fox tracks at the fork"
+msgstr ""
+
+msgid "Free the runner"
+msgstr ""
+
+msgid "Frere Jacques"
+msgstr ""
+
+msgid "From barrel to mug"
+msgstr ""
+
+msgid "Frosted doorway"
+msgstr ""
+
+msgid "Frozen wire twang"
+msgstr ""
+
+msgid "Frère Jacques"
+msgstr ""
+
+msgid "Garden brick"
+msgstr ""
+
+msgid "Glass roof at noon"
+msgstr ""
+
+msgid "Greased axle"
+msgstr ""
+
+msgid "Griddle embers"
+msgstr ""
+
+msgid "Happy Birthday"
+msgstr ""
+
+msgid "Happy Birthday to You"
+msgstr ""
+
+msgid "Harbor bunting"
+msgstr ""
+
+msgid "Harvest horn"
+msgstr ""
+
+msgid "Heat-haze glint"
+msgstr ""
+
+msgid "Here We Go Round the Mulberry Bush"
+msgstr ""
+
+msgid "Hickory Dickory Dock"
+msgstr ""
+
+msgid "Home latch"
+msgstr ""
+
+msgid "Hot Cross Buns"
+msgstr ""
+
+msgid "Humpty Dumpty"
+msgstr ""
+
+msgid "Hänschen klein"
+msgstr ""
+
+msgid "Ice runner chatter"
+msgstr ""
+
+msgid "Insulated alcove"
+msgstr ""
+
+msgid "June beetle buzz"
+msgstr ""
+
+msgid "Lanes of maple"
+msgstr ""
+
+msgid "Lantern over the ice"
+msgstr ""
+
+msgid "Laying the orchard path"
+msgstr ""
+
+msgid "Leaves off the doorstep"
+msgstr ""
+
+msgid "Level the bench"
+msgstr ""
+
+msgid "Lightly Row"
+msgstr ""
+
+msgid "Little Jack Horner"
+msgstr ""
+
+msgid "London Bridge"
+msgstr ""
+
+msgid "London Bridge Is Falling Down"
+msgstr ""
+
+msgid "Marina mooring"
+msgstr ""
+
+msgid "Mary Had a Little Lamb"
+msgstr ""
+
+msgid "Meltwater steps"
+msgstr ""
+
+msgid "Metered stream"
+msgstr ""
+
+msgid "Midwinter fanfare"
+msgstr ""
+
+msgid "Mill wheel shuffle"
+msgstr ""
+
+msgid "My Bonnie Lies Over the Ocean"
+msgstr ""
+
+msgid "New shoots in neat rows"
+msgstr ""
+
+msgid "Oats and Beans"
+msgstr ""
+
+msgid "Oats, Peas, Beans and Barley Grow"
+msgstr ""
+
+msgid "Old MacDonald"
+msgstr ""
+
+msgid "Old MacDonald Had a Farm"
+msgstr ""
+
+msgid "Olive press"
+msgstr ""
+
+msgid "Orchard path home"
+msgstr ""
+
+msgid "Oven cubby"
+msgstr ""
+
+msgid "Petal ribbon"
+msgstr ""
+
+msgid "Pier plumb line"
+msgstr ""
+
+msgid "Pier to open water"
+msgstr ""
+
+msgid "Pop Goes the Weasel"
+msgstr ""
+
+msgid "Porch swing return"
+msgstr ""
+
+msgid "Probe reply"
+msgstr ""
+
+msgid "Pussycat, Pussycat"
+msgstr ""
+
+msgid "Radiant plate"
+msgstr ""
+
+msgid "Rain barrel crank"
+msgstr ""
+
+msgid "Raven answers twice"
+msgstr ""
+
+msgid "Reel pickup"
+msgstr ""
+
+msgid "Resonance flicker"
+msgstr ""
+
+msgid "Rising kiln draft"
+msgstr ""
+
+msgid "Robin at the sill"
+msgstr ""
+
+msgid "Rock-a-Bye Baby"
+msgstr ""
+
+msgid "Row, Row, Row Your Boat"
+msgstr ""
+
+msgid "Runnel after rain"
+msgstr ""
+
+msgid "Runoff under snow"
+msgstr ""
+
+msgid "Russet parade"
+msgstr ""
+
+msgid "Sailmaker's reel"
+msgstr ""
+
+msgid "Sails catch the wind"
+msgstr ""
+
+msgid "Salt off the rail"
+msgstr ""
+
+msgid "Sand off the toes"
+msgstr ""
+
+msgid "Sandcastle flag"
+msgstr ""
+
+msgid "Sap on the wheel"
+msgstr ""
+
+msgid "Scarf on the needles"
+msgstr ""
+
+msgid "See-Saw, Margery Daw"
+msgstr ""
+
+msgid "Sextant sighting"
+msgstr ""
+
+msgid "Shake the mat"
+msgstr ""
+
+msgid "Shelter from the rain"
+msgstr ""
+
+msgid "Silk through the reeds"
+msgstr ""
+
+msgid "Skating laces"
+msgstr ""
+
+msgid "Skating pond survey"
+msgstr ""
+
+msgid "Ski wax rag"
+msgstr ""
+
+msgid "Small signal check"
+msgstr ""
+
+msgid "Snow off the boots"
+msgstr ""
+
+msgid "Spark through the frost"
+msgstr ""
+
+msgid "Sparks on the grill"
+msgstr ""
+
+msgid "Splash off the sprig"
+msgstr ""
+
+msgid "Stacked orchard crates"
+msgstr ""
+
+msgid "Star through the slit"
+msgstr ""
+
+msgid "Steady pour"
+msgstr ""
+
+msgid "Steam from the chimney"
+msgstr ""
+
+msgid "Sun on the copper pipe"
+msgstr ""
+
+msgid "Sun warms the dock"
+msgstr ""
+
+msgid "Sunroom breeze"
+msgstr ""
+
+msgid "Survey the greenhouse"
+msgstr ""
+
+msgid "Surveyor's brass rule"
+msgstr ""
+
+msgid "Swallow to the eaves"
+msgstr ""
+
+msgid "The Alphabet Song"
+msgstr ""
+
+msgid "The Farmer in the Dell"
+msgstr ""
+
+msgid "The Farmer’s in His Den"
+msgstr ""
+
+msgid "The Muffin Man"
+msgstr ""
+
+msgid "The Mulberry Bush"
+msgstr ""
+
+msgid "The still pool"
+msgstr ""
+
+msgid "Thread the spool"
+msgstr ""
+
+msgid "Three Blind Mice"
+msgstr ""
+
+msgid "Three Little Kittens"
+msgstr ""
+
+msgid "Through the last gate"
+msgstr ""
+
+msgid "Tidal sluice"
+msgstr ""
+
+msgid "Torch in the orchard"
+msgstr ""
+
+msgid "Trellis square"
+msgstr ""
+
+msgid "Turn the capstan"
+msgstr ""
+
+msgid "Two Tigers"
+msgstr ""
+
+msgid "Under the new leaves"
+msgstr ""
+
+msgid "Under-ice echo"
+msgstr ""
+
+msgid "Updraft whistle"
+msgstr ""
+
+msgid "Vernier click"
+msgstr ""
+
+msgid "Wake-up call"
+msgstr ""
+
+msgid "Warm air settles"
+msgstr ""
+
+msgid "Warm hearth stone"
+msgstr ""
+
+msgid "Warm orchard bench"
+msgstr ""
+
+msgid "Warm rain spire"
+msgstr ""
+
+msgid "Warm seed tray"
+msgstr ""
+
+msgid "Warming stone"
+msgstr ""
+
+msgid "Wash the garden trowel"
+msgstr ""
+
+msgid "Weaver's shuttle"
+msgstr ""
+
+msgid "Whiteout beacon"
+msgstr ""
+
+msgid "Wipe the tip"
+msgstr ""
+
+msgid "Workshop return"
+msgstr ""
+
+msgid "Wren call and answer"
+msgstr ""
+
+msgid "Yankee Doodle"
+msgstr ""

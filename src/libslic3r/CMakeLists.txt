@@ -253,6 +253,8 @@ set(lisbslic3r_sources
     GCode/LubricateRoutine.hpp
     GCode/PrintMelodyCatalog.cpp
     GCode/PrintMelodyCatalog.hpp
+    GCode/AdditionalStageScores.inc
+    GCode/ChildrenSongScores.inc
     GCode/AvoidCrossingPerimeters.cpp
     GCode/AvoidCrossingPerimeters.hpp
     GCode/ConflictChecker.cpp

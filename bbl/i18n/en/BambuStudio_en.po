@@ -42082,3 +42082,558 @@ msgstr "Winter"
 
 msgid "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
 msgstr "The default tune for lubrication. The Melodies tab in the print dialog lets you choose a different tune for each stage or apply a seasonal theme."
+
+msgid "ABC Song"
+msgstr "ABC Song"
+
+msgid "Acorn on tin"
+msgstr "Acorn on tin"
+
+msgid "All Through the Night"
+msgstr "All Through the Night"
+
+msgid "Alouette"
+msgstr "Alouette"
+
+msgid "Alpine stove"
+msgstr "Alpine stove"
+
+msgid "Are You Sleeping?"
+msgstr "Are You Sleeping?"
+
+msgid "B-I-N-G-O"
+msgstr "B-I-N-G-O"
+
+msgid "Baa, Baa, Black Sheep"
+msgstr "Baa, Baa, Black Sheep"
+
+msgid "Barefoot flagstones"
+msgstr "Barefoot flagstones"
+
+msgid "Barn door tremor"
+msgstr "Barn door tremor"
+
+msgid "Bearing groove"
+msgstr "Bearing groove"
+
+msgid "Bed of coals"
+msgstr "Bed of coals"
+
+msgid "Bee on the compass"
+msgstr "Bee on the compass"
+
+msgid "Bench rattle"
+msgstr "Bench rattle"
+
+msgid "Bingo"
+msgstr "Bingo"
+
+msgid "Bingo Was His Name-O"
+msgstr "Bingo Was His Name-O"
+
+msgid "Boardwalk pedal"
+msgstr "Boardwalk pedal"
+
+msgid "Brass pennant"
+msgstr "Brass pennant"
+
+msgid "Brother John"
+msgstr "Brother John"
+
+msgid "Brush and flick"
+msgstr "Brush and flick"
+
+msgid "Bubble between lines"
+msgstr "Bubble between lines"
+
+msgid "Budburst overture"
+msgstr "Budburst overture"
+
+msgid "Bumblebee wobble"
+msgstr "Bumblebee wobble"
+
+msgid "Buoy ping"
+msgstr "Buoy ping"
+
+msgid "Cabin blanket"
+msgstr "Cabin blanket"
+
+msgid "Cabin floorboards"
+msgstr "Cabin floorboards"
+
+msgid "Center mark"
+msgstr "Center mark"
+
+msgid "Cider through cloth"
+msgstr "Cider through cloth"
+
+msgid "Clear the icy sill"
+msgstr "Clear the icy sill"
+
+msgid "Closed shutters"
+msgstr "Closed shutters"
+
+msgid "Compass through frost"
+msgstr "Compass through frost"
+
+msgid "Conservatory door"
+msgstr "Conservatory door"
+
+msgid "Copper bobbin"
+msgstr "Copper bobbin"
+
+msgid "Creek to the sea"
+msgstr "Creek to the sea"
+
+msgid "Deck boards hum"
+msgstr "Deck boards hum"
+
+msgid "Dickory, Dickory, Dock"
+msgstr "Dickory, Dickory, Dock"
+
+msgid "Did You Ever See a Lassie?"
+msgstr "Did You Ever See a Lassie?"
+
+msgid "Ding Dong Bell"
+msgstr "Ding Dong Bell"
+
+msgid "Dripping greenhouse"
+msgstr "Dripping greenhouse"
+
+msgid "Drumming in the birch"
+msgstr "Drumming in the birch"
+
+msgid "Dry branch drum"
+msgstr "Dry branch drum"
+
+msgid "Fieldstone course"
+msgstr "Fieldstone course"
+
+msgid "Filament forge"
+msgstr "Filament forge"
+
+msgid "Firelit threshold"
+msgstr "Firelit threshold"
+
+msgid "First pass flourish"
+msgstr "First pass flourish"
+
+msgid "First row of seedlings"
+msgstr "First row of seedlings"
+
+msgid "First tracks on fresh snow"
+msgstr "First tracks on fresh snow"
+
+msgid "First turn of the plow"
+msgstr "First turn of the plow"
+
+msgid "Flash across the cove"
+msgstr "Flash across the cove"
+
+msgid "Flat stones by the pond"
+msgstr "Flat stones by the pond"
+
+msgid "Flatbed overture"
+msgstr "Flatbed overture"
+
+msgid "Flying kite string"
+msgstr "Flying kite string"
+
+msgid "Footings on the pier"
+msgstr "Footings on the pier"
+
+msgid "Footprints to the cabin"
+msgstr "Footprints to the cabin"
+
+msgid "Fox tracks at the fork"
+msgstr "Fox tracks at the fork"
+
+msgid "Free the runner"
+msgstr "Free the runner"
+
+msgid "Frere Jacques"
+msgstr "Frere Jacques"
+
+msgid "From barrel to mug"
+msgstr "From barrel to mug"
+
+msgid "Frosted doorway"
+msgstr "Frosted doorway"
+
+msgid "Frozen wire twang"
+msgstr "Frozen wire twang"
+
+msgid "Frère Jacques"
+msgstr "Frère Jacques"
+
+msgid "Garden brick"
+msgstr "Garden brick"
+
+msgid "Glass roof at noon"
+msgstr "Glass roof at noon"
+
+msgid "Greased axle"
+msgstr "Greased axle"
+
+msgid "Griddle embers"
+msgstr "Griddle embers"
+
+msgid "Happy Birthday"
+msgstr "Happy Birthday"
+
+msgid "Happy Birthday to You"
+msgstr "Happy Birthday to You"
+
+msgid "Harbor bunting"
+msgstr "Harbor bunting"
+
+msgid "Harvest horn"
+msgstr "Harvest horn"
+
+msgid "Heat-haze glint"
+msgstr "Heat-haze glint"
+
+msgid "Here We Go Round the Mulberry Bush"
+msgstr "Here We Go Round the Mulberry Bush"
+
+msgid "Hickory Dickory Dock"
+msgstr "Hickory Dickory Dock"
+
+msgid "Home latch"
+msgstr "Home latch"
+
+msgid "Hot Cross Buns"
+msgstr "Hot Cross Buns"
+
+msgid "Humpty Dumpty"
+msgstr "Humpty Dumpty"
+
+msgid "Hänschen klein"
+msgstr "Hänschen klein"
+
+msgid "Ice runner chatter"
+msgstr "Ice runner chatter"
+
+msgid "Insulated alcove"
+msgstr "Insulated alcove"
+
+msgid "June beetle buzz"
+msgstr "June beetle buzz"
+
+msgid "Lanes of maple"
+msgstr "Lanes of maple"
+
+msgid "Lantern over the ice"
+msgstr "Lantern over the ice"
+
+msgid "Laying the orchard path"
+msgstr "Laying the orchard path"
+
+msgid "Leaves off the doorstep"
+msgstr "Leaves off the doorstep"
+
+msgid "Level the bench"
+msgstr "Level the bench"
+
+msgid "Lightly Row"
+msgstr "Lightly Row"
+
+msgid "Little Jack Horner"
+msgstr "Little Jack Horner"
+
+msgid "London Bridge"
+msgstr "London Bridge"
+
+msgid "London Bridge Is Falling Down"
+msgstr "London Bridge Is Falling Down"
+
+msgid "Marina mooring"
+msgstr "Marina mooring"
+
+msgid "Mary Had a Little Lamb"
+msgstr "Mary Had a Little Lamb"
+
+msgid "Meltwater steps"
+msgstr "Meltwater steps"
+
+msgid "Metered stream"
+msgstr "Metered stream"
+
+msgid "Midwinter fanfare"
+msgstr "Midwinter fanfare"
+
+msgid "Mill wheel shuffle"
+msgstr "Mill wheel shuffle"
+
+msgid "My Bonnie Lies Over the Ocean"
+msgstr "My Bonnie Lies Over the Ocean"
+
+msgid "New shoots in neat rows"
+msgstr "New shoots in neat rows"
+
+msgid "Oats and Beans"
+msgstr "Oats and Beans"
+
+msgid "Oats, Peas, Beans and Barley Grow"
+msgstr "Oats, Peas, Beans and Barley Grow"
+
+msgid "Old MacDonald"
+msgstr "Old MacDonald"
+
+msgid "Old MacDonald Had a Farm"
+msgstr "Old MacDonald Had a Farm"
+
+msgid "Olive press"
+msgstr "Olive press"
+
+msgid "Orchard path home"
+msgstr "Orchard path home"
+
+msgid "Oven cubby"
+msgstr "Oven cubby"
+
+msgid "Petal ribbon"
+msgstr "Petal ribbon"
+
+msgid "Pier plumb line"
+msgstr "Pier plumb line"
+
+msgid "Pier to open water"
+msgstr "Pier to open water"
+
+msgid "Pop Goes the Weasel"
+msgstr "Pop Goes the Weasel"
+
+msgid "Porch swing return"
+msgstr "Porch swing return"
+
+msgid "Probe reply"
+msgstr "Probe reply"
+
+msgid "Pussycat, Pussycat"
+msgstr "Pussycat, Pussycat"
+
+msgid "Radiant plate"
+msgstr "Radiant plate"
+
+msgid "Rain barrel crank"
+msgstr "Rain barrel crank"
+
+msgid "Raven answers twice"
+msgstr "Raven answers twice"
+
+msgid "Reel pickup"
+msgstr "Reel pickup"
+
+msgid "Resonance flicker"
+msgstr "Resonance flicker"
+
+msgid "Rising kiln draft"
+msgstr "Rising kiln draft"
+
+msgid "Robin at the sill"
+msgstr "Robin at the sill"
+
+msgid "Rock-a-Bye Baby"
+msgstr "Rock-a-Bye Baby"
+
+msgid "Row, Row, Row Your Boat"
+msgstr "Row, Row, Row Your Boat"
+
+msgid "Runnel after rain"
+msgstr "Runnel after rain"
+
+msgid "Runoff under snow"
+msgstr "Runoff under snow"
+
+msgid "Russet parade"
+msgstr "Russet parade"
+
+msgid "Sailmaker's reel"
+msgstr "Sailmaker's reel"
+
+msgid "Sails catch the wind"
+msgstr "Sails catch the wind"
+
+msgid "Salt off the rail"
+msgstr "Salt off the rail"
+
+msgid "Sand off the toes"
+msgstr "Sand off the toes"
+
+msgid "Sandcastle flag"
+msgstr "Sandcastle flag"
+
+msgid "Sap on the wheel"
+msgstr "Sap on the wheel"
+
+msgid "Scarf on the needles"
+msgstr "Scarf on the needles"
+
+msgid "See-Saw, Margery Daw"
+msgstr "See-Saw, Margery Daw"
+
+msgid "Sextant sighting"
+msgstr "Sextant sighting"
+
+msgid "Shake the mat"
+msgstr "Shake the mat"
+
+msgid "Shelter from the rain"
+msgstr "Shelter from the rain"
+
+msgid "Silk through the reeds"
+msgstr "Silk through the reeds"
+
+msgid "Skating laces"
+msgstr "Skating laces"
+
+msgid "Skating pond survey"
+msgstr "Skating pond survey"
+
+msgid "Ski wax rag"
+msgstr "Ski wax rag"
+
+msgid "Small signal check"
+msgstr "Small signal check"
+
+msgid "Snow off the boots"
+msgstr "Snow off the boots"
+
+msgid "Spark through the frost"
+msgstr "Spark through the frost"
+
+msgid "Sparks on the grill"
+msgstr "Sparks on the grill"
+
+msgid "Splash off the sprig"
+msgstr "Splash off the sprig"
+
+msgid "Stacked orchard crates"
+msgstr "Stacked orchard crates"
+
+msgid "Star through the slit"
+msgstr "Star through the slit"
+
+msgid "Steady pour"
+msgstr "Steady pour"
+
+msgid "Steam from the chimney"
+msgstr "Steam from the chimney"
+
+msgid "Sun on the copper pipe"
+msgstr "Sun on the copper pipe"
+
+msgid "Sun warms the dock"
+msgstr "Sun warms the dock"
+
+msgid "Sunroom breeze"
+msgstr "Sunroom breeze"
+
+msgid "Survey the greenhouse"
+msgstr "Survey the greenhouse"
+
+msgid "Surveyor's brass rule"
+msgstr "Surveyor's brass rule"
+
+msgid "Swallow to the eaves"
+msgstr "Swallow to the eaves"
+
+msgid "The Alphabet Song"
+msgstr "The Alphabet Song"
+
+msgid "The Farmer in the Dell"
+msgstr "The Farmer in the Dell"
+
+msgid "The Farmer’s in His Den"
+msgstr "The Farmer’s in His Den"
+
+msgid "The Muffin Man"
+msgstr "The Muffin Man"
+
+msgid "The Mulberry Bush"
+msgstr "The Mulberry Bush"
+
+msgid "The still pool"
+msgstr "The still pool"
+
+msgid "Thread the spool"
+msgstr "Thread the spool"
+
+msgid "Three Blind Mice"
+msgstr "Three Blind Mice"
+
+msgid "Three Little Kittens"
+msgstr "Three Little Kittens"
+
+msgid "Through the last gate"
+msgstr "Through the last gate"
+
+msgid "Tidal sluice"
+msgstr "Tidal sluice"
+
+msgid "Torch in the orchard"
+msgstr "Torch in the orchard"
+
+msgid "Trellis square"
+msgstr "Trellis square"
+
+msgid "Turn the capstan"
+msgstr "Turn the capstan"
+
+msgid "Two Tigers"
+msgstr "Two Tigers"
+
+msgid "Under the new leaves"
+msgstr "Under the new leaves"
+
+msgid "Under-ice echo"
+msgstr "Under-ice echo"
+
+msgid "Updraft whistle"
+msgstr "Updraft whistle"
+
+msgid "Vernier click"
+msgstr "Vernier click"
+
+msgid "Wake-up call"
+msgstr "Wake-up call"
+
+msgid "Warm air settles"
+msgstr "Warm air settles"
+
+msgid "Warm hearth stone"
+msgstr "Warm hearth stone"
+
+msgid "Warm orchard bench"
+msgstr "Warm orchard bench"
+
+msgid "Warm rain spire"
+msgstr "Warm rain spire"
+
+msgid "Warm seed tray"
+msgstr "Warm seed tray"
+
+msgid "Warming stone"
+msgstr "Warming stone"
+
+msgid "Wash the garden trowel"
+msgstr "Wash the garden trowel"
+
+msgid "Weaver's shuttle"
+msgstr "Weaver's shuttle"
+
+msgid "Whiteout beacon"
+msgstr "Whiteout beacon"
+
+msgid "Wipe the tip"
+msgstr "Wipe the tip"
+
+msgid "Workshop return"
+msgstr "Workshop return"
+
+msgid "Wren call and answer"
+msgstr "Wren call and answer"
+
+msgid "Yankee Doodle"
+msgstr "Yankee Doodle"
