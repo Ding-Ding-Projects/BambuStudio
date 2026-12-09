@@ -1439,6 +1439,8 @@
     'docs.copyLink': { en: ['Copy link'], yue: ['複製連結'] },
     'docs.source': { en: ['Source on GitHub'], yue: ['GitHub 原始碼'] },
     'docs.pick': { en: ['Choose an article from the list, or search for one.', 'Choose an article from the list, or search for one; the reader is waiting.'], yue: ['喺清單揀一篇文章，或者搜尋一篇。', '喺清單揀篇文，或者搜一篇，閱讀器等緊你。'] },
+    'docs.task.melody': { en: ['Listen to print melodies'], yue: ['試聽打印提示音'] },
+    'melody.search': { en: ['Search tunes and alternate titles'], yue: ['搜尋歌名同別名'] },
     'docs.task.printer': { en: ['Set up a printer'], yue: ['設定打印機'] },
     'docs.task.lock': { en: ['Lock a row or an object'], yue: ['鎖住一行或一件物件'] },
     'docs.task.chart': { en: ['Chart the AMS humidity'], yue: ['畫 AMS 濕度圖'] },

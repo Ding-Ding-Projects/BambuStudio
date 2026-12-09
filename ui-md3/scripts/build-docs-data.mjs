@@ -78,7 +78,7 @@ for (const relative of files) {
     id: idOf(relative),
     area,
     path: `docs/features/${relative}`,
-    source: `${REPO}/blob/master/docs/features/${relative}`,
+    source: `${REPO}/blob/main/docs/features/${relative}`,
     title: titleOf(en, relative),
     titleYue: yue ? titleOf(yue, '') : '',
     summary: summaryOf(en),

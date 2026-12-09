@@ -1,6 +1,6 @@
 # Bambu Studio continuation
 
-Continue from main. The Melodies tab now has 95 stage-owned scores and a searchable catalog. Applying Spring, Summer, Autumn or Winter fills all 14 stage rows. Per-row changes, Silent and Default still work and one Reslice stores the pending score in the process preset. A saved wrong-stage ID falls back to the stage default. The catalog also rejects a repeated pitch contour across stages even when the key, timing, rests or repeated notes differ. Consult the stage table in docs/features/windows/lubricate-mode.md and run the native tests/lubricate_routine.test.mjs fixture in a developer shell. Windows build 48405096397 from 27b0605f6 passed four H2C slice exports and preserved all 14 Spring choices after one reslice in the native Melodies tab. See docs/evidence/seasonal-print-melodies/README.md. Physical playback is tracked in issue 65.
+Work on main. Pull first and push each verified milestone. The native print-melody catalog contains 283 scores across 18 stages. The current source integrates upstream v02.09.02.65 at b35a464a4. Run the native lubrication fixture and print-dialog checks, and use the existing cube fixture to verify a single-song change through Reslice and reopening. The previous 95-tune build's H2C exports and native interaction are recorded in docs/evidence/seasonal-print-melodies. Physical playback remains tracked in issue 65. Keep new feature coverage evidence honest, including platform-dependent operations and pending real acceptance.
 
 Earlier print setup and device work:
 

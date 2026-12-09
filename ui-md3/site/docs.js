@@ -19,6 +19,7 @@
   var doc = global.document;
 
   var TASKS = [
+    { key: 'docs.task.melody', article: 'device-printer-melody' },
     { key: 'docs.task.printer', article: 'windows-practical-setup' },
     { key: 'docs.task.lock', article: 'windows-element-locks' },
     { key: 'docs.task.chart', article: 'device-live-charts' },
@@ -281,6 +282,8 @@
           '<a class="btn btn-outline" href="' + escapeHtml(current.source) + '" target="_blank" rel="noopener" data-copy="docs.source"></a>' +
         '</div>' +
         '<div class="docs-body prose-card">' + render(markdown) + '</div>';
+      if (current.id === 'device-printer-melody' && global.BambuMelodyBrowser)
+        global.BambuMelodyBrowser.mount(article, showYue);
       site.applyCopy(article);
       listHost.hidden = true;
       countLine.hidden = true;

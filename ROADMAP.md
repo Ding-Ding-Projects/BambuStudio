@@ -1,5 +1,15 @@
 # Roadmap
 
+## Expanded catalog, source update and runtime acceptance
+
+- [x] Integrate upstream 02.09.02.65 and preserve the fork's native workflows.
+- [x] Score 283 audible choices for 18 stages and verify stage ownership, alternate names and seasonal recommendations in the native fixture.
+- [x] Add native individual selection, a children's filter, keyboard activation and a stage-scoped assignment action. MSVC accepted the changed sources.
+- [x] Derive the complete browser listening catalog from those native scores and provide stage and collection filters.
+- [ ] Verify the redesigned picker and individual assignment in the resulting executable. Keep the older 95-tune verification as historical evidence.
+- [ ] Measure orbit, zoom and general interaction against the official Windows build and verify focused performance changes.
+- [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage.
+
 ## Seasonal print melodies
 
 - [x] Give each of the 95 catalog tunes one print stage and verify four complete seasonal sets against the emitted buzzer commands.

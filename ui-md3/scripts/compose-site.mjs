@@ -18,6 +18,8 @@ import { cp, mkdir, readdir, readFile, rm, copyFile, writeFile } from 'node:fs/p
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { buildMelodyCatalog } from './build-melody-catalog.mjs';
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const uiDir = path.resolve(scriptDir, '..');
 const outDir = path.resolve(process.argv[2] || path.join(uiDir, '..', '_site'));
@@ -58,6 +60,10 @@ await writeFile(path.join(outDir, 'index.html'), stamped);
 await cp(path.join(uiDir, 'assets'), path.join(outDir, 'assets'), { recursive: true });
 await cp(path.resolve(uiDir, '../resources/web/quicktype'), path.join(outDir, 'site/quicktype'), { recursive: true });
 await cp(path.join(uiDir, 'site'), path.join(outDir, 'site'), { recursive: true });
+
+const melodyCatalog = await buildMelodyCatalog();
+await writeFile(path.join(outDir, 'site', 'melody-catalog.data.js'),
+  'window.BambuMelodyCatalog = ' + JSON.stringify(melodyCatalog) + ';\n');
 
 // The landing page loads the shared localisation runtime from ./app/, which at
 // the site root is <out>/app/ rather than the prototype's own app/ folder.

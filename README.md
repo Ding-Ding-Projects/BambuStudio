@@ -1,5 +1,13 @@
 # BambuStudio
 
+## Print melodies and the upstream baseline
+
+The current source integrates [Bambu Studio 02.09.02.65](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65), including the dual-extruder AMS capacity fix, filament volume-map normalization, startup DPI compatibility and model opening from print history.
+
+**Send print job → Melodies** offers 283 stage-owned tunes across 18 print stages. Click a result and use the named stage action, or double-click the tune. Spring, Summer, Autumn and Winter each provide a complete set. The children’s collection includes **Mary Had a Little Lamb**, **Old MacDonald**, **Frère Jacques** and **Row, Row, Row Your Boat**. Changes take effect together on **Reslice**.
+
+[Browse and listen to the catalog](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) · [See every tune by stage](docs/features/windows/print-stage-melody-catalog.md) · [Download a published build](https://github.com/Ding-Ding-Projects/BambuStudio/releases)
+
 [Version 325](https://github.com/Ding-Ding-Projects/BambuStudio/releases/tag/md3-v325) adds workspace device selection and returns to print setup after a melody change. The menu below was opened in Prepare with an empty device list. [Verification details](docs/evidence/print-setup-v325/evidence.json).
 
 ![The Select Printer menu open in a profile without registered devices](docs/evidence/print-setup-v325/device-menu.png)
@@ -60,9 +68,9 @@ The diagram is a reading aid for the sequence; the exact commands per printer fa
 
 ## Melody creator
 
-**File ▸ Melody creator…** composes a tune the printer plays through `M1006`: three voices per step, each with a note, a duration in ticks and a volume. It previews the tune on this computer, plays it on the connected printer when the printer is idle, copies the G-code, adds the tune to the printer preset's start or end G-code inside melody markers, and saves or opens it as a JSON file. The stock Bambu Lab X1, A1, A1 mini and H2D tunes are presets. The M1006 parameter meaning and the tick length are inferred from the stock tunes, so the tick length is a preview setting. See [Printer melodies](docs/features/device/printer-melody.md).
+**Tools ▸ Melody creator…** composes a tune the printer plays through `M1006`: three voices per step, each with a note, a duration in ticks and a volume. It previews the tune on this computer, plays it on the connected printer when the printer is idle, copies the G-code, adds the tune to the printer preset's start or end G-code inside melody markers, and saves or opens it as a JSON file. The stock Bambu Lab X1, A1, A1 mini and H2D tunes are presets. The M1006 parameter meaning and the tick length are inferred from the stock tunes, so the tick length is a preview setting. See [Printer melodies](docs/features/device/printer-melody.md).
 
-**Send print job → Melodies** offers 95 tunes for 14 print stages. Choose a tune for one stage or apply a Spring, Summer, Autumn or Winter set and adjust individual stages before reslicing. Each tune has one owner, so lubrication and bed heating always sound different when both are enabled. [Browse the stage and season catalog](docs/features/windows/lubricate-mode.md#melody-catalog-by-stage). [See the four H2C exports and the native print-setup check](docs/evidence/seasonal-print-melodies/README.md).
+The [H2C export and reslice record](docs/evidence/seasonal-print-melodies/README.md) documents the original 95-tune release. The expanded source catalog is linked above.
 
 ## Drop a personal vocabulary file
 

@@ -1,8 +1,12 @@
 # Bambu Studio handoff
 
-## Seasonal print melodies
+## Current print, documentation and upstream work
 
-Print setup includes a searchable 95-tune catalog. Each of the 56 new scores belongs to one season and one print stage. Seasonal selection stages all 14 assignments, with individual overrides and a single reslice. The catalog and resolver live in `src/libslic3r/GCode/PrintMelodyCatalog.cpp`. Slicing, the stage preview and Device maintenance resolve the same saved choices. The native fixture checks the commands and each sequence of relative pitches across stages, ignoring tempo, rests and repeated notes. It passes 4,346 assertions and reads 31 Bambu Lab start templates. A Windows build from `27b0605f6` exported all four H2C seasonal sets and retained all 14 Spring assignments after one reslice in native print setup. Hardware playback remains unverified. [Runtime verification](docs/evidence/seasonal-print-melodies/README.md) · [Stage and season catalog](docs/features/windows/lubricate-mode.md#melody-catalog-by-stage).
+The native source integrates Bambu Studio 02.09.02.65 and its upstream master history at `b35a464a4`. The four functional updates cover AMS capacity, filament-map normalization, startup DPI and opening models from print history. The print-history origin checks passed 55 assertions locally.
+
+Print setup now offers 283 audible scores for 18 stages. The catalog includes 30 children's entries with searchable alternate names, short original alternatives for each season, explicit individual assignment and a single batched Reslice. The four new stages are first layer complete, planned pause, material change and print finished. The integrated melody fixture passed 13,530 assertions across 31 printer templates. The redesigned native translation units passed MSVC syntax checks. The [earlier native export and interaction evidence](docs/evidence/seasonal-print-melodies/README.md) applies to its recorded 95-tune build. The [current catalog](docs/features/windows/print-stage-melody-catalog.md) and the online melody reader use the expanded repertoire.
+
+The required-feature matrix tracks 135 identities. The current record distinguishes implemented controls from missing or partial platform tools.
 
 ## Desktop feature integration
 
