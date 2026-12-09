@@ -505,3 +505,5 @@ src/slic3r/GUI/Widgets/DropDown.cpp
 src/libslic3r/GCode/PrintMelodyCatalog.cpp
 src/libslic3r/GCode/AdditionalStageScores.inc
 src/libslic3r/GCode/ChildrenSongScores.inc
+src/libslic3r/GCode/AdditionalPrintStages.inc
+src/libslic3r/GCode/ExtraStageScores.inc

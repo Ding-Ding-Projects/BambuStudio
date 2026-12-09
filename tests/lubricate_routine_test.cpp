@@ -89,7 +89,8 @@ static void catalog_assertions()
 {
     const std::set<std::string> stages{"start", "lubricate", "homing", "detection", "bed_heating", "hotend_heating",
         "chamber_heating", "filament", "nozzle_calibration", "flow_calibration", "nozzle_cleaning",
-        "bed_leveling", "vibration", "print_begin"};
+        "bed_leveling", "vibration", "print_begin", "first_layer_complete", "planned_pause",
+        "material_change", "print_finish"};
     const std::set<std::string> seasons{"spring", "summer", "autumn", "winter"};
     std::set<std::string> ids, titles, sounds, actual_stages, actual_seasons, seasonal_scores;
     std::map<std::vector<int>, std::string> pitch_owners;
@@ -123,7 +124,13 @@ static void catalog_assertions()
         CHECK(sounds.insert(tune_block(score.notes)).second);
         if (score.theme_pick) CHECK(seasonal_scores.insert(score.id).second);
     }
-    CHECK(sounds.size() >= 95);
+    CHECK(sounds.size() >= 283);
+    const auto &twinkle = lubricate_melody("twinkle");
+    CHECK(twinkle.childrens_song);
+    CHECK(std::any_of(twinkle.alternate_names.begin(), twinkle.alternate_names.end(),
+                      [](const char *name) { return std::string(name) == "ABC Song"; }));
+    CHECK(std::count_if(lubricate_melodies().begin(), lubricate_melodies().end(),
+                        [](const auto &score) { return score.childrens_song; }) >= 30);
     for (const auto &theme : melody_themes()) {
         CHECK(actual_seasons.insert(theme.id).second);
         const auto choices = melody_theme_choices(theme.id);
@@ -185,6 +192,56 @@ static void plain_assertions()
     CHECK(out3.rfind("G28 ; home before lubricate mode\n", 0) == 0);
 }
 
+static void additional_stage_assertions()
+{
+    const PhaseMelodyContext defaults{"truck_backup", false, ""};
+    const PhaseMelodyContext selected{"truck_backup", false,
+        "first_layer_complete=first_layer_tap;planned_pause=pause_double_tap;"
+        "material_change=material_handoff;print_finish=finish_final_bar"};
+    const PhaseMelodyContext silent{"truck_backup", false,
+        "first_layer_complete=silent;planned_pause=silent;material_change=silent;print_finish=silent"};
+    CHECK(print_phase_cue(defaults, "first_layer_complete").empty());
+    CHECK(print_phase_cue(silent, "first_layer_complete").empty());
+    CHECK(print_phase_cue(selected, "first_layer_complete") ==
+        "; print melody: first_layer_complete\n" + tune_block(lubricate_melody("first_layer_tap").notes));
+
+    const std::string pause = "G90\n  M400 U1 ; pause\nM117 resumed";
+    CHECK(apply_planned_pause_melody(pause, selected) ==
+        "G90\nM400\n" + print_phase_cue(selected, "planned_pause") + "  M400 U1 ; pause\nM117 resumed");
+    CHECK(apply_planned_pause_melody(pause, silent) == pause);
+    CHECK(apply_planned_pause_melody(";M400 U1\nM400 S1\n", selected) == ";M400 U1\nM400 S1\n");
+
+    const std::string before_tool = "M620 S3A H0\n";
+    const std::string after_tool = "T3 H0\nM621 S3A\n";
+    const std::string material = print_phase_cue(selected, "material_change");
+    const std::string legacy = tune_block(lubricate_melody("spool_dance").notes);
+    CHECK(add_print_phase_cues(before_tool + after_tool, false, selected, 3) ==
+        before_tool + material + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool + before_tool + after_tool, false, selected, 3) ==
+        before_tool + material + after_tool + before_tool + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool, true, selected) == before_tool + legacy + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool, false, defaults, 3) == before_tool + material + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool, false, {"silent", false, ""}, 3) == before_tool + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool, false, {"truck_backup", false, "filament=spool_dance"}, 3) ==
+        before_tool + material + after_tool);
+    CHECK(add_print_phase_cues(before_tool + after_tool, false, silent, 3) == before_tool + after_tool);
+    CHECK(add_print_phase_cues("M620 S3A\nT255\nM621 S3A\nT3\n", false, selected, 3) ==
+        "M620 S3A\nT255\nM621 S3A\nT3\n");
+    CHECK(add_print_phase_cues("M620 M\nT3\n", false, selected, 3) == "M620 M\nT3\n");
+
+    const std::string finish_start = "M104 S0\n;=====printer finish sound=====\nM17\nM400 S1\n";
+    const std::string vendor = "M1006 S1\nM1006 A20 B7\nM1006 W\n";
+    const std::string finish_end = "M400\nM18\n";
+    const std::string finish = finish_start + vendor + finish_end;
+    CHECK(apply_print_finish_melody(finish, defaults) == finish);
+    CHECK(apply_print_finish_melody(finish, silent) == finish_start + finish_end);
+    CHECK(apply_print_finish_melody(finish, selected) == finish_start + print_phase_cue(selected, "print_finish") + finish_end);
+    const std::string authored = ";===== melody start =====\nM1006 S1\nM1006 W\n;===== melody end =====\n";
+    CHECK(apply_print_finish_melody(finish + authored, selected) == finish_start + finish_end + authored);
+    CHECK(apply_print_finish_melody(finish + vendor, selected) == finish_start + finish_end + vendor);
+    CHECK(apply_print_finish_melody(finish_end, selected) == "M400\n" + print_phase_cue(selected, "print_finish") + finish_end);
+}
+
 int main(int argc, char **argv)
 {
     const std::filesystem::path root = argc > 1 ? argv[1] : ".";
@@ -230,6 +287,7 @@ int main(int argc, char **argv)
     }
     CHECK(templates >= 10);
     catalog_assertions();
+    additional_stage_assertions();
     const auto twinkle = start_melody_gcode("twinkle");
     CHECK(twinkle.find("M17\nM400 S1\nM1006 S1\n") != std::string::npos);
     CHECK(twinkle.find("M1006 A37 B40 L99") != std::string::npos);
@@ -255,8 +313,8 @@ int main(int argc, char **argv)
     CHECK(add_print_phase_cues("M140 S0\nM140 S60\nM190 S60\nM191 S45\n", true) ==
           "M140 S0\nM140 S60\n" + bed + "M190 S60\n" + chamber + "M191 S45\n");
     CHECK(add_print_phase_cues("M141 S45\nM141 S0\n", true) == "M141 S45\n" + chamber + "M141 S0\n");
-    CHECK(add_print_phase_cues("M620 S3A\nT3\nM621 S3A\nT2\n", false) ==
-          "M620 S3A\n" + spool + "T3\nM621 S3A\nT2\n");
+    CHECK(add_print_phase_cues("M620 S3A\nT3\nM621 S3A\nT2\n", false, {"truck_backup", false, ""}, 3) ==
+          "M620 S3A\n" + print_phase_cue({"truck_backup", false, ""}, "material_change") + "T3\nM621 S3A\nT2\n");
     CHECK(add_print_phase_cues("; M140 S60\nM620 M\nT0\nM141 S0\n", true) ==
           "; M140 S60\nM620 M\nT0\nM141 S0\n");
     {

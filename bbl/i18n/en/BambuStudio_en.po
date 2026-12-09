@@ -42637,3 +42637,75 @@ msgstr "Wren call and answer"
 
 msgid "Yankee Doodle"
 msgstr "Yankee Doodle"
+
+msgid "A Moment in the Shade"
+msgstr "A Moment in the Shade"
+
+msgid "Acorn Landing"
+msgstr "Acorn Landing"
+
+msgid "Amber Pause"
+msgstr "Amber Pause"
+
+msgid "Cross Breeze"
+msgstr "Cross Breeze"
+
+msgid "Double Tap"
+msgstr "Double Tap"
+
+msgid "Final Bar"
+msgstr "Final Bar"
+
+msgid "First Frost"
+msgstr "First Frost"
+
+msgid "First Layer Tap"
+msgstr "First Layer Tap"
+
+msgid "First Sprout"
+msgstr "First Sprout"
+
+msgid "First Sunbeam"
+msgstr "First Sunbeam"
+
+msgid "First layer complete"
+msgstr "First layer complete"
+
+msgid "Full Bloom"
+msgstr "Full Bloom"
+
+msgid "Harvest Home"
+msgstr "Harvest Home"
+
+msgid "Ice Crystal"
+msgstr "Ice Crystal"
+
+msgid "Material change"
+msgstr "Material change"
+
+msgid "Petal Exchange"
+msgstr "Petal Exchange"
+
+msgid "Planned pause"
+msgstr "Planned pause"
+
+msgid "Print finished"
+msgstr "Print finished"
+
+msgid "Russet Turn"
+msgstr "Russet Turn"
+
+msgid "Snowdrift"
+msgstr "Snowdrift"
+
+msgid "Spool Handoff"
+msgstr "Spool Handoff"
+
+msgid "Sunset Glow"
+msgstr "Sunset Glow"
+
+msgid "Winter Starlight"
+msgstr "Winter Starlight"
+
+msgid "Wren Call"
+msgstr "Wren Call"

@@ -151,6 +151,7 @@ const std::vector<LubricateMelody> &lubricate_melodies()
 
 #include "AdditionalStageScores.inc"
 #include "ChildrenSongScores.inc"
+#include "ExtraStageScores.inc"
 
         {"silent", L("Silent"), "", "", {}},
     };
@@ -176,6 +177,7 @@ const std::vector<PrintPhase> &print_phases()
         {"bed_leveling", L("Bed leveling"), "silent", {1}},
         {"vibration", L("Vibration and motor noise calibration"), "silent", {3, 25}},
         {"print_begin", L("First layer begins"), "silent", {0}},
+#include "AdditionalPrintStages.inc"
     };
     return phases;
 }

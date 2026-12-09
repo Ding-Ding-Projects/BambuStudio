@@ -80,6 +80,15 @@ std::string start_melody_gcode(const std::string &melody_id)
     return "; start melody: " + std::string(melody.id) + "\nM17\nM400 S1\n" + tune_block(melody.notes);
 }
 
+std::string print_phase_cue(const PhaseMelodyContext &context, const std::string &phase_id)
+{
+    const std::string melody_id = phase_melody_id(context, phase_id);
+    const auto &melody = lubricate_melody(melody_id);
+    if (melody.notes.empty())
+        return {};
+    return "; print melody: " + phase_id + "\n" + tune_block(melody.notes);
+}
+
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
 {
     PhaseMelodyContext context;
@@ -87,13 +96,15 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
     return add_print_phase_cues(gcode, include_heaters, context);
 }
 
-std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context)
+std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context,
+    int changing_filament_id)
 {
     const auto chosen = resolved_phase_melodies(context);
     std::istringstream input(gcode);
     std::string output, line;
     std::set<std::string> played;
     bool loading = false;
+    int loading_filament = -1;
     while (std::getline(input, line)) {
         std::istringstream fields(line.substr(0, line.find(';')));
         std::string command, arg;
@@ -116,8 +127,10 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
                 char *end = nullptr;
                 const double value = std::strtod(arg.c_str() + 1, &end);
                 positive = end != arg.c_str() + 1 && *end == 0 && value > 0;
-                if (command == "M620" && end != arg.c_str() + 1 && std::string(end) == "A")
+                if (command == "M620" && end != arg.c_str() + 1 && std::string(end) == "A") {
                     loading = true;
+                    loading_filament = value >= 0 && value < 255 && value == int(value) ? int(value) : -1;
+                }
             }
         }
         if (command == "M621") loading = false;
@@ -131,17 +144,22 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
         }
         bool filament = false;
         if (loading && command.size() > 1 && command[0] == 'T' &&
-            command.find_first_not_of("0123456789", 1) == std::string::npos &&
-            std::strtol(command.c_str() + 1, nullptr, 10) < 255) {
-            phase = "filament";
-            filament = true;
-            loading = false;
+            command.find_first_not_of("0123456789", 1) == std::string::npos) {
+            const long tool = std::strtol(command.c_str() + 1, nullptr, 10);
+            if (changing_filament_id >= 0 && tool == loading_filament && tool == changing_filament_id) {
+                phase = "material_change";
+            } else if (changing_filament_id < 0 && tool < 255) {
+                phase = "filament";
+                filament = true;
+            }
+            if (!phase.empty()) loading = false;
         }
         // Each preparation phase plays once; the filament cue plays at every load.
         std::string tune;
         if (!phase.empty() && (filament || played.insert(phase).second)) {
             if (filament) played.insert(phase);
-            tune = tune_block(lubricate_melody(chosen.at(phase)).notes);
+            tune = phase == "material_change" ? print_phase_cue(context, phase) :
+                tune_block(lubricate_melody(chosen.at(phase)).notes);
         }
         const bool blocking = command == "M190" || command == "M191" || command == "M109" || (!command.empty() && command[0] == 'T');
         if (!tune.empty() && blocking) output += tune;
@@ -157,7 +175,7 @@ bool has_creator_melody(const std::string &gcode)
     return start != std::string::npos && gcode.find(";===== melody end =====", start) != std::string::npos;
 }
 
-std::string without_vendor_melody(const std::string &gcode, bool finish)
+static std::string replace_vendor_melody(const std::string &gcode, bool finish, const std::string &replacement)
 {
     const std::string marker = finish ? "printerfinishsound" : "printerstartsound";
     bool armed = false;
@@ -181,7 +199,7 @@ std::string without_vendor_melody(const std::string &gcode, bool finish)
                 if (comment != std::string::npos) line.erase(comment);
                 line.erase(line.find_last_not_of(" \t\r\n") + 1);
                 if (sequence != std::string::npos) {
-                    if (line == "M1006 W") return gcode.substr(0, sequence) + gcode.substr(next);
+                    if (line == "M1006 W") return gcode.substr(0, sequence) + replacement + gcode.substr(next);
                     if (line.compare(0, 6, "M1006 ") != 0) {
                         sequence = std::string::npos;
                         armed = false;
@@ -194,6 +212,59 @@ std::string without_vendor_melody(const std::string &gcode, bool finish)
             }
         }
         pos = next;
+    }
+    return gcode;
+}
+
+std::string without_vendor_melody(const std::string &gcode, bool finish)
+{
+    return replace_vendor_melody(gcode, finish, {});
+}
+
+std::string apply_print_finish_melody(const std::string &gcode, const PhaseMelodyContext &context)
+{
+    const std::string without_vendor = without_vendor_melody(gcode, true);
+    if (has_creator_melody(gcode))
+        return without_vendor;
+    if (parse_phase_melodies(context.phase_melodies).count("print_finish") == 0)
+        return gcode;
+
+    // Keep separately authored sound commands, and let them take precedence.
+    std::istringstream input(without_vendor);
+    std::string line, command;
+    while (std::getline(input, line)) {
+        std::istringstream fields(line.substr(0, line.find(';')));
+        if (fields >> command && command == "M1006")
+            return without_vendor;
+    }
+
+    const std::string cue = print_phase_cue(context, "print_finish");
+    if (without_vendor != gcode)
+        return replace_vendor_melody(gcode, true, cue);
+    // A preset without a marked ending tune can play after the final print
+    // moves finish, before any preset-specific shutdown commands.
+    return cue.empty() ? gcode : "M400\n" + cue + gcode;
+}
+
+std::string apply_planned_pause_melody(const std::string &gcode, const PhaseMelodyContext &context)
+{
+    const std::string cue = print_phase_cue(context, "planned_pause");
+    if (cue.empty())
+        return gcode;
+
+    for (size_t pos = 0; pos < gcode.size();) {
+        const size_t end = gcode.find('\n', pos);
+        const std::string line = gcode.substr(pos, end == std::string::npos ? end : end - pos);
+        std::istringstream fields(line.substr(0, line.find(';')));
+        std::string command, arg;
+        if (fields >> command && command == "M400") {
+            while (fields >> arg)
+                if (arg == "U1")
+                    return gcode.substr(0, pos) + "M400\n" + cue + gcode.substr(pos);
+        }
+        if (end == std::string::npos)
+            break;
+        pos = end + 1;
     }
     return gcode;
 }

@@ -66218,3 +66218,123 @@ msgstr "鷦鷯一唱一和"
 #. review-status: agent-drafted
 msgid "Yankee Doodle"
 msgstr "洋基歌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "A Moment in the Shade"
+msgstr "樹蔭小歇"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Acorn Landing"
+msgstr "橡果落地"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Amber Pause"
+msgstr "琥珀小歇"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cross Breeze"
+msgstr "迎面微風"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Double Tap"
+msgstr "兩下輕敲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Final Bar"
+msgstr "最後一小節"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First Frost"
+msgstr "初霜"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First Layer Tap"
+msgstr "首層輕敲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First Sprout"
+msgstr "初芽"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First Sunbeam"
+msgstr "第一縷陽光"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First layer complete"
+msgstr "首層完成"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Full Bloom"
+msgstr "盛放"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harvest Home"
+msgstr "豐收歸家"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ice Crystal"
+msgstr "冰晶"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Material change"
+msgstr "更換耗材"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Petal Exchange"
+msgstr "花瓣交替"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Planned pause"
+msgstr "預設暫停"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Print finished"
+msgstr "列印完成"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Russet Turn"
+msgstr "赭紅迴轉"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Snowdrift"
+msgstr "雪堆"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Spool Handoff"
+msgstr "線盤交接"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sunset Glow"
+msgstr "晚霞"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Winter Starlight"
+msgstr "冬夜星光"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Wren Call"
+msgstr "鷦鷯啼聲"

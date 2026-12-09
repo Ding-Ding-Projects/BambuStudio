@@ -32,11 +32,16 @@ std::string start_melody_gcode(const std::string &melody_id);
 std::string without_vendor_melody(const std::string &gcode, bool finish);
 bool has_creator_melody(const std::string &gcode);
 std::string apply_print_start_melody(const std::string &gcode, const std::string &melody_id);
+std::string apply_print_finish_melody(const std::string &gcode, const PhaseMelodyContext &context);
+std::string apply_planned_pause_melody(const std::string &gcode, const PhaseMelodyContext &context);
+std::string print_phase_cue(const PhaseMelodyContext &context, const std::string &phase_id);
 
-// Plays each phase's melody where that phase begins: heater commands, claim
-// markers, and every filament load. Silent phases add nothing.
+// Plays preparation cues at heater commands, claim markers and filament loads.
+// A known mid-print tool change uses only the material cue for its AMS target.
+// Silent phases add nothing.
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters);
-std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context);
+std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context,
+    int changing_filament_id = -1);
 
 // The routine on its own. It assumes a homed machine and leaves it homed again
 // with `rehome` (a whole G28 line), or with a plain G28 when that is empty.

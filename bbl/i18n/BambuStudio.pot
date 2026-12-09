@@ -40573,3 +40573,75 @@ msgstr ""
 
 msgid "Yankee Doodle"
 msgstr ""
+
+msgid "A Moment in the Shade"
+msgstr ""
+
+msgid "Acorn Landing"
+msgstr ""
+
+msgid "Amber Pause"
+msgstr ""
+
+msgid "Cross Breeze"
+msgstr ""
+
+msgid "Double Tap"
+msgstr ""
+
+msgid "Final Bar"
+msgstr ""
+
+msgid "First Frost"
+msgstr ""
+
+msgid "First Layer Tap"
+msgstr ""
+
+msgid "First Sprout"
+msgstr ""
+
+msgid "First Sunbeam"
+msgstr ""
+
+msgid "First layer complete"
+msgstr ""
+
+msgid "Full Bloom"
+msgstr ""
+
+msgid "Harvest Home"
+msgstr ""
+
+msgid "Ice Crystal"
+msgstr ""
+
+msgid "Material change"
+msgstr ""
+
+msgid "Petal Exchange"
+msgstr ""
+
+msgid "Planned pause"
+msgstr ""
+
+msgid "Print finished"
+msgstr ""
+
+msgid "Russet Turn"
+msgstr ""
+
+msgid "Snowdrift"
+msgstr ""
+
+msgid "Spool Handoff"
+msgstr ""
+
+msgid "Sunset Glow"
+msgstr ""
+
+msgid "Winter Starlight"
+msgstr ""
+
+msgid "Wren Call"
+msgstr ""

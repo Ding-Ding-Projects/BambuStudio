@@ -1129,7 +1129,9 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
             toolchange_gcode_str = gcodegen.placeholder_parser_process("change_filament_gcode", change_filament_gcode, new_filament_id, &config);
             if (gcodegen.is_BBL_Printer())
                 toolchange_gcode_str = add_print_phase_cues(toolchange_gcode_str, false,
-                    {gcodegen.config().lubricate_melody.value, false, gcodegen.config().phase_melodies.value});
+                    {gcodegen.config().lubricate_melody.value, false, gcodegen.config().phase_melodies.value},
+                    !tcr.priming && gcodegen.m_layer_index >= 0 && old_filament_id_before_toolchange >= 0 &&
+                        old_filament_id_before_toolchange != new_filament_id ? new_filament_id : -1);
 
             check_add_eol(toolchange_gcode_str);
             toolchange_gcode_str =
@@ -3692,7 +3694,9 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
             }
         }
         std::string end_gcode = this->placeholder_parser_process("machine_end_gcode", print.config().machine_end_gcode, m_writer.filament()->id(), &config);
-        if (is_BBL_Printer() && has_creator_melody(end_gcode)) end_gcode = without_vendor_melody(end_gcode, true);
+        if (is_BBL_Printer())
+            end_gcode = apply_print_finish_melody(end_gcode,
+                {print.config().lubricate_melody.value, false, print.config().phase_melodies.value});
         file.writeln(end_gcode);
     }
     file.write(m_writer.update_progress(m_layer_count, m_layer_count, true)); // 100%
@@ -4471,7 +4475,11 @@ namespace ProcessLayer
                     //! FIXME_in_fw show message during print pause
                     //if (!pause_print_msg.empty())
                     //    gcode += "M117 " + pause_print_msg + "\n";
-                    gcode += gcodegen.placeholder_parser_process("machine_pause_gcode", config.machine_pause_gcode, current_extruder_id) + "\n";
+                    std::string pause_gcode = gcodegen.placeholder_parser_process("machine_pause_gcode", config.machine_pause_gcode, current_extruder_id);
+                    if (gcodegen.is_BBL_Printer())
+                        pause_gcode = apply_planned_pause_melody(pause_gcode,
+                            {config.lubricate_melody.value, false, config.phase_melodies.value});
+                    gcode += pause_gcode + "\n";
                 }
                 else {
                     // add tag for processor
@@ -5061,6 +5069,15 @@ GCode::LayerResult GCode::process_layer(
 
     std::string gcode;
     assert(is_decimal_separator_point()); // for the sprintfs
+
+    // The index advances only when a printable layer is emitted. A sequential
+    // job starting the next object at the same height has not moved up a layer.
+    if (is_BBL_Printer() && m_layer_index == 0 && !first_layer && print_z > m_last_layer_z + EPSILON) {
+        const std::string cue = print_phase_cue(
+            {print.config().lubricate_melody.value, false, print.config().phase_melodies.value}, "first_layer_complete");
+        if (!cue.empty())
+            gcode += "M400\n" + cue;
+    }
 
     // add tag for processor
     gcode += ";" + GCodeProcessor::reserved_tag(GCodeProcessor::ETags::Layer_Change) + "\n";
@@ -8873,7 +8890,9 @@ std::string GCode::set_extruder(unsigned int new_filament_id, double print_z, bo
         toolchange_gcode_parsed = placeholder_parser_process("change_filament_gcode", change_filament_gcode, new_filament_id, &dyn_config);
         if (is_BBL_Printer())
             toolchange_gcode_parsed = add_print_phase_cues(toolchange_gcode_parsed, false,
-                {m_config.lubricate_melody.value, false, m_config.phase_melodies.value});
+                {m_config.lubricate_melody.value, false, m_config.phase_melodies.value},
+                m_layer_index >= 0 && old_filament_id >= 0 && old_filament_id != int(new_filament_id)
+                    ? int(new_filament_id) : -1);
         check_add_eol(toolchange_gcode_parsed);
         gcode += toolchange_gcode_parsed;
 
