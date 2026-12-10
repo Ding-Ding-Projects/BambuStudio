@@ -29,3 +29,7 @@ Commit `b2994638c` skips unchanged project-tab title and dirty updates. A focuse
 ## Source-bound launch evidence
 
 The native build job of run `48446146545` succeeded for `49fabdfa1`. A hidden-desktop launch rendered the cube fixture, with genuine inspected images and a receipt under `docs/evidence/viewport-idle-update/`. The application profile was task-owned, but WebView used an existing local cache; an unverified helper was left untouched. No matched-input performance timing was captured. The local compile was deliberately interrupted after hosted native build success and has no verdict. The hosted release job remains pending.
+
+## Local installer publication preparation
+
+`Test-LocalReleasePreflight.ps1` is an inactive read-only check for authentication, clean source, default branch and exact origin tip. Its focused Node test covers one accepted state and seven failure states. The build entrypoint does not invoke it. A complete publisher must still generate the full hosted asset inventory, select a unique tag, publish, verify remote tag and asset bytes, and meet installed-update requirements. Do not call local installer publication delivered.

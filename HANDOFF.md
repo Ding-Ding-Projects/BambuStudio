@@ -4,6 +4,10 @@
 
 The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The hosted native build job for `49fabdfa1` succeeded, and a source-bound hidden-desktop run rendered a cube. [Evidence and isolation limits](docs/evidence/viewport-idle-update/README.md). Measured viewport acceptance remains pending.
 
+## Local installer release preflight
+
+An inactive `scripts/windows/Test-LocalReleasePreflight.ps1` checks GitHub CLI authentication, clean source, the origin default branch and an exact remote-tip match before a future local release. `node --test tests/local_release_preflight.test.mjs` exercises an accepted case and seven refusal cases. The build entrypoint does not call it yet: tag selection, complete hosted-equivalent asset generation, publication, readback, and a real local release remain unimplemented. Existing local packaging is unchanged.
+
 ## Preservation handoff, 9 December 2026
 
 The expanded melody guide is live with 283 audible tunes across 18 stages. The native catalog, revised picker, upstream 02.09.02.65 merge and feature inventory are on main. The 95-tune release has separate runtime evidence. The expanded native build and its individual-selection acceptance were still in progress at handoff.
