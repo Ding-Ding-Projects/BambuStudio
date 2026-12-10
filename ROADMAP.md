@@ -1,5 +1,9 @@
 # Roadmap
 
+## Viewport responsiveness
+
+- [ ] Measure orbit, zoom and model editing in the built application against the official release. A source change skips unchanged project-tab layout and persistence during idle processing; native timing and visual acceptance are pending.
+
 ## Expanded catalog, source update and runtime acceptance
 
 - [x] Integrate upstream 02.09.02.65 and preserve the fork's native workflows.

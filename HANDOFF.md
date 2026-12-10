@@ -1,5 +1,9 @@
 # Bambu Studio handoff
 
+## Project tab idle work
+
+The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The source change is pending native build and measured viewport acceptance.
+
 ## Preservation handoff, 9 December 2026
 
 The expanded melody guide is live with 283 audible tunes across 18 stages. The native catalog, revised picker, upstream 02.09.02.65 merge and feature inventory are on main. The 95-tune release has separate runtime evidence. The expanded native build and its individual-selection acceptance were still in progress at handoff.

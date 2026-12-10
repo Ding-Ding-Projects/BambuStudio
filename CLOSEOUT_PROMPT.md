@@ -1,5 +1,7 @@
 # Bambu Studio continuation
 
+The project tab strip skips unchanged title and dirty-state updates to avoid repeated idle-time layout and persistence. Build the changed source, measure orbit and zoom on the same model and viewport against the official release, and verify tab title, unsaved indicator and tab-switch behavior. The change has not yet been runtime-verified.
+
 Continue on main. Pull before editing, push coherent milestones, and verify an actual Windows workflow run for each major milestone. Work directly without starting further worker sessions. The work below is an incomplete handoff.
 
 ## Preserved product work

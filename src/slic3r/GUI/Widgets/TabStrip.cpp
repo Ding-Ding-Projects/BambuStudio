@@ -985,6 +985,9 @@ void TabStrip::RemoveTab(const std::string &id)
 
 void TabStrip::SetTitle(const std::string &id, const wxString &title)
 {
+    const MD3::Tabs::Tab *current = m_model.find(id);
+    if (current == nullptr || current->title == title)
+        return;
     if (!m_model.set_title(id, title))
         return;
     const int i = m_model.index_of(id);
@@ -996,6 +999,9 @@ void TabStrip::SetTitle(const std::string &id, const wxString &title)
 
 void TabStrip::SetDirty(const std::string &id, bool dirty)
 {
+    const MD3::Tabs::Tab *current = m_model.find(id);
+    if (current == nullptr || current->dirty == dirty)
+        return;
     if (!m_model.set_dirty(id, dirty))
         return;
     const int i = m_model.index_of(id);
