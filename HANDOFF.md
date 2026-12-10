@@ -4,6 +4,10 @@
 
 The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The hosted native build job for `49fabdfa1` succeeded, and a source-bound hidden-desktop run rendered a cube. [Evidence and isolation limits](docs/evidence/viewport-idle-update/README.md). Measured viewport acceptance remains pending.
 
+## Local release asset validation
+
+`scripts/windows/Publish-LocalInstaller.ps1` is an inactive release validation draft. It verifies expected asset names, hashes, Setup checksum, the Squirrel index, an unused tag and an exact default-branch source. A focused mock-CLI test checks missing assets, altered bytes and duplicate tags, then confirms that even an otherwise valid manifest stops before upload. A manifest is not source-bound build or documentation provenance. No publication code is enabled and no release was published.
+
 ## Local installer release preflight
 
 An inactive `scripts/windows/Test-LocalReleasePreflight.ps1` checks GitHub CLI authentication, clean source, the origin default branch and an exact remote-tip match before a future local release. `node --test tests/local_release_preflight.test.mjs` exercises an accepted case and seven refusal cases. The build entrypoint does not call it yet: tag selection, complete hosted-equivalent asset generation, publication, readback, and a real local release remain unimplemented. Existing local packaging is unchanged.

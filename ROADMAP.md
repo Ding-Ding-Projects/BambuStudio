@@ -12,7 +12,7 @@
 - [x] Derive the complete browser listening catalog from those native scores and provide stage and collection filters.
 - [x] Verify the redesigned picker and individual assignment through reslice and reopening in the Windows build from `c8de99a39`. The older 95-tune verification remains historical evidence.
 - [ ] Measure orbit, zoom and general interaction against the official Windows build and verify focused performance changes.
-- [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage. The path-drop control is an unintegrated draft. A tested installer-release preflight is present but inactive; publication and readback remain unimplemented.
+- [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage. The path-drop control is an unintegrated draft. A tested installer-release preflight is present but inactive; asset validation is drafted and stops before upload; provenance, publication and readback remain unimplemented.
 
 ## Seasonal print melodies
 

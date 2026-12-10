@@ -33,3 +33,7 @@ The native build job of run `48446146545` succeeded for `49fabdfa1`. A hidden-de
 ## Local installer publication preparation
 
 `Test-LocalReleasePreflight.ps1` is an inactive read-only check for authentication, clean source, default branch and exact origin tip. Its focused Node test covers one accepted state and seven failure states. The build entrypoint does not invoke it. A complete publisher must still generate the full hosted asset inventory, select a unique tag, publish, verify remote tag and asset bytes, and meet installed-update requirements. Do not call local installer publication delivered.
+
+## Local release inventory validation
+
+`Publish-LocalInstaller.ps1` is an inactive draft validating the required installer, package, SBOM and PDF names, hashes, checksum, release index, unused tag and source tip. Its mock-CLI test confirms missing, modified and duplicate inputs do not upload and that even a valid manifest stops before upload. Manifest hashes alone do not establish source-bound package or documentation provenance. Implement the real source-bound producer, publication and verified release readback before wiring it to `build-installer.bat`.
