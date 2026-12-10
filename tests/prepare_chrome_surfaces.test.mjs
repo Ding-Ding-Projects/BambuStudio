@@ -87,7 +87,22 @@ test('the action bar pills paint their corners with the bar ground', () => check
 test('a tab close button takes the surface its tab paints', () => checkTabClose(strip));
 test('the printer card always has a title', () => checkPrinterName(plater));
 
+function checkIdleTabUpdates(source) {
+    for (const [method, field, value] of [['SetTitle', 'title', 'title'], ['SetDirty', 'dirty', 'dirty']]) {
+        const update = code(body(source, `void TabStrip::${method}(`));
+        const unchanged = update.indexOf(`current->${field} == ${value}`);
+        const earlyReturn = update.indexOf('return;', unchanged);
+        const layout = update.indexOf('Relayout();');
+        assert(unchanged >= 0 && earlyReturn > unchanged && layout > earlyReturn,
+            `${method} must return on an unchanged value before layout`);
+    }
+}
+
+test('unchanged idle tab values do not relayout the project strip', () => checkIdleTabUpdates(strip));
+
 test('each check fails on the broken source it guards against', () => {
+    assert.throws(() => checkIdleTabUpdates(strip.replace('current->title == title', 'false')));
+    assert.throws(() => checkIdleTabUpdates(strip.replace('current->dirty == dirty', 'false')));
     assert.throws(() => checkActionBar(frame.replace(
         'const wxColour bar_bg     = prepare_bar_surface();',
         'const wxColour bar_bg     = StateColor::semantic(R::SurfaceContainerLow);')));
