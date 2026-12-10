@@ -2,7 +2,7 @@
 
 ## Project tab idle work
 
-The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The source change is pending native build and measured viewport acceptance.
+The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The hosted native build job for `49fabdfa1` succeeded, and a source-bound hidden-desktop run rendered a cube. [Evidence and isolation limits](docs/evidence/viewport-idle-update/README.md). Measured viewport acceptance remains pending.
 
 ## Preservation handoff, 9 December 2026
 

@@ -25,3 +25,7 @@ The previously published [md3-v351](https://github.com/Ding-Ding-Projects/BambuS
 ## Idle layout verification update
 
 Commit `b2994638c` skips unchanged project-tab title and dirty updates. A focused regression check and its negative mutations pass alongside startup recovery checks (6 tests). A standalone instrumented method fixture recorded 200,000 layout calls and 100,000 persistence calls before the change, and zero for unchanged updates afterward; actual value changes still trigger their normal work. These are call counts, not live viewport timing. The native build and matching viewport comparison remain pending. A task-owned copy of the dependency cache had 20 metadata files relocated for another local build attempt.
+
+## Source-bound launch evidence
+
+The native build job of run `48446146545` succeeded for `49fabdfa1`. A hidden-desktop launch rendered the cube fixture, with genuine inspected images and a receipt under `docs/evidence/viewport-idle-update/`. The application profile was task-owned, but WebView used an existing local cache; an unverified helper was left untouched. No matched-input performance timing was captured. The local compile was deliberately interrupted after hosted native build success and has no verdict. The hosted release job remains pending.

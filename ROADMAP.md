@@ -2,7 +2,7 @@
 
 ## Viewport responsiveness
 
-- [ ] Measure orbit, zoom and model editing in the built application against the official release. A source change skips unchanged project-tab layout and persistence during idle processing; native timing and visual acceptance are pending.
+- [ ] Measure orbit, zoom and model editing in the built application against the official release. A source change skips unchanged project-tab layout and persistence during idle processing; a hosted native build and cube-rendering check succeeded. Matched input timings and a comparison with the official build remain pending.
 
 ## Expanded catalog, source update and runtime acceptance
 

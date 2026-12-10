@@ -1,0 +1,45 @@
+{
+  "source": "49fabdfa1b9e8e2a3281efbc67e5795e47d4af33",
+  "run": 48446146545,
+  "exe_sha256": "e76aaee6f41e76c36f31448f18794c2a7c6acce826bb306f5e62f7c3922681ae",
+  "library_sha256": "b57c6b52766d289ac7381e363a6fdcb7165cb2ec772cf7271668cb97a6ddb893",
+  "launch_utc": "2026-12-10T02:58:29Z",
+  "capture_route": "named hidden desktop using lowlevel-computer-use-cheap; canvas frame requested from layout probe",
+  "state": "Home, Prepare after loading cube.stl, and its rendered canvas",
+  "theme": "light",
+  "language": "en",
+  "main_client_pixels": [
+    1780,
+    1189
+  ],
+  "display_scale": "unverified",
+  "privacy_review": "Images inspected; no user data visible. Main profile was task-owned, but WebView used the existing local cache.",
+  "teardown": "Application closed normally after discarding task fixture. WebView helper remained; ownership not proven and no termination attempted.",
+  "performance": "No timings collected",
+  "images": [
+    {
+      "file": "initial.png",
+      "sha256": "868dae53f04b84062aaedb34fa497e02c246614fce8f34b9009a37da482ebdaa",
+      "dimensions": [
+        1800,
+        1200
+      ]
+    },
+    {
+      "file": "loaded.png",
+      "sha256": "d904f432b484b54e913053ff34eb35391476001a22fefa43fc740cd723fe2775",
+      "dimensions": [
+        1800,
+        1200
+      ]
+    },
+    {
+      "file": "canvas.png",
+      "sha256": "3bd0e153e6ba3b0a4af8e24a10ca7103b8df82d8898d070be0722b69ce4c1917",
+      "dimensions": [
+        700,
+        885
+      ]
+    }
+  ]
+}
