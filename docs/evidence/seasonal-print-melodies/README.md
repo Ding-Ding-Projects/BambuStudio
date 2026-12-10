@@ -15,6 +15,8 @@ Each archive contained the expected 14 assignments. The check matched complete b
 
 ## Print setup
 
+The expanded picker was checked separately in the Windows build from `c8de99a396b3732093f7659ebde39c33019ab832`, workflow run `48426456626`. In an isolated H2C cube profile, searching for **Mary Had a Little Lamb** returned one tune. Selecting it and choosing **Use for First layer begins** staged that assignment. After one reslice and reopening, the same tune remained selected for that stage, the lubrication and bed-heating defaults remained separate, and the Reslice bar was absent. This checked the individual selection path without sending a printer command.
+
 In the native Melodies tab, filtering Spring by Lubricate mode showed Rainwheel. Filtering by Bed heating showed Sunlit greenhouse. Applying the season staged 14 changes. After one reslice, the dialog reopened with the same 14 assignments and the pending-change bar cleared. The check ran in English at 150% display scaling. [Observed selections before reslicing and after reopening](print-setup.json).
 
 ## 廣東話

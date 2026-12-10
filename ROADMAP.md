@@ -6,7 +6,7 @@
 - [x] Score 283 audible choices for 18 stages and verify stage ownership, alternate names and seasonal recommendations in the native fixture.
 - [x] Add native individual selection, a children's filter, keyboard activation and a stage-scoped assignment action. MSVC accepted the changed sources.
 - [x] Derive the complete browser listening catalog from those native scores and provide stage and collection filters.
-- [ ] Verify the redesigned picker and individual assignment in the resulting executable. Keep the older 95-tune verification as historical evidence.
+- [x] Verify the redesigned picker and individual assignment through reslice and reopening in the Windows build from `c8de99a39`. The older 95-tune verification remains historical evidence.
 - [ ] Measure orbit, zoom and general interaction against the official Windows build and verify focused performance changes.
 - [ ] Implement and verify the seven newly applicable production tools and controls tracked in required-feature coverage. The path-drop control is an unintegrated draft.
 
