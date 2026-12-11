@@ -9,6 +9,9 @@
 #include "../src/libslic3r/GCode/LubricateRoutine.cpp"
 #include "../src/slic3r/GUI/Melody/MelodyModel.hpp"
 #include <cassert>
+#include <cstdio>
+#include <sstream>
+#include <vector>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -243,6 +246,75 @@ static void additional_stage_assertions()
     CHECK(apply_print_finish_melody(finish_end, selected) == "M400\n" + print_phase_cue(selected, "print_finish") + finish_end);
 }
 
+// Every score reaches the buzzer as written: decoding the M1006 block gives back
+// each note's pitch and length, in order, at full volume on all three channels,
+// with rests as silent steps of the same length. Short jingles play twice and
+// whole songs once, inside one M1006 S1 ... M1006 W block.
+static void score_encoding_assertions()
+{
+    for (const auto &score : lubricate_melodies()) {
+        const std::string block = tune_block(score.notes);
+        if (score.notes.empty()) { CHECK(block.empty()); continue; }
+        std::istringstream lines(block);
+        std::string line;
+        CHECK(std::getline(lines, line) && line == "M1006 S1");
+        std::vector<LubricateNote> played;
+        bool closed = false;
+        while (std::getline(lines, line)) {
+            if (line == "M1006 W") { closed = true; break; }
+            int a = -1, b = -1, l = -1, c = -1, d = -1, m = -1, e = -1, f = -1, n = -1;
+            CHECK(std::sscanf(line.c_str(), "M1006 A%d B%d L%d C%d D%d M%d E%d F%d N%d", &a, &b, &l, &c, &d, &m, &e, &f, &n) == 9);
+            CHECK(a == c && a == e && b == d && b == f && l == m && l == n);
+            CHECK(l == (a == 0 ? 0 : 99));
+            played.push_back({a == 0 ? 0 : a + 23, b});
+        }
+        CHECK(closed && !std::getline(lines, line));
+        const size_t repeats = score.notes.size() >= 20 ? 1 : 2;
+        CHECK(played.size() == score.notes.size() * repeats);
+        for (size_t i = 0; i < played.size(); ++i) {
+            const LubricateNote &want = score.notes[i % score.notes.size()];
+            CHECK(played[i].midi == want.midi && played[i].ticks == want.ticks);
+        }
+    }
+}
+
+// A real start G-code with every stage at its default tune: each tune is one
+// closed M1006 block holding only notes, and the prime line tune plays once,
+// right after the nozzle load or purge line heading and after the nozzle has
+// heated. Silent, for every stage or as the master melody, adds no sound.
+static void playback_assertions(const std::string &start)
+{
+    const std::string out = add_print_phase_cues(start, true, {"truck_backup", false, ""});
+    std::istringstream lines(out);
+    std::string line;
+    bool open = false;
+    while (std::getline(lines, line)) {
+        const std::string code = line.substr(0, line.find(';'));
+        if (code.rfind("M1006 S1", 0) == 0) { CHECK(!open); open = true; }
+        else if (code.rfind("M1006 W", 0) == 0) { CHECK(open); open = false; }
+        else if (open) CHECK(code.rfind("M1006 A", 0) == 0);
+    }
+    CHECK(!open);
+    const std::string prime = tune_block(lubricate_melody("prime_line_draw").notes);
+    const size_t at = out.find(prime);
+    CHECK(at != std::string::npos && out.find(prime, at + 1) == std::string::npos);
+    const size_t heading = out.rfind('\n', at - 2) + 1;
+    CHECK(out.compare(heading, 6, ";=====") == 0);
+    const std::string title = out.substr(heading, at - heading);
+    CHECK(title.find("load line") != std::string::npos || title.find("purge line") != std::string::npos);
+    CHECK(out.rfind("M109", at) != std::string::npos);
+    auto sounds = [](const std::string &gcode) {
+        size_t count = 0;
+        for (size_t pos = gcode.find("M1006"); pos != std::string::npos; pos = gcode.find("M1006", pos + 1)) ++count;
+        return count;
+    };
+    std::string every_stage_silent;
+    for (const PrintPhase &phase : print_phases())
+        every_stage_silent += std::string(every_stage_silent.empty() ? "" : ";") + phase.id + "=silent";
+    CHECK(sounds(add_print_phase_cues(start, true, {"silent", false, ""})) == sounds(start));
+    CHECK(sounds(add_print_phase_cues(start, true, {"truck_backup", false, every_stage_silent})) == sounds(start));
+}
+
 int main(int argc, char **argv)
 {
     const std::filesystem::path root = argc > 1 ? argv[1] : ".";
@@ -285,9 +357,11 @@ int main(int argc, char **argv)
             CHECK(Slic3r::GUI::melody_to_gcode(parsed).find("C37 D10") != std::string::npos);
         }
         if (name.find("H2C") != std::string::npos) h2c_assertions(start);
+        playback_assertions(start);
     }
     CHECK(templates >= 10);
     catalog_assertions();
+    score_encoding_assertions();
     additional_stage_assertions();
     const auto twinkle = start_melody_gcode("twinkle");
     CHECK(twinkle.find("M17\nM400 S1\nM1006 S1\n") != std::string::npos);
@@ -340,6 +414,10 @@ int main(int argc, char **argv)
         CHECK(add_print_phase_cues("; purge line to wipe the nozzle\n", true, {"truck_backup", false, "prime_line=silent"}) ==
               "; purge line to wipe the nozzle\n");
         CHECK(add_print_phase_cues(";===== noozle load line ====\n", false) == ";===== noozle load line ====\n");
+        // A comment that only mentions the purge line is not the moment it is drawn.
+        const std::string note = "; express print mode: preparation skipped except the purge line\n";
+        CHECK(add_print_phase_cues(note + ";===== nozzle load line ====\nG1 X20\n", true) ==
+              note + ";===== nozzle load line ====\n" + prime + "G1 X20\n");
         CHECK(phase_melody_id(chosen, "bed_heating") == "amber_oven");
         CHECK(phase_melody_id({"silent", false, ""}, "bed_heating") == "silent");
         CHECK(phase_melody_id({"truck_backup", true, ""}, "start") == "silent");

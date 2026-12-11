@@ -98,17 +98,22 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
 }
 
 // The start G-code marks its prime line (the nozzle load or purge line drawn before
-// the first layer) with a comment such as ";===== nozzle load line ====". The
-// matching "... end" comment is not a start marker.
+// the first layer) with a section heading such as ";===== nozzle load line ====".
+// Only a heading that begins with the name counts: an ordinary comment that
+// mentions a purge line in passing (the express print mode note at the top of
+// the start G-code, for one) is not the moment the line is drawn. The matching
+// "... end" heading is not a start marker either.
 static bool is_prime_line_marker(const std::string &line)
 {
     const size_t first = line.find_first_not_of(" \t");
     if (first == std::string::npos || line[first] != ';') return false;
-    std::string text = line.substr(first + 1);
+    const size_t name = line.find_first_not_of("=; \t", first);
+    if (name == std::string::npos || line.find('=', first) != first + 1) return false;
+    std::string text = line.substr(name);
     std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
     if (text.find(" end") != std::string::npos) return false;
     for (const char *marker : {"nozzle load line", "noozle load line", "purge line", "prime line"})
-        if (text.find(marker) != std::string::npos) return true;
+        if (text.compare(0, std::char_traits<char>::length(marker), marker) == 0) return true;
     return false;
 }
 
