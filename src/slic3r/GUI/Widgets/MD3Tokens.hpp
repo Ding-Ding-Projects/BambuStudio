@@ -547,6 +547,47 @@ static_assert(soft_radius(40) == 12 && soft_radius(30) == 9 && soft_radius(36) =
 
 } // namespace Metrics
 
+// Glass: translucent chrome for panels drawn over the 3D scene. The Bambu
+// Studio glass design kit (design/bambu-studio-glass) gives every surface one
+// of four roles: base glass, raised glass, HUD glass over the scene, and solid
+// overlays. wxWidgets windows cannot see or blur what lies behind them, so wx
+// surfaces keep their solid roles; ImGui panels over the GL canvas are the
+// HUD role and take their surface colour at hudAlpha() with a bright edge().
+// Without a blur the alpha is denser than the web kit's 0.74/0.70 so panel
+// text stays readable over a busy model. Menus and popups stay opaque:
+// overlays paint their own surface.
+//
+// enabled() is the user's Appearance > Glass choice ("ui_glass") and Windows'
+// own transparency-effects setting together; when either is off every HUD
+// panel returns to the exact opaque surface it used before.
+namespace Glass {
+
+namespace detail {
+struct State
+{
+    bool user   = true; // Appearance > Glass
+    bool system = true; // Windows transparency effects / high contrast
+};
+inline State &state()
+{
+    static State s;
+    return s;
+}
+} // namespace detail
+
+inline void setEnabled(bool on) { detail::state().user = on; }
+inline void setSystemAllows(bool allows) { detail::state().system = allows; }
+inline bool userEnabled() { return detail::state().user; }
+inline bool enabled() { return detail::state().user && detail::state().system; }
+
+// Alpha of a HUD panel's surface over the 3D scene; 1 when glass is off.
+inline float hudAlpha(bool dark) { return enabled() ? (dark ? 0.84f : 0.86f) : 1.0f; }
+
+// The bright one-pixel edge that makes a HUD panel read as glass.
+inline wxColour edge(bool dark) { return dark ? wxColour(255, 255, 255, 36) : wxColour(255, 255, 255, 224); }
+
+} // namespace Glass
+
 // Prepare / Preview / Device 3D viewport only — never UI chrome. Axis colours
 // tint the X/Y/Z gizmo and labels; live is the pulsing record/stream dot. All
 // four are theme-independent (defined once in the design kit :root).

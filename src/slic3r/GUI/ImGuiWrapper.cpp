@@ -500,6 +500,16 @@ static ImVec4 md3_imgui_color(MD3::Role role, float alpha = 1.0f)
     return ImVec4(color.Red() / 255.0f, color.Green() / 255.0f, color.Blue() / 255.0f, alpha);
 }
 
+// Border of a HUD glass panel: the bright glass edge while glass is on, the
+// outline-variant role (the previous border) when it is off.
+static ImVec4 md3_glass_edge()
+{
+    if (!MD3::Glass::enabled())
+        return md3_imgui_color(MD3::Role::OutlineVariant);
+    const wxColour edge = MD3::Glass::edge(m_is_dark_mode);
+    return ImVec4(edge.Red() / 255.0f, edge.Green() / 255.0f, edge.Blue() / 255.0f, edge.Alpha() / 255.0f);
+}
+
 // Blend an MD3 role colour toward its "on" colour to approximate a Material
 // state layer (hover ~8%, pressed ~12%); alpha follows the base colour.
 static ImVec4 md3_state_layer(const ImVec4 &base, const ImVec4 &over, float t)
@@ -3142,12 +3152,16 @@ void ImGuiWrapper::on_change_color_mode(bool is_dark)
 void ImGuiWrapper::push_toolbar_style(const float scale)
 {
     // Atlas overlays share resting, hover and pressed roles in both themes.
-    // Context-specific accents are layered by the caller.
+    // Context-specific accents are layered by the caller. The window itself is
+    // HUD glass over the 3D scene (see MD3::Glass); its separators keep the
+    // outline-variant role.
     const ImVec4 text     = md3_imgui_color(MD3::Role::OnSurface);
-    const ImVec4 window   = m_is_dark_mode ? md3_imgui_color(MD3::Role::SurfaceContainer)
-                                           : md3_imgui_color(MD3::Role::SurfaceContainerLowest);
+    const float  hud      = MD3::Glass::hudAlpha(m_is_dark_mode);
+    const ImVec4 window   = m_is_dark_mode ? md3_imgui_color(MD3::Role::SurfaceContainer, hud)
+                                           : md3_imgui_color(MD3::Role::SurfaceContainerLowest, hud);
     const ImVec4 title    = md3_imgui_color(MD3::Role::SurfaceContainerLow);
     const ImVec4 outline  = md3_imgui_color(MD3::Role::OutlineVariant);
+    const ImVec4 edge     = md3_glass_edge();
     const ImVec4 button   = md3_imgui_color(MD3::Role::SurfaceContainerLow);
     const ImVec4 hover    = md3_imgui_color(MD3::Role::SurfaceContainerHigh);
     const ImVec4 active   = md3_imgui_color(MD3::Role::SurfaceContainerHighest);
@@ -3165,7 +3179,7 @@ void ImGuiWrapper::push_toolbar_style(const float scale)
     ImGui::PushStyleColor(ImGuiCol_TitleBg, title);             // 3
     ImGui::PushStyleColor(ImGuiCol_TitleBgActive, title);       // 4
     ImGui::PushStyleColor(ImGuiCol_Separator, outline);         // 5
-    ImGui::PushStyleColor(ImGuiCol_Border, outline);            // 6
+    ImGui::PushStyleColor(ImGuiCol_Border, edge);               // 6
     ImGui::PushStyleColor(ImGuiCol_Button, button);             // 7
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, hover);       // 8
     ImGui::PushStyleColor(ImGuiCol_ButtonActive, active);       // 9
@@ -3232,10 +3246,13 @@ void ImGuiWrapper::pop_menu_style()
 
 void ImGuiWrapper::push_common_window_style(const float scale) {
     // Atlas overlays share resting, hover and pressed roles in both themes.
-    // Context-specific accents are layered by the caller.
+    // Context-specific accents are layered by the caller. The window is HUD
+    // glass over the 3D scene, as in push_toolbar_style.
     const ImVec4 text     = md3_imgui_color(MD3::Role::OnSurface);
-    const ImVec4 window   = m_is_dark_mode ? md3_imgui_color(MD3::Role::SurfaceContainer)
-                                           : md3_imgui_color(MD3::Role::SurfaceContainerLowest);
+    const float  hud      = MD3::Glass::hudAlpha(m_is_dark_mode);
+    const ImVec4 window   = m_is_dark_mode ? md3_imgui_color(MD3::Role::SurfaceContainer, hud)
+                                           : md3_imgui_color(MD3::Role::SurfaceContainerLowest, hud);
+    const ImVec4 edge     = md3_glass_edge();
     const ImVec4 title    = m_is_dark_mode ? md3_imgui_color(MD3::Role::SurfaceContainerHigh)
                                            : md3_imgui_color(MD3::Role::SurfaceContainerLow);
     const ImVec4 outline  = md3_imgui_color(MD3::Role::OutlineVariant);
@@ -3255,7 +3272,7 @@ void ImGuiWrapper::push_common_window_style(const float scale) {
     ImGui::PushStyleColor(ImGuiCol_TitleBg, title);           // 3
     ImGui::PushStyleColor(ImGuiCol_TitleBgActive, title);     // 4
     ImGui::PushStyleColor(ImGuiCol_Separator, outline);       // 5
-    ImGui::PushStyleColor(ImGuiCol_Border, outline);          // 6
+    ImGui::PushStyleColor(ImGuiCol_Border, edge);             // 6
     ImGui::PushStyleColor(ImGuiCol_Button, button);           // 7
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, hover);     // 8
     ImGui::PushStyleColor(ImGuiCol_ButtonActive, active);     // 9
