@@ -126,6 +126,7 @@
 #include "VirtualDisks/VirtualDisksPanel.hpp"
 #include "VirtualMachines/VirtualMachinesPanel.hpp"
 #include "InstallerBuilder/InstallerBuilderPanel.hpp"
+#include "WebAppBuilder/WebAppBuilderPanel.hpp"
 #include "GameServers/ServersPanel.hpp"
 #include "ElementLocks/LockService.hpp"
 #include "AttentionModes/AttentionService.hpp"
@@ -5340,6 +5341,10 @@ void MainFrame::init_menubar_as_editor()
         append_menu_item(toolsMenu, wxID_ANY, _L("Installer builder") + dots,
             _L("Build Inno Setup, MSI, NSIS and portable zip installers from one project, then test install each one"),
             feature_command("installer-builder", []() { InstallerBuilder::InstallerBuilderPanel::open(); }), "", nullptr, []() { return true; }, this);
+
+        append_menu_item(toolsMenu, wxID_ANY, _L("Web app builder") + dots,
+            _L("Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers"),
+            feature_command("web-app-builder", []() { WebAppBuilder::WebAppBuilderPanel::open(); }), "", nullptr, []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Minecraft servers") + dots,
             _L("Create, adopt and run Java servers: console, every setting, players, versions, backups, schedules and a world generator"),

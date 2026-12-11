@@ -43338,3 +43338,241 @@ msgstr "Build Inno Setup, MSI, NSIS and portable zip installers from one project
 
 msgid "Local tools, Installer builder"
 msgstr "Local tools, Installer builder"
+
+msgid "Heading"
+msgstr "Heading"
+
+msgid "Button"
+msgstr "Button"
+
+msgid "Divider"
+msgstr "Divider"
+
+msgid "A blank line starts a new paragraph."
+msgstr "A blank line starts a new paragraph."
+
+msgid "Picture"
+msgstr "Picture"
+
+msgid "Description for screen readers"
+msgstr "Description for screen readers"
+
+#, possible-c-format, possible-boost-format
+msgid "Page: %s"
+msgstr "Page: %s"
+
+msgid "A web or mail address"
+msgstr "A web or mail address"
+
+msgid "Goes to"
+msgstr "Goes to"
+
+msgid "Web app builder"
+msgstr "Web app builder"
+
+msgid "Build a small website from pages and blocks, preview it in your browser, and deploy it in a container on this computer with a check that the right page answers."
+msgstr "Build a small website from pages and blocks, preview it in your browser, and deploy it in a container on this computer with a check that the right page answers."
+
+msgid "Versions..."
+msgstr "Versions..."
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Add a page..."
+msgstr "Add a page..."
+
+msgid "Rename..."
+msgstr "Rename..."
+
+msgid "Blocks"
+msgstr "Blocks"
+
+msgid "Content"
+msgstr "Content"
+
+msgid "Edit..."
+msgstr "Edit..."
+
+msgid "Site name"
+msgstr "Site name"
+
+msgid "Pick..."
+msgstr "Pick..."
+
+msgid "Theme colour"
+msgstr "Theme colour"
+
+msgid "Dark theme"
+msgstr "Dark theme"
+
+msgid "Glass cards"
+msgstr "Glass cards"
+
+msgid "Container engine"
+msgstr "Container engine"
+
+msgid "Port on this computer"
+msgstr "Port on this computer"
+
+msgid "from the site name"
+msgstr "from the site name"
+
+msgid "Container name"
+msgstr "Container name"
+
+msgid "Web server image"
+msgstr "Web server image"
+
+msgid "Preview in browser"
+msgstr "Preview in browser"
+
+msgid "Deploy"
+msgstr "Deploy"
+
+msgid "Remove the container..."
+msgstr "Remove the container..."
+
+msgid "home"
+msgstr "home"
+
+#, possible-c-format, possible-boost-format
+msgid "Blocks on %s"
+msgstr "Blocks on %s"
+
+msgid "Ready to preview and deploy."
+msgstr "Ready to preview and deploy."
+
+msgid "Deploying needs Windows with Docker Desktop or Podman Desktop. Preview works anywhere."
+msgstr "Deploying needs Windows with Docker Desktop or Podman Desktop. Preview works anywhere."
+
+msgid "Start a new site? Changes not saved in this one are lost."
+msgstr "Start a new site? Changes not saved in this one are lost."
+
+msgid "Open a web app project"
+msgstr "Open a web app project"
+
+msgid "Web app project"
+msgstr "Web app project"
+
+#, possible-c-format, possible-boost-format
+msgid "This file is not a web app project: %s"
+msgstr "This file is not a web app project: %s"
+
+msgid "Save the web app project"
+msgstr "Save the web app project"
+
+msgid "Save the site first. Every save that changes something keeps a version beside the project file."
+msgstr "Save the site first. Every save that changes something keeps a version beside the project file."
+
+msgid "No versions kept yet."
+msgstr "No versions kept yet."
+
+msgid "Newest first. Choose one to see how it differs from the site as it is now."
+msgstr "Newest first. Choose one to see how it differs from the site as it is now."
+
+msgid "The same as the site now."
+msgstr "The same as the site now."
+
+msgid "Bringing it back undoes:"
+msgstr "Bringing it back undoes:"
+
+msgid "Bring it back"
+msgstr "Bring it back"
+
+msgid "Add a page"
+msgstr "Add a page"
+
+msgid "Rename the page"
+msgstr "Rename the page"
+
+#, possible-c-format, possible-boost-format
+msgid "Its address stays %s, so links to it keep working."
+msgstr "Its address stays %s, so links to it keep working."
+
+msgid "The home page cannot be removed. Rename it or change its blocks instead."
+msgstr "The home page cannot be removed. Rename it or change its blocks instead."
+
+#, possible-c-format, possible-boost-format
+msgid "Remove the page %s and its blocks?"
+msgstr "Remove the page %s and its blocks?"
+
+msgid "Fix the problems shown beside the site settings first."
+msgstr "Fix the problems shown beside the site settings first."
+
+#, possible-c-format, possible-boost-format
+msgid "Could not write the site: %s"
+msgstr "Could not write the site: %s"
+
+msgid "Previewed"
+msgstr "Previewed"
+
+msgid "Building and starting the container"
+msgstr "Building and starting the container"
+
+#, possible-c-format, possible-boost-format
+msgid "Running at %s. The page that answers is the one that was built."
+msgstr "Running at %s. The page that answers is the one that was built."
+
+msgid "Deploy cancelled."
+msgstr "Deploy cancelled."
+
+#, possible-c-format, possible-boost-format
+msgid "Not deployed: %s"
+msgstr "Not deployed: %s"
+
+msgid "Deployed"
+msgstr "Deployed"
+
+#, possible-c-format, possible-boost-format
+msgid "Stop and delete the container %s and its image? The project and its versions stay."
+msgstr "Stop and delete the container %s and its image? The project and its versions stay."
+
+msgid "Remove the container"
+msgstr "Remove the container"
+
+msgid "Removing the container"
+msgstr "Removing the container"
+
+msgid "Stopping the container"
+msgstr "Stopping the container"
+
+msgid "The container and its image were removed."
+msgstr "The container and its image were removed."
+
+msgid "Stopped."
+msgstr "Stopped."
+
+#, possible-c-format, possible-boost-format
+msgid "Did not finish: %s"
+msgstr "Did not finish: %s"
+
+msgid "Removed the container"
+msgstr "Removed the container"
+
+msgid "Checking the container"
+msgstr "Checking the container"
+
+#, possible-c-format, possible-boost-format
+msgid "Could not check: %s"
+msgstr "Could not check: %s"
+
+msgid "No container engine was found. Install Docker Desktop or Podman Desktop and start it."
+msgstr "No container engine was found. Install Docker Desktop or Podman Desktop and start it."
+
+msgid "Not deployed yet."
+msgstr "Not deployed yet."
+
+#, possible-c-format, possible-boost-format
+msgid "Running on port %d."
+msgstr "Running on port %d."
+
+#, possible-c-format, possible-boost-format
+msgid "The container is %s."
+msgstr "The container is %s."
+
+msgid "Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers"
+msgstr "Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers"
+
+msgid "Local tools, Web app builder"
+msgstr "Local tools, Web app builder"

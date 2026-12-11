@@ -1154,6 +1154,10 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/InstallerBuilder/InstallerPlan.hpp
     GUI/InstallerBuilder/InstallerBuilderPanel.cpp
     GUI/InstallerBuilder/InstallerBuilderPanel.hpp
+    GUI/WebAppBuilder/WebAppPlan.cpp
+    GUI/WebAppBuilder/WebAppPlan.hpp
+    GUI/WebAppBuilder/WebAppBuilderPanel.cpp
+    GUI/WebAppBuilder/WebAppBuilderPanel.hpp
     GUI/GameServers/ServerModel.cpp
     GUI/GameServers/ServerModel.hpp
     GUI/GameServers/ServerSystem.cpp

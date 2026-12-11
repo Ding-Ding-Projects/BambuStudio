@@ -46,6 +46,7 @@ const std::vector<Tool> &tools()
         {"virtual-disks", "windows", L("Every VHD, VHDX and ISO you add: attach, create, grow, compact, chains, merge and Quick pack")},
         {"virtual-machine-manager", "windows", L("Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove")},
         {"installer-builder", "windows", L("Build Inno Setup, MSI, NSIS and portable zip installers from one project, then test install each one")},
+        {"container-web-app-builder", "windows", L("Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers")},
         {"drawing", "drawing", L("Draw on a capture of the plate with seven pens, versions and export, saved on this computer")},
         {"minecraft", "games", L("Create, adopt and run Java servers: console, every setting, players, versions, backups, schedules and a world generator")},
         {"extensions", "extensions", L("Steps after slicing, comment lines in exported G-code and commands of your own, each asking first")},

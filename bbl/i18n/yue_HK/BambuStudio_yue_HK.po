@@ -67375,3 +67375,391 @@ msgstr "由一個項目整 Inno Setup、MSI、NSIS 同免安裝 zip 安裝程式
 #. review-status: agent-drafted
 msgid "Local tools, Installer builder"
 msgstr "本機工具，安裝程式製作器"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Heading"
+msgstr "標題"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Button"
+msgstr "按鈕"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Divider"
+msgstr "分隔線"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "A blank line starts a new paragraph."
+msgstr "空一行就開新段落。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Picture"
+msgstr "圖片"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Description for screen readers"
+msgstr "俾螢幕閱讀器讀嘅描述"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Page: %s"
+msgstr "頁面：%s"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "A web or mail address"
+msgstr "網址或者電郵地址"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Goes to"
+msgstr "去邊度"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Web app builder"
+msgstr "網頁程式製作器"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Build a small website from pages and blocks, preview it in your browser, and deploy it in a container on this computer with a check that the right page answers."
+msgstr "用頁面同區塊整一個細網站，喺瀏覽器預覽，再喺呢部電腦嘅容器部署，並檢查回應嘅係啱嗰版頁面。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Versions..."
+msgstr "版本..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Pages"
+msgstr "頁面"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Add a page..."
+msgstr "加入頁面..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Rename..."
+msgstr "改名..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Blocks"
+msgstr "區塊"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Content"
+msgstr "內容"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Edit..."
+msgstr "編輯..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Site name"
+msgstr "網站名"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Pick..."
+msgstr "揀..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Theme colour"
+msgstr "主題顏色"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Dark theme"
+msgstr "深色主題"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Glass cards"
+msgstr "玻璃卡片"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Container engine"
+msgstr "容器引擎"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Port on this computer"
+msgstr "呢部電腦嘅連接埠"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "from the site name"
+msgstr "由網站名嚟"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Container name"
+msgstr "容器名"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Web server image"
+msgstr "網頁伺服器映像"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Preview in browser"
+msgstr "喺瀏覽器預覽"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Deploy"
+msgstr "部署"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Remove the container..."
+msgstr "移除容器..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "home"
+msgstr "主頁"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Blocks on %s"
+msgstr "%s 上面嘅區塊"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Ready to preview and deploy."
+msgstr "可以預覽同部署。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Deploying needs Windows with Docker Desktop or Podman Desktop. Preview works anywhere."
+msgstr "部署要用裝咗 Docker Desktop 或者 Podman Desktop 嘅 Windows。預覽喺邊度都用得。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Start a new site? Changes not saved in this one are lost."
+msgstr "開一個新網站？呢個網站未儲存嘅改動會冇咗。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Open a web app project"
+msgstr "開啟網頁程式項目"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Web app project"
+msgstr "網頁程式項目"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "This file is not a web app project: %s"
+msgstr "呢個檔案唔係網頁程式項目：%s"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Save the web app project"
+msgstr "儲存網頁程式項目"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Save the site first. Every save that changes something keeps a version beside the project file."
+msgstr "請先儲存網站。每次有改動嘅儲存都會喺項目檔案旁邊保留一個版本。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "No versions kept yet."
+msgstr "仲未保留任何版本。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Newest first. Choose one to see how it differs from the site as it is now."
+msgstr "最新嘅排先。揀一個睇吓佢同而家個網站有咩唔同。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "The same as the site now."
+msgstr "同而家個網站一樣。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Bringing it back undoes:"
+msgstr "攞返佢會撤銷："
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Bring it back"
+msgstr "攞返佢"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Add a page"
+msgstr "加入頁面"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Rename the page"
+msgstr "改頁面名"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Its address stays %s, so links to it keep working."
+msgstr "佢嘅地址保持係 %s，所以連去佢嘅連結照樣用得。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The home page cannot be removed. Rename it or change its blocks instead."
+msgstr "主頁唔可以移除。可以改佢個名或者改佢啲區塊。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Remove the page %s and its blocks?"
+msgstr "移除頁面 %s 同佢啲區塊？"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Fix the problems shown beside the site settings first."
+msgstr "請先修正網站設定旁邊顯示嘅問題。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Could not write the site: %s"
+msgstr "寫唔到個網站：%s"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Previewed"
+msgstr "已預覽"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Building and starting the container"
+msgstr "整緊同啟動緊容器"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Running at %s. The page that answers is the one that was built."
+msgstr "喺 %s 運行緊。回應嘅頁面就係整好嗰版。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Deploy cancelled."
+msgstr "已取消部署。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Not deployed: %s"
+msgstr "未部署：%s"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Deployed"
+msgstr "已部署"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Stop and delete the container %s and its image? The project and its versions stay."
+msgstr "停止並刪除容器 %s 同佢個映像？項目同佢啲版本會保留。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Remove the container"
+msgstr "移除容器"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Removing the container"
+msgstr "移除緊容器"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Stopping the container"
+msgstr "停緊容器"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The container and its image were removed."
+msgstr "容器同佢個映像已經移除。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Stopped."
+msgstr "已停止。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Did not finish: %s"
+msgstr "未完成：%s"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Removed the container"
+msgstr "已移除容器"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Checking the container"
+msgstr "檢查緊容器"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Could not check: %s"
+msgstr "檢查唔到：%s"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "No container engine was found. Install Docker Desktop or Podman Desktop and start it."
+msgstr "搵唔到容器引擎。請安裝 Docker Desktop 或者 Podman Desktop 再啟動佢。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Not deployed yet."
+msgstr "仲未部署。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Running on port %d."
+msgstr "喺連接埠 %d 運行緊。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "The container is %s."
+msgstr "容器狀態：%s。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers"
+msgstr "用頁面同區塊整網站，預覽，再部署去 Docker 或者 Podman 容器，並檢查回應嘅係啱嗰版頁面"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Local tools, Web app builder"
+msgstr "本機工具，網頁程式製作器"

@@ -102,7 +102,7 @@ static void test_filters()
     CHECK(!passes_filter(*ready, kNotBuiltFilter));
     const char *pending_ids[] = {
         "path-drop-helper", "remote-quick-pack",
-        "container-web-app-builder", "minecraft-whitelist-approval", "local-installer-release",
+        "minecraft-whitelist-approval", "local-installer-release",
     };
     for (const char *id : pending_ids) {
         const Feature *pending = find(id);
