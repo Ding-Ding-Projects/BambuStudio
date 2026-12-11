@@ -473,7 +473,7 @@ function ReturnPreviewPage()
 	let nMode=m_ProfileItem["model"].length;
 	
 	if( nMode==1)
-		document.location.href="../3/index.html";
+		document.location.href="../terms/index.html";
 	else
 		document.location.href="../21/index.html";	
 }

@@ -266,11 +266,7 @@ public:
     // debug mode — the boolean preference rows are now MD3 SwitchButtons.
     ::SwitchButton * m_developer_mode_ckeckbox   = {nullptr};
     ::SwitchButton * m_internal_developer_mode_ckeckbox = {nullptr};
-    ::SwitchButton * m_privacy_checkbox          = {nullptr};
 
-    // Re-apply the minor UEP lock to the "Join User Experience Program" switch
-    // after an async decision update, so an open Preferences page reflects it live.
-    void refresh_privacy_checkbox();
 
     wxString m_developer_mode_def;
     wxString m_internal_developer_mode_def;

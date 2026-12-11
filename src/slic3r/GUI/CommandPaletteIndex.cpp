@@ -112,7 +112,6 @@ const std::vector<PreferenceEntry> &preference_entries()
         {"enable_beta_version_update", L("Support beta version update"), L("Receive beta version updates"), PageGeneral},
         {"auto_update", L("Update automatically"), L("Download new versions in the background"), PageGeneral},
         {"network_plugin_auto_install", L("Install the network plug-in automatically"), L("Install the Bambu Network Plug-in without asking"), PageGeneral},
-        {"privacyuse", L("Join the User Experience Improvement Program"), "", PageGeneral},
         {"download_path", L("Downloads"), L("Folder downloaded files are saved to"), PageGeneral},
         {"external_editor", L("External editor"), L("Editor used by File > Open in External Editor"), PageGeneral},
         {"external_editor_path", L("External editor path"), L("Executable used by the Custom external editor"), PageGeneral},

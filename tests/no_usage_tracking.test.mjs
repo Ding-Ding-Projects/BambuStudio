@@ -52,3 +52,27 @@ assert.doesNotMatch(check, /track_header|track_event|"privacyuse", true/);
 assert.doesNotMatch(app, /set\("firstguide", "privacyuse", true\)/);
 
 console.log('no usage tracking: all checks passed');
+
+// The program's opt-in is gone everywhere: no Preferences row, no palette
+// entry, no first-run page, no terms dialog, no notice when binding a printer.
+const prefs = read('src/slic3r/GUI/Preferences.cpp');
+assert.doesNotMatch(prefs, /User Experience Improvement Program|"privacyuse"|UxProgramTermsDialog/);
+assert.doesNotMatch(read('src/slic3r/GUI/CommandPaletteIndex.cpp'), /"privacyuse"/);
+const guide = read('src/slic3r/GUI/WebGuideDialog.cpp');
+assert.doesNotMatch(guide, /user_private_choice|show_ux_program_terms|UxProgramTermsDialog|"privacyuse"/);
+assert.doesNotMatch(read('src/slic3r/CMakeLists.txt'), /UxProgramTermsDialog/);
+const bind = read('src/slic3r/GUI/BindDialog.cpp');
+assert.doesNotMatch(bind, /User Experience Improvement/);
+assert.match(bind, /m_bind_job->set_improved\(false\);/);
+assert.doesNotMatch(bind, /set_improved\(m_/);
+for (const page of ['3', '31', '32'])
+  assert.throws(() => statSync(path.join(root, 'resources/web/guide', page)), `guide page ${page} must be removed`);
+
+// The terms of use stay at first start: agreeing still goes through the terms
+// page and is still reported, before the printer pages.
+const terms = read('resources/web/guide/terms/terms.js');
+assert.match(terms, /function Agree\(\)[\s\S]*?SendClauseChoice\('agree'\);[\s\S]*?RequestProfile\(\);/);
+assert.match(guide, /"studio_guide_terms_of_use_enable", "TOU"/);
+assert.match(read('resources/web/guide/12/funny-disclosure.js'), /'\.\.\/terms\/index\.html'/);
+
+console.log('no usage tracking opt-in, terms kept: all checks passed');

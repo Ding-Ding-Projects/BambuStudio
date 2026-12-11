@@ -41,7 +41,6 @@
 #include "Schedule/ScheduledSettings.hpp"
 #include "Schedule/ScheduledSettingsPanel.hpp"
 #include "BilingualRegistry.hpp"
-#include "UxProgramTermsDialog.hpp"
 #include "Widgets/StateColor.hpp"
 #include "Widgets/WebView.hpp"
 #include "libslic3r/AppConfig.hpp"
@@ -146,12 +145,6 @@ static wxString language_display_name(const wxLanguageInfo *info)
     };
     const auto found = names.find(static_cast<wxLanguage>(info->Language));
     return found == names.end() ? info->Description : found->second;
-}
-
-static wxString minor_restricted_tip()
-{
-    return _L("For users under the age of majority, some services will be restricted. "
-              "This is managed by your parent or guardian in Family Hub.");
 }
 
 // Scrolled panel used for every Preferences tab. wxScrolledWindow's default
@@ -1436,9 +1429,7 @@ wxBoxSizer *PreferencesDialog::create_item_checkbox(wxString title, wxWindow *pa
     auto checkbox = new ::SwitchButton(parent, wxID_ANY);
     checkbox->SetName(title);
     m_checkbox_list[m_checkbox_list.size()] = checkbox;
-    if (param == "privacyuse") {
-        checkbox->SetValue((app_config->get("firstguide", param) == "true") ? true : false);
-    } else if (param == "auto_stop_liveview") {
+    if (param == "auto_stop_liveview") {
         checkbox->SetValue(app_config->get("liveview", "keep_liveview") != "false");
     } else {
         checkbox->SetValue((app_config->get(param) == "true") ? true : false);
@@ -1471,19 +1462,7 @@ wxBoxSizer *PreferencesDialog::create_item_checkbox(wxString title, wxWindow *pa
 
     //// save config
     checkbox->Bind(wxEVT_TOGGLEBUTTON, [this, checkbox, param](wxCommandEvent &e) {
-        if (param == "privacyuse") {
-            app_config->set("firstguide", param, checkbox->GetValue());
-            NetworkAgent* agent = GUI::wxGetApp().getAgent();
-            if (!checkbox->GetValue()) {
-                if (agent) {
-                    agent->track_enable(false);
-                    agent->track_remove_files();
-                }
-            }
-            wxGetApp().save_privacy_policy_history(checkbox->GetValue(), "preferences");
-            app_config->save();
-        }
-        else if (param == "auto_stop_liveview") {
+        if (param == "auto_stop_liveview") {
             app_config->set("liveview", "keep_liveview", checkbox->GetValue());
             app_config->save();
         }
@@ -1629,20 +1608,14 @@ wxBoxSizer *PreferencesDialog::create_item_checkbox(wxString title, wxWindow *pa
     //// for debug mode
     if (param == "developer_mode") { m_developer_mode_ckeckbox = checkbox; }
     if (param == "internal_developer_mode") { m_internal_developer_mode_ckeckbox = checkbox; }
-    if (param == "privacyuse") { m_privacy_checkbox = checkbox; }
 
 
     checkbox->SetToolTip(tooltip);
     register_option_row(param, m_sizer_checkbox);
-    // privacyuse and auto_stop_liveview are kept outside the app section, so
-    // their built-in defaults are not this row's to restore.
-    if (param != "privacyuse" && param != "auto_stop_liveview")
+    // auto_stop_liveview is kept outside the app section, so its built-in
+    // default is not this row's to restore.
+    if (param != "auto_stop_liveview")
         register_setter(param, checkbox, [checkbox](const std::string &value) { return drive_switch(checkbox, value); });
-    if (param == "privacyuse" && wxGetApp().is_uep_force_disabled()) {
-        checkbox->SetValue(wxGetApp().is_uep_force_checked());
-        checkbox->Enable(false);
-        checkbox_title->SetToolTip(minor_restricted_tip());
-    }
     return m_sizer_checkbox;
 }
 
@@ -1885,10 +1858,7 @@ PreferencesDialog::PreferencesDialog(wxWindow *parent, wxWindowID id, const wxSt
         event.Skip();
         });
 
-    // Register so an async UEP decision update can refresh the checkbox live, and
-    // re-fetch the UEP decision on open to keep telemetry enable/disable in sync.
     wxGetApp().set_preferences_dialog(this);
-    wxGetApp().fetch_uep_decision();
 
     // Preferences is modal, so a wording file dropped on it never reaches the
     // main window. It takes the same drop itself: one .json applies personal
@@ -3481,18 +3451,6 @@ PreferencesDialog::~PreferencesDialog()
     m_hash_selector.clear();
 }
 
-void PreferencesDialog::refresh_privacy_checkbox()
-{
-    if (!m_privacy_checkbox) return;
-    if (wxGetApp().is_uep_force_disabled()) {
-        m_privacy_checkbox->SetValue(wxGetApp().is_uep_force_checked());
-        m_privacy_checkbox->Enable(false);
-    } else {
-        m_privacy_checkbox->Enable(true);
-        m_privacy_checkbox->SetValue(app_config->get("firstguide", "privacyuse") == "true");
-    }
-}
-
 void PreferencesDialog::on_dpi_changed(const wxRect &suggested_rect) {
     for (auto item : m_button_list) {
         item.second->Rescale();
@@ -4527,19 +4485,6 @@ wxWindow *PreferencesDialog::create_general_tab()
                                                          _L("Download and install the Bambu Network Plug-in in the background when it is missing or out of date, without asking. Turn this off to be asked first."),
                                                          50, "network_plugin_auto_install");
 
-    // User Experience Improvement Program + "what data" hyperlink.
-    auto  item_priv_policy = create_item_checkbox(_L("Join the User Experience Improvement Program."), scrolled, "", 50, "privacyuse");
-    auto *hyperlink        = new Label(scrolled, wxString::FromUTF8(_CTX_utf8(L_CONTEXT("Learn more", "Preferences"), "Preferences")));
-    hyperlink->SetFont(Label::Head_13);
-    hyperlink->SetForegroundColour(ThemeColor::Link);
-    hyperlink->Bind(wxEVT_ENTER_WINDOW, [this](auto& e) { SetCursor(wxCURSOR_HAND); });
-    hyperlink->Bind(wxEVT_LEAVE_WINDOW, [this](auto& e) { SetCursor(wxCURSOR_ARROW); });
-    hyperlink->Bind(wxEVT_LEFT_DOWN, [this](auto &e) {
-        UxProgramTermsDialog dlg(this);
-        dlg.ShowModal();
-    });
-    item_priv_policy->GetItem(1)->SetProportion(0);
-    item_priv_policy->Insert(item_priv_policy->GetItemCount() - 1, hyperlink, wxSizerFlags().CenterVertical().Proportion(1));
 
     // Download path row lives inside the General Settings section (Figma:
     // "下载地址" as a plain row, no separate "Downloads" section title).
@@ -4581,7 +4526,6 @@ wxWindow *PreferencesDialog::create_general_tab()
     sizer->Add(item_beta_version_update, flags);
     sizer->Add(item_auto_update, flags);
     sizer->Add(item_plugin_auto_install, flags);
-    sizer->Add(item_priv_policy, flags);
     sizer->Add(item_downloads, flags);
     sizer->Add(create_item_downloads(scrolled, 50, "preferred_save_folder"), flags);
     auto *profile_row = new wxPanel(scrolled);
@@ -5598,7 +5542,6 @@ void PreferencesDialog::on_reset_preferences()
         "enable_beta_version_update",
         "auto_update",
         "network_plugin_auto_install",
-        "privacyuse",
         "download_path",
         "webview_auto_fill",
         "associate_3mf",

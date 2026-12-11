@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -47,16 +47,22 @@ const hostPayload = (english, cantonese, extra = {}) => ({
 
 const plain = (html) => html.replace(/<[^>]*>/g, '');
 
-test('the guide routes region -> funny levels -> consent -> experience programme, both ways', () => {
+test('the guide routes region -> funny levels -> consent -> printers, both ways', () => {
   const region = read(`${guide}/11/11.js`);
   assert.match(stripComments(region), /window\.location\.href="\.\.\/12\/index\.html\?region="\+encodeURIComponent\(RegionFinal\)/);
   assert.doesNotMatch(stripComments(region), /\.\.\/3\/index\.html/, 'the region page must not skip the funny-level step');
 
-  const programme = stripMarkupComments(read(`${guide}/3/index.html`));
-  assert.match(programme, /id="PreBtn" onclick="window\.open\('\.\.\/terms\/index\.html\?'\+GetGetStr\(\),'_self'\)"/);
+  // The experience programme page is gone: agreeing to the terms goes straight
+  // to the printer pages, and their Back returns to the terms.
+  assert.equal(existsSync(path.join(repoDir, guide, "3", "index.html")), false, 'the experience programme page is removed');
+  const printers = stripMarkupComments(read(`${guide}/21/index.html`));
+  assert.match(printers, /id="PreBtn"[^>]*onclick="window\.open\('\.\.\/terms\/index\.html','_self'\)"/);
 
   const terms = read(`${guide}/terms/terms.js`);
-  assert.match(terms, /function Agree\(\)[\s\S]*?SendClauseChoice\('agree'\);[\s\S]*?\.\.\/3\/index\.html\?region=/);
+  assert.match(terms, /function Agree\(\)[\s\S]*?SendClauseChoice\('agree'\);[\s\S]*?RequestProfile\(\);/);
+  assert.match(terms, /"request_userguide_profile"/);
+  assert.match(terms, /\.\.\/22\/index\.html[\s\S]*\.\.\/21\/index\.html/);
+  assert.doesNotMatch(terms, /\.\.\/3\/index\.html/);
   assert.match(terms, /function GotoBack\(\)[\s\S]*?\.\.\/12\/index\.html\?dir=back&region=/);
   const sandbox = loadDisclosure('en');
   assert.equal(sandbox.FunnyDisclosureRoute('back', 'Europe'), '../11/index.html');

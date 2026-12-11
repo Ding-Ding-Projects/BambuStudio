@@ -173,7 +173,7 @@ function BuildFunnyDisclosureCopy(state)
 }
 
 // Where Back and Next lead. The step sits between the region page (11) and
-// the experience programme page (3); the region chosen on 11 travels on to 3.
+// the terms page; the region chosen on 11 travels on to the terms.
 function FunnyDisclosureRoute(direction, region)
 {
 	if (direction === 'back')

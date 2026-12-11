@@ -117,7 +117,6 @@ private:
     wxString        m_result_extra;
     bool            m_show_error_info_state = true;
     bool            m_allow_privacy{false};
-    bool            m_allow_notice{false};
     int             m_result_code;
     std::shared_ptr<int>     m_tocken;
 

@@ -29,7 +29,6 @@
 #include <mutex>
 
 #include "MainFrame.hpp"
-#include "UxProgramTermsDialog.hpp"
 #include <boost/dll.hpp>
 #include <slic3r/GUI/Widgets/WebView.hpp>
 #include <slic3r/Utils/Http.hpp>
@@ -322,8 +321,6 @@ GuideFrame::GuideFrame(GUI_App *pGUI, long style)
         ShowHeaderClose(false);
     // INI
     m_SectionName = "firstguide";
-    m_PrivacyUse    = "";
-    m_PrivacyUse  = wxGetApp().app_config->get(std::string(m_SectionName.mb_str()), "privacyuse");
     m_GuideFinish   = false;
 
     InstallNetplugin = false;
@@ -612,6 +609,9 @@ void GuideFrame::OnScriptMessage(wxWebViewEvent &evt)
             if (strAction == "agree") {
                 // consent is reported on user_guide_finish, after the chosen region has been saved to app_config
                 m_UserClauseAgreed = true;
+                // The terms are the last consent step: the guide counts as
+                // finished from here, as it did after the old programme page.
+                m_GuideFinish = true;
                 BOOST_LOG_TRIVIAL(info) << "terms of use and privacy policy agreed in setup wizard";
             } else if (strAction == "refuse") {
                 BOOST_LOG_TRIVIAL(info) << "terms of use declined, show confirm dialog";
@@ -631,18 +631,6 @@ void GuideFrame::OnScriptMessage(wxWebViewEvent &evt)
                     // OK / X: stay on the terms page
                 });
             }
-        } else if (strCmd == "user_private_choice") {
-            wxString strAction = j["data"]["action"];
-
-            if (strAction == "agree") {
-                m_PrivacyUse = "true";
-                wxGetApp().save_privacy_policy_history(true, "user_privacy_choice");
-            } else {
-                m_PrivacyUse = "false";
-                wxGetApp().save_privacy_policy_history(false, "user_privacy_choice");
-            }
-
-            m_GuideFinish = true;
         }
         else if (strCmd == "request_userguide_profile") {
             json m_Res = json::object();
@@ -713,11 +701,6 @@ void GuideFrame::OnScriptMessage(wxWebViewEvent &evt)
             }
         }
         else if (strCmd == "user_guide_finish") {
-            if (wxGetApp().app_config) {
-                std::string last = wxGetApp().app_config->get(std::string(m_SectionName.mb_str()), "privacyuse");
-                if (m_PrivacyUse != last)
-                    wxGetApp().save_privacy_policy_history(m_PrivacyUse == "true", "user_guide");
-            }
             SaveProfile();
 
             std::string oldregion = m_ProfileJson["region"];
@@ -772,13 +755,6 @@ void GuideFrame::OnScriptMessage(wxWebViewEvent &evt)
             std::string strUrl = j["url"];
 
             wxLaunchDefaultBrowser(strUrl);
-        }
-        else if (strCmd == "show_ux_program_terms")
-        {
-            wxGetApp().CallAfter([this] {
-                UxProgramTermsDialog dlg(this);
-                dlg.ShowModal();
-            });
         }
         else if (const std::optional<FirstRunFunnyDisclosure::Request> funny_request = FirstRunFunnyDisclosure::parse_request(j))
         {
@@ -908,13 +884,6 @@ bool GuideFrame::IsFirstUse()
 
 int GuideFrame::SaveProfile()
 {
-    //privacy
-    if (m_PrivacyUse == "true") {
-        m_MainPtr->app_config->set(std::string(m_SectionName.mb_str()), "privacyuse", true);
-    }
-    else if (m_PrivacyUse == "false")
-        m_MainPtr->app_config->set(std::string(m_SectionName.mb_str()), "privacyuse", false);
-
     m_MainPtr->app_config->set("region", m_Region);
     wxGetApp().update_log_sink_region();
 

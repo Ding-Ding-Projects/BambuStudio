@@ -480,9 +480,7 @@ PingCodeBindDialog::~PingCodeBindDialog() {
 
 
      wxWrapSizer* sizer_privacy_agreement =  new wxWrapSizer( wxHORIZONTAL, wxWRAPSIZER_DEFAULT_FLAGS );
-     wxWrapSizer* sizere_notice_agreement=  new wxWrapSizer( wxHORIZONTAL, wxWRAPSIZER_DEFAULT_FLAGS );
      wxBoxSizer* sizer_privacy_body = new wxBoxSizer(wxHORIZONTAL);
-     wxBoxSizer* sizere_notice_body = new wxBoxSizer(wxHORIZONTAL);
 
      auto m_checkbox_privacy = new CheckBox(m_panel_agreement, wxID_ANY);
      auto m_st_privacy_title = new Label(m_panel_agreement, _L("Read and accept"));
@@ -528,7 +526,6 @@ PingCodeBindDialog::~PingCodeBindDialog() {
      m_link_privacy_title->Bind(wxEVT_ENTER_WINDOW, [this](auto& e) {SetCursor(wxCURSOR_HAND);});
      m_link_privacy_title->Bind(wxEVT_LEAVE_WINDOW, [this](auto& e) {SetCursor(wxCURSOR_ARROW);});
 
-     sizere_notice_agreement->Add(0, 0, 0, wxTOP, FromDIP(4));
      sizer_privacy_agreement->Add(m_st_privacy_title, 0, wxALIGN_CENTER, 0);
      sizer_privacy_agreement->Add(0, 0, 0, wxLEFT, FromDIP(5));
      sizer_privacy_agreement->Add(m_link_Terms_title, 0, wxALIGN_CENTER, 0);
@@ -540,56 +537,15 @@ PingCodeBindDialog::~PingCodeBindDialog() {
      sizer_privacy_body->Add(sizer_privacy_agreement, 1, wxEXPAND, 0);
 
 
-     wxString notice_title = _L("We ask for your help to improve everyone's printer");
-     wxString notice_link_title = _L("Statement about User Experience Improvement Program");
-
-     auto m_checkbox_notice = new CheckBox(m_panel_agreement, wxID_ANY);
-     auto m_st_notice_title = new Label(m_panel_agreement, notice_title);
-     m_st_notice_title->SetFont(Label::Body_13);
-     m_st_notice_title->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurface));
-
-     auto m_link_notice_title = new Label(m_panel_agreement, notice_link_title);
-     m_link_notice_title->SetFont(Label::Head_13);
-     m_link_notice_title->SetMaxSize(wxSize(FromDIP(450), -1));
-     m_link_notice_title->Wrap(FromDIP(450));
-     m_link_notice_title->SetForegroundColour(StateColor::semantic(MD3::Role::Primary));
-     m_link_notice_title->Bind(wxEVT_ENTER_WINDOW, [this](auto& e) {SetCursor(wxCURSOR_HAND); });
-     m_link_notice_title->Bind(wxEVT_LEAVE_WINDOW, [this](auto& e) {SetCursor(wxCURSOR_ARROW); });
-     m_link_notice_title->Bind(wxEVT_LEFT_DOWN, [this](auto& e) {
-         wxString txt = _L("In the 3D Printing community, we learn from each other's successes and failures to adjust our own slicing parameters and settings. %s follows the same principle and uses machine learning to improve its performance from the successes and failures of the vast number of prints by our users. We are training %s to be smarter by feeding them the real-world data. If you are willing, this service will access information from your error logs and usage logs, which may include information described in  Privacy Policy. We will not collect any Personal Data by which an individual can be identified directly or indirectly, including without limitation names, addresses, payment information, or phone numbers. By enabling this service, you agree to these terms and the statement about Privacy Policy.");
-         ConfirmBeforeSendDialog confirm_dlg(this, wxID_ANY, _L("Statement on User Experience Improvement Plan"), ConfirmBeforeSendDialog::ButtonStyle::ONLY_CONFIRM);
-
-         wxString model_id_text;
-
-         if (m_machine_info) {
-             model_id_text = m_machine_info->get_printer_type_display_str();
-         }
-         confirm_dlg.update_text(wxString::Format(txt, model_id_text, model_id_text));
-         confirm_dlg.CenterOnParent();
-         confirm_dlg.on_show();
-     });
-
-     sizere_notice_agreement->Add(0, 0, 0, wxTOP, FromDIP(4));
-     sizere_notice_agreement->Add(m_st_notice_title, 0, 0, wxALIGN_CENTER, 0);
-     sizere_notice_agreement->Add(0, 0, 0, wxLEFT, FromDIP(2));
-     sizere_notice_agreement->Add(m_link_notice_title, 0, 0, wxALIGN_CENTER, 0);
-
-     sizere_notice_body->Add(m_checkbox_notice, 0, wxALL, 0);
-     sizere_notice_body->Add(0, 0, 0, wxLEFT, FromDIP(8));
-     sizere_notice_body->Add(sizere_notice_agreement, 1, wxEXPAND, 0);
-
+     // The usage data program is removed: there is no notice
+     // to opt in to, and the printer is always bound without it.
      wxBoxSizer* sizer_agreement = new wxBoxSizer(wxVERTICAL);
      sizer_agreement->Add(sizer_privacy_body, 1, wxEXPAND, 0);
-     sizer_agreement->Add(sizere_notice_body, 1, wxEXPAND, 0);
 
 
      m_checkbox_privacy->Bind(wxEVT_TOGGLEBUTTON, [this, m_checkbox_privacy](auto& e) {
          m_allow_privacy = m_checkbox_privacy->GetValue();
          m_button_bind->Enable(m_allow_privacy);
-         e.Skip();
-     });
-     m_checkbox_notice->Bind(wxEVT_TOGGLEBUTTON, [this, m_checkbox_notice](auto& e) {
-         m_allow_notice = m_checkbox_notice->GetValue();
          e.Skip();
      });
 
@@ -880,12 +836,7 @@ PingCodeBindDialog::~PingCodeBindDialog() {
      m_bind_job = std::make_shared<BindJob>(m_status_bar, wxGetApp().plater(),
          m_machine_info->get_dev_id(), m_machine_info->get_dev_ip(), m_machine_info->get_show_printer_type(), m_machine_info->bind_sec_link, m_machine_info->bind_ssdp_version);
 
-     if (m_machine_info && (m_machine_info->get_printer_series() == PrinterSeries::SERIES_X1)) {
-         m_bind_job->set_improved(false);
-     }
-     else {
-         m_bind_job->set_improved(m_allow_notice);
-     }
+     m_bind_job->set_improved(false);
 
      m_bind_job->set_event_handle(this);
      m_bind_job->start();
@@ -915,7 +866,6 @@ void BindMachineDialog::update_machine_info(MachineObject* info)
 void BindMachineDialog::on_show(wxShowEvent &event)
 {
     m_allow_privacy = false;
-    m_allow_notice  = false;
     m_result_code   = 0;
     m_result_extra  = wxEmptyString;
     m_result_info   = wxEmptyString;

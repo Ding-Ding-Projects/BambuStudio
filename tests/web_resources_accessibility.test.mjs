@@ -14,7 +14,6 @@ const projectHtml = [
 ]
 
 const guideHtml = [
-  'resources/web/guide/3/index.html',
   'resources/web/guide/5/index.html',
   'resources/web/guide/6/index.html',
   'resources/web/guide/11/index.html',
@@ -23,13 +22,10 @@ const guideHtml = [
   'resources/web/guide/22/index.html',
   'resources/web/guide/23/index.html',
   'resources/web/guide/24/index.html',
-  'resources/web/guide/31/index.html',
-  'resources/web/guide/32/32.html',
 ]
 
 const activeGuideJs = [
   'resources/web/guide/js/common.js',
-  'resources/web/guide/3/3.js',
   'resources/web/guide/5/5.js',
   'resources/web/guide/6/6.js',
   'resources/web/guide/11/11.js',
@@ -39,8 +35,6 @@ const activeGuideJs = [
   'resources/web/guide/22/22.js',
   'resources/web/guide/23/23.js',
   'resources/web/guide/24/24.js',
-  'resources/web/guide/31/31.js',
-  'resources/web/guide/32/32.js',
 ]
 
 test('Project WebViews preserve browser zoom and keyboard behavior', async () => {

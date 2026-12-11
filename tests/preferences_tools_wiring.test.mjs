@@ -9,7 +9,7 @@
 //   disabled (locked), and the setters drive the row's own control.
 // - The info panel's Reset and the Related chips act after their click
 //   returns, because acting rebuilds the panel the button lives in.
-// - The consent row (privacyuse) gets no setter.
+// - The live view row (auto_stop_liveview) gets no setter.
 // - Text fields and sliders reset and import through their own Enter or
 //   commit, and only with a value their validator would let through.
 // - YAML, TOML and XML exports are turned into JSON before the import plan.
@@ -72,7 +72,7 @@ function checkSetters(text) {
     const combo = code(body(text, 'bool drive_combo('));
     assert.match(combo, /GetDropDown\(\)\.GetEventHandler\(\)->ProcessEvent\(picked\)/, 'a choice change runs the row handler');
     const checkbox = code(body(text, 'wxBoxSizer *PreferencesDialog::create_item_checkbox('));
-    assert.match(checkbox, /if \(param != "privacyuse" && param != "auto_stop_liveview"\)\s*register_setter\(/, 'the consent row has no setter');
+    assert.match(checkbox, /if \(param != "auto_stop_liveview"\)\s*register_setter\(/, 'the live view row has no setter');
     const undo = code(body(text, 'bool PreferencesDialog::undo_last_change('));
     assert.match(undo, /PreferencePlans::plan_undo\(/);
     assert.match(undo, /!set_value\(plan\.key, plan\.value\)/);
@@ -144,7 +144,7 @@ test('each checker fails on a broken copy', () => {
         "    if (MessageDialog(this, question, _L(\"Import preferences\"), wxOK | wxCANCEL | wxICON_QUESTION).ShowModal() != wxID_OK) return;\n",
         '')));
     assert.throws(() => checkSetters(broken(source, ' && (it->second.control == nullptr || it->second.control->IsEnabled())', '')));
-    assert.throws(() => checkSetters(broken(source, 'if (param != "privacyuse" && param != "auto_stop_liveview")\n        register_setter(',
+    assert.throws(() => checkSetters(broken(source, 'if (param != "auto_stop_liveview")\n        register_setter(',
                                             'if (true)\n        register_setter(')));
     assert.throws(() => checkPanel(broken(source, `            reset->Bind(wxEVT_BUTTON, [this, key, target](wxCommandEvent &) {
                 CallAfter([this, key, target]() {

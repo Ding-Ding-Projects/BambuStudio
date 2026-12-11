@@ -406,8 +406,6 @@ set(SLIC3R_GUI_SOURCES
     GUI/WebGuideDialog.hpp
     GUI/WebGuideDialog.cpp
     GUI/FirstRunFunnyDisclosure.hpp
-    GUI/UxProgramTermsDialog.hpp
-    GUI/UxProgramTermsDialog.cpp
     GUI/WebUserLoginDialog.cpp
     GUI/WebUserLoginDialog.hpp
     GUI/ConfigManipulation.cpp

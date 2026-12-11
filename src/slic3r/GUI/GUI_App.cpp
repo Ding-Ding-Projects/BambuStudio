@@ -6249,8 +6249,6 @@ bool GUI_App::apply_uep_gate(UepFamilyGate new_gate, bool force)
     // The gate still decides the account checks below, but it can no longer
     // turn usage tracking on: the program is removed and tracking stays off.
     check_track_enable();
-    if (m_preferences_dialog)
-        m_preferences_dialog->refresh_privacy_checkbox();
     if (changed) {
         BOOST_LOG_TRIVIAL(info) << "apply_uep_gate: UEP family gate changed "
             << static_cast<int>(old_gate) << " -> " << static_cast<int>(new_gate);

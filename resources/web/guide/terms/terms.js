@@ -1,4 +1,4 @@
-// 使用条款与隐私政策页：地区页(11) -> 本页(12) -> 用户体验改进计划页(3)
+// Terms of use and privacy policy: region page (11) -> this page -> printer pages (21 or 22)
 var m_RegionRaw = '';
 
 function OnInit()
@@ -68,5 +68,31 @@ function Agree()
 {
 	SendClauseChoice('agree');
 
-	window.location.href = "../3/index.html?region=" + encodeURIComponent(m_RegionRaw);
+	RequestProfile();
+}
+
+// After the terms, go straight to choosing printers: one printer model goes to
+// its own page (22), more go to the list (21).
+function RequestProfile()
+{
+	var tSend = {};
+	tSend['sequence_id'] = Math.round(new Date() / 1000);
+	tSend['command'] = "request_userguide_profile";
+
+	SendWXMessage( JSON.stringify(tSend) );
+}
+
+function HandleStudio( pVal )
+{
+	if (pVal['command'] == 'response_userguide_profile')
+		HandleModelInfo(pVal['response']);
+}
+
+function HandleModelInfo( pVal )
+{
+	let Modellist = pVal["model"];
+	if (Modellist != null && Modellist.length == 1)
+		window.location.href = "../22/index.html";
+	else
+		window.location.href = "../21/index.html";
 }
