@@ -42886,3 +42886,51 @@ msgstr "Slow first layer to 50%"
 
 msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
 msgstr "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
+
+msgid "%d of %d slots match"
+msgstr "%d of %d slots match"
+
+msgid "%s. Enter uses slot %s."
+msgstr "%s. Enter uses slot %s."
+
+msgid "No slots match."
+msgstr "No slots match."
+
+msgid "Search slots"
+msgstr "Search slots"
+
+msgid "Type a slot, filament name, type or colour. Up and Down pick a slot, Enter uses it."
+msgstr "Type a slot, filament name, type or colour. Up and Down pick a slot, Enter uses it."
+
+msgid "Up and Down pick a slot, Enter uses it."
+msgstr "Up and Down pick a slot, Enter uses it."
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Panels over the 3D view are see-through. Turn off for solid panels."
+msgstr "Panels over the 3D view are see-through. Turn off for solid panels."
+
+msgid "Choose default save folder"
+msgstr "Choose default save folder"
+
+msgid "Folder unavailable"
+msgstr "Folder unavailable"
+
+msgid "Drop a folder here, not a file."
+msgstr "Drop a folder here, not a file."
+
+msgid "Drop a folder here, or choose Browse."
+msgstr "Drop a folder here, or choose Browse."
+
+msgid "Drop one folder at a time."
+msgstr "Drop one folder at a time."
+
+msgid "Drop the editor's program file here, or choose Browse."
+msgstr "Drop the editor's program file here, or choose Browse."
+
+msgid "Drop the editor's program file here."
+msgstr "Drop the editor's program file here."
+
+msgid "Editor unavailable"
+msgstr "Editor unavailable"

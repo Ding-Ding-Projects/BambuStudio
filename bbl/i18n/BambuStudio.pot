@@ -40822,3 +40822,53 @@ msgstr ""
 
 msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
 msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%d of %d slots match"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s. Enter uses slot %s."
+msgstr ""
+
+msgid "No slots match."
+msgstr ""
+
+msgid "Search slots"
+msgstr ""
+
+msgid "Type a slot, filament name, type or colour. Up and Down pick a slot, Enter uses it."
+msgstr ""
+
+msgid "Up and Down pick a slot, Enter uses it."
+msgstr ""
+
+msgid "Glass"
+msgstr ""
+
+msgid "Panels over the 3D view are see-through. Turn off for solid panels."
+msgstr ""
+
+msgid "Choose default save folder"
+msgstr ""
+
+msgid "Folder unavailable"
+msgstr ""
+
+msgid "Drop a folder here, not a file."
+msgstr ""
+
+msgid "Drop a folder here, or choose Browse."
+msgstr ""
+
+msgid "Drop one folder at a time."
+msgstr ""
+
+msgid "Drop the editor's program file here, or choose Browse."
+msgstr ""
+
+msgid "Drop the editor's program file here."
+msgstr ""
+
+msgid "Editor unavailable"
+msgstr ""

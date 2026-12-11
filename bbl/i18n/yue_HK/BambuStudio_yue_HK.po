@@ -66633,3 +66633,83 @@ msgstr "首層減速至 50%"
 #. review-status: agent-drafted
 msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
 msgstr "整個首層用平時一半速度打印，令底層黐得更穩。適用於所有首層速度，包括首層填充速度。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "%d of %d slots match"
+msgstr "%d 個槽位符合（共 %d 個）"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "%s. Enter uses slot %s."
+msgstr "%s。撳 Enter 用槽位 %s。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "No slots match."
+msgstr "冇槽位符合。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Search slots"
+msgstr "搜尋槽位"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Type a slot, filament name, type or colour. Up and Down pick a slot, Enter uses it."
+msgstr "輸入槽位、耗材名稱、類型或顏色。用上下鍵揀槽位，撳 Enter 就用。"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Up and Down pick a slot, Enter uses it."
+msgstr "用上下鍵揀槽位，撳 Enter 就用。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Glass"
+msgstr "玻璃"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Panels over the 3D view are see-through. Turn off for solid panels."
+msgstr "3D 視圖上面嘅面板會半透明。熄咗就變實色面板。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Choose default save folder"
+msgstr "揀預設儲存資料夾"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Folder unavailable"
+msgstr "用唔到呢個資料夾"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Drop a folder here, not a file."
+msgstr "請將資料夾拖到呢度，唔係檔案。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Drop a folder here, or choose Browse."
+msgstr "將資料夾拖到呢度，或者撳瀏覽。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Drop one folder at a time."
+msgstr "每次拖一個資料夾。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Drop the editor's program file here, or choose Browse."
+msgstr "將編輯器程式檔拖到呢度，或者撳瀏覽。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Drop the editor's program file here."
+msgstr "請將編輯器程式檔拖到呢度。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Editor unavailable"
+msgstr "用唔到呢個編輯器"
