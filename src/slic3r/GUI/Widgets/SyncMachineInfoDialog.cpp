@@ -360,7 +360,7 @@ void PaintSpoolTag(wxGraphicsContext *gc, int cx, int cy, int outer_r)
     const double tag_h = 3.0 * s;
     const double tag_x = cx + 12.0 * s; // 38 - 26 (center)
     const double tag_y = cy - tag_h / 2.0;
-    gc->SetBrush(wxBrush(ThemeColor::Grey500));
+    gc->SetBrush(wxBrush(C(ThemeColor::Grey500)));
     gc->SetPen(*wxTRANSPARENT_PEN);
     gc->DrawRoundedRectangle(tag_x, tag_y, tag_w, tag_h, tag_h / 2.0);
 }

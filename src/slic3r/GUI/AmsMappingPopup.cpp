@@ -1655,7 +1655,7 @@ void MappingItem::doRender(wxDC &dc)
     change_the_opacity(color);
 
     const bool enabled = IsEnabled();
-    if (!enabled) { color = wxColour(0xEE, 0xEE, 0xEE); }
+    if (!enabled) { color = StateColor::semantic(MD3::Role::SurfaceContainerHighest); }
     dc.SetPen(color);
     dc.SetBrush(wxBrush(color));
 

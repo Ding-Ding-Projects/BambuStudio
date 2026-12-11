@@ -3335,12 +3335,12 @@ void SelectMachineDialog::show_timelapse_folder_popup()
 
     // build popup with rounded corners + light border
     m_timelapse_storage_popup = new PopupWindow(this, wxBORDER_NONE);
-    m_timelapse_storage_popup->SetBackgroundColour(ThemeColor::Grey250);
+    m_timelapse_storage_popup->SetBackgroundColour(StateColor::semantic(MD3::Role::SurfaceContainer));
     m_timelapse_storage_popup->Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
         wxPaintDC dc(m_timelapse_storage_popup);
         auto size = m_timelapse_storage_popup->GetSize();
-        dc.SetPen(wxPen(ThemeColor::Grey400));
-        dc.SetBrush(wxBrush(ThemeColor::Grey250));
+        dc.SetPen(wxPen(StateColor::semantic(MD3::Role::OutlineVariant)));
+        dc.SetBrush(wxBrush(StateColor::semantic(MD3::Role::SurfaceContainer)));
         dc.DrawRoundedRectangle(0, 0, size.x, size.y, FromDIP(8));
     });
 
@@ -10877,11 +10877,11 @@ void SendModeSwitchButton::doRender(wxDC &dc)
     if (is_selected) {
         dc.DrawBitmap(m_img_selected.bmp(), wxPoint(0, 0));
         dc.DrawBitmap(m_img_selected_tag.bmp(), wxPoint(left, (size.y - m_img_selected_tag.GetBmpSize().y) / 2));
-        dc.SetTextForeground(ThemeColor::BrandGreen);
+        dc.SetTextForeground(StateColor::semantic(MD3::Role::Primary));
     }else {
         dc.DrawBitmap(m_img_unselected.bmp(), wxPoint(0, 0));
         dc.DrawBitmap(m_img_unselected_tag.bmp(), wxPoint(left, (size.y - m_img_selected_tag.GetBmpSize().y) / 2));
-        dc.SetTextForeground(ThemeColor::TextMuted);
+        dc.SetTextForeground(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     }
     dc.DrawText(GetLabel(), left + m_img_selected_tag.GetBmpSize().x + FromDIP(8), (size.y - textSize.y) / 2);
 }

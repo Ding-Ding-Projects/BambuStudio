@@ -654,7 +654,7 @@ void AmsMapingPopup::add_ams_mapping(std::vector<TrayData> tray_data,
         if (can_pick_the_item) {
             display_color = tray_data[i].type == NORMAL ? tray_data[i].colour : wxColour(0xCE, 0xCE, 0xCE);
         } else {
-            display_color = wxColour(0xEE, 0xEE, 0xEE);
+            display_color = StateColor::semantic(MD3::Role::SurfaceContainerHighest);
         }
 
         wxString display_name;
@@ -692,7 +692,7 @@ void AmsMapingPopup::add_ext_ams_mapping(TrayData tray_data, MappingItem* item)
         if (m_match_all || is_match_material(tray_data.filament_type)) {
             item->set_data(m_tag_material, tray_data.colour, tray_data.name, false, tray_data);
         } else {
-            item->set_data(m_tag_material, m_ext_mapping_filatype_check ? wxColour(0xEE, 0xEE, 0xEE) : tray_data.colour, tray_data.name, false, tray_data, true);
+            item->set_data(m_tag_material, m_ext_mapping_filatype_check ? StateColor::semantic(MD3::Role::SurfaceContainerHighest) : tray_data.colour, tray_data.name, false, tray_data, true);
             m_has_unmatch_filament = true;
         }
 

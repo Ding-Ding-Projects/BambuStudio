@@ -360,7 +360,7 @@ void ProgressBar::doRender(wxDC &dc)
 
         dc.SetFont(::Label::Head_12);
         auto textSize = dc.GetMultiLineTextExtent(m_disable_text);
-        dc.SetTextForeground(ThemeColor::TextDisabled);
+        dc.SetTextForeground(StateColor::darkModeColorFor(ThemeColor::TextDisabled));
         auto pt = wxPoint();
         pt.x    = (size.x - textSize.x) / 2;
         pt.y    = (barHeight - textSize.y) / 2;

@@ -600,7 +600,7 @@ void DropDown::render(wxDC &dc)
             }
             pt.y += (rcContent.height - textSize.y) / 2;
             dc.SetFont(GetFont());
-            dc.SetTextForeground(is_dimmed ? ThemeColor::Grey400 : text_color.colorForStates(states2));
+            dc.SetTextForeground(is_dimmed ? StateColor::semantic(MD3::Role::Outline) : text_color.colorForStates(states2));
             dc.DrawText(text, pt);
             if (!item.suffix.IsEmpty()) {
                 dc.SetFont(::Label::Body_13);

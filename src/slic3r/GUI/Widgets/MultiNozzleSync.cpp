@@ -543,7 +543,7 @@ void HotEndTable::OnPaint(wxPaintEvent& evt)
     // A pen is centred on the path, so inset by half its width to keep the whole stroke inside the window.
     const int pen_width = FromDIP(2);
     const int inset     = pen_width / 2;
-    dc.SetPen(wxPen(ThemeColor::Grey400, pen_width));
+    dc.SetPen(wxPen(StateColor::semantic(MD3::Role::OutlineVariant), pen_width));
     dc.SetBrush(*wxTRANSPARENT_BRUSH);
     dc.DrawRoundedRectangle(inset, inset, size.GetWidth() - pen_width, size.GetHeight() - pen_width, FromDIP(4));
 }

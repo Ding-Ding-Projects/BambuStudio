@@ -674,7 +674,7 @@ void AMSextruderImage::doRender(wxDC &dc)
         }
         else{
             dc.SetPen(*wxTRANSPARENT_PEN);
-            dc.SetBrush(ThemeColor::White);
+            dc.SetBrush(StateColor::semantic(MD3::Role::SurfaceContainerLowest));
             dc.DrawRectangle(FromDIP(3), FromDIP(10), size.x - FromDIP(6), size.y - FromDIP(20));
         }
         dc.DrawBitmap(m_ams_extruder.bmp(), wxPoint((size.x - m_ams_extruder.GetBmpSize().x) / 2, 0));
@@ -3551,8 +3551,8 @@ void AMSHumidity::doRender(wxDC& dc)
             pot.x += FromDIP(2);// spacing
 
             // vertical line
-            dc.SetPen(wxPen(ThemeColor::Grey400));
-            dc.SetBrush(wxBrush(ThemeColor::Grey400));
+            dc.SetPen(wxPen(StateColor::semantic(MD3::Role::OutlineVariant)));
+            dc.SetBrush(wxBrush(StateColor::semantic(MD3::Role::OutlineVariant)));
             dc.DrawLine(pot.x, GetSize().y / 2 - FromDIP(10), pot.x, GetSize().y / 2 + FromDIP(10));
 
             // sun image
