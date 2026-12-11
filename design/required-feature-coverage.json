@@ -11632,16 +11632,19 @@
     },
     {
       "id": "remote-quick-pack",
-      "status": "unbuilt",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "conditional",
-          "reason": "The Windows Virtual Disks panel has local Quick pack. Hosting, encrypted transfer, cancellation and remote cleanup are pending.",
-          "status": "unbuilt",
+          "reason": "Local tools > Remote Quick pack signs in to GitHub with a device code, checks the folder against the runner and local limits, sends it to a temporary public repository as AES-256-GCM parts checked by size and SHA-256, packs it into a VHDX on a GitHub-hosted Windows runner, brings the disk back the same way, checks it and places it beside the folder, deletes the repository and reads back that it is gone. Jobs can be cancelled with clean-up, or resumed from the stage they reached. Runtime checks on a Windows computer and a hosted runner remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "0f36c6aa5137737eb70db2525db8b1725c8ed14f",
+            "ead764c2fd22ce9b5efca958365b34c4f6df90a4"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11710,7 +11713,10 @@
       ],
       "historicalReferences": [],
       "legacyCrosswalkIds": [],
-      "evidence": []
+      "evidence": [
+        "0f36c6aa5137737eb70db2525db8b1725c8ed14f",
+        "ead764c2fd22ce9b5efca958365b34c4f6df90a4"
+      ]
     },
     {
       "id": "virtual-machine-manager",
