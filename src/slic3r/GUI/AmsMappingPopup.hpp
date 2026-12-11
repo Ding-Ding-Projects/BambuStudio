@@ -48,6 +48,9 @@
 #define MAPPING_ITEM_INVALID_REMAIN -1
 
 // Previous definitions
+// The shared search field lives in the global namespace (Widgets/SearchField.hpp).
+class SearchField;
+
 namespace Slic3r
 {
 class DevNozzleRack;
@@ -277,8 +280,6 @@ private:
     wxString        m_icon_str;
     wxStaticBitmap* m_icon{ nullptr };
 };
-
-class SearchField;
 
 class AmsMapingPopup : public PopupWindow
 {
