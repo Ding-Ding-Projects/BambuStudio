@@ -1880,18 +1880,23 @@ int NetworkAgent::get_my_token(std::string ticket, unsigned int* http_code, std:
     return ret;
 }
 
-int NetworkAgent::track_enable(bool enable)
+// The User Experience Improvement Program is removed from this build. The
+// app never sends usage data: tracking is always off, every track_* call
+// below returns at once without reaching the network plug-in, and the
+// plug-in itself is told that tracking is off.
+int NetworkAgent::track_enable(bool /*enable*/)
 {
-    enable_track = enable;
+    enable_track = false;
     int ret = 0;
     if (network_agent && track_enable_ptr) {
-        ret = track_enable_ptr(network_agent, enable);
+        ret = track_enable_ptr(network_agent, false);
         if (ret)
             BOOST_LOG_TRIVIAL(error) << "error network_agnet=" << network_agent << " " << KV(log_key::ret, ret);
     }
     return ret;
 }
 
+// Deletes usage data the plug-in may have saved on this computer earlier.
 int NetworkAgent::track_remove_files()
 {
     int ret = 0;
@@ -1902,63 +1907,13 @@ int NetworkAgent::track_remove_files()
     return ret;
 }
 
-int NetworkAgent::track_event(std::string evt_key, std::string content)
-{
-    if (!this->enable_track)
-        return 0;
+int NetworkAgent::track_event(std::string /*evt_key*/, std::string /*content*/) { return 0; }
 
-    if (!this->is_user_login())
-        return 0;
+int NetworkAgent::track_header(std::string /*header*/) { return 0; }
 
-    int ret = 0;
-    if (network_agent && track_event_ptr) {
-        ret = track_event_ptr(network_agent, evt_key, content);
-        if (ret)
-            BOOST_LOG_TRIVIAL(error) << "error network_agnet=" << network_agent << " " << KV(log_key::ret, ret);
-    }
-    return ret;
-}
+int NetworkAgent::track_update_property(std::string /*name*/, std::string /*value*/, std::string /*type*/) { return 0; }
 
-int NetworkAgent::track_header(std::string header)
-{
-    if (!this->enable_track)
-        return 0;
-    int ret = 0;
-    if (network_agent && track_header_ptr) {
-        ret = track_header_ptr(network_agent, header);
-        if (ret)
-            BOOST_LOG_TRIVIAL(error) << "error network_agnet=" << network_agent << " " << KV(log_key::ret, ret);
-    }
-    return ret;
-}
-
-int NetworkAgent::track_update_property(std::string name, std::string value, std::string type)
-{
-    if (!this->enable_track)
-        return 0;
-
-    int ret = 0;
-    if (network_agent && track_update_property_ptr) {
-        ret = track_update_property_ptr(network_agent, name, value, type);
-        if (ret)
-            BOOST_LOG_TRIVIAL(error) << "error network_agnet=" << network_agent << " " << KV(log_key::ret, ret);
-    }
-    return ret;
-}
-
-int NetworkAgent::track_get_property(std::string name, std::string& value, std::string type)
-{
-    if (!this->enable_track)
-        return 0;
-
-    int ret = 0;
-    if (network_agent && track_get_property_ptr) {
-        ret = track_get_property_ptr(network_agent, name, value, type);
-        if (ret)
-            BOOST_LOG_TRIVIAL(error) << "error network_agnet=" << network_agent << " " << KV(log_key::ret, ret);
-    }
-    return ret;
-}
+int NetworkAgent::track_get_property(std::string /*name*/, std::string & /*value*/, std::string /*type*/) { return 0; }
 
 int NetworkAgent::put_model_mall_rating(int rating_id, int score, std::string content, std::vector<std::string> images, unsigned int &http_code, std::string &http_error)
 {

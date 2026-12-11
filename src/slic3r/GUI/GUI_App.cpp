@@ -1880,7 +1880,9 @@ void GUI_App::post_init()
 
 
 
-    wxGetApp().report_consent_common(app_config->get("firstguide", "privacyuse") == "true"? true : false, "studio_improvement_policy_enable", "StudioImprovementPolicy");
+    // The User Experience Improvement Program is removed: nothing about it is
+    // reported at start-up, and tracking is switched off in the plug-in.
+    check_track_enable();
 
     /*request helio config*/
     if (app_config->get("helio_enable") == "true") {
@@ -6152,10 +6154,10 @@ void GUI_App::refresh_homepage_access_ui()
 void GUI_App::fetch_minors_decisions()
 {
 #if !BBL_ENABLE_MINORS_DECISION
-    check_track_enable();            // feature off: enable telemetry per config, as before
+    check_track_enable();            // tracking stays off
     return;
 #else
-    if (!m_agent) { check_track_enable(); return; }   // no agent: fall back to old behavior
+    if (!m_agent) { check_track_enable(); return; }   // no agent: tracking stays off
 
     m_agent->track_enable(false);
 
@@ -6244,17 +6246,8 @@ bool GUI_App::apply_uep_gate(UepFamilyGate new_gate, bool force)
         return false;
 
     m_uep_family_gate.store(new_gate);
-    if (new_gate == UepFamilyGate::ForceOff) {
-        if (app_config && app_config->get("firstguide", "privacyuse") == "true") {
-            app_config->set("firstguide", "privacyuse", false);
-            app_config->save();
-        }
-    } else if (new_gate == UepFamilyGate::ForceOn) {
-        if (app_config && app_config->get("firstguide", "privacyuse") != "true") {
-            app_config->set("firstguide", "privacyuse", true);
-            app_config->save();
-        }
-    }
+    // The gate still decides the account checks below, but it can no longer
+    // turn usage tracking on: the program is removed and tracking stays off.
     check_track_enable();
     if (m_preferences_dialog)
         m_preferences_dialog->refresh_privacy_checkbox();
@@ -7120,45 +7113,10 @@ void GUI_App::enable_user_preset_folder(bool enable)
     }
 }
 
-void GUI_App::save_privacy_policy_history(bool agree, std::string source)
+void GUI_App::save_privacy_policy_history(bool /*agree*/, std::string /*source*/)
 {
-    /*trace*/
-    wxGetApp().report_consent_common(agree, "studio_improvement_policy_enable", "StudioImprovementPolicy");
-
-    json j;
-    wxDateTime::TimeZone tz(wxDateTime::Local);
-    long offset = tz.GetOffset();
-    std::string timezone = get_timezone_utc_hm(offset);
-
-    std::time_t now = std::time(nullptr);
-    std::tm* utc_time = std::gmtime(&now);
-    std::ostringstream time_str;
-    time_str << std::put_time(utc_time, "%Y-%m-%d %H:%M:%S") << " " << timezone;
-    j["action"] = agree ? "agree" : "skip";
-    j["source"] = source;
-    if (app_config)
-        j["uuid"] = app_config->get("slicer_uuid");
-    j["time"] = time_str.str();
-    j["user_id"] = "default_user";
-    if (m_agent && agree) {
-        //if (!m_agent->get_user_id().empty() && m_agent->is_user_login())
-            //j["user_id"] = m_agent->get_user_id();
-        m_agent->track_event("privacy_policy", j.dump());
-    }
-
-    boost::filesystem::path dir = (boost::filesystem::path(Slic3r::data_dir()) / "track").make_preferred();
-    std::string dir_str = dir.string();
-    if (!fs::exists(dir_str)) {
-        fs::create_directory(dir_str);
-    }
-
-    std::string path = (boost::filesystem::path(Slic3r::data_dir()) / "track" / ("history.txt")).make_preferred().string();
-    boost::nowide::ofstream c;
-    c.open(path, std::ios::app);
-    if (c.is_open()) {
-        c << j.dump() << "\n";
-        c.close();
-    }
+    // The User Experience Improvement Program is removed: no choice is
+    // reported, tracked or written to a history file.
 }
 
 void GUI_App::on_update_machine_list(wxCommandEvent &evt)
@@ -7213,32 +7171,15 @@ void GUI_App::on_user_login_handle(wxCommandEvent &evt)
 
 void GUI_App::check_track_enable()
 {
+    // Usage tracking is always off. Clear any old opt-in and the usage files the
+    // plug-in may have kept from before.
     if (app_config && app_config->get("firstguide", "privacyuse") == "true") {
-        //enable track event
-        json header_json;
-        header_json["ver"] = SLIC3R_VERSION;
-        wxString os_desc = wxGetOsDescription();
-        int major = 0, minor = 0, micro = 0;
-        header_json["os"] = std::string(os_desc.ToUTF8());
-        header_json["name"] = std::string(SLIC3R_APP_NAME);
-        header_json["uuid"] = app_config->get("slicer_uuid");
-        if (m_agent) {
-            m_agent->track_enable(true);
-            m_agent->track_header(header_json.dump());
-        }
-        /* record studio start event */
-        json j;
-        j["user_mode"] = this->get_mode_str();
-        j["open_method"] = m_open_method;
-        if (m_agent) {
-            m_agent->track_event("studio_launch", j.dump());
-        }
+        app_config->set("firstguide", "privacyuse", false);
+        app_config->save();
     }
-    else {
-        if (m_agent) {
-            m_agent->track_enable(false);
-            m_agent->track_remove_files();
-        }
+    if (m_agent) {
+        m_agent->track_enable(false);
+        m_agent->track_remove_files();
     }
 }
 
