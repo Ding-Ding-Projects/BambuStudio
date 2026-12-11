@@ -41062,3 +41062,217 @@ msgstr ""
 
 msgid "Local tools, Virtual machines"
 msgstr ""
+
+msgid "Portable zip"
+msgstr ""
+
+msgid "Installer builder"
+msgstr ""
+
+msgid "Describe an app once and build it as an Inno Setup installer, an MSI, an NSIS installer or a portable zip. Test install checks every file and removes it again."
+msgstr ""
+
+msgid "Open..."
+msgstr ""
+
+msgid "Open an Inno Setup script..."
+msgstr ""
+
+msgid "App"
+msgstr ""
+
+msgid "Publisher"
+msgstr ""
+
+msgid "Program to start"
+msgstr ""
+
+msgid "Install folder name"
+msgstr ""
+
+msgid "For the person installing (no administrator permission)"
+msgstr ""
+
+msgid "For everyone on the computer (administrator permission)"
+msgstr ""
+
+msgid "Installs"
+msgstr ""
+
+msgid "New id"
+msgstr ""
+
+msgid "App id (keep it across versions)"
+msgstr ""
+
+msgid "License shown first"
+msgstr ""
+
+msgid "License file"
+msgstr ""
+
+msgid "Text or RTF"
+msgstr ""
+
+msgid "Put installers in"
+msgstr ""
+
+msgid "Folder for the built installers"
+msgstr ""
+
+msgid "Drop files or folders here, or add them. Each one installs into the folder shown beside it."
+msgstr ""
+
+msgid "From this computer"
+msgstr ""
+
+msgid "Installs to"
+msgstr ""
+
+msgid "Add files..."
+msgstr ""
+
+msgid "Installs to..."
+msgstr ""
+
+msgid "Shortcuts and file types"
+msgstr ""
+
+msgid "Start menu shortcut"
+msgstr ""
+
+msgid "Desktop shortcut"
+msgstr ""
+
+msgid "File types"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Add a file type..."
+msgstr ""
+
+msgid "Formats"
+msgstr ""
+
+msgid "Test install..."
+msgstr ""
+
+msgid "Stopping..."
+msgstr ""
+
+msgid "Install folder"
+msgstr ""
+
+msgid "Ready to build."
+msgstr ""
+
+msgid "Start a new project? Anything not saved in this one is lost."
+msgstr ""
+
+msgid "Open an installer project"
+msgstr ""
+
+msgid "Installer project"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "This file is not an installer project: %s"
+msgstr ""
+
+msgid "Save the installer project"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Could not save %s."
+msgstr ""
+
+msgid "Open an Inno Setup script"
+msgstr ""
+
+msgid "No [Setup] section was found, so this does not look like an Inno Setup script."
+msgstr ""
+
+msgid "Not carried over from the script:"
+msgstr ""
+
+msgid "Files to install"
+msgstr ""
+
+msgid "A folder to install with everything in it"
+msgstr ""
+
+msgid "A folder inside the install folder, such as bin or data\\models. Leave it empty for the install folder itself."
+msgstr ""
+
+msgid "Add a file type"
+msgstr ""
+
+msgid "Files with this extension open with the program to start, and the uninstaller removes the link again."
+msgstr ""
+
+msgid "Building"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s: could not write to %s"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s: not built, it took longer than 15 minutes."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s: not built. %s"
+msgstr ""
+
+msgid "Cancelled before every format was built."
+msgstr ""
+
+msgid "Built"
+msgstr ""
+
+msgid "Test install"
+msgstr ""
+
+msgid "Installs silently into a throwaway folder, checks every file against its source, uninstalls, and checks that the folder is gone."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Testing the %s installer"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s test passed: %d files matched their sources and the uninstaller removed them."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s test: permission cancelled, nothing was installed."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s test cancelled."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s test failed: %s"
+msgstr ""
+
+msgid "Missing"
+msgstr ""
+
+msgid "Different from the source"
+msgstr ""
+
+msgid "The uninstaller left the folder behind."
+msgstr ""
+
+msgid "Tested"
+msgstr ""
+
+msgid "Build Inno Setup, MSI, NSIS and portable zip installers from one project, then test install each one"
+msgstr ""
+
+msgid "Local tools, Installer builder"
+msgstr ""

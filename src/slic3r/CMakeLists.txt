@@ -1150,6 +1150,10 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/VirtualMachines/VmPlan.hpp
     GUI/VirtualMachines/VirtualMachinesPanel.cpp
     GUI/VirtualMachines/VirtualMachinesPanel.hpp
+    GUI/InstallerBuilder/InstallerPlan.cpp
+    GUI/InstallerBuilder/InstallerPlan.hpp
+    GUI/InstallerBuilder/InstallerBuilderPanel.cpp
+    GUI/InstallerBuilder/InstallerBuilderPanel.hpp
     GUI/GameServers/ServerModel.cpp
     GUI/GameServers/ServerModel.hpp
     GUI/GameServers/ServerSystem.cpp

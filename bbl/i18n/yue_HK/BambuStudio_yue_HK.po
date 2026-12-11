@@ -67025,3 +67025,353 @@ msgstr "Hyper-V 客體：經檢查後建立、啟動、檢查點、還原、匯�
 #. review-status: agent-drafted
 msgid "Local tools, Virtual machines"
 msgstr "本機工具，虛擬機"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Portable zip"
+msgstr "免安裝 zip"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Installer builder"
+msgstr "安裝程式製作器"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Describe an app once and build it as an Inno Setup installer, an MSI, an NSIS installer or a portable zip. Test install checks every file and removes it again."
+msgstr "描述一次個程式，就可以整成 Inno Setup 安裝程式、MSI、NSIS 安裝程式或者免安裝 zip。試裝會檢查每個檔案，跟住再移除返。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Open..."
+msgstr "開啟..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Open an Inno Setup script..."
+msgstr "開啟 Inno Setup 指令碼..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "App"
+msgstr "程式"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Publisher"
+msgstr "發行者"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Program to start"
+msgstr "要啟動嘅程式"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Install folder name"
+msgstr "安裝資料夾名"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "For the person installing (no administrator permission)"
+msgstr "俾安裝嗰個人用（唔使管理員權限）"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "For everyone on the computer (administrator permission)"
+msgstr "俾部電腦上面所有人用（要管理員權限）"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Installs"
+msgstr "安裝俾"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "New id"
+msgstr "新 ID"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "App id (keep it across versions)"
+msgstr "程式 ID（每個版本都保持唔變）"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "License shown first"
+msgstr "先顯示嘅授權條款"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "License file"
+msgstr "授權條款檔案"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Text or RTF"
+msgstr "文字或者 RTF"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Put installers in"
+msgstr "安裝程式放喺"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Folder for the built installers"
+msgstr "放整好嘅安裝程式嘅資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Drop files or folders here, or add them. Each one installs into the folder shown beside it."
+msgstr "將檔案或者資料夾拖嚟呢度，或者加入佢哋。每一個都會裝落旁邊顯示嘅資料夾。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "From this computer"
+msgstr "喺呢部電腦"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Installs to"
+msgstr "裝去"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Add files..."
+msgstr "加入檔案..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Installs to..."
+msgstr "裝去..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Shortcuts and file types"
+msgstr "捷徑同檔案類型"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Start menu shortcut"
+msgstr "開始功能表捷徑"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Desktop shortcut"
+msgstr "桌面捷徑"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "File types"
+msgstr "檔案類型"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Description"
+msgstr "描述"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Add a file type..."
+msgstr "加入檔案類型..."
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Formats"
+msgstr "格式"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Test install..."
+msgstr "試裝..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Stopping..."
+msgstr "停緊..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Install folder"
+msgstr "安裝資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Ready to build."
+msgstr "可以整喇。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Start a new project? Anything not saved in this one is lost."
+msgstr "開個新項目？呢個項目入面未儲存嘅嘢會冇咗。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Open an installer project"
+msgstr "開啟安裝程式項目"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Installer project"
+msgstr "安裝程式項目"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "This file is not an installer project: %s"
+msgstr "呢個檔案唔係安裝程式項目：%s"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Save the installer project"
+msgstr "儲存安裝程式項目"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Could not save %s."
+msgstr "儲存唔到 %s。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Open an Inno Setup script"
+msgstr "開啟 Inno Setup 指令碼"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "No [Setup] section was found, so this does not look like an Inno Setup script."
+msgstr "搵唔到 [Setup] 部分，所以呢個唔似 Inno Setup 指令碼。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Not carried over from the script:"
+msgstr "冇由指令碼帶過嚟嘅嘢："
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Files to install"
+msgstr "要安裝嘅檔案"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "A folder to install with everything in it"
+msgstr "要連同入面所有嘢一齊安裝嘅資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "A folder inside the install folder, such as bin or data\\models. Leave it empty for the install folder itself."
+msgstr "安裝資料夾入面嘅一個資料夾，例如 bin 或者 data\\models。留空就係安裝資料夾本身。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Add a file type"
+msgstr "加入檔案類型"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Files with this extension open with the program to start, and the uninstaller removes the link again."
+msgstr "呢個副檔名嘅檔案會用要啟動嘅程式開，解除安裝程式會再移除呢個連結。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Building"
+msgstr "整緊"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s: could not write to %s"
+msgstr "%s：寫唔到落 %s"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s: not built, it took longer than 15 minutes."
+msgstr "%s：冇整到，用咗超過 15 分鐘。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s: not built. %s"
+msgstr "%s：冇整到。%s"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Cancelled before every format was built."
+msgstr "未整晒所有格式就取消咗。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Built"
+msgstr "整好咗"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Test install"
+msgstr "試裝"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Installs silently into a throwaway folder, checks every file against its source, uninstalls, and checks that the folder is gone."
+msgstr "靜靜雞裝落一個用完即棄嘅資料夾，逐個檔案同來源對一對，解除安裝，再檢查個資料夾冇咗。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Testing the %s installer"
+msgstr "試緊 %s 安裝程式"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s test passed: %d files matched their sources and the uninstaller removed them."
+msgstr "%s 測試通過：%d 個檔案同來源一樣，解除安裝程式亦移除咗佢哋。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s test: permission cancelled, nothing was installed."
+msgstr "%s 測試：取消咗權限，乜都冇裝。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s test cancelled."
+msgstr "%s 測試取消咗。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s test failed: %s"
+msgstr "%s 測試失敗：%s"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Missing"
+msgstr "唔見咗"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Different from the source"
+msgstr "同來源唔一樣"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The uninstaller left the folder behind."
+msgstr "解除安裝程式留低咗個資料夾。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Tested"
+msgstr "試過"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Build Inno Setup, MSI, NSIS and portable zip installers from one project, then test install each one"
+msgstr "由一個項目整 Inno Setup、MSI、NSIS 同免安裝 zip 安裝程式，再逐個試裝"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Local tools, Installer builder"
+msgstr "本機工具，安裝程式製作器"
