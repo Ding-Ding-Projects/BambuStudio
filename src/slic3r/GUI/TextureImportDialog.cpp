@@ -2090,9 +2090,9 @@ private:
     {
         m_separator_sizer = new wxBoxSizer(wxHORIZONTAL);
         m_separator_line = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, FromDIP(1)));
-        m_separator_line->SetBackgroundColour(wxColour(238, 238, 238));
+        m_separator_line->SetBackgroundColour(StateColor::semantic(MD3::Role::OutlineVariant));
         m_official_label = new Label(this, _L("Official Filament"), wxALIGN_CENTER_HORIZONTAL);
-        m_official_label->SetForegroundColour(wxColour(128, 128, 128));
+        m_official_label->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
         m_separator_sizer->Add(m_official_label, 0, wxEXPAND);
         m_separator_sizer->AddSpacer(FromDIP(8));
         m_separator_sizer->Add(m_separator_line, 1, wxALIGN_CENTER_VERTICAL);
@@ -5672,7 +5672,7 @@ void TextureImportDialog::build_bottom_buttons(wxSizer* sizer)
     m_unmatched_warning_label = new Label(m_unmatched_warning,
         texture_import_warning_body_font(this),
         _L("Some colors have no matching filament. Please match them before importing."));
-    m_unmatched_warning_label->SetForegroundColour(wxColour(225, 71, 71));
+    m_unmatched_warning_label->SetForegroundColour(StateColor::semantic(MD3::Role::Error));
     m_unmatched_add_link = new Label(m_unmatched_warning, _L("Complete All Filaments"));
     m_unmatched_add_link->SetForegroundColour(wxColour(0, 174, 66));
     m_unmatched_add_link->SetFont(texture_import_action_link_font(this));
@@ -5961,7 +5961,7 @@ void TextureImportDialog::apply_theme()
     if (m_unmatched_warning_icon)
         m_unmatched_warning_icon->SetBackgroundColour(dialog_bg);
     if (m_unmatched_warning_label) {
-        m_unmatched_warning_label->SetForegroundColour(wxColour(225, 71, 71));
+        m_unmatched_warning_label->SetForegroundColour(StateColor::semantic(MD3::Role::Error));
         m_unmatched_warning_label->SetBackgroundColour(dialog_bg);
     }
     if (m_unmatched_add_link) {
@@ -9936,7 +9936,7 @@ void TextureImportDialog::on_dpi_changed(const wxRect&)
     }
     if (m_unmatched_warning_label) {
         m_unmatched_warning_label->SetFont(texture_import_warning_body_font(this));
-        m_unmatched_warning_label->SetForegroundColour(wxColour(225, 71, 71));
+        m_unmatched_warning_label->SetForegroundColour(StateColor::semantic(MD3::Role::Error));
     }
     if (m_unmatched_add_link) {
         m_unmatched_add_link->SetForegroundColour(wxColour(0, 174, 66));

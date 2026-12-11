@@ -397,7 +397,7 @@ void HistoryWindow::build_nozzle_tab_panel()
 
     auto label = new Label(m_nozzle_tab_panel, _L("PrintTool"));
     label->SetFont(Label::Head_13);
-    label->SetForegroundColour(wxColour("#262E30"));
+    label->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurface));
     sizer->Add(label, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(22));
 
     auto create_tab_btn = [this, &sizer](const wxString &text, std::optional<int> nozzle_pos_id) {

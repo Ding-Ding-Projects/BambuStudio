@@ -309,7 +309,7 @@ NozzleRow::FilamentView NozzleRow::build_filament_view(wxWindow *parent, const F
     filament.box->SetBorderColor(wxColour("#BFBFBF"));
     filament.question = new ::Label(filament.box, "?");
     filament.question->SetFont(Label::Body_10);
-    filament.question->SetForegroundColour(wxColour("#5C5C5C"));
+    filament.question->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     filament.question->SetBackgroundStyle(wxBG_STYLE_TRANSPARENT);
     filament.question->Hide();
     filament.swatch = new wxStaticBitmap(filament.box, wxID_ANY, wxNullBitmap);

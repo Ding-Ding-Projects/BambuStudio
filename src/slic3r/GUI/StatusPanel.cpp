@@ -3351,7 +3351,7 @@ wxBoxSizer *StatusBasePanel::create_temp_control(wxWindow *parent)
                                                   wxDefaultPosition, wxSize(FromDIP(16), FromDIP(16)), 0);
     m_nozzle_empty_hint_label = new Label(m_nozzle_empty_hint, _L("Unclamped"));
     m_nozzle_empty_hint_label->SetFont(Label::Body_12);
-    m_nozzle_empty_hint_label->SetForegroundColour(wxColour("#909090"));
+    m_nozzle_empty_hint_label->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     nozzle_empty_hint_sizer->Add(FromDIP(12), 0, 0, wxEXPAND, 0);
     nozzle_empty_hint_sizer->Add(m_nozzle_empty_hint_icon, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(4));
     nozzle_empty_hint_sizer->Add(m_nozzle_empty_hint_label, 0, wxALIGN_CENTER_VERTICAL, 0);

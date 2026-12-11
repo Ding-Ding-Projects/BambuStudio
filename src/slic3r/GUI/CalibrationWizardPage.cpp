@@ -471,7 +471,7 @@ FilamentExtendComboBox::FilamentExtendComboBox(wxWindow* parent, int nozzle_id, 
 
     m_id_label = new Label(this, wxString::Format("%d", m_nozzle_id + 1));
     m_id_label->SetBackgroundColour(*wxWHITE);
-    m_id_label->SetForegroundColour(wxColour("#7d7d7d"));
+    m_id_label->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     main_sizer->Add(m_id_label, 0, wxALIGN_CENTER | wxRIGHT, CALIBRATION_NOZZLE_ITEM_GAP);
 
     m_nozzle_info_label = new Label(this, _L("Nozzle Type and Diameter"));

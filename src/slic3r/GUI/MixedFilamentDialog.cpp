@@ -2534,7 +2534,7 @@ wxBoxSizer* MixedFilamentDialog::create_mode_tabs()
     m_btn_tab_match  = make_tab(_L("Color Matching"), true);
 
     m_lbl_wiki = new ::Label(this, _L("Wiki"));
-    m_lbl_wiki->SetForegroundColour(wxColour(0, 174, 66));
+    m_lbl_wiki->SetForegroundColour(StateColor::semantic(MD3::Role::Primary));
     m_lbl_wiki->SetFont(::Label::Body_13.Underlined());
     m_lbl_wiki->SetCursor(wxCursor(wxCURSOR_HAND));
     m_lbl_wiki->Bind(wxEVT_LEFT_DOWN, [](wxMouseEvent&) {
@@ -2563,7 +2563,7 @@ wxBoxSizer* MixedFilamentDialog::create_match_header()
     auto make_section_title = [this](wxBoxSizer* row, const wxString& title) {
         auto* marker = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(3), FromDIP(16)));
         marker->SetMinSize(wxSize(FromDIP(3), FromDIP(16)));
-        marker->SetBackgroundColour(wxColour("#00AE42"));
+        marker->SetBackgroundColour(StateColor::semantic(MD3::Role::Primary));
         row->Add(marker, 0, wxALIGN_CENTER_VERTICAL);
 
         auto* label = new ::Label(this, title);
@@ -2579,7 +2579,7 @@ wxBoxSizer* MixedFilamentDialog::create_match_header()
     // Long translations are ellipsized instead of widening the dialog.
     target_hint->SetMinSize(wxSize(FromDIP(1), -1));
     target_hint->SetToolTip(target_hint_text);
-    target_hint->SetForegroundColour(wxColour("#909090"));
+    target_hint->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     target_hint->SetFont(::Label::Body_12);
     target_title_row->Add(target_hint, 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(8));
     m_match_header_sizer->Add(target_title_row, 0, wxEXPAND);
@@ -2596,7 +2596,7 @@ wxBoxSizer* MixedFilamentDialog::create_match_header()
 
     auto* target_select_sizer = new wxBoxSizer(wxVERTICAL);
     auto* target_label = new ::Label(this, _L("Select Target Color"));
-    target_label->SetForegroundColour(wxColour("#909090"));
+    target_label->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     target_label->SetFont(::Label::Body_13);
     target_select_sizer->Add(target_label, 0);
 
@@ -2633,7 +2633,7 @@ wxBoxSizer* MixedFilamentDialog::create_match_header()
     result_row->AddStretchSpacer(1);
 
     m_lbl_official_kit = new ::Label(this, _L("Use official mixing kits →"));
-    m_lbl_official_kit->SetForegroundColour(wxColour(0, 174, 66));
+    m_lbl_official_kit->SetForegroundColour(StateColor::semantic(MD3::Role::Primary));
     m_lbl_official_kit->SetFont(::Label::Body_13);
     m_lbl_official_kit->SetCursor(wxCursor(wxCURSOR_HAND));
     m_lbl_official_kit->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent&) {
@@ -2649,7 +2649,7 @@ wxBoxSizer* MixedFilamentDialog::create_match_header()
         MaterialIcon::bitmap(this, MaterialIcon::Inventory2, 90, StateColor::semantic(MD3::Role::OnSurfaceVariant)));
     m_match_empty_sizer->Add(empty_bmp, 0, wxALIGN_CENTER_HORIZONTAL);
     m_match_status = new ::Label(this, _L("No results"), wxALIGN_CENTER_HORIZONTAL);
-    m_match_status->SetForegroundColour(wxColour("#909090"));
+    m_match_status->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
     m_match_status->SetFont(::Label::Body_13);
     m_match_empty_sizer->Add(m_match_status, 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, FromDIP(8));
     m_match_header_sizer->Add(m_match_empty_sizer, 0, wxEXPAND | wxTOP | wxBOTTOM, FromDIP(30));
