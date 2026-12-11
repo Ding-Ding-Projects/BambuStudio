@@ -48,6 +48,11 @@ static std::map<wxColour, wxColour> gDarkColors{
     {"#000000", MD3::Dark::onSurface},
     {"#F4F4F4", MD3::Dark::scLow},
     {"#F7F7F7", MD3::Dark::scLow},
+    // Legacy panel greys still set as window backgrounds (Device monitor
+    // captions, dialog rules); without a pair they stayed light in dark mode.
+    {"#F8F8F8", MD3::Dark::scLow},
+    {"#EEEEEE", MD3::Dark::sc},
+    {"#A6A9AA", MD3::Dark::outlineVariant},
     {"#DBDBDB", MD3::Dark::outlineVariant},
     {ThemeColor::LightGreen,  "#095228"},
     {"#EDFAF2", "#095228"},
