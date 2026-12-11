@@ -589,6 +589,23 @@ inline float hudAlpha(bool dark) { return enabled() ? (dark ? 0.84f : 0.86f) : 1
 // The bright one-pixel edge that makes a HUD panel read as glass.
 inline wxColour edge(bool dark) { return dark ? wxColour(255, 255, 255, 36) : wxColour(255, 255, 255, 224); }
 
+// Glass for wx windows, which cannot blur what sits behind them (dialogs such as
+// Send print job): raised cards on a slightly deeper ground, with the glass edge
+// blended onto the card so it stays opaque. With glass off the cards return to
+// their solid container and outline-variant border.
+inline wxColour blend(const wxColour &over, const wxColour &under)
+{
+    const float a = over.Alpha() / 255.0f;
+    auto mix = [a](unsigned char o, unsigned char u) { return (unsigned char) std::lround(o * a + u * (1.0f - a)); };
+    return wxColour(mix(over.Red(), under.Red()), mix(over.Green(), under.Green()), mix(over.Blue(), under.Blue()));
+}
+inline wxColour dialogGround(bool dark) { return resolve(dark ? Role::Surface : Role::SurfaceContainer, dark); }
+inline wxColour dialogCard(bool dark) { return resolve(dark ? Role::SurfaceContainerHigh : Role::SurfaceContainerLowest, dark); }
+inline wxColour dialogEdge(bool dark)
+{
+    return enabled() ? blend(edge(dark), dialogCard(dark)) : resolve(Role::OutlineVariant, dark);
+}
+
 } // namespace Glass
 
 // Prepare / Preview / Device 3D viewport only — never UI chrome. Axis colours

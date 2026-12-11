@@ -6186,11 +6186,11 @@ struct GlassPalette
     wxColour edge;   // bright card edge
 };
 
+// The Bambu Studio glass roles (MD3::Glass, design/bambu-studio-glass), so the
+// dialog shares the app's green-tinted surfaces and follows the Glass switch.
 GlassPalette glass_palette(bool dark)
 {
-    if (dark)
-        return {wxColour(0x06, 0x0A, 0x14), wxColour(0x1A, 0x23, 0x3C), wxColour(0x3F, 0x46, 0x5B)};
-    return {wxColour(0xE6, 0xEE, 0xF7), wxColour(0xFC, 0xFD, 0xFE), wxColour(0xFF, 0xFF, 0xFF)};
+    return {MD3::Glass::dialogGround(dark), MD3::Glass::dialogCard(dark), MD3::Glass::dialogEdge(dark)};
 }
 
 bool same_rgb(const wxColour &a, const wxColour &b)
