@@ -11551,11 +11551,12 @@
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "The native Preferences file and folder pickers exist. Per-field drop targets, validation and window-wide drop precedence still need implementation.",
+          "reason": "The native Preferences save folder, download folder and external editor rows each take a dropped path through the same checks as Browse, and win over the dialog-wide wording drop. Runtime checks on Windows and other path fields remain.",
           "status": "partial",
           "runtimeStatus": "unverified",
           "evidence": [
-            "7db142c66833832af8a0ddab277191138baf6f1d"
+            "7db142c66833832af8a0ddab277191138baf6f1d",
+            "96acab673e2c706abd3bab04240c1e439d400868"
           ]
         },
         {
