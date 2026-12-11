@@ -163,6 +163,7 @@ int main(int argc, char **argv)
         a.source = "C:\\Data\\Photos";
         a.target = "C:\\Data\\Photos.vhdx";
         a.stage = Stage::Run;
+        a.reached = Stage::Run;
         a.repo_created = true;
         a.run_id = 1234567890123ll;
         Job b = a;
@@ -178,6 +179,7 @@ int main(int argc, char **argv)
         std::vector<Job> back;
         CHECK(parse_jobs(jobs_json({a, b, c}), back));
         CHECK(back.size() == 3 && back[0].run_id == 1234567890123ll && back[0].stage == Stage::Run && back[0].source == a.source);
+        CHECK(back[2].stage == Stage::Failed && back[2].reached == Stage::Run);
         const auto open = open_jobs(back);
         CHECK(open.size() == 2 && open[0]->id == a.id && open[1]->id == c.id);
         CHECK(may_delete(back, "Someone/Pack-Job-000000000001"));

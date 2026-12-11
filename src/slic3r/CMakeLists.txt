@@ -1158,6 +1158,12 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/WebAppBuilder/WebAppPlan.hpp
     GUI/WebAppBuilder/WebAppBuilderPanel.cpp
     GUI/WebAppBuilder/WebAppBuilderPanel.hpp
+    GUI/RemoteQuickPack/RemotePackPlan.cpp
+    GUI/RemoteQuickPack/RemotePackPlan.hpp
+    GUI/RemoteQuickPack/RemotePackCrypto.cpp
+    GUI/RemoteQuickPack/RemotePackCrypto.hpp
+    GUI/RemoteQuickPack/RemoteQuickPackPanel.cpp
+    GUI/RemoteQuickPack/RemoteQuickPackPanel.hpp
     GUI/GameServers/ServerModel.cpp
     GUI/GameServers/ServerModel.hpp
     GUI/GameServers/ServerSystem.cpp

@@ -41514,3 +41514,235 @@ msgstr ""
 
 msgid "Local tools, Web app builder"
 msgstr ""
+
+msgid "Zipping the folder"
+msgstr ""
+
+msgid "Encrypting"
+msgstr ""
+
+msgid "Creating the temporary repository"
+msgstr ""
+
+msgid "Packing on the runner"
+msgstr ""
+
+msgid "Decrypting"
+msgstr ""
+
+msgid "Checking the disk"
+msgstr ""
+
+msgid "Placing the disk"
+msgstr ""
+
+msgid "Deleting the temporary repository"
+msgstr ""
+
+msgid "Sign in to GitHub"
+msgstr ""
+
+msgid "GitHub shows a page asking for a one-time code. Copy the code below, enter it there and approve. The GitHub CLI keeps the sign-in; this app never reads it."
+msgstr ""
+
+msgid "Waiting for the code..."
+msgstr ""
+
+msgid "Open the GitHub page"
+msgstr ""
+
+msgid "Permissions asked for"
+msgstr ""
+
+msgid "repo: to create the temporary public repository and its releases"
+msgstr ""
+
+msgid "workflow: to add the packing workflow to it"
+msgstr ""
+
+msgid "delete_repo: to delete it when the job ends"
+msgstr ""
+
+msgid "Starting the GitHub CLI..."
+msgstr ""
+
+msgid "Waiting for you to approve on GitHub..."
+msgstr ""
+
+msgid "Quick pack on a GitHub-hosted Windows runner: the folder goes there encrypted, is packed into a VHDX and comes back encrypted, checked by SHA-256 and placed beside the folder. Your files are never moved or changed."
+msgstr ""
+
+msgid "GitHub account"
+msgstr ""
+
+msgid "Sign in..."
+msgstr ""
+
+msgid "Sign out..."
+msgstr ""
+
+msgid "Check again"
+msgstr ""
+
+msgid "Limit"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "This job needs"
+msgstr ""
+
+msgid "Fits"
+msgstr ""
+
+msgid "While the job runs, its repository is public. It holds only encrypted parts, the workflow and its scripts, and its log shows only counts, sizes, steps and timings. It is deleted when the job ends."
+msgstr ""
+
+msgid "Start..."
+msgstr ""
+
+msgid "Jobs"
+msgstr ""
+
+msgid "Repository"
+msgstr ""
+
+msgid "Delete the repository..."
+msgstr ""
+
+msgid "Open the repository page"
+msgstr ""
+
+msgid "Show the disk"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Stopped after: %s"
+msgstr ""
+
+msgid "still there"
+msgstr ""
+
+msgid "Remote Quick pack needs Windows."
+msgstr ""
+
+msgid "Checking the GitHub CLI..."
+msgstr ""
+
+msgid "The GitHub CLI (gh) was not found. Install it from cli.github.com, then choose Check again."
+msgstr ""
+
+msgid "Not signed in. Signing in uses a one-time code on GitHub's own page."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Signed in as %s, without the permissions %s. Sign in again to add them."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Signed in as %s. Jobs run under this account."
+msgstr ""
+
+msgid "Free space on the runner's work drive"
+msgstr ""
+
+msgid "Time on the runner"
+msgstr ""
+
+msgid "Largest release file"
+msgstr ""
+
+msgid "Free space for the work folder on this computer"
+msgstr ""
+
+msgid "Free space beside the folder for the new disk"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%d files, %s. %d parts up, %d parts back, about %d minutes on the runner."
+msgstr ""
+
+msgid "This folder does not fit these limits, so the job cannot start."
+msgstr ""
+
+msgid "Choose a folder to see the limits it is checked against."
+msgstr ""
+
+msgid "Measuring the folder..."
+msgstr ""
+
+msgid "Signing in did not finish. Try again, or sign in with gh auth login in a terminal."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Sign %s out of the GitHub CLI on this computer? Anything else that uses the GitHub CLI here is signed out too."
+msgstr ""
+
+msgid "Sign out"
+msgstr ""
+
+msgid "Choose the folder to pack"
+msgstr ""
+
+msgid "Start Remote Quick pack?"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "A new public repository, %s, is created on the GitHub account %s."
+msgstr ""
+
+msgid "Anyone can see it while the job runs: the workflow, its scripts, the encrypted parts and a log of counts, sizes, steps and timings. No file, folder or computer name is in it."
+msgstr ""
+
+msgid "The password that encrypts the parts is made on this computer and stored only as a secret of that repository."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "The disk comes back as %s beside the folder. Nothing is overwritten."
+msgstr ""
+
+msgid "The repository is deleted when the job ends, and the app reads back that it is gone. Hosted runner minutes count toward the account's usage."
+msgstr ""
+
+msgid "I understand that this repository is public while the job runs"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "This job runs under %s. Sign in as %s to resume it."
+msgstr ""
+
+msgid "Packed on GitHub"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s: part %d of %d"
+msgstr ""
+
+msgid "Cancel this job? The temporary repository is deleted and nothing is placed beside the folder."
+msgstr ""
+
+msgid "Cancel the job"
+msgstr ""
+
+msgid "Keep going"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Delete the temporary repository %s? The job cannot be resumed after this."
+msgstr ""
+
+msgid "Delete the repository"
+msgstr ""
+
+msgid "Remote Quick pack does the packing on a GitHub-hosted runner instead. The disk still needs room beside the folder when it comes back."
+msgstr ""
+
+msgid "Pack on GitHub instead"
+msgstr ""
+
+msgid "Pack a folder into a VHDX on a GitHub-hosted Windows runner, sent there and back encrypted in checked parts, with the temporary repository deleted after"
+msgstr ""
+
+msgid "Local tools, Remote Quick pack"
+msgstr ""

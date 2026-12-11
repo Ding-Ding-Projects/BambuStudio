@@ -127,6 +127,7 @@
 #include "VirtualMachines/VirtualMachinesPanel.hpp"
 #include "InstallerBuilder/InstallerBuilderPanel.hpp"
 #include "WebAppBuilder/WebAppBuilderPanel.hpp"
+#include "RemoteQuickPack/RemoteQuickPackPanel.hpp"
 #include "GameServers/ServersPanel.hpp"
 #include "ElementLocks/LockService.hpp"
 #include "AttentionModes/AttentionService.hpp"
@@ -5345,6 +5346,10 @@ void MainFrame::init_menubar_as_editor()
         append_menu_item(toolsMenu, wxID_ANY, _L("Web app builder") + dots,
             _L("Make a website from pages and blocks, preview it, then deploy it in a Docker or Podman container with a check that the right page answers"),
             feature_command("web-app-builder", []() { WebAppBuilder::WebAppBuilderPanel::open(); }), "", nullptr, []() { return true; }, this);
+
+        append_menu_item(toolsMenu, wxID_ANY, _L("Remote Quick pack") + dots,
+            _L("Pack a folder into a VHDX on a GitHub-hosted Windows runner, sent there and back encrypted in checked parts, with the temporary repository deleted after"),
+            feature_command("remote-quick-pack", []() { RemoteQuickPack::RemoteQuickPackPanel::open(); }), "", nullptr, []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Minecraft servers") + dots,
             _L("Create, adopt and run Java servers: console, every setting, players, versions, backups, schedules and a world generator"),

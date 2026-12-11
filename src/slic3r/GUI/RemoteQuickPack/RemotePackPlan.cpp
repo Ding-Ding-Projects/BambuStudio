@@ -288,6 +288,7 @@ std::string jobs_json(const std::vector<Job> &jobs)
                              {"source_files", x.source_files},
                              {"vhdx_bytes", x.vhdx_bytes},
                              {"stage", stage_id(x.stage)},
+                             {"reached", stage_id(x.reached)},
                              {"repo_created", x.repo_created},
                              {"repo_deleted", x.repo_deleted},
                              {"run_id", x.run_id},
@@ -314,6 +315,7 @@ bool parse_jobs(const std::string &json, std::vector<Job> &jobs)
         job.source_files = x.value("source_files", std::uint64_t(0));
         job.vhdx_bytes   = x.value("vhdx_bytes", std::uint64_t(0));
         job.stage        = parse_stage(x.value("stage", std::string()));
+        job.reached      = parse_stage(x.value("reached", std::string()));
         job.repo_created = x.value("repo_created", false);
         job.repo_deleted = x.value("repo_deleted", false);
         job.run_id       = x.value("run_id", 0ll);

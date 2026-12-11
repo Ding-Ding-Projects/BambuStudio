@@ -67763,3 +67763,383 @@ msgstr "用頁面同區塊整網站，預覽，再部署去 Docker 或者 Podman
 #. review-status: agent-drafted
 msgid "Local tools, Web app builder"
 msgstr "本機工具，網頁程式製作器"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Zipping the folder"
+msgstr "壓縮緊資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Encrypting"
+msgstr "加密緊"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Creating the temporary repository"
+msgstr "建立緊臨時儲存庫"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Packing on the runner"
+msgstr "喺執行器上面打包緊"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Decrypting"
+msgstr "解密緊"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Checking the disk"
+msgstr "檢查緊磁碟"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Placing the disk"
+msgstr "放置緊磁碟"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Deleting the temporary repository"
+msgstr "刪除緊臨時儲存庫"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Sign in to GitHub"
+msgstr "登入 GitHub"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "GitHub shows a page asking for a one-time code. Copy the code below, enter it there and approve. The GitHub CLI keeps the sign-in; this app never reads it."
+msgstr "GitHub 會顯示一版要你輸入一次性代碼嘅頁面。複製下面嘅代碼，喺嗰度輸入再批准。登入資料由 GitHub CLI 保存；呢個程式從來唔會讀取。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Waiting for the code..."
+msgstr "等緊代碼..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Open the GitHub page"
+msgstr "打開 GitHub 頁面"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Permissions asked for"
+msgstr "要求嘅權限"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "repo: to create the temporary public repository and its releases"
+msgstr "repo：用嚟建立臨時公開儲存庫同佢嘅發佈"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "workflow: to add the packing workflow to it"
+msgstr "workflow：用嚟加入打包工作流程"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "delete_repo: to delete it when the job ends"
+msgstr "delete_repo：工作完成之後用嚟刪除佢"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Starting the GitHub CLI..."
+msgstr "啟動緊 GitHub CLI..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Waiting for you to approve on GitHub..."
+msgstr "等緊你喺 GitHub 批准..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Quick pack on a GitHub-hosted Windows runner: the folder goes there encrypted, is packed into a VHDX and comes back encrypted, checked by SHA-256 and placed beside the folder. Your files are never moved or changed."
+msgstr "喺 GitHub 託管嘅 Windows 執行器上面快速打包：資料夾加密之後送過去，打包成 VHDX，再加密送返嚟，經 SHA-256 檢查後放喺資料夾隔離。你嘅檔案從來唔會被移動或者修改。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "GitHub account"
+msgstr "GitHub 帳戶"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Sign in..."
+msgstr "登入..."
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Sign out..."
+msgstr "登出..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Check again"
+msgstr "再檢查"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Limit"
+msgstr "限制"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Available"
+msgstr "可用"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "This job needs"
+msgstr "呢個工作需要"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Fits"
+msgstr "夠唔夠"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "While the job runs, its repository is public. It holds only encrypted parts, the workflow and its scripts, and its log shows only counts, sizes, steps and timings. It is deleted when the job ends."
+msgstr "工作進行期間，佢嘅儲存庫係公開嘅。入面只有加密咗嘅部分、工作流程同佢嘅指令碼，記錄只顯示數量、大小、步驟同時間。工作完成之後會刪除。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Start..."
+msgstr "開始..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Jobs"
+msgstr "工作"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Repository"
+msgstr "儲存庫"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Delete the repository..."
+msgstr "刪除儲存庫..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Open the repository page"
+msgstr "打開儲存庫頁面"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Show the disk"
+msgstr "顯示磁碟"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Stopped after: %s"
+msgstr "喺呢步之後停咗：%s"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "still there"
+msgstr "仲喺度"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Remote Quick pack needs Windows."
+msgstr "遠端快速打包要用 Windows。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Checking the GitHub CLI..."
+msgstr "檢查緊 GitHub CLI..."
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "The GitHub CLI (gh) was not found. Install it from cli.github.com, then choose Check again."
+msgstr "搵唔到 GitHub CLI（gh）。請由 cli.github.com 安裝，然後揀「再檢查」。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Not signed in. Signing in uses a one-time code on GitHub's own page."
+msgstr "未登入。登入會喺 GitHub 自己嘅頁面用一次性代碼。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Signed in as %s, without the permissions %s. Sign in again to add them."
+msgstr "已用 %s 登入，但係冇 %s 權限。再登入一次就會加入。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Signed in as %s. Jobs run under this account."
+msgstr "已用 %s 登入。工作會喺呢個帳戶下面運行。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Free space on the runner's work drive"
+msgstr "執行器工作磁碟機嘅可用空間"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Time on the runner"
+msgstr "喺執行器上面嘅時間"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Largest release file"
+msgstr "最大嘅發佈檔案"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Free space for the work folder on this computer"
+msgstr "呢部電腦上面工作資料夾嘅可用空間"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Free space beside the folder for the new disk"
+msgstr "資料夾隔離放新磁碟嘅可用空間"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%d files, %s. %d parts up, %d parts back, about %d minutes on the runner."
+msgstr "%d 個檔案，%s。上傳 %d 個部分，下載 %d 個部分，喺執行器上面大約 %d 分鐘。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "This folder does not fit these limits, so the job cannot start."
+msgstr "呢個資料夾超出咗呢啲限制，所以工作開始唔到。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Choose a folder to see the limits it is checked against."
+msgstr "揀一個資料夾，睇吓佢要對照邊啲限制檢查。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Measuring the folder..."
+msgstr "量度緊資料夾..."
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Signing in did not finish. Try again, or sign in with gh auth login in a terminal."
+msgstr "登入未完成。請再試一次，或者喺終端機用 gh auth login 登入。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Sign %s out of the GitHub CLI on this computer? Anything else that uses the GitHub CLI here is signed out too."
+msgstr "喺呢部電腦將 %s 登出 GitHub CLI？呢度其他用 GitHub CLI 嘅嘢都會一齊登出。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Sign out"
+msgstr "登出"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Choose the folder to pack"
+msgstr "揀要打包嘅資料夾"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Start Remote Quick pack?"
+msgstr "開始遠端快速打包？"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "A new public repository, %s, is created on the GitHub account %s."
+msgstr "會建立一個新嘅公開儲存庫 %s，喺 GitHub 帳戶 %s 上面。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Anyone can see it while the job runs: the workflow, its scripts, the encrypted parts and a log of counts, sizes, steps and timings. No file, folder or computer name is in it."
+msgstr "工作進行期間任何人都睇得到：工作流程、佢嘅指令碼、加密咗嘅部分，同埋記錄數量、大小、步驟同時間嘅日誌。入面冇任何檔案、資料夾或者電腦名稱。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The password that encrypts the parts is made on this computer and stored only as a secret of that repository."
+msgstr "加密各部分嘅密碼喺呢部電腦產生，只會儲存做嗰個儲存庫嘅機密。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "The disk comes back as %s beside the folder. Nothing is overwritten."
+msgstr "磁碟會以 %s 返嚟，放喺資料夾隔離。唔會覆寫任何嘢。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The repository is deleted when the job ends, and the app reads back that it is gone. Hosted runner minutes count toward the account's usage."
+msgstr "工作完成之後會刪除儲存庫，程式會再讀取確認已經冇咗。託管執行器嘅分鐘數會計入帳戶用量。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "I understand that this repository is public while the job runs"
+msgstr "我明白工作進行期間呢個儲存庫係公開嘅"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "This job runs under %s. Sign in as %s to resume it."
+msgstr "呢個工作喺 %s 下面運行。請用 %s 登入嚟繼續。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Packed on GitHub"
+msgstr "已喺 GitHub 打包"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s: part %d of %d"
+msgstr "%s：第 %d 部分，共 %d 部分"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Cancel this job? The temporary repository is deleted and nothing is placed beside the folder."
+msgstr "取消呢個工作？臨時儲存庫會被刪除，資料夾隔離唔會放任何嘢。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Cancel the job"
+msgstr "取消工作"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Keep going"
+msgstr "繼續"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Delete the temporary repository %s? The job cannot be resumed after this."
+msgstr "刪除臨時儲存庫 %s？之後呢個工作就冇得繼續。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Delete the repository"
+msgstr "刪除儲存庫"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Remote Quick pack does the packing on a GitHub-hosted runner instead. The disk still needs room beside the folder when it comes back."
+msgstr "遠端快速打包會改為喺 GitHub 託管嘅執行器上面打包。磁碟返嚟嘅時候，資料夾隔離仍然需要位。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Pack on GitHub instead"
+msgstr "改為喺 GitHub 打包"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Pack a folder into a VHDX on a GitHub-hosted Windows runner, sent there and back encrypted in checked parts, with the temporary repository deleted after"
+msgstr "喺 GitHub 託管嘅 Windows 執行器將資料夾打包成 VHDX，來回都分成經檢查嘅加密部分傳送，之後刪除臨時儲存庫"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Local tools, Remote Quick pack"
+msgstr "本機工具，遠端快速打包"

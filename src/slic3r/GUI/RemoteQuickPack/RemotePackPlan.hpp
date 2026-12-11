@@ -139,7 +139,8 @@ struct Job
     std::string   target;       // the new VHDX beside it
     std::string   work;         // work folder on this computer
     std::uint64_t source_bytes = 0, source_files = 0, vhdx_bytes = 0;
-    Stage         stage        = Stage::Planned; // the last stage that finished
+    Stage         stage        = Stage::Planned; // the last stage that finished, or Done, Failed or Cancelled
+    Stage         reached      = Stage::Planned; // the last stage that finished; Resume starts after it
     bool          repo_created = false;
     bool          repo_deleted = false;
     long long     run_id       = 0;

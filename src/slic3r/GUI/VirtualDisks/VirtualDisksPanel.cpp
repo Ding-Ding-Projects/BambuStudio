@@ -1,5 +1,7 @@
 #include "VirtualDisksPanel.hpp"
 
+#include "../RemoteQuickPack/RemoteQuickPackPanel.hpp"
+
 #include "../DocsBrowserDialog.hpp"
 #include "../FeatureFinder/LocalToolsActivity.hpp"
 #include "../GUI.hpp"
@@ -870,15 +872,22 @@ void VirtualDisksPanel::quick_pack()
     message << "\n\n" << _L("The folder tree, times, attributes and streams (web marks included) are kept, and every file is checked by SHA-256. Your files are never moved or changed; Cancel removes only the new disk.");
     if (!stats.complete) message << "\n\n" << _L("Some folders could not be read and are left out.");
     if (free_space(pack.target) < size) {
-        MessageDialog(this, wxString::Format(_L("The drive has %s free; the packed disk needs up to %s."), u8(size_text(free_space(pack.target))), u8(size_text(size))),
-                      _L("Quick pack"), wxOK | wxICON_WARNING)
-            .ShowModal();
+        MessageDialog short_ask(this,
+                                wxString::Format(_L("The drive has %s free; the packed disk needs up to %s."), u8(size_text(free_space(pack.target))), u8(size_text(size))) +
+                                    "\n\n" + _L("Remote Quick pack does the packing on a GitHub-hosted runner instead. The disk still needs room beside the folder when it comes back."),
+                                _L("Quick pack"), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING);
+        short_ask.SetButtonLabel(wxID_YES, _L("Pack on GitHub instead"));
+        short_ask.SetButtonLabel(wxID_NO, _L("Close"), true);
+        if (short_ask.ShowModal() == wxID_YES) RemoteQuickPack::RemoteQuickPackPanel::open_with(source);
         return;
     }
-    MessageDialog ask(this, message, _L("Quick pack"), wxYES_NO | wxICON_QUESTION);
+    MessageDialog ask(this, message, _L("Quick pack"), wxYES_NO | wxCANCEL | wxICON_QUESTION);
     ask.SetButtonLabel(wxID_YES, _L("Pack it"), true);
-    ask.SetButtonLabel(wxID_NO, _L("Cancel"));
-    if (ask.ShowModal() != wxID_YES) return;
+    ask.SetButtonLabel(wxID_NO, _L("Pack on GitHub instead"));
+    ask.SetButtonLabel(wxID_CANCEL, _L("Cancel"));
+    const int answer = ask.ShowModal();
+    if (answer == wxID_NO) RemoteQuickPack::RemoteQuickPackPanel::open_with(source);
+    if (answer != wxID_YES) return;
     m_library.add_disk(pack.target);
     m_selected = pack.target;
     save();

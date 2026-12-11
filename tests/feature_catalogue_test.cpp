@@ -101,7 +101,7 @@ static void test_filters()
     CHECK(!passes_filter(*ready, "tools"));
     CHECK(!passes_filter(*ready, kNotBuiltFilter));
     const char *pending_ids[] = {
-        "path-drop-helper", "remote-quick-pack",
+        "path-drop-helper",
         "minecraft-whitelist-approval", "local-installer-release",
     };
     for (const char *id : pending_ids) {
@@ -178,7 +178,7 @@ static void test_recent()
     CHECK(parse_recent("").empty());
     // Unknown ids, duplicates and unavailable workflows are dropped.
     const std::vector<std::string> parsed =
-        parse_recent("melody,unknown,melody,remote-quick-pack,minecraft,converter");
+        parse_recent("melody,unknown,melody,path-drop-helper,minecraft,converter");
     CHECK(parsed.size() == 3);
     CHECK(parsed.size() == 3 && parsed[0] == "melody" && parsed[1] == "minecraft" && parsed[2] == "converter");
     CHECK(serialize_recent(parsed) == "melody,minecraft,converter");
