@@ -94,6 +94,28 @@ The three new tabs raise the layout gate to 555 cases (156 landing, 396 per tab,
 surfaces). `tests/site-redesign.test.mjs` checks the sources, with a broken copy of each that
 must fail.
 
+## The December 2026 refresh
+
+A final layer at the end of `ui-md3/site/site.css` settles the look that the earlier
+redesigns left uneven, without changing any feature:
+
+- The page background is a plain surface with one soft glow at the top; the build-plate
+  grid is gone.
+- One corner scale everywhere: 20 px for cards and panels, full pills for buttons, chips
+  and tabs.
+- Monospace is kept for code, versions, sizes and numbers. Feature locations, asset names
+  and the header tag use the normal typeface.
+- The selected tab is tonal rather than glowing, and it keeps its label even when the
+  strip has to fall back to icons for the other tabs.
+- The feature rail no longer flashes on a loop; chips respond to hover and focus only.
+- The Download tab puts a real **Download for Windows** button above the file list and
+  marks `Setup.exe` in it. The verification commands name the file the release actually
+  ships, `Setup.exe`.
+- The page-level `header` and `footer` rules are scoped to `body > header` and
+  `body > footer`. They had also been styling the `<header>` and `<footer>` inside release
+  cards, which made the release title sticky with a blurred band behind it.
+- On a phone the header keeps to one row: the logo stands in for the product name.
+
 ## The prototype at `/app`
 
 The interactive prototype published under `/app/` is documented with the design system, but two of

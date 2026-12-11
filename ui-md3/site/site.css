@@ -187,7 +187,7 @@ h3 { font-size: calc(17px * var(--site-font-scale)); font-weight: 600; }
 
 /* -------------------------------------------------------------- header */
 
-header {
+body > header {
   position: sticky; top: 0; z-index: 30;
   background: color-mix(in srgb, var(--md-surface) 88%, transparent);
   backdrop-filter: blur(14px);
@@ -728,7 +728,7 @@ input[type="color"] {
 
 /* -------------------------------------------------------------- footer */
 
-footer { border-top: 1px solid var(--md-outline-variant); padding: 28px 0 44px; }
+body > footer { border-top: 1px solid var(--md-outline-variant); padding: 28px 0 44px; }
 .foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .foot .spacer { flex: 1 1 8px; }
 .foot a { color: var(--md-on-surface-variant); font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; }
@@ -1229,7 +1229,7 @@ body.palette-open { overflow: hidden; }
 
 /* A louder shell: the brand mark is three printed layers, the active tab a
  * filled nozzle-cut pill. */
-header { border-bottom: none; }
+body > header { border-bottom: none; }
 .logo { border-radius: 12px 4px 12px 4px; width: 38px; height: 38px; flex-basis: 38px; }
 .brand-name { font-weight: 900; font-size: calc(19px * var(--site-font-scale)); letter-spacing: -0.02em; }
 .tag { font-family: 'Roboto Mono', monospace; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; }
@@ -1265,3 +1265,201 @@ header { border-bottom: none; }
 .melody-browser label { display: grid; gap: 0.35rem; min-width: 0; }
 .melody-browser select { width: 100%; min-width: 0; padding: 0.6rem; min-height: 48px; font: inherit; color: inherit; background: var(--md-sys-color-surface, Canvas); border: 1px solid currentColor; border-radius: 0.5rem; }
 .melody-browser button + button { margin-inline-start: 0.4rem; }
+
+/* ======================================================================
+ * Refresh, December 2026: calmer and more consistent.
+ *
+ * The layers above grew one redesign at a time, and their edges showed:
+ * a busy grid behind every page, three different corner shapes, monospace
+ * for ordinary words, a glowing active tab, an animation that kept flashing
+ * the feature rail, and a strip that dropped every tab label at desktop
+ * widths. This layer settles them in one place:
+ *   - a quiet surface with one soft glow at the top instead of the grid;
+ *   - one corner scale (large surfaces 20px, controls 12px, chips full);
+ *   - monospace kept for code, versions, sizes and numbers only;
+ *   - a tonal active tab, and the active tab keeps its label even when the
+ *     strip has to fall back to icons;
+ *   - cards of equal rhythm whose action sits on the same line;
+ *   - a header that stays on one row down to phone widths.
+ * Nothing here truncates, scrolls sideways or shrinks a target below 44px.
+ * ==================================================================== */
+
+:root {
+  --cut: 20px;
+  --cut-small: 12px;
+  --plate-line: transparent;
+  --refresh-glow: color-mix(in srgb, var(--md-primary) 14%, transparent);
+  --refresh-card: var(--md-sc-low);
+  --refresh-card-raised: var(--md-sc);
+  --refresh-shadow: 0 1px 2px color-mix(in srgb, var(--md-shadow) 60%, transparent), 0 8px 24px color-mix(in srgb, var(--md-shadow) 45%, transparent);
+}
+[data-density="compact"] { --cut: 14px; --cut-small: 10px; }
+
+body {
+  background-color: var(--md-surface);
+  background-image: radial-gradient(1200px 520px at 50% -180px, var(--refresh-glow), transparent 70%);
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+[data-high-contrast="on"] body { background-image: none; }
+
+/* --- Header and tab strip --------------------------------------------- */
+body > header {
+  background: color-mix(in srgb, var(--md-surface) 90%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 70%, transparent);
+}
+.nav { gap: 8px; min-height: 64px; }
+.logo { border-radius: 10px; }
+.brand-name { font-weight: 800; letter-spacing: -0.01em; }
+.tag {
+  font-family: var(--site-font); text-transform: none; letter-spacing: 0;
+  font-weight: 600; border-radius: 999px;
+}
+#launchTop { border-radius: 999px; box-shadow: none; }
+
+.tabstrip { padding-block: 6px 8px; gap: 4px; }
+.tabstrip-tabs { gap: 2px; }
+.tab {
+  border-radius: 999px; padding-inline: 12px; gap: 6px;
+  color: var(--md-on-surface-variant);
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.tab [data-icon] { font-size: 19px; }
+.tab:hover { background: var(--md-sc-high); color: var(--md-on-surface); }
+.tab.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-primary) 45%, transparent);
+  font-weight: 700;
+}
+.tab.group-start { margin-inline-start: 8px; }
+.tab.group-start::before { left: -5px; top: 12px; bottom: 12px; }
+/* Icons alone tell a first-time visitor nothing about where they are, so the
+ * selected tab always keeps its words; the strip's own fit check measures it
+ * and moves other tabs into the overflow menu if it no longer fits. */
+.tabstrip-tabs.icons-only .tab.active .tab-label { display: inline; }
+.tabstrip-tabs.icons-only .tab.active { padding-inline: 14px; }
+
+/* --- Surfaces and corners --------------------------------------------- */
+.prose-card, .stat, .card, .release-card, .release-entry, .you-demo, .feature-card, .tool-card,
+.docs-side, .docs-article .prose-card, .palette-box, .settings-group, .demo-window, .hero-art-frame {
+  border-radius: var(--cut);
+}
+.btn, .btn-filled, .btn-tonal, .btn-outline, .btn-big, .rail-chip, .chip-btn, .toast-action { border-radius: 999px; }
+.prose-card, .release-card, .release-entry, .settings-group, .tool-card, .docs-side {
+  background: var(--refresh-card);
+  border: 1px solid var(--md-outline-variant);
+}
+.panel { padding: 36px 0 64px; }
+
+/* Section headings: strong, not shouting. */
+.section-head { margin-bottom: 32px; }
+.section-head h2 {
+  font-weight: 800; letter-spacing: -0.025em; line-height: 1.08;
+  font-size: calc(clamp(28px, 3.2vw, 42px) * var(--site-font-scale));
+  text-wrap: balance;
+}
+.section-head p { font-size: calc(16px * var(--site-font-scale)); line-height: 1.6; text-wrap: pretty; }
+.eyebrow, .hud-title {
+  font-family: var(--site-font); letter-spacing: .08em; font-weight: 700;
+}
+
+/* --- Overview stage ---------------------------------------------------- */
+.showstage {
+  border-radius: 28px; min-height: 580px; padding: 48px;
+  box-shadow: var(--refresh-shadow);
+}
+.showstage .hero-title {
+  font-weight: var(--el-hero-weight, 800); letter-spacing: -0.03em; line-height: 1.02;
+  font-size: calc(clamp(38px, 4.8vw, 72px) * var(--site-font-scale) * var(--el-hero-size, 1));
+}
+.showstage .lede { font-size: calc(17px * var(--site-font-scale)); line-height: 1.6; }
+.showstage .cta-row { gap: 12px; }
+.btn-big { min-height: 52px; padding-inline: 22px; }
+.btn-filled.btn-big { box-shadow: 0 6px 18px color-mix(in srgb, var(--md-primary) 28%, transparent); }
+.hud { border-radius: 20px; }
+.hud-readings strong { font-variant-numeric: tabular-nums; }
+
+/* The feature rail stays still until someone points at it. */
+.rail { gap: 8px; margin: 28px 0 8px; }
+.rail-chip {
+  animation: none; border-radius: 999px; min-height: 44px; padding: 8px 16px 8px 12px;
+  background: var(--refresh-card);
+  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
+}
+
+/* --- Stats -------------------------------------------------------------- */
+.stats { gap: var(--gap); }
+.stat { background: var(--refresh-card); border: 1px solid var(--md-outline-variant); }
+.stat-value, .stat .v { font-variant-numeric: tabular-nums; }
+
+/* --- Feature cards ------------------------------------------------------ */
+.feature-grid { gap: 20px; }
+.feature-card {
+  background: var(--refresh-card); overflow: clip;
+  box-shadow: none;
+}
+[data-motion-hover="on"] .feature-card:hover {
+  transform: translateY(-2px); border-color: color-mix(in srgb, var(--md-primary) 60%, var(--md-outline-variant));
+  box-shadow: var(--refresh-shadow);
+}
+.feature-stage {
+  border-radius: 0; padding: 18px 18px 14px;
+  background: linear-gradient(180deg, var(--md-sc-lowest), color-mix(in srgb, var(--md-sc-lowest) 50%, var(--refresh-card)));
+  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+}
+.feature-art { max-height: 104px; }
+.feature-copy { gap: 10px; padding: 20px 22px 22px; }
+.feature-copy h3 { font-size: calc(18px * var(--site-font-scale)); font-weight: 700; gap: 6px; }
+.feature-copy h3 .infobtn { margin-inline-start: auto; }
+.feature-copy p { line-height: 1.55; }
+.feature-where {
+  padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--md-secondary-container) 45%, transparent);
+}
+.feature-where-text .mono { font-family: var(--site-font); font-weight: 600; color: var(--md-on-surface); }
+.feature-link { margin-top: auto; }
+
+/* --- Release card and assets ------------------------------------------- */
+.release-head, .release-entry-head {
+  position: static; background: none; backdrop-filter: none; border: 0;
+  align-items: center;
+}
+.release-title { margin: 0; font-size: calc(19px * var(--site-font-scale)); font-weight: 700; }
+.badge { border-radius: 999px; }
+.release-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 18px 0 20px; }
+.release-cta-size { color: var(--md-on-surface-variant); font-size: calc(13px * var(--site-font-scale)); overflow-wrap: anywhere; }
+.fact dd { font-variant-numeric: tabular-nums; }
+.asset { border-radius: 12px; background: var(--md-surface); transition: border-color .15s ease-out, background-color .15s ease-out; }
+.asset:hover { background: var(--md-sc-high); }
+.asset-name { font-family: var(--site-font); font-weight: 500; }
+.asset-size { font-variant-numeric: tabular-nums; }
+.asset-primary { border-color: color-mix(in srgb, var(--md-primary) 55%, var(--md-outline-variant)); }
+.asset-primary [data-icon] { color: var(--md-primary); }
+.release-entry-foot { position: static; padding: 10px 0 0; border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent); margin-top: 10px; }
+
+/* --- Code blocks -------------------------------------------------------- */
+.cmd { border-radius: 12px; }
+
+/* --- Notifications ------------------------------------------------------ */
+.toast { border-radius: 18px; background: var(--md-sc-highest); box-shadow: var(--refresh-shadow); }
+
+/* --- Footer ------------------------------------------------------------- */
+body > footer { margin-top: 24px; background: color-mix(in srgb, var(--md-sc-lowest) 50%, transparent); }
+
+/* --- Narrow screens ---------------------------------------------------- */
+@media (max-width: 900px) {
+  .showstage { padding: 0 0 24px; border-radius: 24px; }
+}
+@media (max-width: 640px) {
+  .panel { padding: 24px 0 48px; }
+  .tag { display: none; }
+  .feature-grid { gap: 14px; }
+}
+@media (max-width: 560px) {
+  /* One header row on a phone: the mark stands in for the name. */
+  .brand-name { display: none; }
+  .nav { gap: 4px; }
+  .language-select { max-width: 120px; }
+}

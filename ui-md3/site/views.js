@@ -268,8 +268,8 @@
       '<div class="prose-card">' +
         '<h3 data-copy="download.verify.heading"></h3>' +
         '<p data-copy="download.verify.body"></p>' +
-        '<pre class="cmd mono"><code>certutil -hashfile BambuStudioMD3-Setup.exe SHA256</code></pre>' +
-        '<pre class="cmd mono"><code>gh attestation verify BambuStudioMD3-Setup.exe --repo Ding-Ding-Projects/BambuStudio</code></pre>' +
+        '<pre class="cmd mono"><code>certutil -hashfile Setup.exe SHA256</code></pre>' +
+        '<pre class="cmd mono"><code>gh attestation verify Setup.exe --repo Ding-Ding-Projects/BambuStudio</code></pre>' +
         '<p class="hint"><span data-icon aria-hidden="true">warning</span>' +
           '<span data-copy="hero.integrity"></span></p>' +
       '</div>' +
@@ -288,14 +288,28 @@
         fact('download.commit', release.commit ? release.commit.slice(0, 9) : '—', release.commit ? REPO + '/commit/' + release.commit : '') +
         (release.workflow ? fact('download.workflow', 'Actions run', release.workflow) : '') +
       '</dl>' +
+      primaryDownload(release) +
       '<p class="rowlbl" data-copy="download.assets"></p>' +
       '<ul class="assetlist">' + (release.assets || []).map(function (asset) {
-        return '<li><a class="asset" href="' + asset.url + '">' +
+        return '<li><a class="asset' + (asset.name === 'Setup.exe' ? ' asset-primary' : '') + '" href="' + asset.url + '">' +
           '<span data-icon aria-hidden="true">description</span>' +
           '<span class="asset-name mono">' + escapeHtml(asset.name) + '</span>' +
           '<span class="asset-size mono">' + formatBytes(asset.bytes) + '</span></a></li>';
       }).join('') + '</ul>' +
       '</article>';
+  }
+
+  // The installer is the one file most visitors came for, so it gets a real
+  // button above the full list instead of sitting among the checksums.
+  function primaryDownload(release) {
+    var setup = (release.assets || []).filter(function (asset) { return asset.name === 'Setup.exe'; })[0];
+    if (!setup) return '';
+    return '<p class="release-cta">' +
+      '<a class="btn btn-filled btn-big" href="' + setup.url + '">' +
+        '<span data-icon aria-hidden="true">download</span>' +
+        '<span data-copy="hero.cta.download"></span></a>' +
+      '<span class="release-cta-size mono">Setup.exe · ' + formatBytes(setup.bytes) + '</span>' +
+      '</p>';
   }
 
   function fact(labelKey, value, href) {
