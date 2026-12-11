@@ -893,6 +893,20 @@
     'regex.mode.plain': { en: ['Plain text'], yue: ['純文字'] },
     'regex.mode.regex': { en: ['Regular expression'], yue: ['正則表達式'] },
     'regex.open': { en: ['Open regex builder'], yue: ['開啟正則產生器'] },
+    'listbox.search': { en: ['Search options'], yue: ['搜尋選項'] },
+    'listbox.close': { en: ['Close list'], yue: ['關閉清單'] },
+    'listbox.empty': {
+      en: [
+        'Nothing matches. Try other words or clear the search.',
+        'Nothing in this list matches yet. Try other words, or clear the search.',
+        'Nothing here by that name. Try other words, or clear the search and see them all.'
+      ],
+      yue: [
+        '冇符合嘅選項。試吓第啲字，或者清除搜尋。',
+        '呢個清單暫時冇符合嘅選項。試吓第啲字，或者清除搜尋。',
+        '冇叫呢個名嘅選項喎。試吓第啲字，或者清除搜尋睇晒全部。'
+      ]
+    },
     'regex.insert': { en: ['Insert'], yue: ['插入'] },
     'regex.copy': { en: ['Copy pattern'], yue: ['複製模式'] },
     'regex.export': { en: ['Export pattern'], yue: ['匯出模式'] },
