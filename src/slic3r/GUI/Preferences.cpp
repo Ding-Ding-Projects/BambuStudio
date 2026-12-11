@@ -13,6 +13,8 @@
 #include "PreferencesSearchTraversal.hpp"
 #include "PersonalVocabulary.hpp"
 #include "VocabularyDrop.hpp"
+#include <wx/dnd.h>
+#include <functional>
 #include "ActionSounds.hpp"
 #include "TtsNarrator.hpp"
 #include "LanModelDrop/LanModelDropStation.hpp"
@@ -1229,6 +1231,37 @@ void PreferencesDialog::set_dark_mode()
 // the first window is built), so a saved choice takes effect on a fresh launch;
 // this construction-time sync keeps the tokens honest if the config changed
 // underneath a running process.
+// A path field that takes a file or folder dropped on its row. The row's own
+// target sits nearer the pointer than the dialog's wording-file target, so a
+// drop on a path row fills that field and a drop anywhere else in the dialog
+// still reaches the wording import.
+class PathFieldDropTarget : public wxFileDropTarget
+{
+public:
+    using Apply = std::function<bool(const wxArrayString &)>;
+    PathFieldDropTarget(wxWindow *row, Apply apply) : m_row(row), m_apply(std::move(apply)) {}
+
+    wxDragResult OnDragOver(wxCoord, wxCoord, wxDragResult def) override { return def == wxDragNone ? wxDragNone : wxDragCopy; }
+    bool OnDropFiles(wxCoord, wxCoord, const wxArrayString &files) override
+    {
+        if (!m_apply)
+            return false;
+        // Finish the drag first: a warning shown inside the drop would hold the
+        // other app's drag open until it closed.
+        m_row->CallAfter([apply = m_apply, files]() { apply(files); });
+        return true;
+    }
+
+private:
+    wxWindow *m_row;
+    Apply     m_apply;
+};
+
+static void set_path_drop_target(wxWindow *row, PathFieldDropTarget::Apply apply)
+{
+    row->SetDropTarget(new PathFieldDropTarget(row, std::move(apply)));
+}
+
 static void apply_persisted_md3_appearance()
 {
     auto *cfg = wxGetApp().app_config;
@@ -1644,15 +1677,12 @@ wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding
     m_button_download->SetVariant(Button::Variant::Outlined);
     m_button_download->SetButtonSize(Button::Size::Small);
 
-    m_button_download->Bind(wxEVT_BUTTON, [this, m_staticTextPath, item_panel, param, save_folder](auto&) {
-        wxDirDialog dialog(this, save_folder ? _L("Choose default save folder") : _L("Choose Download Directory"),
-                           m_staticTextPath->GetTextCtrl()->GetValue(), wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
-        if (dialog.ShowModal() != wxID_OK)
-            return;
-        const wxString path = dialog.GetPath();
+    // One place decides whether a folder is acceptable, whether it came from
+    // Browse or was dropped on the row.
+    auto apply_folder = [this, m_staticTextPath, item_panel, param, save_folder](const wxString &path) -> bool {
         if (!wxFileName::IsDirWritable(path)) {
             MessageDialog(this, _L("Choose a writable folder."), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
-            return;
+            return false;
         }
         if (save_folder) {
             try {
@@ -1665,13 +1695,35 @@ wxWindow* PreferencesDialog::create_item_downloads(wxWindow* parent, int padding
                     throw std::runtime_error("Choose a save folder separate from the profile and installation.");
             } catch (const std::exception &e) {
                 MessageDialog(this, wxString::FromUTF8(e.what()), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
-                return;
+                return false;
             }
         }
         app_config->set(param, into_u8(path));
         m_staticTextPath->GetTextCtrl()->SetValue(path);
         item_panel->Layout();
+        return true;
+    };
+
+    m_button_download->Bind(wxEVT_BUTTON, [this, m_staticTextPath, save_folder, apply_folder](auto&) {
+        wxDirDialog dialog(this, save_folder ? _L("Choose default save folder") : _L("Choose Download Directory"),
+                           m_staticTextPath->GetTextCtrl()->GetValue(), wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
+        if (dialog.ShowModal() == wxID_OK)
+            apply_folder(dialog.GetPath());
     });
+
+    set_path_drop_target(item_panel, [this, apply_folder](const wxArrayString &files) -> bool {
+        if (files.size() != 1) {
+            MessageDialog(this, _L("Drop one folder at a time."), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
+            return false;
+        }
+        if (!wxDirExists(files[0])) {
+            MessageDialog(this, _L("Drop a folder here, not a file."), _L("Folder unavailable"), wxOK | wxICON_WARNING).ShowModal();
+            return false;
+        }
+        return apply_folder(files[0]);
+    });
+    m_staticTextPath->SetToolTip(_L("Drop a folder here, or choose Browse."));
+    m_staticTextPath->GetTextCtrl()->SetToolTip(_L("Drop a folder here, or choose Browse."));
 
     sizer->Add(m_staticTextTitle, wxSizerFlags().CenterVertical().Border(wxRIGHT, FromDIP(8)));
     sizer->Add(m_staticTextPath, wxSizerFlags().CenterVertical().Proportion(1).Border(wxRIGHT, FromDIP(8)));
@@ -1722,7 +1774,14 @@ wxWindow* PreferencesDialog::create_item_external_editor(wxWindow* parent, int p
     m_button_browse->SetVariant(Button::Variant::Outlined);
     m_button_browse->SetButtonSize(Button::Size::Small);
 
-    m_button_browse->Bind(wxEVT_BUTTON, [this, m_staticTextPath, item_panel, param](auto& e) {
+    auto apply_editor = [this, m_staticTextPath, item_panel, param](const wxString &editor_path) {
+        app_config->set(param, std::string(editor_path.ToUTF8().data()));
+        app_config->save();
+        m_staticTextPath->GetTextCtrl()->SetValue(editor_path);
+        item_panel->Layout();
+    };
+
+    m_button_browse->Bind(wxEVT_BUTTON, [this, apply_editor](auto& e) {
 #ifdef __WXMSW__
         const wxString wildcard = _L("Executable files") + " (*.exe)|*.exe";
 #else
@@ -1730,14 +1789,26 @@ wxWindow* PreferencesDialog::create_item_external_editor(wxWindow* parent, int p
 #endif
         wxFileDialog dialog(this, _L("Choose the external editor executable"), wxEmptyString, wxEmptyString, wildcard, wxFD_OPEN | wxFD_FILE_MUST_EXIST);
 
-        if (dialog.ShowModal() == wxID_OK) {
-            wxString editor_path = dialog.GetPath();
-            app_config->set(param, std::string(editor_path.ToUTF8().data()));
-            app_config->save();
-            m_staticTextPath->GetTextCtrl()->SetValue(editor_path);
-            item_panel->Layout();
-        }
+        if (dialog.ShowModal() == wxID_OK)
+            apply_editor(dialog.GetPath());
         });
+
+    set_path_drop_target(item_panel, [this, apply_editor](const wxArrayString &files) -> bool {
+        if (files.size() != 1 || !wxFileExists(files[0])) {
+            MessageDialog(this, _L("Drop the editor's program file here."), _L("Editor unavailable"), wxOK | wxICON_WARNING).ShowModal();
+            return false;
+        }
+#ifdef __WXMSW__
+        if (!wxFileName(files[0]).GetExt().IsSameAs("exe", false)) {
+            MessageDialog(this, _L("Drop the editor's program file here."), _L("Editor unavailable"), wxOK | wxICON_WARNING).ShowModal();
+            return false;
+        }
+#endif
+        apply_editor(files[0]);
+        return true;
+    });
+    m_staticTextPath->SetToolTip(_L("Drop the editor's program file here, or choose Browse."));
+    m_staticTextPath->GetTextCtrl()->SetToolTip(_L("Drop the editor's program file here, or choose Browse."));
 
     sizer->Add(m_staticTextTitle, wxSizerFlags().CenterVertical().Border(wxRIGHT, FromDIP(8)));
     sizer->Add(m_staticTextPath, wxSizerFlags().CenterVertical().Proportion(1).Border(wxRIGHT, FromDIP(8)));
