@@ -101,7 +101,7 @@ static void test_filters()
     CHECK(!passes_filter(*ready, "tools"));
     CHECK(!passes_filter(*ready, kNotBuiltFilter));
     const char *pending_ids[] = {
-        "path-drop-helper", "remote-quick-pack", "virtual-machine-manager", "installer-builder",
+        "path-drop-helper", "remote-quick-pack", "installer-builder",
         "container-web-app-builder", "minecraft-whitelist-approval", "local-installer-release",
     };
     for (const char *id : pending_ids) {

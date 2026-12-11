@@ -538,7 +538,7 @@ void VirtualMachinesPanel::run(const Script &script, const std::string &guest, s
             // Reading the host or a guest's checkpoints changes nothing, so
             // only operations go in the activity list.
             if (runner.summary.rfind("Check ", 0) != 0 && runner.summary.rfind("List ", 0) != 0)
-                LocalTools::record_activity("virtual-machines", activity_words(runner.summary), guest, result);
+                LocalTools::record_activity("virtual-machine-manager", activity_words(runner.summary), guest, result);
             set_running(false);
             if (outcome.status == Status::Failed || outcome.status == Status::Unavailable)
                 MessageDialog(this, wxString::Format(_L("%s did not finish: %s"), u8(runner.summary), u8(outcome.message)), _L("Virtual machines"),
