@@ -11890,16 +11890,19 @@
     },
     {
       "id": "container-web-app-builder",
-      "status": "unbuilt",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
           "applicability": "applicable",
-          "reason": "The existing LAN setup delivers one service. General visual authoring, project interchange, history and deployment are pending.",
-          "status": "unbuilt",
+          "reason": "Local tools > Web app builder edits pages of headings, text, images, buttons and dividers with a seed-colour theme and glass cards, shows the generated source, previews the site in the browser, keeps a version on every save that changes something and can bring one back, and deploys through Docker or Podman Compose with a SHA-256 check that the page that answers is the one built. Runtime checks with each engine on Windows remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "f76e32dc32fea0088f303dd69a5f5f7928d381bd",
+            "60142ca679ae0bb37eefd7365a701dcb4d57cee6"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11968,7 +11971,10 @@
       ],
       "historicalReferences": [],
       "legacyCrosswalkIds": [],
-      "evidence": []
+      "evidence": [
+        "f76e32dc32fea0088f303dd69a5f5f7928d381bd",
+        "60142ca679ae0bb37eefd7365a701dcb4d57cee6"
+      ]
     },
     {
       "id": "minecraft-whitelist-approval",
