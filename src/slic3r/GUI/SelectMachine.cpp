@@ -1253,6 +1253,7 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
     init_bind();
     init_timer();
     wxGetApp().UpdateDlgDarkUI(this);
+    apply_glass_look();
     MD3DialogCaption::Adopt(this);
     update_scroll_area_size();
     Centre(wxBOTH);
@@ -6172,6 +6173,95 @@ void SelectMachineDialog::Enable_Send_Button(bool en)
     }
 }
 
+namespace {
+// Glass look for the Send print job dialog, from the shared glass design kit: a soft
+// ground with frosted cards floating on it, a bright one-pixel edge on every
+// card and generous rounded corners. wxWidgets cannot blur what is behind a
+// window, so each glass level is the kit's translucent colour already blended
+// over the ground (raised glass, white 86% / navy 90%).
+struct GlassPalette
+{
+    wxColour ground; // page ground under the cards
+    wxColour card;   // raised glass: cards with text on them
+    wxColour edge;   // bright card edge
+};
+
+GlassPalette glass_palette(bool dark)
+{
+    if (dark)
+        return {wxColour(0x06, 0x0A, 0x14), wxColour(0x1A, 0x23, 0x3C), wxColour(0x3F, 0x46, 0x5B)};
+    return {wxColour(0xE6, 0xEE, 0xF7), wxColour(0xFC, 0xFD, 0xFE), wxColour(0xFF, 0xFF, 0xFF)};
+}
+
+bool same_rgb(const wxColour &a, const wxColour &b)
+{
+    return a.IsOk() && b.IsOk() && a.Red() == b.Red() && a.Green() == b.Green() && a.Blue() == b.Blue();
+}
+
+// Moves every window under parent that still shows one of the old neutral fills
+// onto the glass fill. Coloured windows (filament swatches, warnings, the reslice
+// bar) keep their own colours, and the windows in skip are styled separately.
+void retint_glass(wxWindow *parent, const std::vector<wxColour> &neutral, const wxColour &fill,
+    const std::vector<wxWindow *> &skip)
+{
+    for (wxWindowList::compatibility_iterator node = parent->GetChildren().GetFirst(); node; node = node->GetNext()) {
+        wxWindow *child = node->GetData();
+        if (child->IsTopLevel() || std::find(skip.begin(), skip.end(), child) != skip.end())
+            continue;
+        const wxColour bg = child->GetBackgroundColour();
+        if (std::any_of(neutral.begin(), neutral.end(), [&bg](const wxColour &c) { return same_rgb(bg, c); }))
+            child->SetBackgroundColour(fill);
+        retint_glass(child, neutral, fill, skip);
+        if (auto *box = dynamic_cast<StaticBox *>(child))
+            box->SyncWindowBackground();
+        child->Refresh();
+    }
+}
+} // namespace
+
+void SelectMachineDialog::apply_glass_look()
+{
+    const bool dark = wxGetApp().dark_mode();
+    const GlassPalette glass = glass_palette(dark);
+    std::vector<wxColour> neutral{ThemeColor::White, ThemeColor::Grey200, ThemeColor::Grey250, m_colour_def_color,
+        StateColor::semantic(MD3::Role::Surface), StateColor::semantic(MD3::Role::SurfaceContainerLowest),
+        StateColor::semantic(MD3::Role::SurfaceContainerLow)};
+    // In dark mode the old fills were already remapped, so match their dark forms too.
+    for (const wxColour &light : std::vector<wxColour>(neutral))
+        neutral.push_back(StateColor::darkModeColorFor(light));
+    for (bool theme : {false, true}) {
+        neutral.push_back(glass_palette(theme).ground);
+        neutral.push_back(glass_palette(theme).card);
+    }
+
+    std::vector<wxWindow *> cards{m_basic_panel, m_filament_panel, m_filament_left_panel, m_filament_right_panel,
+        m_options_other, m_melody_card};
+    std::vector<wxWindow *> skip = cards;
+    skip.push_back(m_reslice_bar);
+
+    // The ground: dialog, scroll area, action row and everything sitting straight on them.
+    SetBackgroundColour(glass.ground);
+    m_scroll_area->SetBackgroundColour(glass.ground);
+    retint_glass(this, neutral, glass.ground, skip);
+
+    // The cards: raised glass with a bright edge and the kit's 24px card corners.
+    for (wxWindow *window : cards) {
+        auto *card = static_cast<StaticBox *>(window);
+        card->SetBackgroundColor(StateColor(std::make_pair(glass.card, (int) StateColor::Normal)));
+        card->SetBorderColor(StateColor(std::make_pair(glass.edge, (int) StateColor::Normal)));
+        card->SetBorderWidth(FromDIP(1));
+        card->SetCornerRadius(FromDIP(24));
+        card->SetBackgroundColour(glass.card);
+        retint_glass(card, neutral, glass.card, {});
+        card->SyncWindowBackground();
+        card->Refresh();
+    }
+    // Pill buttons, as every other glass control.
+    if (m_button_add_to_queue)
+        m_button_add_to_queue->SetCornerRadius(m_button_add_to_queue->GetSize().y > 0 ? m_button_add_to_queue->GetSize().y / 2.0 : FromDIP(18));
+    Refresh();
+}
+
 void SelectMachineDialog::apply_review_style()
 {
     m_scroll_area->SetBackgroundColour(StateColor::semantic(MD3::Role::Surface));
@@ -6200,6 +6290,7 @@ void SelectMachineDialog::apply_review_style()
     m_simplebook->SetMaxSize(wxSize(SELECT_MACHINE_DIALOG_SIMBOOK_SIZE2.x, -1));
     m_simplebook->SetMinSize(wxSize(SELECT_MACHINE_DIALOG_SIMBOOK_SIZE2.x,
         (std::max)(m_panel_prepare->GetBestSize().y, m_panel_sending->GetBestSize().y)));
+    apply_glass_look();
 }
 
 bool SelectMachineDialog::is_add_to_queue_click_masked() const
@@ -7553,6 +7644,7 @@ void SelectMachineDialog::sys_color_changed()
     // The kit Button resolves its glyph tone for the current theme itself.
     m_rename_button->SetGlyph(MaterialIcon::Edit, FromDIP(20));
     m_rename_button->Refresh();
+    apply_glass_look();
     if (m_timelapse_folder_btn) {
         m_timelapse_folder_btn->SetBackgroundColour(StateColor::semantic(MD3::Role::SurfaceContainerLowest));
         update_timelapse_folder_btn_icon();
@@ -7607,6 +7699,8 @@ bool SelectMachineDialog::Show(bool show)
 
     // set default value when show this dialog
     wxGetApp().UpdateDlgDarkUI(this);
+    // The dark mode remap above knows only the old fills; put the glass back.
+    apply_glass_look();
     wxGetApp().reset_to_active();
     set_default();
 

@@ -664,6 +664,7 @@ public:
     void Enable_Refresh_Button(bool en);
     void Enable_Send_Button(bool en);
     void apply_review_style();
+    void apply_glass_look();
     void update_add_to_queue_button_state(PrintDialogStatus status);
     bool is_add_to_queue_click_masked() const;
     void on_dpi_changed(const wxRect& suggested_rect) override;
