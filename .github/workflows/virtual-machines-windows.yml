@@ -1,0 +1,40 @@
+name: Virtual machines on Windows
+
+# The guest manager plans every Hyper-V operation as a PowerShell script and
+# checks a new guest before anything is created. This runs that planning
+# suite with MSVC. Hosted runners have no nested virtualization, so no guest
+# is created here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/slic3r/GUI/VirtualMachines/**
+      - tests/virtual_machines*
+      - .github/workflows/virtual-machines-windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plans:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Initialize x64 compiler
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Guest checks and Hyper-V plans with MSVC
+        run: |
+          node tests/virtual_machines.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'The virtual machine suite failed' }
