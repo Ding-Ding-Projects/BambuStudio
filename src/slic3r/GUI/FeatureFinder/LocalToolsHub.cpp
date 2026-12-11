@@ -44,6 +44,7 @@ const std::vector<Tool> &tools()
         {"filament-scanner", "printer", L("Snap a spool photo on your phone; a local model identifies it and loads an AMS slot")},
         {"smart-home", "printer", L("Home Assistant speakers, media controls, TTS narrator and alert lights")},
         {"virtual-disks", "windows", L("Every VHD, VHDX and ISO you add: attach, create, grow, compact, chains, merge and Quick pack")},
+        {"virtual-machines", "windows", L("Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove")},
         {"drawing", "drawing", L("Draw on a capture of the plate with seven pens, versions and export, saved on this computer")},
         {"minecraft", "games", L("Create, adopt and run Java servers: console, every setting, players, versions, backups, schedules and a world generator")},
         {"extensions", "extensions", L("Steps after slicing, comment lines in exported G-code and commands of your own, each asking first")},

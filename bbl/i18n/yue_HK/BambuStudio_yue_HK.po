@@ -66713,3 +66713,315 @@ msgstr "請將編輯器程式檔拖到呢度。"
 #. review-status: agent-drafted
 msgid "Editor unavailable"
 msgstr "用唔到呢個編輯器"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Create a virtual machine"
+msgstr "建立虛擬機"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Checks everything before a guest is made. If a step fails, the guest and any disk made for it are removed again. Windows asks for administrator permission once."
+msgstr "建立客體之前會先檢查晒所有設定。如果有一步失敗，客體同為佢整嘅磁碟都會再移除。Windows 會問一次管理員權限。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "New guest"
+msgstr "新客體"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Processors"
+msgstr "處理器"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Memory (GB)"
+msgstr "記憶體（GB）"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Give memory back when idle"
+msgstr "閒置時交返記憶體"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Folder for its files"
+msgstr "放佢檔案嘅資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Folder for the guest's files"
+msgstr "放客體檔案嘅資料夾"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "New disk size (GB)"
+msgstr "新磁碟大小（GB）"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Or an existing disk"
+msgstr "或者用現有磁碟"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Disk to start from"
+msgstr "用嚟開始嘅磁碟"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Install media (.iso)"
+msgstr "安裝媒體（.iso）"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Install media"
+msgstr "安裝媒體"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "No network"
+msgstr "唔連網絡"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "TPM (Windows 11 needs one)"
+msgstr "TPM（Windows 11 需要）"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Start when made"
+msgstr "建立後即刻啟動"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Removed a checkpoint"
+msgstr "已移除檢查點"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Created a guest"
+msgstr "已建立客體"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Shut down"
+msgstr "關機"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Turned off"
+msgstr "已截斷電源"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Took a checkpoint"
+msgstr "已建立檢查點"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Restored a checkpoint"
+msgstr "已還原檢查點"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Exported a copy"
+msgstr "已匯出副本"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Imported a copy"
+msgstr "已匯入副本"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Removed a guest"
+msgstr "已移除客體"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Deleted a guest and its files"
+msgstr "已刪除客體同佢嘅檔案"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Virtual machines"
+msgstr "虛擬機"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Hyper-V guests on this computer: create, start, checkpoints, restore, export and import. Windows asks for administrator permission for each step."
+msgstr "呢部電腦上面嘅 Hyper-V 客體：建立、啟動、檢查點、還原、匯出同匯入。每一步 Windows 都會問管理員權限。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Check this computer"
+msgstr "檢查呢部電腦"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Import a copy..."
+msgstr "匯入副本..."
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Choose a guest"
+msgstr "揀一個客體"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Checkpoint..."
+msgstr "檢查點..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Restore a checkpoint..."
+msgstr "還原檢查點..."
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Export a copy..."
+msgstr "匯出副本..."
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Remove..."
+msgstr "移除..."
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Virtual machines need Windows with Hyper-V."
+msgstr "虛擬機要喺有 Hyper-V 嘅 Windows 先用得。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Check this computer to see whether Hyper-V is on and which guests it has. Windows asks for administrator permission."
+msgstr "檢查呢部電腦，睇吓 Hyper-V 開咗未同埋有邊啲客體。Windows 會問管理員權限。"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Hyper-V is not turned on. Turn on Hyper-V in Windows Features, restart, then check again."
+msgstr "Hyper-V 未開。請喺「Windows 功能」開啟 Hyper-V，重新開機，然後再檢查。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Hyper-V is on. %d logical processors, %s of memory, %d virtual switches."
+msgstr "Hyper-V 已開啟。%d 個邏輯處理器，%s 記憶體，%d 個虛擬交換器。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "No guests yet"
+msgstr "未有客體"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Create a guest or import a copy."
+msgstr "建立客體或者匯入副本。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%d checkpoints"
+msgstr "%d 個檢查點"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Restore a checkpoint reads this guest's checkpoints first."
+msgstr "「還原檢查點」會先讀取呢個客體嘅檢查點。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Permission cancelled: nothing changed."
+msgstr "已取消權限：乜都冇改。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The check finished but its report could not be read. Try again."
+msgstr "檢查完成咗，但係讀唔到佢嘅報告。請再試一次。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Turn off %s at once? This is like pulling the power cord: anything not saved inside the guest is lost."
+msgstr "即刻截斷 %s 嘅電源？咁樣等於拔電源線：客體入面未儲存嘅嘢會冇咗。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Take a checkpoint"
+msgstr "建立檢查點"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "A checkpoint keeps the guest as it is now, so you can come back to this moment later."
+msgstr "檢查點會保留客體而家嘅狀態，等你之後可以返嚟呢一刻。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Take it"
+msgstr "建立"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s has no checkpoints yet."
+msgstr "%s 仲未有檢查點。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Restore a checkpoint"
+msgstr "還原檢查點"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "The guest goes back to the checkpoint you choose. A checkpoint of how it is now is taken first, so the restore can be undone."
+msgstr "客體會返去你揀嘅檢查點。會先為而家嘅狀態建立一個檢查點，所以還原之後都可以復原。"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Folder for a copy of %s"
+msgstr "放 %s 副本嘅資料夾"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "The exported guest's configuration"
+msgstr "匯出客體嘅設定檔"
+
+#. reviewed-category: file-actions
+#. review-status: agent-drafted
+msgid "Folder for the imported copy"
+msgstr "放匯入副本嘅資料夾"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Remove a guest"
+msgstr "移除客體"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "%s is turned off if it is running, then removed from Hyper-V. Its disks and files stay unless you choose otherwise."
+msgstr "如果 %s 運行緊，會先截斷電源，然後由 Hyper-V 移除。除非你另外揀，佢嘅磁碟同檔案會保留。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "Also delete its disks and files. This cannot be undone."
+msgstr "同時刪除佢嘅磁碟同檔案。呢個動作冇得復原。"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+#, possible-c-format, possible-boost-format
+msgid "Delete %s and every disk it uses? This cannot be undone."
+msgstr "刪除 %s 同佢用嘅所有磁碟？呢個動作冇得復原。"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove"
+msgstr "Hyper-V 客體：經檢查後建立、啟動、檢查點、還原、匯出、匯入同移除"
+
+#. reviewed-category: navigation
+#. review-status: agent-drafted
+msgid "Local tools, Virtual machines"
+msgstr "本機工具，虛擬機"

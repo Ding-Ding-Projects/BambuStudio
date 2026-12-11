@@ -124,6 +124,7 @@
 #include "ViewTools/SnapGrid.hpp"
 #include "Drawing/DrawingPanel.hpp"
 #include "VirtualDisks/VirtualDisksPanel.hpp"
+#include "VirtualMachines/VirtualMachinesPanel.hpp"
 #include "GameServers/ServersPanel.hpp"
 #include "ElementLocks/LockService.hpp"
 #include "AttentionModes/AttentionService.hpp"
@@ -5330,6 +5331,10 @@ void MainFrame::init_menubar_as_editor()
         append_menu_item(toolsMenu, wxID_ANY, _L("Virtual disks") + dots,
             _L("Every VHD, VHDX and ISO you add: attach, create, grow, compact, chains, merge and Quick pack"),
             feature_command("virtual-disks", []() { VirtualDisks::VirtualDisksPanel::open(); }), "", nullptr, []() { return true; }, this);
+
+        append_menu_item(toolsMenu, wxID_ANY, _L("Virtual machines") + dots,
+            _L("Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove"),
+            feature_command("virtual-machines", []() { VirtualMachines::VirtualMachinesPanel::open(); }), "", nullptr, []() { return true; }, this);
 
         append_menu_item(toolsMenu, wxID_ANY, _L("Minecraft servers") + dots,
             _L("Create, adopt and run Java servers: console, every setting, players, versions, backups, schedules and a world generator"),

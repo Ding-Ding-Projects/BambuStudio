@@ -40872,3 +40872,193 @@ msgstr ""
 
 msgid "Editor unavailable"
 msgstr ""
+
+msgid "Create a virtual machine"
+msgstr ""
+
+msgid "Checks everything before a guest is made. If a step fails, the guest and any disk made for it are removed again. Windows asks for administrator permission once."
+msgstr ""
+
+msgid "New guest"
+msgstr ""
+
+msgid "Processors"
+msgstr ""
+
+msgid "Memory (GB)"
+msgstr ""
+
+msgid "Give memory back when idle"
+msgstr ""
+
+msgid "Folder for its files"
+msgstr ""
+
+msgid "Folder for the guest's files"
+msgstr ""
+
+msgid "New disk size (GB)"
+msgstr ""
+
+msgid "Or an existing disk"
+msgstr ""
+
+msgid "Disk to start from"
+msgstr ""
+
+msgid "Install media (.iso)"
+msgstr ""
+
+msgid "Install media"
+msgstr ""
+
+msgid "No network"
+msgstr ""
+
+msgid "TPM (Windows 11 needs one)"
+msgstr ""
+
+msgid "Start when made"
+msgstr ""
+
+msgid "Removed a checkpoint"
+msgstr ""
+
+msgid "Created a guest"
+msgstr ""
+
+msgid "Shut down"
+msgstr ""
+
+msgid "Turned off"
+msgstr ""
+
+msgid "Took a checkpoint"
+msgstr ""
+
+msgid "Restored a checkpoint"
+msgstr ""
+
+msgid "Exported a copy"
+msgstr ""
+
+msgid "Imported a copy"
+msgstr ""
+
+msgid "Removed a guest"
+msgstr ""
+
+msgid "Deleted a guest and its files"
+msgstr ""
+
+msgid "Virtual machines"
+msgstr ""
+
+msgid "Hyper-V guests on this computer: create, start, checkpoints, restore, export and import. Windows asks for administrator permission for each step."
+msgstr ""
+
+msgid "Check this computer"
+msgstr ""
+
+msgid "Import a copy..."
+msgstr ""
+
+msgid "Choose a guest"
+msgstr ""
+
+msgid "Checkpoint..."
+msgstr ""
+
+msgid "Restore a checkpoint..."
+msgstr ""
+
+msgid "Export a copy..."
+msgstr ""
+
+msgid "Remove..."
+msgstr ""
+
+msgid "Virtual machines need Windows with Hyper-V."
+msgstr ""
+
+msgid "Check this computer to see whether Hyper-V is on and which guests it has. Windows asks for administrator permission."
+msgstr ""
+
+msgid "Hyper-V is not turned on. Turn on Hyper-V in Windows Features, restart, then check again."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Hyper-V is on. %d logical processors, %s of memory, %d virtual switches."
+msgstr ""
+
+msgid "No guests yet"
+msgstr ""
+
+msgid "Create a guest or import a copy."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%d checkpoints"
+msgstr ""
+
+msgid "Restore a checkpoint reads this guest's checkpoints first."
+msgstr ""
+
+msgid "Permission cancelled: nothing changed."
+msgstr ""
+
+msgid "The check finished but its report could not be read. Try again."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Turn off %s at once? This is like pulling the power cord: anything not saved inside the guest is lost."
+msgstr ""
+
+msgid "Take a checkpoint"
+msgstr ""
+
+msgid "A checkpoint keeps the guest as it is now, so you can come back to this moment later."
+msgstr ""
+
+msgid "Take it"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s has no checkpoints yet."
+msgstr ""
+
+msgid "Restore a checkpoint"
+msgstr ""
+
+msgid "The guest goes back to the checkpoint you choose. A checkpoint of how it is now is taken first, so the restore can be undone."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Folder for a copy of %s"
+msgstr ""
+
+msgid "The exported guest's configuration"
+msgstr ""
+
+msgid "Folder for the imported copy"
+msgstr ""
+
+msgid "Remove a guest"
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "%s is turned off if it is running, then removed from Hyper-V. Its disks and files stay unless you choose otherwise."
+msgstr ""
+
+msgid "Also delete its disks and files. This cannot be undone."
+msgstr ""
+
+#, possible-c-format, possible-boost-format
+msgid "Delete %s and every disk it uses? This cannot be undone."
+msgstr ""
+
+msgid "Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove"
+msgstr ""
+
+msgid "Local tools, Virtual machines"
+msgstr ""

@@ -229,6 +229,15 @@ static void test_scripts()
     const auto unregister = wipe.powershell.find("Remove-VM");
     CHECK(list != std::string::npos && list < unregister); // disks are read before the guest is gone
     CHECK(has(wipe.powershell, "Remove-Item -LiteralPath $own -Recurse"));
+    const Script wipe_here = remove_script("g", "", true);
+    CHECK(!has(wipe_here.powershell, "Join-Path"));
+    CHECK(has(wipe_here.powershell, "(Split-Path $own -Leaf) -ne $name"));
+    CHECK(wipe_here.powershell.find("$own = $vm.Path") < wipe_here.powershell.find("Remove-VM"));
+
+    const std::string body = runner_body(start_script("Dad's"));
+    CHECK(body.rfind("Step 'Start Dad''s'", 0) == 0);
+    CHECK(has(body, "$vmOutput = & {\n$ErrorActionPreference"));
+    CHECK(has(body, "$Extra = $vmLast | ConvertFrom-Json"));
 }
 
 int main()

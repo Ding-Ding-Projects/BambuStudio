@@ -92,6 +92,11 @@ Script export_script(const std::string &guest, const std::string &folder);
 // Imports an exported guest as a copy with a new identity, so the original
 // can stay registered.
 Script import_script(const std::string &config_path, const std::string &folder);
+// The steps as the app's administrator runner takes them: the runner shows
+// the summary as the first step, and the last JSON line the steps print
+// becomes what the run reports back.
+std::string runner_body(const Script &s);
+
 // Unregisters the guest. Its disks and files stay unless delete_files.
 Script remove_script(const std::string &guest, const std::string &folder, bool delete_files);
 

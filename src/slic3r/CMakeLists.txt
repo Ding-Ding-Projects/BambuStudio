@@ -1146,6 +1146,10 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/VirtualDisks/DiskSystem.hpp
     GUI/VirtualDisks/VirtualDisksPanel.cpp
     GUI/VirtualDisks/VirtualDisksPanel.hpp
+    GUI/VirtualMachines/VmPlan.cpp
+    GUI/VirtualMachines/VmPlan.hpp
+    GUI/VirtualMachines/VirtualMachinesPanel.cpp
+    GUI/VirtualMachines/VirtualMachinesPanel.hpp
     GUI/GameServers/ServerModel.cpp
     GUI/GameServers/ServerModel.hpp
     GUI/GameServers/ServerSystem.cpp

@@ -446,20 +446,36 @@ Script import_script(const std::string &config_path, const std::string &folder)
             "Import a copy of a guest"};
 }
 
+std::string runner_body(const Script &s)
+{
+    std::string ps = "Step " + ps_quote(s.summary) + "\n";
+    ps += "$vmOutput = & {\n" + s.powershell + "}\n";
+    ps += "$vmLast = @($vmOutput | Where-Object { $_ -is [string] }) | Select-Object -Last 1\n";
+    ps += "if ($vmLast -and ($vmLast.StartsWith('{') -or $vmLast.StartsWith('['))) { $Extra = $vmLast | ConvertFrom-Json }\n";
+    return ps;
+}
+
 Script remove_script(const std::string &guest, const std::string &folder, bool delete_files)
 {
     std::string ps = header();
     ps += "$name = " + ps_quote(guest) + "\n";
     ps += "$vm = Get-VM -Name $name\n";
     ps += "if ($vm.State -ne 'Off') { Stop-VM -Name $name -TurnOff -Force }\n";
-    if (delete_files)
+    if (delete_files) {
         ps += "$disks = @(Get-VMHardDiskDrive -VMName $name | ForEach-Object { $_.Path })\n";
+        // The guest's own folder: the one named after it under the folder
+        // its files went to. With no folder given, the guest's own path is
+        // used only when it is named after the guest, so a shared Hyper-V
+        // folder is never removed.
+        if (!folder.empty())
+            ps += "$own = Join-Path " + ps_quote(folder) + " $name\n";
+        else
+            ps += "$own = $vm.Path\nif (-not $own -or (Split-Path $own -Leaf) -ne $name) { $own = $null }\n";
+    }
     ps += "Remove-VM -Name $name -Force\n";
     if (delete_files) {
         ps += "foreach ($d in $disks) { if (Test-Path -LiteralPath $d) { Remove-Item -LiteralPath $d -Force } }\n";
-        ps += "$folder = " + ps_quote(folder) + "\n";
-        ps += "$own = Join-Path $folder $name\n";
-        ps += "if (Test-Path -LiteralPath $own) { Remove-Item -LiteralPath $own -Recurse -Force }\n";
+        ps += "if ($own -and (Test-Path -LiteralPath $own)) { Remove-Item -LiteralPath $own -Recurse -Force }\n";
     }
     return {ps, (delete_files ? "Delete " : "Remove ") + guest};
 }

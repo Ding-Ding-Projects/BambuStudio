@@ -42934,3 +42934,193 @@ msgstr "Drop the editor's program file here."
 
 msgid "Editor unavailable"
 msgstr "Editor unavailable"
+
+msgid "Create a virtual machine"
+msgstr "Create a virtual machine"
+
+msgid "Checks everything before a guest is made. If a step fails, the guest and any disk made for it are removed again. Windows asks for administrator permission once."
+msgstr "Checks everything before a guest is made. If a step fails, the guest and any disk made for it are removed again. Windows asks for administrator permission once."
+
+msgid "New guest"
+msgstr "New guest"
+
+msgid "Processors"
+msgstr "Processors"
+
+msgid "Memory (GB)"
+msgstr "Memory (GB)"
+
+msgid "Give memory back when idle"
+msgstr "Give memory back when idle"
+
+msgid "Folder for its files"
+msgstr "Folder for its files"
+
+msgid "Folder for the guest's files"
+msgstr "Folder for the guest's files"
+
+msgid "New disk size (GB)"
+msgstr "New disk size (GB)"
+
+msgid "Or an existing disk"
+msgstr "Or an existing disk"
+
+msgid "Disk to start from"
+msgstr "Disk to start from"
+
+msgid "Install media (.iso)"
+msgstr "Install media (.iso)"
+
+msgid "Install media"
+msgstr "Install media"
+
+msgid "No network"
+msgstr "No network"
+
+msgid "TPM (Windows 11 needs one)"
+msgstr "TPM (Windows 11 needs one)"
+
+msgid "Start when made"
+msgstr "Start when made"
+
+msgid "Removed a checkpoint"
+msgstr "Removed a checkpoint"
+
+msgid "Created a guest"
+msgstr "Created a guest"
+
+msgid "Shut down"
+msgstr "Shut down"
+
+msgid "Turned off"
+msgstr "Turned off"
+
+msgid "Took a checkpoint"
+msgstr "Took a checkpoint"
+
+msgid "Restored a checkpoint"
+msgstr "Restored a checkpoint"
+
+msgid "Exported a copy"
+msgstr "Exported a copy"
+
+msgid "Imported a copy"
+msgstr "Imported a copy"
+
+msgid "Removed a guest"
+msgstr "Removed a guest"
+
+msgid "Deleted a guest and its files"
+msgstr "Deleted a guest and its files"
+
+msgid "Virtual machines"
+msgstr "Virtual machines"
+
+msgid "Hyper-V guests on this computer: create, start, checkpoints, restore, export and import. Windows asks for administrator permission for each step."
+msgstr "Hyper-V guests on this computer: create, start, checkpoints, restore, export and import. Windows asks for administrator permission for each step."
+
+msgid "Check this computer"
+msgstr "Check this computer"
+
+msgid "Import a copy..."
+msgstr "Import a copy..."
+
+msgid "Choose a guest"
+msgstr "Choose a guest"
+
+msgid "Checkpoint..."
+msgstr "Checkpoint..."
+
+msgid "Restore a checkpoint..."
+msgstr "Restore a checkpoint..."
+
+msgid "Export a copy..."
+msgstr "Export a copy..."
+
+msgid "Remove..."
+msgstr "Remove..."
+
+msgid "Virtual machines need Windows with Hyper-V."
+msgstr "Virtual machines need Windows with Hyper-V."
+
+msgid "Check this computer to see whether Hyper-V is on and which guests it has. Windows asks for administrator permission."
+msgstr "Check this computer to see whether Hyper-V is on and which guests it has. Windows asks for administrator permission."
+
+msgid "Hyper-V is not turned on. Turn on Hyper-V in Windows Features, restart, then check again."
+msgstr "Hyper-V is not turned on. Turn on Hyper-V in Windows Features, restart, then check again."
+
+#, possible-c-format, possible-boost-format
+msgid "Hyper-V is on. %d logical processors, %s of memory, %d virtual switches."
+msgstr "Hyper-V is on. %d logical processors, %s of memory, %d virtual switches."
+
+msgid "No guests yet"
+msgstr "No guests yet"
+
+msgid "Create a guest or import a copy."
+msgstr "Create a guest or import a copy."
+
+#, possible-c-format, possible-boost-format
+msgid "%d checkpoints"
+msgstr "%d checkpoints"
+
+msgid "Restore a checkpoint reads this guest's checkpoints first."
+msgstr "Restore a checkpoint reads this guest's checkpoints first."
+
+msgid "Permission cancelled: nothing changed."
+msgstr "Permission cancelled: nothing changed."
+
+msgid "The check finished but its report could not be read. Try again."
+msgstr "The check finished but its report could not be read. Try again."
+
+#, possible-c-format, possible-boost-format
+msgid "Turn off %s at once? This is like pulling the power cord: anything not saved inside the guest is lost."
+msgstr "Turn off %s at once? This is like pulling the power cord: anything not saved inside the guest is lost."
+
+msgid "Take a checkpoint"
+msgstr "Take a checkpoint"
+
+msgid "A checkpoint keeps the guest as it is now, so you can come back to this moment later."
+msgstr "A checkpoint keeps the guest as it is now, so you can come back to this moment later."
+
+msgid "Take it"
+msgstr "Take it"
+
+#, possible-c-format, possible-boost-format
+msgid "%s has no checkpoints yet."
+msgstr "%s has no checkpoints yet."
+
+msgid "Restore a checkpoint"
+msgstr "Restore a checkpoint"
+
+msgid "The guest goes back to the checkpoint you choose. A checkpoint of how it is now is taken first, so the restore can be undone."
+msgstr "The guest goes back to the checkpoint you choose. A checkpoint of how it is now is taken first, so the restore can be undone."
+
+#, possible-c-format, possible-boost-format
+msgid "Folder for a copy of %s"
+msgstr "Folder for a copy of %s"
+
+msgid "The exported guest's configuration"
+msgstr "The exported guest's configuration"
+
+msgid "Folder for the imported copy"
+msgstr "Folder for the imported copy"
+
+msgid "Remove a guest"
+msgstr "Remove a guest"
+
+#, possible-c-format, possible-boost-format
+msgid "%s is turned off if it is running, then removed from Hyper-V. Its disks and files stay unless you choose otherwise."
+msgstr "%s is turned off if it is running, then removed from Hyper-V. Its disks and files stay unless you choose otherwise."
+
+msgid "Also delete its disks and files. This cannot be undone."
+msgstr "Also delete its disks and files. This cannot be undone."
+
+#, possible-c-format, possible-boost-format
+msgid "Delete %s and every disk it uses? This cannot be undone."
+msgstr "Delete %s and every disk it uses? This cannot be undone."
+
+msgid "Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove"
+msgstr "Hyper-V guests: create with checks, start, checkpoints, restore, export, import and remove"
+
+msgid "Local tools, Virtual machines"
+msgstr "Local tools, Virtual machines"
