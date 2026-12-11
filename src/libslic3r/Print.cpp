@@ -383,6 +383,7 @@ bool Print::invalidate_state_by_config_options(const ConfigOptionResolver & /* n
             || opt_key == "travel_speed"
             || opt_key == "travel_speed_z"
             || opt_key == "initial_layer_speed"
+            || opt_key == "slow_first_layer_half"
             || opt_key == "default_acceleration"
             || opt_key == "travel_acceleration"
             || opt_key == "initial_layer_travel_acceleration") {

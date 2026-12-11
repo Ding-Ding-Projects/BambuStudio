@@ -31,16 +31,16 @@ review-status: agent-drafted
 
 ## 按階段揀旋律
 
-切好打印板之後，開 **傳送打印工作 → 旋律**。283 首有聲旋律分屬 18 個階段。例如春季潤滑用「雨中水車」，熱床加熱就用「暖春溫室」。
+切好打印板之後，開 **傳送打印工作 → 旋律**。312 首有聲旋律分屬 19 個階段，每個階段預設都會播一首。例如春季潤滑用「雨中水車」，熱床加熱就用「暖春溫室」。
 
 1. 用階段、季節同兒歌分類篩選，或者用歌名搜尋。「ABC Song」會搵到《一閃一閃亮晶晶》，「Are You Sleeping?」會搵到《兩隻老虎》。
 2. 撳曲目揀歌，睇清楚圓形選取標記、所屬階段同現有設定。撳對應階段嘅套用掣、連撳曲目兩下，或者喺曲目上按 Enter，就會將改動列入待套用清單。
-3. 亦可以一次過將春、夏、秋或冬季套用至全部 18 個階段，再逐行改歌或者揀靜音。
+3. 亦可以一次過將春、夏、秋或冬季套用至全部 19 個階段，再逐行改歌或者揀靜音。
 4. 撳一次 **重新切片** 先會儲存設定同更新打印板。設定重開後確認好先傳送。直接關閉會放棄待套用嘅改動。
 
 ## 各階段旋律目錄
 
-[按階段同分類查閱全部 283 首樂曲](print-stage-melody-catalog.yue_HK.md) · [喺瀏覽器試聽](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
+[按階段同分類查閱全部 312 首樂曲](print-stage-melody-catalog.yue_HK.md) · [喺瀏覽器試聽](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
 
 以下係四套季節配樂嘅推薦曲目。另有 140 首原創短曲同 28 首新收錄嘅兒歌。
 

@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 #include <sstream>
+#include <cctype>
 #include <vector>
 
 namespace Slic3r {
@@ -96,6 +97,21 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters)
     return add_print_phase_cues(gcode, include_heaters, context);
 }
 
+// The start G-code marks its prime line (the nozzle load or purge line drawn before
+// the first layer) with a comment such as ";===== nozzle load line ====". The
+// matching "... end" comment is not a start marker.
+static bool is_prime_line_marker(const std::string &line)
+{
+    const size_t first = line.find_first_not_of(" \t");
+    if (first == std::string::npos || line[first] != ';') return false;
+    std::string text = line.substr(first + 1);
+    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    if (text.find(" end") != std::string::npos) return false;
+    for (const char *marker : {"nozzle load line", "noozle load line", "purge line", "prime line"})
+        if (text.find(marker) != std::string::npos) return true;
+    return false;
+}
+
 std::string add_print_phase_cues(const std::string &gcode, bool include_heaters, const PhaseMelodyContext &context,
     int changing_filament_id)
 {
@@ -142,6 +158,7 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
             for (const PrintPhase &p : print_phases())
                 if (std::find(p.claims.begin(), p.claims.end(), claim) != p.claims.end()) { phase = p.id; break; }
         }
+        if (phase.empty() && include_heaters && command.empty() && is_prime_line_marker(line)) phase = "prime_line";
         bool filament = false;
         if (loading && command.size() > 1 && command[0] == 'T' &&
             command.find_first_not_of("0123456789", 1) == std::string::npos) {
@@ -226,7 +243,9 @@ std::string apply_print_finish_melody(const std::string &gcode, const PhaseMelod
     const std::string without_vendor = without_vendor_melody(gcode, true);
     if (has_creator_melody(gcode))
         return without_vendor;
-    if (parse_phase_melodies(context.phase_melodies).count("print_finish") == 0)
+    // With no choice for this stage, a printer's own finish tune stays as its default;
+    // a preset without one gets the catalog's default finish cue.
+    if (parse_phase_melodies(context.phase_melodies).count("print_finish") == 0 && without_vendor != gcode)
         return gcode;
 
     // Keep separately authored sound commands, and let them take precedence.

@@ -66473,3 +66473,163 @@ msgstr "視覺化安裝程式建置工具"
 #. review-status: agent-drafted
 msgid "Visual web application builder"
 msgstr "視覺化網頁應用程式建置工具"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Prime line"
+msgstr "擠料線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Line drawn"
+msgstr "畫好一條線"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Seedling row"
+msgstr "一行幼苗"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sidewalk chalk"
+msgstr "行人路粉筆畫"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Leaf rake"
+msgstr "耙落葉"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ski trail"
+msgstr "滑雪徑"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Cherry blossom drift"
+msgstr "櫻花飄落"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Puddle jump"
+msgstr "跳水氹"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Garden in bloom"
+msgstr "花園盛開"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Tulip rise"
+msgstr "鬱金香冒頭"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Morning dew"
+msgstr "清晨露水"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Robin's nest"
+msgstr "知更鳥巢"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Lemonade stand"
+msgstr "檸檬水檔"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Garden sprinkler"
+msgstr "花園灑水器"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Fireworks finale"
+msgstr "煙花壓軸"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sandcastle done"
+msgstr "砌好沙堡"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Heat haze"
+msgstr "熱浪蒸騰"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Ice cream truck"
+msgstr "雪糕車"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Pumpkin patch"
+msgstr "南瓜田"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Falling leaves"
+msgstr "落葉紛飛"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Harvest moon"
+msgstr "中秋圓月"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Crisp apple"
+msgstr "爽脆蘋果"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Bonfire crackle"
+msgstr "篝火劈啪"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Scarecrow shuffle"
+msgstr "稻草人踱步"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Snow globe"
+msgstr "雪花水晶球"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "First flakes"
+msgstr "初雪"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "New Year bells"
+msgstr "新年鐘聲"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Mitten clap"
+msgstr "手套拍掌"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Hot cocoa steam"
+msgstr "熱朱古力蒸氣"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Sleigh ride"
+msgstr "雪橇之旅"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Slow first layer to 50%"
+msgstr "首層減速至 50%"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
+msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
+msgstr "整個首層用平時一半速度打印，令底層黐得更穩。適用於所有首層速度，包括首層填充速度。"

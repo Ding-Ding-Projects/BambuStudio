@@ -40726,3 +40726,99 @@ msgstr ""
 
 msgid "Visual web application builder"
 msgstr ""
+
+msgid "Prime line"
+msgstr ""
+
+msgid "Line drawn"
+msgstr ""
+
+msgid "Seedling row"
+msgstr ""
+
+msgid "Sidewalk chalk"
+msgstr ""
+
+msgid "Leaf rake"
+msgstr ""
+
+msgid "Ski trail"
+msgstr ""
+
+msgid "Cherry blossom drift"
+msgstr ""
+
+msgid "Puddle jump"
+msgstr ""
+
+msgid "Garden in bloom"
+msgstr ""
+
+msgid "Tulip rise"
+msgstr ""
+
+msgid "Morning dew"
+msgstr ""
+
+msgid "Robin's nest"
+msgstr ""
+
+msgid "Lemonade stand"
+msgstr ""
+
+msgid "Garden sprinkler"
+msgstr ""
+
+msgid "Fireworks finale"
+msgstr ""
+
+msgid "Sandcastle done"
+msgstr ""
+
+msgid "Heat haze"
+msgstr ""
+
+msgid "Ice cream truck"
+msgstr ""
+
+msgid "Pumpkin patch"
+msgstr ""
+
+msgid "Falling leaves"
+msgstr ""
+
+msgid "Harvest moon"
+msgstr ""
+
+msgid "Crisp apple"
+msgstr ""
+
+msgid "Bonfire crackle"
+msgstr ""
+
+msgid "Scarecrow shuffle"
+msgstr ""
+
+msgid "Snow globe"
+msgstr ""
+
+msgid "First flakes"
+msgstr ""
+
+msgid "New Year bells"
+msgstr ""
+
+msgid "Mitten clap"
+msgstr ""
+
+msgid "Hot cocoa steam"
+msgstr ""
+
+msgid "Sleigh ride"
+msgstr ""
+
+msgid "Slow first layer to 50%"
+msgstr ""
+
+msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
+msgstr ""

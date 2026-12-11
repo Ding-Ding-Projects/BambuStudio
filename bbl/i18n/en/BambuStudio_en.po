@@ -42790,3 +42790,99 @@ msgstr "Visual installer builder"
 
 msgid "Visual web application builder"
 msgstr "Visual web application builder"
+
+msgid "Prime line"
+msgstr "Prime line"
+
+msgid "Line drawn"
+msgstr "Line drawn"
+
+msgid "Seedling row"
+msgstr "Seedling row"
+
+msgid "Sidewalk chalk"
+msgstr "Sidewalk chalk"
+
+msgid "Leaf rake"
+msgstr "Leaf rake"
+
+msgid "Ski trail"
+msgstr "Ski trail"
+
+msgid "Cherry blossom drift"
+msgstr "Cherry blossom drift"
+
+msgid "Puddle jump"
+msgstr "Puddle jump"
+
+msgid "Garden in bloom"
+msgstr "Garden in bloom"
+
+msgid "Tulip rise"
+msgstr "Tulip rise"
+
+msgid "Morning dew"
+msgstr "Morning dew"
+
+msgid "Robin's nest"
+msgstr "Robin's nest"
+
+msgid "Lemonade stand"
+msgstr "Lemonade stand"
+
+msgid "Garden sprinkler"
+msgstr "Garden sprinkler"
+
+msgid "Fireworks finale"
+msgstr "Fireworks finale"
+
+msgid "Sandcastle done"
+msgstr "Sandcastle done"
+
+msgid "Heat haze"
+msgstr "Heat haze"
+
+msgid "Ice cream truck"
+msgstr "Ice cream truck"
+
+msgid "Pumpkin patch"
+msgstr "Pumpkin patch"
+
+msgid "Falling leaves"
+msgstr "Falling leaves"
+
+msgid "Harvest moon"
+msgstr "Harvest moon"
+
+msgid "Crisp apple"
+msgstr "Crisp apple"
+
+msgid "Bonfire crackle"
+msgstr "Bonfire crackle"
+
+msgid "Scarecrow shuffle"
+msgstr "Scarecrow shuffle"
+
+msgid "Snow globe"
+msgstr "Snow globe"
+
+msgid "First flakes"
+msgstr "First flakes"
+
+msgid "New Year bells"
+msgstr "New Year bells"
+
+msgid "Mitten clap"
+msgstr "Mitten clap"
+
+msgid "Hot cocoa steam"
+msgstr "Hot cocoa steam"
+
+msgid "Sleigh ride"
+msgstr "Sleigh ride"
+
+msgid "Slow first layer to 50%"
+msgstr "Slow first layer to 50%"
+
+msgid "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."
+msgstr "Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed."

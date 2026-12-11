@@ -4507,6 +4507,12 @@ void PrintConfigDef::init_fff_params()
     def->mode    = comSimple;
     def->set_default_value(new ConfigOptionBool(false));
 
+    def          = this->add("slow_first_layer_half", coBool);
+    def->label   = L("Slow first layer to 50%");
+    def->tooltip = L("Prints the whole first layer at half its usual speed, for better bed adhesion. Applies to every first layer speed, including the first layer infill speed.");
+    def->mode    = comSimple;
+    def->set_default_value(new ConfigOptionBool(false));
+
     def          = this->add("lubricate_mode", coBool);
     def->label   = L("Lubricate mode");
     def->tooltip = L("Before every print, right after the printer homes, run the motion system through its "

@@ -257,6 +257,8 @@ set(lisbslic3r_sources
     GCode/ChildrenSongScores.inc
     GCode/AdditionalPrintStages.inc
     GCode/ExtraStageScores.inc
+    GCode/PrimeLineScores.inc
+    GCode/SeasonalCollectionScores.inc
     GCode/AvoidCrossingPerimeters.cpp
     GCode/AvoidCrossingPerimeters.hpp
     GCode/ConflictChecker.cpp

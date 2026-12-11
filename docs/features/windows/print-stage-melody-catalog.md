@@ -1,6 +1,6 @@
 # Find a melody for your print stage
 
-The catalog contains 283 audible tunes across 18 stages. The Children’s songs filter includes 30 tunes. An alternate title points to the same score and stage. Silence is available on every stage.
+The catalog contains 312 audible tunes across 19 stages. Every stage plays its year-round default unless you choose another tune or Silent. The Children’s songs filter includes 30 tunes. An alternate title points to the same score and stage. Silence is available on every stage.
 
 [Listen in the browser](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) · [Choose and save a tune in print setup](lubricate-mode.md)
 
@@ -9,10 +9,10 @@ The catalog contains 283 audible tunes across 18 stages. The Children’s songs 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | Rising chirp · Twinkle, Twinkle, Little Star (The Alphabet Song, ABC Song, Baa, Baa, Black Sheep) · Copper sunrise · Brass pennant · Wake-up call · Happy Birthday to You (Happy Birthday) · Frère Jacques (Frere Jacques, Are You Sleeping?, Brother John, Two Tigers) |
-| Spring | Dawn chorus · Robin at the sill · Budburst overture |
-| Summer | Boardwalk fanfare · Harbor bunting · Sandcastle flag |
-| Autumn | Orchard overture · Russet parade · Harvest horn |
-| Winter | Joy to the World · Solstice bells · Frosted doorway · Midwinter fanfare |
+| Spring | Dawn chorus · Robin at the sill · Budburst overture · Cherry blossom drift |
+| Summer | Boardwalk fanfare · Harbor bunting · Sandcastle flag · Lemonade stand |
+| Autumn | Orchard overture · Russet parade · Harvest horn · Pumpkin patch |
+| Winter | Joy to the World · Solstice bells · Frosted doorway · Midwinter fanfare · Snow globe |
 
 ## Lubricate mode
 
@@ -49,10 +49,10 @@ The catalog contains 283 audible tunes across 18 stages. The Children’s songs 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | Cinder glow · Amber oven · Warming stone · Radiant plate · Hot Cross Buns · The Muffin Man |
-| Spring | Sunlit greenhouse · Warm seed tray · Garden brick |
-| Summer | Sunbaked tile · Barefoot flagstones · Sun warms the dock |
-| Autumn | Ember quilt · Warm orchard bench · Griddle embers |
-| Winter | O Christmas Tree · Fireside kettle · Bed of coals · Warm hearth stone |
+| Spring | Sunlit greenhouse · Warm seed tray · Garden brick · Morning dew |
+| Summer | Sunbaked tile · Barefoot flagstones · Sun warms the dock · Heat haze |
+| Autumn | Ember quilt · Warm orchard bench · Griddle embers · Bonfire crackle |
+| Winter | O Christmas Tree · Fireside kettle · Bed of coals · Warm hearth stone · Hot cocoa steam |
 
 ## Hotend heating
 
@@ -79,10 +79,10 @@ The catalog contains 283 audible tunes across 18 stages. The Children’s songs 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | Painted wheel · Spool dance · Thread the spool · Reel pickup · Old MacDonald Had a Farm (Old MacDonald) · The Farmer in the Dell (The Farmer’s in His Den) |
-| Spring | Maypole ribbon · Silk through the reeds · Petal ribbon |
-| Summer | Beach ball bounce · Flying kite string · Sailmaker's reel |
-| Autumn | Harvest reel · Weaver's shuttle · Copper bobbin |
-| Winter | Jingle Bells · Mitten stitch · Scarf on the needles · Skating laces |
+| Spring | Maypole ribbon · Silk through the reeds · Petal ribbon · Robin's nest |
+| Summer | Beach ball bounce · Flying kite string · Sailmaker's reel · Ice cream truck |
+| Autumn | Harvest reel · Weaver's shuttle · Copper bobbin · Scarecrow shuffle |
+| Winter | Jingle Bells · Mitten stitch · Scarf on the needles · Skating laces · Sleigh ride |
 
 ## Nozzle offset calibration
 
@@ -134,25 +134,35 @@ The catalog contains 283 audible tunes across 18 stages. The Children’s songs 
 | Autumn | Rattling reeds · Dry branch drum · Barn door tremor |
 | Winter | Skater tremolo · Ice runner chatter · Frozen wire twang |
 
+## Prime line
+
+| Collection | Tunes |
+| --- | --- |
+| Year-round | Line drawn |
+| Spring | Seedling row |
+| Summer | Sidewalk chalk |
+| Autumn | Leaf rake |
+| Winter | Ski trail |
+
 ## First layer begins
 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | Paper kite · Garden gate · First pass flourish · Flatbed overture · Mary Had a Little Lamb · My Bonnie Lies Over the Ocean |
-| Spring | First blossom · First row of seedlings · New shoots in neat rows |
-| Summer | Kite launch · Sails catch the wind · Pier to open water |
-| Autumn | Golden furrow · First turn of the plow · Laying the orchard path |
-| Winter | We Wish You a Merry Christmas · First snowfall · First tracks on fresh snow · Lantern over the ice |
+| Spring | First blossom · First row of seedlings · New shoots in neat rows · Puddle jump |
+| Summer | Kite launch · Sails catch the wind · Pier to open water · Garden sprinkler |
+| Autumn | Golden furrow · First turn of the plow · Laying the orchard path · Falling leaves |
+| Winter | We Wish You a Merry Christmas · First snowfall · First tracks on fresh snow · Lantern over the ice · First flakes |
 
 ## First layer complete
 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | First Layer Tap |
-| Spring | First Sprout |
-| Summer | First Sunbeam |
-| Autumn | Acorn Landing |
-| Winter | First Frost |
+| Spring | First Sprout · Tulip rise |
+| Summer | First Sunbeam · Sandcastle done |
+| Autumn | Acorn Landing · Crisp apple |
+| Winter | First Frost · Mitten clap |
 
 ## Planned pause
 
@@ -179,7 +189,7 @@ The catalog contains 283 audible tunes across 18 stages. The Children’s songs 
 | Collection | Tunes |
 | --- | --- |
 | Year-round | Final Bar |
-| Spring | Full Bloom |
-| Summer | Sunset Glow |
-| Autumn | Harvest Home |
-| Winter | Winter Starlight |
+| Spring | Full Bloom · Garden in bloom |
+| Summer | Sunset Glow · Fireworks finale |
+| Autumn | Harvest Home · Harvest moon |
+| Winter | Winter Starlight · New Year bells |

@@ -1497,6 +1497,7 @@ PRINT_CONFIG_CLASS_DEFINE(
     ((ConfigOptionBool,                scan_first_layer))
     ((ConfigOptionBool,                enable_wrapping_detection))
     ((ConfigOptionBool,                express_print_mode))
+    ((ConfigOptionBool,                slow_first_layer_half))
     ((ConfigOptionBool,                lubricate_mode))
     ((ConfigOptionString,              lubricate_melody))
     ((ConfigOptionString,              phase_melodies))

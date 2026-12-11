@@ -28,18 +28,18 @@ that keeps X between 30 and 320 mm.
 
 ## Melodies for each print phase
 
-After slicing a plate, open **Send print job → Melodies**. The catalog has 283 audible tunes for 18 stages. Every tune belongs to one stage. Spring lubrication offers **Rainwheel**, while Spring bed heating offers **Sunlit greenhouse**.
+After slicing a plate, open **Send print job → Melodies**. The catalog has 312 audible tunes for 19 stages, and every stage plays a tune by default. Every tune belongs to one stage. Spring lubrication offers **Rainwheel**, while Spring bed heating offers **Sunlit greenhouse**.
 
 1. Choose a stage or theme, select **Children's songs**, or search by title. Searching **ABC Song** finds **Twinkle, Twinkle, Little Star**. **Are You Sleeping?** finds **Frère Jacques**.
 2. Click a result to select it. The radio indicator and the current assignment show what you are changing. Choose **Use for** the named stage, double-click the row, or press Enter on a focused result to stage your choice.
-3. To apply a whole season, choose Spring, Summer, Autumn or Winter and use **Apply** for all 18 stages. Adjust individual rows or choose **Silent** before reslicing.
+3. To apply a whole season, choose Spring, Summer, Autumn or Winter and use **Apply** for all 19 stages. Adjust individual rows or choose **Silent** before reslicing.
 4. Press **Reslice** once. The process preset stores the assignments and print setup reopens for review. Press **Send** only when ready. Closing before reslicing discards pending edits. The separate **Preview** action needs a connected, idle printer.
 
 ## Melody catalog by stage
 
-[Find all 283 tunes by stage and collection](print-stage-melody-catalog.md) · [Listen to the browser demo](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
+[Find all 312 tunes by stage and collection](print-stage-melody-catalog.md) · [Listen to the browser demo](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
 
-These are the recommended seasonal sets. The catalog also includes 140 original alternatives and 28 newly scored children's songs, including **Mary Had a Little Lamb**, **Old MacDonald Had a Farm**, **Hot Cross Buns** and **Row, Row, Row Your Boat**.
+These are the recommended seasonal sets. The catalog also includes 164 original alternatives and 28 newly scored children's songs, including **Mary Had a Little Lamb**, **Old MacDonald Had a Farm**, **Hot Cross Buns** and **Row, Row, Row Your Boat**.
 
 | Stage | Spring | Summer | Autumn | Winter |
 | --- | --- | --- | --- | --- |
@@ -56,18 +56,20 @@ These are the recommended seasonal sets. The catalog also includes 140 original 
 | Nozzle cleaning | April shower | Foam brush | Broom dance | Frost sweep |
 | Bed leveling | Meadow terraces | Sandbar steps | Terraced harvest | Frozen lake |
 | Vibration and motor noise calibration | Woodpecker roll | Cicada trill | Rattling reeds | Skater tremolo |
+| Prime line | Seedling row | Sidewalk chalk | Leaf rake | Ski trail |
 | First layer begins | First blossom | Kite launch | Golden furrow | First snowfall |
 | First layer complete | First Sprout | First Sunbeam | Acorn Landing | First Frost |
 | Planned pause | Wren Call | A Moment in the Shade | Amber Pause | Snowdrift |
 | Material change | Petal Exchange | Cross Breeze | Russet Turn | Ice Crystal |
 | Print finished | Full Bloom | Sunset Glow | Harvest Home | Winter Starlight |
 
-## Four more points in a print
+## More points in a print
 
 - **First layer complete** plays at the transition to the next printable height. A one-layer job has no such transition.
 - **Planned pause** plays before a slicer-scheduled pause that emits the supported pause command.
 - **Material change** has its own cue for a mid-print AMS tool selection. Initial filament loading has a separate assignment.
-- **Print finished** uses the printer preset by default. A catalog selection can replace a recognized factory finish sequence. Custom-authored sound takes precedence.
+- **Prime line** plays once, when the start G-code begins drawing the nozzle load or purge line before the first layer.
+- **Print finished** uses the printer's own finish tune by default. On a printer preset without one, it plays **Final Bar**. A catalog selection can replace a recognized factory finish sequence. Custom-authored sound takes precedence.
 
 ## At the start of every print
 

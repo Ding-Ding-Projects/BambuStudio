@@ -6,7 +6,7 @@ review-status: agent-drafted
 
 # 打印階段曲目總表
 
-下表列晒 18 個打印階段嘅 283 首有聲樂曲。「兒歌」係跨季節分類，包含 30 首。括號內係同一旋律嘅其他歌名，唔會令其他階段用咗同一首歌。
+下表列晒 19 個打印階段嘅 312 首有聲樂曲，每個階段預設都會播佢嘅全年預設曲。新加嘅「擠料線」階段同季節新曲，詳見英文版目錄。「兒歌」係跨季節分類，包含 30 首。括號內係同一旋律嘅其他歌名，唔會令其他階段用咗同一首歌。
 
 [喺瀏覽器試聽](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) · [喺打印設定揀歌](lubricate-mode.yue_HK.md)
 

@@ -6605,6 +6605,8 @@ double GCode::get_path_speed(const ExtrusionPath &path)
         // BBS: for solid infill of initial layer, speed can be higher as long as
         // wall lines have be attached
         if (path.role() != erBottomSurface) speed = NOZZLE_CONFIG(initial_layer_speed);
+        // Optional: print everything on the first layer at half speed for adhesion.
+        if (m_config.slow_first_layer_half.value) speed *= 0.5;
     }
 
     if (filament_max_volumetric_speed > 0) {
@@ -7797,6 +7799,8 @@ std::string GCode::_extrude(const ExtrusionPath &path, std::string description, 
         //wall lines have be attached
         if (path.role() != erBottomSurface)
             speed = NOZZLE_CONFIG(initial_layer_speed);
+        // Optional: print everything on the first layer at half speed for adhesion.
+        if (m_config.slow_first_layer_half.value) speed *= 0.5;
     }
     //BBS: remove this config
     //else if (this->object_layer_over_raft())

@@ -89,7 +89,7 @@ static void catalog_assertions()
 {
     const std::set<std::string> stages{"start", "lubricate", "homing", "detection", "bed_heating", "hotend_heating",
         "chamber_heating", "filament", "nozzle_calibration", "flow_calibration", "nozzle_cleaning",
-        "bed_leveling", "vibration", "print_begin", "first_layer_complete", "planned_pause",
+        "bed_leveling", "vibration", "prime_line", "print_begin", "first_layer_complete", "planned_pause",
         "material_change", "print_finish"};
     const std::set<std::string> seasons{"spring", "summer", "autumn", "winter"};
     std::set<std::string> ids, titles, sounds, actual_stages, actual_seasons, seasonal_scores;
@@ -167,7 +167,7 @@ static void catalog_assertions()
     const PhaseMelodyContext old{"amber_oven", false, "lubricate=amber_oven;bed_heating=amber_oven;homing=unknown;lost=truck_backup"};
     CHECK(phase_melody_id(old, "lubricate") == "truck_backup");
     CHECK(phase_melody_id(old, "bed_heating") == "amber_oven");
-    CHECK(phase_melody_id(old, "homing") == "silent");
+    CHECK(phase_melody_id(old, "homing") == "harbor_lights");
     CHECK(serialize_phase_melodies(parse_phase_melodies(old.phase_melodies)) == "bed_heating=amber_oven");
     CHECK(serialize_phase_melodies({{"lubricate","amber_oven"}, {"bed_heating","truck_backup"}}).empty());
     CHECK(phase_melody_id({"silent", false, "bed_heating=cinder_glow"}, "bed_heating") == "cinder_glow");
@@ -200,7 +200,7 @@ static void additional_stage_assertions()
         "material_change=material_handoff;print_finish=finish_final_bar"};
     const PhaseMelodyContext silent{"truck_backup", false,
         "first_layer_complete=silent;planned_pause=silent;material_change=silent;print_finish=silent"};
-    CHECK(print_phase_cue(defaults, "first_layer_complete").empty());
+    CHECK(print_phase_cue(defaults, "first_layer_complete") == print_phase_cue(selected, "first_layer_complete"));
     CHECK(print_phase_cue(silent, "first_layer_complete").empty());
     CHECK(print_phase_cue(selected, "first_layer_complete") ==
         "; print melody: first_layer_complete\n" + tune_block(lubricate_melody("first_layer_tap").notes));
@@ -234,6 +234,7 @@ static void additional_stage_assertions()
     const std::string finish_end = "M400\nM18\n";
     const std::string finish = finish_start + vendor + finish_end;
     CHECK(apply_print_finish_melody(finish, defaults) == finish);
+    CHECK(apply_print_finish_melody(finish_end, defaults) == apply_print_finish_melody(finish_end, selected));
     CHECK(apply_print_finish_melody(finish, silent) == finish_start + finish_end);
     CHECK(apply_print_finish_melody(finish, selected) == finish_start + print_phase_cue(selected, "print_finish") + finish_end);
     const std::string authored = ";===== melody start =====\nM1006 S1\nM1006 W\n;===== melody end =====\n";
@@ -323,10 +324,22 @@ int main(int argc, char **argv)
         PhaseMelodyContext chosen{"truck_backup", false, "flow_calibration=pocket_waltz;bed_leveling=ode_to_joy"};
         const std::string flow_tune = tune_block(lubricate_melody("pocket_waltz").notes);
         const std::string ode = tune_block(lubricate_melody("ode_to_joy").notes);
+        const std::string homing_tune = tune_block(lubricate_melody("harbor_lights").notes);
         CHECK(add_print_phase_cues(start, true, chosen) ==
-              "M1002 gcode_claim_action : 13\nG28\nM1002 gcode_claim_action : 8\n" + flow_tune +
+              "M1002 gcode_claim_action : 13\n" + homing_tune + "G28\nM1002 gcode_claim_action : 8\n" + flow_tune +
               "M1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n" + ode);
-        CHECK(phase_melody_id(chosen, "homing") == "silent");
+        CHECK(phase_melody_id(chosen, "homing") == "harbor_lights");
+        // Every stage has a cue by default; Silent for a stage or as the master melody turns it off.
+        for (const PrintPhase &phase : print_phases())
+            CHECK(phase_melody_id({"truck_backup", false, ""}, phase.id) != "silent");
+        CHECK(phase_melody_id({"truck_backup", false, "homing=silent"}, "homing") == "silent");
+        // The prime line plays once, at its start marker, never at its end marker.
+        const std::string prime = tune_block(lubricate_melody("prime_line_draw").notes);
+        CHECK(add_print_phase_cues(";===== nozzle load line ====\nG1 X20\n;===== nozzle load line end ====\n;===== noozle load line ====\n", true) ==
+              ";===== nozzle load line ====\n" + prime + "G1 X20\n;===== nozzle load line end ====\n;===== noozle load line ====\n");
+        CHECK(add_print_phase_cues("; purge line to wipe the nozzle\n", true, {"truck_backup", false, "prime_line=silent"}) ==
+              "; purge line to wipe the nozzle\n");
+        CHECK(add_print_phase_cues(";===== noozle load line ====\n", false) == ";===== noozle load line ====\n");
         CHECK(phase_melody_id(chosen, "bed_heating") == "amber_oven");
         CHECK(phase_melody_id({"silent", false, ""}, "bed_heating") == "silent");
         CHECK(phase_melody_id({"truck_backup", true, ""}, "start") == "silent");

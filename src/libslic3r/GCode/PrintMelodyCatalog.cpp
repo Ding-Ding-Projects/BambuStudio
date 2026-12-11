@@ -152,6 +152,8 @@ const std::vector<LubricateMelody> &lubricate_melodies()
 #include "AdditionalStageScores.inc"
 #include "ChildrenSongScores.inc"
 #include "ExtraStageScores.inc"
+#include "PrimeLineScores.inc"
+#include "SeasonalCollectionScores.inc"
 
         {"silent", L("Silent"), "", "", {}},
     };
@@ -165,18 +167,22 @@ const std::vector<PrintPhase> &print_phases()
     static const std::vector<PrintPhase> phases{
         {"start", L("Print start"), "copper_sunrise", {}},
         {"lubricate", L("Lubricate mode"), "truck_backup", {}},
-        {"homing", L("Homing"), "silent", {13}},
-        {"detection", L("Bed and hotend detection"), "silent", {11, 72, 73, 74, 75}},
+        // Every stage has its own cue by default. Choosing Silent for a stage, or
+        // Silent as the lubricate melody (the master mute), still turns it off.
+        {"homing", L("Homing"), "harbor_lights", {13}},
+        {"detection", L("Bed and hotend detection"), "lantern_walk", {11, 72, 73, 74, 75}},
         {"bed_heating", L("Bed heating"), "amber_oven", {2}},
-        {"hotend_heating", L("Hotend heating"), "silent", {7}},
+        {"hotend_heating", L("Hotend heating"), "glass_elevator", {7}},
         {"chamber_heating", L("Chamber heating"), "chamber_bloom", {}},
         {"filament", L("Filament load and ink dispense"), "spool_dance", {4}},
-        {"nozzle_calibration", L("Nozzle offset calibration"), "silent", {39, 54}},
-        {"flow_calibration", L("Dynamic flow calibration"), "silent", {8}},
-        {"nozzle_cleaning", L("Nozzle cleaning"), "silent", {14, 49}},
-        {"bed_leveling", L("Bed leveling"), "silent", {1}},
-        {"vibration", L("Vibration and motor noise calibration"), "silent", {3, 25}},
-        {"print_begin", L("First layer begins"), "silent", {0}},
+        {"nozzle_calibration", L("Nozzle offset calibration"), "beacon_call", {39, 54}},
+        {"flow_calibration", L("Dynamic flow calibration"), "pocket_waltz", {8}},
+        {"nozzle_cleaning", L("Nozzle cleaning"), "brass_buttons", {14, 49}},
+        {"bed_leveling", L("Bed leveling"), "river_ferry", {1}},
+        {"vibration", L("Vibration and motor noise calibration"), "clockwork_swing", {3, 25}},
+        // Found by the nozzle load or purge line marker in the start G-code, not a claim number.
+        {"prime_line", L("Prime line"), "prime_line_draw", {}},
+        {"print_begin", L("First layer begins"), "paper_kite", {0}},
 #include "AdditionalPrintStages.inc"
     };
     return phases;
