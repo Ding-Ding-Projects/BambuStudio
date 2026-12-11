@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bambu Studio Glass: Command palette</title><link rel="stylesheet" href="../bambu-studio-glass.css">
+<style>html,body{margin:0;min-height:100%}</style></head>
+<body>
+<div class="bs-root bs-field" data-theme="light" style="padding:0px;min-height:100%;height:400px"><div style="padding:24px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+<div class="bs-menu" role="listbox" aria-label="Commands" style="width:380px"><div class="bs-search" style="margin:4px 4px 8px"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input aria-label="Command" value="^wall|infill$"><button class="bs-regex" aria-pressed="true" aria-label="Regex builder">.*</button></div>
+<div class="bs-label" style="padding:6px 12px">Settings</div>
+<button class="bs-menu-item" aria-selected="true"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Wall loops<kbd>Process</kbd></button><button class="bs-menu-item"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Sparse infill density<kbd>Process</kbd></button>
+<hr><div class="bs-label" style="padding:6px 12px">Commands</div><button class="bs-menu-item"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Arrange all objects<kbd>A</kbd></button><button class="bs-menu-item"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 14H4z"/><path d="M12 9v4"/></svg>Auto orient<kbd>Q</kbd></button></div>
+<div class="bs-raised bs-panel" style="width:280px"><div class="bs-card-title">Regex builder</div><p class="bs-caption" style="margin:6px 0 10px">Opens beside the field it fills.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><button class="bs-chip">Starts with ^</button><button class="bs-chip">Ends with $</button><button class="bs-chip" aria-pressed="true">Either |</button><button class="bs-chip">Any digit \d</button></div>
+<div class="bs-row" style="margin-top:10px"><span class="bs-muted">Matches</span><b>2 settings</b></div></div></div></div>
+
+</body></html>

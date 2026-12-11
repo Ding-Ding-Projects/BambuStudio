@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bambu Studio Glass: Cover</title><link rel="stylesheet" href="../bambu-studio-glass.css">
+<style>html,body{margin:0;min-height:100%}</style></head>
+<body>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bs-ground); color:var(--md-on-surface); font-family:var(--md-font); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:440px; width:520px; height:288px; }
+  .art svg { display:block; width:520px; height:288px; }
+  .green { fill:#146c2e; } .purple { fill:#7050e8; } .teal { fill:#0f766e; } .mint { fill:#a6f4b8; }
+  .plate { fill:#3a3d42; } .grid { stroke:rgba(255,255,255,.18); stroke-width:1; }
+  .glass { fill:rgba(250,248,253,.62); stroke:rgba(255,255,255,.9); stroke-width:1.5px; }
+  .tonal { fill:rgba(20,108,46,.18); }
+  .words { position:absolute; left:32px; bottom:32px; max-width:430px; }
+  .name { margin:0; font-size:80px; line-height:.95; font-weight:600; letter-spacing:-.02em; }
+  .tag { margin:12px 0 0 4px; font-size:14px; line-height:20px; color:var(--md-on-surface-variant); }
+</style>
+<div class="cover">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 520 288" width="520" height="288">
+      <!-- Three workspace accents as blocks (Prepare green largest), the build plate in perspective, and a glass HUD bar floating over it. -->
+      <rect class="green" x="24" y="-40" width="184" height="232" rx="28"/>
+      <rect class="purple" x="224" y="24" width="120" height="120" rx="60"/>
+      <rect class="teal" x="360" y="120" width="180" height="190" rx="24"/>
+      <rect class="mint" x="40" y="212" width="150" height="48" rx="24"/>
+      <polygon class="plate" points="96,272 448,272 392,176 152,176"/>
+      <g class="grid"><line x1="96" y1="272" x2="152" y2="176"/><line x1="166" y1="272" x2="200" y2="176"/><line x1="236" y1="272" x2="248" y2="176"/><line x1="306" y1="272" x2="296" y2="176"/><line x1="376" y1="272" x2="344" y2="176"/><line x1="448" y1="272" x2="392" y2="176"/>
+      <line x1="114" y1="240" x2="430" y2="240"/><line x1="133" y1="208" x2="411" y2="208"/></g>
+      <polygon fill="#f2f3ef" stroke="#146c2e" stroke-width="2" points="236,250 300,250 294,196 242,196"/>
+      <polygon fill="#c7cac3" stroke="#146c2e" stroke-width="2" points="300,250 316,238 310,186 294,196"/>
+      <polygon fill="#e6e8e2" stroke="#146c2e" stroke-width="2" points="242,196 294,196 310,186 258,186"/>
+      <rect class="glass" x="120" y="92" width="280" height="56" rx="28"/>
+      <rect class="green" x="140" y="112" width="64" height="16" rx="8"/>
+      <rect class="tonal" x="212" y="112" width="40" height="16" rx="8"/>
+      <rect class="tonal" x="260" y="112" width="40" height="16" rx="8"/>
+      <rect class="tonal" x="308" y="112" width="72" height="16" rx="8"/>
+    </svg>
+  </div>
+  <div class="words">
+    <h1 class="name">Bambu Studio Glass</h1>
+    <p class="tag">Glass chrome over the build plate, for the Bambu Studio MD3 app and its Pages site.</p>
+  </div>
+</div>
+
+</body></html>

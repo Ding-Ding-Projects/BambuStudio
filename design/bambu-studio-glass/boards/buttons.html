@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bambu Studio Glass: Buttons</title><link rel="stylesheet" href="../bambu-studio-glass.css">
+<style>html,body{margin:0;min-height:100%}</style></head>
+<body>
+<div class="bs-root bs-field" data-theme="light" style="padding:24px;min-height:100%;"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button class="bs-btn bs-btn--filled bs-btn--split"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 14h6"/></svg>Print plate<span class="bs-split"><svg class="bs-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<button class="bs-btn bs-btn--glass"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 14h16M4 10h16"/><path d="M8 6l4-3 4 3"/></svg>Slice plate</button><button class="bs-btn bs-btn--tonal">Arrange</button>
+<button class="bs-btn bs-btn--outlined">Export G-code</button><button class="bs-btn bs-btn--text">Cancel</button><button class="bs-btn bs-btn--danger"><svg class="bs-icon" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
+<button class="bs-btn bs-btn--filled" disabled>Slicing…</button></div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap"><button class="bs-chip" aria-pressed="true"><svg class="bs-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Textured PEI</button><button class="bs-chip" aria-pressed="false">Cool Plate</button><button class="bs-chip" aria-pressed="false">Engineering</button>
+<label class="bs-switch" title="Timelapse"><input type="checkbox" checked aria-label="Timelapse"><span class="bs-track"></span></label><span class="bs-body">Timelapse</span></div>
+<script>document.currentScript.parentElement.querySelectorAll('.bs-chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'))</script></div>
+
+</body></html>
