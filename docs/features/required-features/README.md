@@ -14,19 +14,19 @@ The LAN setup, build and documentation companions have explicit single-portable-
 
 ## Recently reviewed workflows
 
-The **Every feature** page opens this article from **Records > Required-feature coverage**. Its **Not built yet** filter shows six of these outstanding full workflows; virtual machines now open from **Local tools**. Use the working controls below where available.
+The **Every feature** page opens this article from **Records > Required-feature coverage**. Its **Not built yet** filter shows five of these outstanding full workflows; virtual machines and the installer builder now open from **Local tools**. Use the working controls below where available.
 
 | Workflow | Available now | Pending |
 | --- | --- | --- |
 | Drop a path into a field | Browse for files and folders in Preferences. | Individual drop targets, file or folder validation, extension checks and priority over whole-window drops. |
 | Remote Quick pack | Pack a folder locally through **Local tools > Virtual disks** on Windows. | Hosted packing with encrypted transfers, cancellation, cleanup and file-integrity verification. |
 | Virtual machine setup and management | Create, start, checkpoint, restore, export, import and remove Hyper-V guests under **Local tools > Virtual machines** on Windows. | Other providers and runtime acceptance on a Hyper-V host. |
-| Visual installer builder | The project builds its own Squirrel.Windows installer. | A visual editor, multiple output formats, conversion and install testing. |
+| Visual installer builder | Build Inno Setup, MSI, NSIS and portable zip packages from one project, open Inno Setup scripts, and test install with a check of every file under **Local tools > Installer builder** on Windows. | Opening WiX and NSIS sources, and runtime acceptance with each toolset. |
 | Visual web application builder | Use LAN Model Drop to host the existing file sender. | Native and browser editors, portable project files, version history and verified deployments. |
 | Minecraft visitor allowlist approval | Edit the server allowlist as an operator under **Local tools > Minecraft servers**. | Visitor self-approval, server-bound codes and ordinary reconnect verification. |
 | Publish a locally built installer | Run `build-installer.bat` to package the installer. | Source-bound release publication, asset verification and GitHub readback. |
 
-The inventory currently records 20 partial, three unbuilt and 112 unknown feature states. All 1,215 per-class runtime states remain unverified in this inventory.
+The inventory currently records 21 partial, two unbuilt and 112 unknown feature states. All 1,215 per-class runtime states remain unverified in this inventory.
 
 ## Preserve existing findings
 

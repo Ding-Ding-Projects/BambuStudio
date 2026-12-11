@@ -11802,16 +11802,19 @@
     },
     {
       "id": "installer-builder",
-      "status": "unbuilt",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "conditional",
-          "reason": "The build entry point produces the project installer. A visual editor, multiple format producers, conversion and installation testing remain pending.",
-          "status": "unbuilt",
+          "applicability": "applicable",
+          "reason": "Local tools > Installer builder keeps one project with files, shortcuts and file types, shows each format's source as it changes, builds Inno Setup, WiX (MSI), NSIS and portable zip packages, opens Inno Setup scripts as projects, and test installs a package with a SHA-256 check of every file and a silent uninstall. Runtime checks with each toolset on Windows and opening WiX or NSIS sources remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "60f2742585a792a403eaf554aeab89a6fdb28721",
+            "8b6781c7a9ac446a92b04cf2b5c39183ad664ba4"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
@@ -11880,7 +11883,10 @@
       ],
       "historicalReferences": [],
       "legacyCrosswalkIds": [],
-      "evidence": []
+      "evidence": [
+        "60f2742585a792a403eaf554aeab89a6fdb28721",
+        "8b6781c7a9ac446a92b04cf2b5c39183ad664ba4"
+      ]
     },
     {
       "id": "container-web-app-builder",
