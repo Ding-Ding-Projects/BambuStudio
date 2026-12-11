@@ -16,6 +16,7 @@
 #include "Widgets/StaticBox.hpp"
 #include "Widgets/MaterialIcon.hpp"
 #include "Widgets/MD3DialogChrome.hpp"
+#include "Widgets/SearchField.hpp"
 
 #include <wx/progdlg.h>
 #include <wx/clipbrd.h>
@@ -667,7 +668,24 @@ AmsMapingPopup::AmsMapingPopup(wxWindow *parent, bool use_in_sync_dialog) :
      m_title_text->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurface));
      m_title_text->SetFont(::Label::Head_16);
      title_sizer_v->Add(m_title_text, 0, wxALIGN_LEFT | wxALL, FromDIP(12));
-     title_sizer_h->Add(title_sizer_v, 1, wxALIGN_CENTER, 5);
+
+     // Search the slots by slot name (A1, Ext), filament name, type or colour,
+     // with the same regex toggle and pattern builder as every other list.
+     m_slot_search = new SearchField(title_panel, _L("Search slots"));
+     m_slot_search->SetMinSize(wxSize(FromDIP(240), FromDIP(36)));
+     m_slot_search->SetToolTip(_L("Type a slot, filament name, type or colour. Up and Down pick a slot, Enter uses it."));
+     m_slot_search->SetOnQuery([this](const wxString &) { apply_slot_search(); });
+     m_slot_search->SetOnRegexToggle([this](bool) { apply_slot_search(); });
+     title_sizer_v->Add(m_slot_search, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(12));
+     m_slot_search_status = new Label(title_panel, _L("Up and Down pick a slot, Enter uses it."));
+     m_slot_search_status->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
+     m_slot_search_status->SetFont(::Label::Body_12);
+     m_slot_search_status->SetMinSize(wxSize(FromDIP(240), -1));
+     title_sizer_v->Add(m_slot_search_status, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(12));
+     title_sizer_v->AddSpacer(FromDIP(8));
+     Bind(wxEVT_CHAR_HOOK, &AmsMapingPopup::on_slot_search_key, this);
+
+     title_sizer_h->Add(title_sizer_v, 1, wxEXPAND, 5);
      title_panel->SetSizer(title_sizer_h);
      title_panel->Layout();
      title_panel->Fit();
@@ -923,7 +941,135 @@ void AmsMapingPopup::Popup(wxWindow* focus)
 #ifdef __APPLE__
     if (m_reveal_pending) reveal_hotend_popup();
 #endif
+    // Each opening starts with an empty search. On the slot layout the search
+    // takes the keyboard so the list can be filtered and picked without a mouse.
+    const bool slot_layout = m_slot_search && m_scrolled_window && m_scrolled_window->IsShown();
+    m_keyboard_slot = nullptr;
+    if (m_slot_search) {
+        m_slot_search->SetValue(wxEmptyString);
+        apply_slot_search();
+    }
+    if (slot_layout && !focus) focus = m_slot_search->GetTextCtrl();
     PopupWindow::Popup(focus);
+    if (slot_layout && focus == m_slot_search->GetTextCtrl()) m_slot_search->GetTextCtrl()->SetFocus();
+}
+
+std::vector<MappingItem*> AmsMapingPopup::searchable_slots() const
+{
+    std::vector<MappingItem*> slots;
+    auto add = [&slots](MappingItem *item) {
+        if (item && item->IsShownOnScreen() &&
+            std::find(slots.begin(), slots.end(), item) == slots.end())
+            slots.push_back(item);
+    };
+    add(m_left_extra_slot);
+    for (MappingItem *item : m_mapping_item_list) add(item);
+    add(m_right_extra_slot);
+    return slots;
+}
+
+void AmsMapingPopup::apply_slot_search()
+{
+    if (!m_slot_search) return;
+    const wxString query = m_slot_search->GetValue();
+    const auto     slots = searchable_slots();
+
+    SearchField::MatchPass match(query, m_slot_search->IsRegexEnabled(), m_slot_search->IsCaseSensitive(),
+                                 m_slot_search->IsWholeWord(), m_slot_search->IsMultiline());
+    int matched = 0;
+    std::vector<MappingItem *> pickable;
+    for (MappingItem *item : slots) {
+        const bool hit = query.IsEmpty() || match.matches(item->search_text());
+        if (hit) ++matched;
+        if (hit && !item->m_unmatch && item->IsEnabled() && item->GetParent() && item->GetParent()->IsEnabled())
+            pickable.push_back(item);
+        item->set_search_state(!hit, false);
+    }
+    // Keep the keyboard slot when it still matches, otherwise start on the first match.
+    if (!m_keyboard_slot || std::find(pickable.begin(), pickable.end(), m_keyboard_slot) == pickable.end())
+        m_keyboard_slot = query.IsEmpty() || pickable.empty() ? nullptr : pickable.front();
+    if (m_keyboard_slot) m_keyboard_slot->set_search_state(false, true);
+
+    if (m_slot_search_status) {
+        // The line under the field always holds something: the key hint, the
+        // match count, or which slot Enter would use. Its height never changes,
+        // so the popup keeps its size while the user types.
+        wxString status;
+        if (query.IsEmpty())
+            status = _L("Up and Down pick a slot, Enter uses it.");
+        else if (matched == 0)
+            status = _L("No slots match.");
+        else
+            status = wxString::Format(_L("%d of %d slots match"), matched, static_cast<int>(slots.size()));
+        if (m_keyboard_slot)
+            status = wxString::Format(_L("%s. Enter uses slot %s."), status, m_keyboard_slot->m_tray_index);
+        m_slot_search_status->SetLabelText(status);
+        // A readable name lets a screen reader announce the result.
+        m_slot_search_status->SetName(status);
+    }
+}
+
+void AmsMapingPopup::move_keyboard_slot(int delta)
+{
+    std::vector<MappingItem *> pickable;
+    for (MappingItem *item : searchable_slots())
+        if (!item->is_search_dimmed() && !item->m_unmatch && item->IsEnabled() && item->GetParent() && item->GetParent()->IsEnabled())
+            pickable.push_back(item);
+    if (pickable.empty()) return;
+    auto       it    = std::find(pickable.begin(), pickable.end(), m_keyboard_slot);
+    const int  count = static_cast<int>(pickable.size());
+    int        index = it == pickable.end() ? (delta > 0 ? -1 : count) : static_cast<int>(it - pickable.begin());
+    index            = ((index + delta) % count + count) % count;
+    if (it != pickable.end()) m_keyboard_slot->set_search_state(false, false);
+    m_keyboard_slot = pickable[index];
+    m_keyboard_slot->set_search_state(false, true);
+    if (wxScrolledWindow *scrolled = m_scrolled_window) {
+        // Bring the slot into view inside the scrolled body.
+        const wxPoint pos = scrolled->CalcUnscrolledPosition(
+            scrolled->ScreenToClient(m_keyboard_slot->ClientToScreen(wxPoint(0, 0))));
+        int unit_x = 1, unit_y = 1;
+        scrolled->GetScrollPixelsPerUnit(&unit_x, &unit_y);
+        const wxSize view = scrolled->GetClientSize();
+        const wxPoint top = scrolled->CalcUnscrolledPosition(wxPoint(0, 0));
+        if (unit_y > 0 && (pos.y < top.y || pos.y + m_keyboard_slot->GetSize().y > top.y + view.y))
+            scrolled->Scroll(-1, std::max(0, pos.y / unit_y - 1));
+    }
+    apply_slot_search();
+}
+
+void AmsMapingPopup::use_keyboard_slot()
+{
+    MappingItem *item = m_keyboard_slot;
+    if (!item) return;
+    // Replay a real click on the slot so every pick rule the slot already
+    // applies (filament type, side, external spool) stays in charge.
+    for (wxEventType type : {wxEVT_LEFT_DOWN, wxEVT_LEFT_UP}) {
+        if (!IsShown()) break;
+        wxMouseEvent click(type);
+        click.SetEventObject(item);
+        click.SetPosition(wxPoint(item->GetSize().x / 2, item->GetSize().y / 2));
+        item->GetEventHandler()->ProcessEvent(click);
+    }
+}
+
+void AmsMapingPopup::on_slot_search_key(wxKeyEvent &evt)
+{
+    const bool slot_layout = m_slot_search && m_slot_search->IsShown() && m_scrolled_window && m_scrolled_window->IsShown();
+    if (!slot_layout || m_slot_search->IsBuilderShown()) { evt.Skip(); return; }
+    switch (evt.GetKeyCode()) {
+    case WXK_DOWN: move_keyboard_slot(1); return;
+    case WXK_UP: move_keyboard_slot(-1); return;
+    case WXK_RETURN:
+    case WXK_NUMPAD_ENTER:
+        if (m_keyboard_slot) { use_keyboard_slot(); return; }
+        break;
+    case WXK_ESCAPE:
+        if (!m_slot_search->GetValue().IsEmpty()) { m_slot_search->Clear(); return; }
+        Dismiss();
+        return;
+    default: break;
+    }
+    evt.Skip();
 }
 
 void AmsMapingPopup::OnHotendWebRendered(std::uint32_t seq)
@@ -1299,10 +1445,49 @@ void MappingItem::send_event(int fliament_id)
      Refresh();
  }
 
+void MappingItem::set_search_state(bool dimmed, bool keyboard_focus)
+{
+    if (m_search_dimmed == dimmed && m_keyboard_focus == keyboard_focus) return;
+    m_search_dimmed  = dimmed;
+    m_keyboard_focus = keyboard_focus;
+    Refresh();
+}
+
+wxString MappingItem::search_text() const
+{
+    wxString text = m_tray_index + " " + m_name + " " + wxString::FromUTF8(m_tray_data.name) + " " +
+                    wxString::FromUTF8(m_tray_data.filament_type);
+    auto add_colour = [&text](const wxColour &c) {
+        if (c.IsOk()) text += " " + c.GetAsString(wxC2S_HTML_SYNTAX) + " " + c.GetAsString(wxC2S_NAME);
+    };
+    add_colour(m_tray_data.colour);
+    for (const wxColour &c : m_tray_data.material_cols) add_colour(c);
+    if (m_tray_data.type == TrayType::EMPTY) text += " " + _L("Empty");
+    return text;
+}
+
 void MappingItem::paintEvent(wxPaintEvent &evt)
 {
     wxPaintDC dc(this);
     render(dc);
+
+    if (m_search_dimmed || m_keyboard_focus) {
+        wxGCDC  gdc(dc);
+        wxSize  size = GetSize();
+        if (m_search_dimmed) {
+            // Fade a slot that does not match the search into the panel behind it.
+            wxColour ground = GetParent() ? GetParent()->GetBackgroundColour()
+                                          : StateColor::semantic(MD3::Role::SurfaceContainerLowest);
+            gdc.SetPen(*wxTRANSPARENT_PEN);
+            gdc.SetBrush(wxBrush(wxColour(ground.Red(), ground.Green(), ground.Blue(), 190)));
+            gdc.DrawRectangle(0, 0, size.x, size.y);
+        }
+        if (m_keyboard_focus) {
+            gdc.SetPen(wxPen(StateColor::semantic(MD3::Role::Primary), FromDIP(2)));
+            gdc.SetBrush(*wxTRANSPARENT_BRUSH);
+            gdc.DrawRoundedRectangle(FromDIP(1), FromDIP(1), size.x - FromDIP(2), size.y - FromDIP(2), FromDIP(4));
+        }
+    }
 
     // PrepareDC(buffdc);
     // PrepareDC(dc);

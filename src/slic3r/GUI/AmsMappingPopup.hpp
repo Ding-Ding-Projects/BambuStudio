@@ -209,6 +209,12 @@ public:
     void set_data(const wxString& tag_name, wxColour colour, wxString name, bool remain_detect, TrayData data, bool unmatch = false, std::optional<wxString> tooltip_opt = std::nullopt);
     void set_checked(bool checked);
     void set_tray_index(wxString t_index) { m_tray_index = t_index; };
+    // Search and keyboard state drawn on top of the slot: a dimmed slot does
+    // not match the popup's search; a focused slot is the one Enter would use.
+    void set_search_state(bool dimmed, bool keyboard_focus);
+    bool is_search_dimmed() const { return m_search_dimmed; }
+    // Words the slot search looks at: slot name, filament name, type and colour.
+    wxString search_text() const;
 
     void msw_rescale();
 
@@ -221,6 +227,8 @@ private:
 
 private:
     bool m_checked = false;
+    bool m_search_dimmed = false;
+    bool m_keyboard_focus = false;
     bool m_support_remain_detect = false;/*paint the area as 100 percent*/
     bool m_to_paint_remain = false;/*do not paint the area*/
 };
@@ -270,12 +278,23 @@ private:
     wxStaticBitmap* m_icon{ nullptr };
 };
 
+class SearchField;
+
 class AmsMapingPopup : public PopupWindow
 {
     bool m_use_in_sync_dialog = false;
     bool m_ext_mapping_filatype_check = true;
     bool m_match_all = false; ///< when set, every normal AMS slot is pickable regardless of filament type
     wxStaticText* m_title_text{ nullptr };
+    SearchField*  m_slot_search{ nullptr };   ///< filters the slots by name, type, slot or colour
+    wxStaticText* m_slot_search_status{ nullptr };
+    MappingItem*  m_keyboard_slot{ nullptr }; ///< slot Enter would use, moved with Up and Down
+
+    std::vector<MappingItem*> searchable_slots() const;
+    void apply_slot_search();
+    void move_keyboard_slot(int delta);
+    void use_keyboard_slot();
+    void on_slot_search_key(wxKeyEvent& evt);
 
     wgtDeviceNozzleRackSelect *m_rack_nozzle_select{nullptr};
     DevIconLabel* m_flush_warning_panel;

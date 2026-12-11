@@ -12,6 +12,7 @@
 #include "I18N.hpp"
 #include "DeviceCore/DevConfigUtil.h"
 #include "DeviceWeb/DeviceWebHost.hpp"
+#include "Widgets/SearchField.hpp"
 #include "DeviceWeb/ViewModels/DevicePage/AmsMappingHotend/DevicePageAmsMappingHotendVM.hpp"
 
 #include "libslic3r/Utils.hpp"
@@ -105,6 +106,7 @@ void AmsMapingPopup::update(MachineObject* obj,
     m_amsmapping_container_list.clear();
     m_amsmapping_container_sizer_list.clear();
     m_mapping_item_list.clear();
+    m_keyboard_slot = nullptr; // the slots it pointed at are gone
 
     // Clear basket sizers (child windows already destroyed above, sizer items auto-detached)
     m_sizer_ams_basket_left->Clear(false);
@@ -114,6 +116,9 @@ void AmsMapingPopup::update(MachineObject* obj,
     // early so the legacy wx layout below stays untouched for that machine.
     if (obj->GetNozzleRack()->IsDirectConnectedRack()) {
         m_title_text->SetLabelText(_L("Please select the filament to match."));
+        // The hotend rack draws its own slots, so the slot search has nothing to filter.
+        if (m_slot_search) m_slot_search->Hide();
+        if (m_slot_search_status) m_slot_search_status->Hide();
         update_hotend_web(obj, ams_mapping_result, print_type);
         return;
     }
@@ -121,6 +126,8 @@ void AmsMapingPopup::update(MachineObject* obj,
     // Restore legacy layout in case a previous hotend-rack call hid the scrolled body.
     m_scrolled_window->Show(true);
     if (m_hotend_web_host) m_hotend_web_host->Show(false);
+    if (m_slot_search) m_slot_search->Show(true);
+    if (m_slot_search_status) m_slot_search_status->Show(true);
 #if defined(__WXOSX__)
     SetHotendMappingWebCompositorSuppressed(m_hotend_web_host, true);
 #endif
@@ -385,6 +392,7 @@ void AmsMapingPopup::update_ams_data_multi_machines()
     m_amsmapping_container_list.clear();
     m_amsmapping_container_sizer_list.clear();
     m_mapping_item_list.clear();
+    m_keyboard_slot = nullptr; // the slots it pointed at are gone
 
     if (wxGetApp().dark_mode() && m_reset_btn->GetName() != "erase_dark") {
         m_reset_btn->SetName("erase_dark");
