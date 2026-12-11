@@ -1162,6 +1162,10 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/GlassWeb/GlassBridge.hpp
     GUI/GlassWeb/GlassWebPanel.cpp
     GUI/GlassWeb/GlassWebPanel.hpp
+    GUI/NetworkPlugin/PluginAutoInstall.cpp
+    GUI/NetworkPlugin/PluginAutoInstall.hpp
+    GUI/NetworkPlugin/NetworkPluginInstaller.cpp
+    GUI/NetworkPlugin/NetworkPluginInstaller.hpp
     GUI/RemoteQuickPack/RemotePackPlan.cpp
     GUI/RemoteQuickPack/RemotePackPlan.hpp
     GUI/RemoteQuickPack/RemotePackCrypto.cpp

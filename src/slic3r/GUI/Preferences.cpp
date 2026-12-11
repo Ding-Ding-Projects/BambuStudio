@@ -4521,6 +4521,12 @@ wxWindow *PreferencesDialog::create_general_tab()
                                                  _L("Download new versions in the background and offer to restart when one is ready. Only an installed copy updates itself."),
                                                  50, "auto_update");
 
+    // The Bambu network plug-in installs and updates itself in the background,
+    // with a notice instead of an Install dialog.
+    auto item_plugin_auto_install = create_item_checkbox(_L("Install the network plug-in automatically"), scrolled,
+                                                         _L("Download and install the Bambu Network Plug-in in the background when it is missing or out of date, without asking. Turn this off to be asked first."),
+                                                         50, "network_plugin_auto_install");
+
     // User Experience Improvement Program + "what data" hyperlink.
     auto  item_priv_policy = create_item_checkbox(_L("Join the User Experience Improvement Program."), scrolled, "", 50, "privacyuse");
     auto *hyperlink        = new Label(scrolled, wxString::FromUTF8(_CTX_utf8(L_CONTEXT("Learn more", "Preferences"), "Preferences")));
@@ -4574,6 +4580,7 @@ wxWindow *PreferencesDialog::create_general_tab()
     sizer->Add(item_multi_machine, flags);
     sizer->Add(item_beta_version_update, flags);
     sizer->Add(item_auto_update, flags);
+    sizer->Add(item_plugin_auto_install, flags);
     sizer->Add(item_priv_policy, flags);
     sizer->Add(item_downloads, flags);
     sizer->Add(create_item_downloads(scrolled, 50, "preferred_save_folder"), flags);
@@ -5590,6 +5597,7 @@ void PreferencesDialog::on_reset_preferences()
         "enable_multi_machine",
         "enable_beta_version_update",
         "auto_update",
+        "network_plugin_auto_install",
         "privacyuse",
         "download_path",
         "webview_auto_fill",

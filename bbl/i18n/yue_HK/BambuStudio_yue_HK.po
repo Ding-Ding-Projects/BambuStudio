@@ -68163,3 +68163,58 @@ msgstr "玻璃檢視"
 #. review-status: agent-drafted
 msgid "Draw this page with the glass design in the system web view"
 msgstr "用系統網頁檢視以玻璃設計顯示呢版"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Downloading the Bambu Network Plug-in in the background"
+msgstr "喺背景下載緊 Bambu 網絡外掛"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Installing the Bambu Network Plug-in"
+msgstr "安裝緊 Bambu 網絡外掛"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "The Bambu Network Plug-in is installed. Network features are ready."
+msgstr "Bambu 網絡外掛已經裝好，網絡功能可以用喇。"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "The Bambu Network Plug-in could not be downloaded."
+msgstr "下載唔到 Bambu 網絡外掛。"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "The Bambu Network Plug-in could not be installed. Anti-virus software may have blocked it."
+msgstr "裝唔到 Bambu 網絡外掛，可能俾防毒軟件封鎖咗。"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "The Bambu Network Plug-in install was stopped."
+msgstr "Bambu 網絡外掛嘅安裝已經停咗。"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "Try again"
+msgstr "再試一次"
+
+#. reviewed-category: connection-offline
+#. review-status: agent-drafted
+msgid "A newer Bambu Network Plug-in is ready. It will be used the next time Bambu Studio starts."
+msgstr "新版 Bambu 網絡外掛準備好喇，下次開 Bambu Studio 就會用。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Install the network plug-in automatically"
+msgstr "自動安裝網絡外掛"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Download and install the Bambu Network Plug-in in the background when it is missing or out of date, without asking. Turn this off to be asked first."
+msgstr "Bambu 網絡外掛未裝或者過咗期嗰陣，喺背景自動下載同安裝，唔會問你。閂咗呢個就會先問你。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Install the Bambu Network Plug-in without asking"
+msgstr "唔使問就安裝 Bambu 網絡外掛"

@@ -158,6 +158,8 @@ enum class NotificationType
 	BBLSeqPrintInfo,
 	//BBL: plugin install hint
 	BBLPluginInstallHint,
+	// The network plug-in installing itself in the background, and its result.
+	BBLPluginAutoInstall,
     BBLFlushingVolumeZero,
 	BBLPluginUpdateAvailable,
 	BBLPreviewOnlyMode,
@@ -450,6 +452,13 @@ public:
     //BBS--PluginInstallHint
     void bbl_show_plugin_install_notification(const std::string &text);
     void bbl_close_plugin_install_notification();
+    // Background install of the network plug-in: one notice, updated in place.
+    // A warning stays until closed; anything else fades after a few seconds
+    // once the install has ended.
+    void bbl_show_plugin_auto_install_notification(const std::string &text, bool warning, bool fade,
+                                                   const std::string &hypertext = "",
+                                                   std::function<bool(wxEvtHandler *)> callback = {});
+    void bbl_close_plugin_auto_install_notification();
 
 	//BBS--Objects Info
 	void bbl_show_objectsinfo_notification(const std::string &text, bool is_warning, bool is_hidden,

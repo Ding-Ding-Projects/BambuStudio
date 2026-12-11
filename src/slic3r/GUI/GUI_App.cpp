@@ -182,6 +182,7 @@
 #include "KBShortcutsDialog.hpp"
 #include "SingleChoiceDialog.hpp"
 #include "DownloadProgressDialog.hpp"
+#include "NetworkPlugin/NetworkPluginInstaller.hpp"
 #include "HttpServer.hpp"
 
 #include "BitmapCache.hpp"
@@ -2055,7 +2056,13 @@ void GUI_App::post_init()
         }
     }*/
 
-    if (m_networking_need_update) {
+    if (m_networking_need_update && NetworkPluginInstaller::automatic()) {
+        // Update the plug-in in the background, with a notice instead of a dialog.
+        CallAfter([] { NetworkPluginInstaller::request(false); });
+    } else if (!m_networking_need_update && !m_agent && !is_gcode_viewer() && NetworkPluginInstaller::automatic()) {
+        // No plug-in yet: fetch it without asking, so network features just work.
+        CallAfter([] { NetworkPluginInstaller::request(false); });
+    } else if (m_networking_need_update) {
         //updating networking
         int ret = updating_bambu_networking();
         if (!ret) {
@@ -2255,6 +2262,7 @@ void GUI_App::shutdown()
     // Before any window is destroyed: cancel, wake and join the LAN model drop worker, and drop the
     // callbacks it queued for the GUI thread.
     LanModelDrop::shutdown();
+    NetworkPluginInstaller::shutdown();
     StatusApi::shutdown();
     Extensions::Runtime::shutdown();
     ElementLocks::shutdown();
@@ -5601,6 +5609,15 @@ void GUI_App::ShowUserGuide() {
 
 void GUI_App::ShowDownNetPluginDlg(bool post_login)
 {
+    if (NetworkPluginInstaller::automatic()) {
+        NetworkPluginInstaller::request(true, post_login);
+        return;
+    }
+    ShowDownNetPluginDialogOnly(post_login);
+}
+
+void GUI_App::ShowDownNetPluginDialogOnly(bool post_login)
+{
     try {
         auto iter = std::find_if(dialogStack.begin(), dialogStack.end(), [](auto dialog) {
             return dynamic_cast<DownloadProgressDialog *>(dialog) != nullptr;
@@ -6804,7 +6821,10 @@ std::string GUI_App::handle_web_request(std::string cmd, WebRequestSource source
             }
             else if (command_str.compare("homepage_need_networkplugin") == 0) {
                 bool post_login = true;
-                if (mainframe) {
+                if (NetworkPluginInstaller::automatic()) {
+                    // No "Install" click: install now and open the login page when ready.
+                    CallAfter([] { NetworkPluginInstaller::request(true, true); });
+                } else if (mainframe) {
                     if (mainframe->m_confirm_download_plugin_dlg == nullptr) {
                     mainframe->m_confirm_download_plugin_dlg = new SecondaryCheckDialog(mainframe, wxID_ANY, _L("Install network plug-in"), SecondaryCheckDialog::ButtonStyle::ONLY_CONFIRM);
                     mainframe->m_confirm_download_plugin_dlg->SetSize(mainframe->FromDIP(wxSize(270, 158)));

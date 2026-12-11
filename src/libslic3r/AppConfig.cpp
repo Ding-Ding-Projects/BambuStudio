@@ -561,6 +561,10 @@ void AppConfig::set_defaults()
     if (get("auto_update").empty()) {
         set_bool("auto_update", true);
     }
+    // The network plug-in installs itself unless the user turns this off.
+    if (get("network_plugin_auto_install").empty()) {
+        set_bool("network_plugin_auto_install", true);
+    }
     if (get("linear_defletion").empty()) {
         set("linear_defletion", "0.003");
     }

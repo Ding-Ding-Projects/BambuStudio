@@ -97,6 +97,7 @@
 #include <thread>
 
 #include "GUI_App.hpp"
+#include "NetworkPlugin/NetworkPluginInstaller.hpp"
 #include "libslic3r/PerfTrace.hpp"
 #include "UnsavedChangesDialog.hpp"
 #include "MsgDialog.hpp"
@@ -2865,6 +2866,10 @@ void MainFrame::init_tabpanel()
                 e.Veto();
                 BOOST_LOG_TRIVIAL(info) << boost::format("skipped tab switch from %1% to %2%, lack of network plugins") %
                     old_sel % new_sel;
+                // Installing by itself: the notice shows progress, and the
+                // Device page opens normally once the plug-in is ready.
+                if (NetworkPluginInstaller::automatic() && NetworkPluginInstaller::request(true))
+                    return;
                 if (m_plater) {
                     wxCommandEvent* evt = new wxCommandEvent(EVT_INSTALL_PLUGIN_HINT);
                     wxQueueEvent(m_plater, evt);

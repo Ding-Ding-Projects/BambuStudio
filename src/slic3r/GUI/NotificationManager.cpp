@@ -2171,6 +2171,7 @@ std::string NotificationManager::type_name(NotificationType type)
     case NotificationType::BBLGcodeOverlap: return "BBLGcodeOverlap";
     case NotificationType::BBLSeqPrintInfo: return "BBLSeqPrintInfo";
     case NotificationType::BBLPluginInstallHint: return "BBLPluginInstallHint";
+    case NotificationType::BBLPluginAutoInstall: return "BBLPluginAutoInstall";
     case NotificationType::BBLFlushingVolumeZero: return "BBLFlushingVolumeZero";
     case NotificationType::BBLPluginUpdateAvailable: return "BBLPluginUpdateAvailable";
     case NotificationType::BBLPreviewOnlyMode: return "BBLPreviewOnlyMode";
@@ -3802,6 +3803,32 @@ void NotificationManager::bbl_close_plugin_install_notification()
 {
     for (std::unique_ptr<PopNotification> &notification : m_pop_notifications)
         if (notification->get_type() == NotificationType::BBLPluginInstallHint) { notification->close(); }
+}
+
+void NotificationManager::bbl_show_plugin_auto_install_notification(const std::string &text, bool warning, bool fade,
+                                                                    const std::string &hypertext,
+                                                                    std::function<bool(wxEvtHandler *)> callback)
+{
+    const NotificationLevel level = warning ? NotificationLevel::WarningNotificationLevel : NotificationLevel::RegularNotificationLevel;
+    NotificationData data{NotificationType::BBLPluginAutoInstall, level, fade && !warning ? 8 : 0, text, hypertext, callback};
+
+    for (std::unique_ptr<PopNotification> &notification : m_pop_notifications) {
+        if (notification->get_type() == NotificationType::BBLPluginAutoInstall) {
+            notification->reinit();
+            notification->update(data);
+            return;
+        }
+    }
+
+    auto notification = std::make_unique<NotificationManager::PopNotification>(data, m_id_provider, m_evt_handler);
+    notification->set_Multiline(true);
+    push_notification_data(std::move(notification), 0);
+}
+
+void NotificationManager::bbl_close_plugin_auto_install_notification()
+{
+    for (std::unique_ptr<PopNotification> &notification : m_pop_notifications)
+        if (notification->get_type() == NotificationType::BBLPluginAutoInstall) { notification->close(); }
 }
 
 void NotificationManager::bbl_show_slice_emptylayer_notification(const std::string &text, bool bOverride)

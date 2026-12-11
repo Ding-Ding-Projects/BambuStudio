@@ -628,7 +628,10 @@ public:
     // external AMS units keep their global letter code ("A1" / "HT-A").
     wxString        transition_tridid_rack(int trid_id, MachineObject* obj) const;
     void            ShowUserGuide();
+    // Installs the network plug-in by itself when "Install the network plug-in
+    // automatically" is on (the default); otherwise opens the download dialog.
     void            ShowDownNetPluginDlg(bool post_login = false);
+    void            ShowDownNetPluginDialogOnly(bool post_login = false);
     void            ShowUserLogin(bool show = true);
     void            ShowOnlyFilament();
     //BBS

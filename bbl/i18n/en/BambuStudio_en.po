@@ -43820,3 +43820,36 @@ msgstr "Glass view"
 
 msgid "Draw this page with the glass design in the system web view"
 msgstr "Draw this page with the glass design in the system web view"
+
+msgid "Downloading the Bambu Network Plug-in in the background"
+msgstr "Downloading the Bambu Network Plug-in in the background"
+
+msgid "Installing the Bambu Network Plug-in"
+msgstr "Installing the Bambu Network Plug-in"
+
+msgid "The Bambu Network Plug-in is installed. Network features are ready."
+msgstr "The Bambu Network Plug-in is installed. Network features are ready."
+
+msgid "The Bambu Network Plug-in could not be downloaded."
+msgstr "The Bambu Network Plug-in could not be downloaded."
+
+msgid "The Bambu Network Plug-in could not be installed. Anti-virus software may have blocked it."
+msgstr "The Bambu Network Plug-in could not be installed. Anti-virus software may have blocked it."
+
+msgid "The Bambu Network Plug-in install was stopped."
+msgstr "The Bambu Network Plug-in install was stopped."
+
+msgid "Try again"
+msgstr "Try again"
+
+msgid "A newer Bambu Network Plug-in is ready. It will be used the next time Bambu Studio starts."
+msgstr "A newer Bambu Network Plug-in is ready. It will be used the next time Bambu Studio starts."
+
+msgid "Install the network plug-in automatically"
+msgstr "Install the network plug-in automatically"
+
+msgid "Download and install the Bambu Network Plug-in in the background when it is missing or out of date, without asking. Turn this off to be asked first."
+msgstr "Download and install the Bambu Network Plug-in in the background when it is missing or out of date, without asking. Turn this off to be asked first."
+
+msgid "Install the Bambu Network Plug-in without asking"
+msgstr "Install the Bambu Network Plug-in without asking"

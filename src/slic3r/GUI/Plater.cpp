@@ -133,6 +133,7 @@
 
 #include "GUI.hpp"
 #include "GUI_App.hpp"
+#include "NetworkPlugin/NetworkPluginInstaller.hpp"
 #include "Extensions/ExtensionRuntime.hpp"
 #include "AttentionModes/AttentionService.hpp"
 #include "TtsNarrator.hpp"
@@ -24800,6 +24801,17 @@ void Plater::priv::install_network_plugin(wxCommandEvent &event)
 
 void Plater::priv::update_plugin_when_launch(wxCommandEvent &event)
 {
+    if (NetworkPluginInstaller::automatic()) {
+        // Take the new plug-in without a dialog; it is swapped in at the next start.
+        if (auto app_config = wxGetApp().app_config) {
+            app_config->set("update_network_plugin", "true");
+            app_config->save();
+        }
+        notification_manager->bbl_show_plugin_auto_install_notification(
+            _u8L("A newer Bambu Network Plug-in is ready. It will be used the next time Bambu Studio starts."), false, true);
+        return;
+    }
+
     std::string data_dir_str = data_dir();
     boost::filesystem::path data_dir_path(data_dir_str);
     auto cache_folder = data_dir_path / "ota";
@@ -24823,6 +24835,10 @@ void Plater::priv::update_plugin_when_launch(wxCommandEvent &event)
 
 void Plater::priv::show_install_plugin_hint(wxCommandEvent &event)
 {
+    // With automatic installs on, start one (or let the running one finish)
+    // rather than asking for a click.
+    if (NetworkPluginInstaller::automatic() && NetworkPluginInstaller::request(false))
+        return;
     notification_manager->bbl_show_plugin_install_notification(into_u8(_L("Network Plug-in is not detected. Network related features are unavailable.")));
 }
 
