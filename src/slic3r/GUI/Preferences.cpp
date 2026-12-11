@@ -1236,6 +1236,7 @@ static void apply_persisted_md3_appearance()
         return;
     MD3::Metrics::setDensity(cfg->get("ui_density") == "compact" ? MD3::Metrics::Density::Compact
                                                                  : MD3::Metrics::Density::Comfortable);
+    MD3::Glass::setEnabled(MD3::Glass::savedValueIsOn(cfg->get("ui_glass")));
     std::string seed = cfg->get("ui_accent_seed");
     if (seed.empty())
         seed = "#146c2e"; // Brand seed clears the override -> pristine Brand tones
@@ -2297,7 +2298,7 @@ wxString takes_effect_text(const std::string &key)
     // Language and level of detail restart the window when they change; the
     // rest wait for the next start (Needs a restart).
     static const std::set<std::string> restart = {"language", "enable_lod"};
-    static const std::set<std::string> live    = {"dark_color_mode", "ui_density", "ui_accent_seed", "ui_font_family", "ui_font_scale",
+    static const std::set<std::string> live    = {"dark_color_mode", "ui_density", "ui_glass", "ui_accent_seed", "ui_font_family", "ui_font_scale",
                                                   "motion_preference", "action_sounds_enabled", "dialog_emojis", "funny_level_en",
                                                   "funny_level_yue", "app_display_name", "app_logo", "lan_drop_enabled",
                                                   "status_api_enabled", "staff_pick_switch", "show_print_history", "sync_user_preset"};
@@ -3068,7 +3069,7 @@ void PreferencesDialog::add_related(const std::string &key)
 
 void PreferencesDialog::add_playground(const std::string &key)
 {
-    static const std::set<std::string> appearance = {"dark_color_mode", "ui_density", "ui_accent_seed", "ui_font_family", "ui_font_scale"};
+    static const std::set<std::string> appearance = {"dark_color_mode", "ui_density", "ui_glass", "ui_accent_seed", "ui_font_family", "ui_font_scale"};
     if (!appearance.count(key) || m_info_panel == nullptr) return;
     auto *heading = new ::Label(m_info_panel, _L("Playground").Upper());
     heading->SetFont(::Label::Head_12);
@@ -3675,6 +3676,23 @@ wxWindow *PreferencesDialog::create_appearance_tab()
         e.Skip();
     });
 
+    // Glass: panels over the 3D scene are translucent with a bright edge
+    // (MD3::Glass, design/bambu-studio-glass). Persists ui_glass as true/false;
+    // Windows' own transparency setting can still turn the glass off.
+    auto *glass = new ::SwitchButton(scrolled, wxID_ANY);
+    glass->SetName(_L("Glass"));
+    glass->SetToolTip(_L("Panels over the 3D view are see-through. Turn off for solid panels."));
+    glass->SetValue(MD3::Glass::savedValueIsOn(app_config->get("ui_glass")));
+    glass->Bind(wxEVT_TOGGLEBUTTON, [this, glass, resetting](wxCommandEvent &e) {
+        if (*resetting) { e.Skip(); return; }
+        const bool on = glass->GetValue();
+        app_config->set("ui_glass", on ? "true" : "false");
+        app_config->save();
+        MD3::Glass::setEnabled(on);
+        refresh_md3_appearance(this);
+        e.Skip();
+    });
+
     // Accent: swatch row. Persists ui_accent_seed and applies the seed to the MD3
     // accent roles at runtime (MD3::setAccentSeed recomputes Primary/*Container
     // for light+dark); a live re-theme refresh then repaints the UI.
@@ -3857,16 +3875,19 @@ wxWindow *PreferencesDialog::create_appearance_tab()
     m_button_list[m_button_list.size()] = reset_btn;
     reset_btn->SetVariant(Button::Variant::Outlined);
     reset_btn->SetButtonSize(Button::Size::Small);
-    reset_btn->Bind(wxEVT_BUTTON, [this, density, font_combo, text_size, swatches, apply_fonts, resetting](wxCommandEvent &) {
+    reset_btn->Bind(wxEVT_BUTTON, [this, density, glass, font_combo, text_size, swatches, apply_fonts, resetting](wxCommandEvent &) {
         app_config->set("ui_density", "comfortable");
+        app_config->set("ui_glass", "true");
         app_config->set("ui_accent_seed", "#146c2e");
         app_config->set("ui_font_family", "");
         app_config->set("ui_font_scale", "1.0");
         app_config->save();
         MD3::Metrics::setDensity(MD3::Metrics::Density::Comfortable);
+        MD3::Glass::setEnabled(true);
         MD3::setAccentSeed(wxColour(wxString::FromUTF8("#146c2e"))); // Brand seed clears the accent override
         *resetting = true;
         density->SetSelection(0);   // Comfortable
+        glass->SetValue(true);
         font_combo->SetSelection(0); // Default family ("")
         text_size->SetSelection(1); // Default scale (1.0)
         *resetting = false;
@@ -3896,6 +3917,10 @@ wxWindow *PreferencesDialog::create_appearance_tab()
         return true;
     }, {{"comfortable", _L("Comfortable")}, {"compact", _L("Compact")}});
     sizer->Add(density_row, flags);
+    auto *glass_row = make_row(_L("Glass"), glass);
+    register_option_row("ui_glass", glass_row);
+    register_setter("ui_glass", glass, [glass](const std::string &value) { return drive_switch(glass, value); });
+    sizer->Add(glass_row, flags);
 
     // Accent row (label + swatches).
     auto *accent_line = new wxBoxSizer(wxHORIZONTAL);
@@ -5486,6 +5511,7 @@ void PreferencesDialog::on_reset_preferences()
         "use_inches",
         "dark_color_mode",
         "ui_density",
+        "ui_glass",
         "ui_accent_seed",
         "auto_calculate_flush",
         "single_instance",

@@ -36,7 +36,7 @@ const std::set<std::string> &safe_keys()
 {
     static const std::set<std::string> keys = {
         "language", "language_mode", "funny_level_en", "funny_level_yue",
-        "dark_color_mode", "ui_density", "ui_accent_seed", "ui_font_family", "ui_font_scale",
+        "dark_color_mode", "ui_density", "ui_glass", "ui_accent_seed", "ui_font_family", "ui_font_scale",
         "use_inches", "use_12h_time_format", "toolbar_style", "prepare_sidebar_dock",
         "reverse_mouse_wheel_zoom", "zoom_to_mouse", "canvas_drag_to_move", "grabber_size_factor",
         "show_shells_in_preview", "show_assembly_bvh_bounds", "show_bed_heat_soak_area",
@@ -58,6 +58,7 @@ std::size_t value_limit(const std::string &key)
 bool valid_value(const std::string &key, const std::string &value)
 {
     if (key == "ui_density") return value == "compact" || value == "comfortable";
+    if (key == "ui_glass") return value == "true" || value == "false";
     if (key == "ui_font_scale") return value == "0.9" || value == "1.0" || value == "1.15";
     if (key == "prepare_sidebar_dock") return value == "left" || value == "right" || value == "top" || value == "bottom";
     if (key == "enable_assemble_view_preview") return value == "Auto" || value == "Open" || value == "Close";

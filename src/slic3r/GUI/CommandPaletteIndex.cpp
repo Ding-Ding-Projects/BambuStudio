@@ -93,6 +93,7 @@ const std::vector<PreferenceEntry> &preference_entries()
         // Appearance ---------------------------------------------------------
         {"dark_color_mode", L("Theme"), L("Light or dark appearance"), PageAppearance},
         {"ui_density", L("Density"), L("Comfortable or compact control spacing"), PageAppearance},
+        {"ui_glass", L("Glass"), L("See-through panels over the 3D view"), PageAppearance},
         {"ui_accent_seed", L("Accent color"), L("Seed color the interface is tinted with"), PageAppearance},
         {"ui_font_family", L("Font"), L("Interface typeface"), PageAppearance},
         {"ui_font_scale", L("Text size"), L("Interface text scale"), PageAppearance},

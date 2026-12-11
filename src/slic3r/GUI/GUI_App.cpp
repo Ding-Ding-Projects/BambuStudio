@@ -257,6 +257,28 @@ struct StaticBambuLib
     static void release();
 };
 
+#ifdef _WIN32
+#include <wx/msw/registry.h>
+#endif
+
+namespace {
+// False when Windows' transparency effects are turned off or high contrast is
+// on; the glass panels then fall back to their opaque surfaces.
+bool system_allows_transparency()
+{
+#ifdef _WIN32
+    HIGHCONTRASTW contrast{sizeof(HIGHCONTRASTW)};
+    if (::SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) && (contrast.dwFlags & HCF_HIGHCONTRASTON))
+        return false;
+    wxRegKey key(wxRegKey::HKCU, "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize");
+    long enabled = 1;
+    if (key.Exists() && key.HasValue("EnableTransparency") && key.QueryValue("EnableTransparency", &enabled))
+        return enabled != 0;
+#endif
+    return true;
+}
+} // namespace
+
 namespace Slic3r {
 namespace GUI {
 
@@ -4163,6 +4185,11 @@ bool GUI_App::on_init_inner()
         MD3::Metrics::setDensity(app_config->get("ui_density") == "compact"
                                      ? MD3::Metrics::Density::Compact
                                      : MD3::Metrics::Density::Comfortable);
+        // Appearance > Glass ("ui_glass", on unless saved as "0") and Windows'
+        // own transparency-effects setting decide whether panels over the 3D
+        // scene are translucent glass (MD3::Glass).
+        MD3::Glass::setEnabled(MD3::Glass::savedValueIsOn(app_config->get("ui_glass")));
+        MD3::Glass::setSystemAllows(system_allows_transparency());
         const std::string accent_seed = app_config->get("ui_accent_seed");
         if (!accent_seed.empty()) {
             // Ignore a hand-corrupted value: an invalid wxColour's RGB reads as

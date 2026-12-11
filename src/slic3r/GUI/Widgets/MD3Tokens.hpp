@@ -4,6 +4,7 @@
 #include <wx/colour.h>
 
 #include <algorithm>
+#include <string>
 #include <cmath>
 
 namespace MD3 {
@@ -578,6 +579,8 @@ inline State &state()
 inline void setEnabled(bool on) { detail::state().user = on; }
 inline void setSystemAllows(bool allows) { detail::state().system = allows; }
 inline bool userEnabled() { return detail::state().user; }
+// The saved "ui_glass" value: glass is on unless it was saved as off.
+inline bool savedValueIsOn(const std::string &value) { return value != "0" && value != "false"; }
 inline bool enabled() { return detail::state().user && detail::state().system; }
 
 // Alpha of a HUD panel's surface over the 3D scene; 1 when glass is off.
