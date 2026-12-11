@@ -11714,16 +11714,19 @@
     },
     {
       "id": "virtual-machine-manager",
-      "status": "unbuilt",
+      "status": "partial",
       "completionClaim": false,
       "surfaceCoverage": [
         {
           "surfaceId": "native-application",
-          "applicability": "conditional",
-          "reason": "Windows guest management needs provider integration, supported guest setup, and snapshot and recovery acceptance.",
-          "status": "unbuilt",
+          "applicability": "applicable",
+          "reason": "Local tools > Virtual machines checks this computer for Hyper-V, lists its guests, creates a guest with live checks and rollback, and starts, shuts down, turns off, checkpoints, restores with a safety checkpoint, exports, imports and removes guests through one administrator prompt each. Runtime checks on a Windows host with Hyper-V remain.",
+          "status": "partial",
           "runtimeStatus": "unverified",
-          "evidence": []
+          "evidence": [
+            "10fd71c6f81f3f51e5945836451fb1018db6aae7",
+            "558c4b8e0bf8d7cbf4cfcf787ab96eae0edebb33"
+          ]
         },
         {
           "surfaceId": "embedded-owned-views",
