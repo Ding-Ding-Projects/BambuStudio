@@ -1114,7 +1114,7 @@ void AuxiliaryPanel::update_all_cover()
      wxBoxSizer *m_sizer_body = new wxBoxSizer(wxVERTICAL);
      wxBoxSizer *m_sizer_designer = new wxBoxSizer(wxHORIZONTAL);
 
-     auto m_text_designer = new Label(this, _L("Author"), 0, wxSize(180, -1));
+     auto m_text_designer = new Label(this, _L("Author"), 0, FromDIP(wxSize(180, -1)));
      m_text_designer->Wrap(-1);
      m_text_designer->SetForegroundColour(ThemeColor::TextPrimary);
      m_sizer_designer->Add(m_text_designer, 0, wxALIGN_CENTER, 0);
@@ -1126,7 +1126,7 @@ void AuxiliaryPanel::update_all_cover()
 
      wxBoxSizer *m_sizer_model_name = new wxBoxSizer(wxHORIZONTAL);
 
-     auto m_text_model_name = new Label(this, _L("Model Name"), 0, wxSize(180, -1));
+     auto m_text_model_name = new Label(this, _L("Model Name"), 0, FromDIP(wxSize(180, -1)));
      m_text_model_name->SetForegroundColour(ThemeColor::TextPrimary);
      m_text_model_name->Wrap(-1);
      m_sizer_model_name->Add(m_text_model_name, 0, wxALIGN_CENTER, 0);
@@ -1138,11 +1138,11 @@ void AuxiliaryPanel::update_all_cover()
 
      /*
      wxBoxSizer *m_sizer_license = new wxBoxSizer(wxHORIZONTAL);
-     auto m_text_license = new wxStaticText(this, wxID_ANY, _L("License"), wxDefaultPosition, wxSize(120, -1), 0);
+     auto m_text_license = new wxStaticText(this, wxID_ANY, _L("License"), wxDefaultPosition, FromDIP(wxSize(120, -1)), 0);
      m_text_license->Wrap(-1);
      m_sizer_license->Add(m_text_license, 0, wxALIGN_CENTER, 0);
 
-     m_combo_license = new wxComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(450, -1), 0, NULL, wxCB_READONLY);
+     m_combo_license = new wxComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, FromDIP(wxSize(450, -1)), 0, NULL, wxCB_READONLY);
      m_sizer_license->Add(m_combo_license, 0, wxALIGN_CENTER, 0);
      */
      m_sizer_body->Add( 0, 0, 0, wxTOP, FromDIP(50) );

@@ -724,7 +724,7 @@ void AMSSettingTypePanel::CreateGui()
     Label* title = new Label(this, ::Label::Head_13, _L("AMS Type"));
     title->SetBackgroundColour(StateColor::semantic(MD3::Role::SurfaceContainerLowest));
 
-    m_type_combobox = new ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(240, -1), 0, nullptr, wxCB_READONLY);
+    m_type_combobox = new ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, FromDIP(wxSize(240, -1)), 0, nullptr, wxCB_READONLY);
     m_type_combobox->SetMinSize(FromDIP(wxSize(240, -1)));
     m_type_combobox->Bind(wxEVT_COMBOBOX, &AMSSettingTypePanel::OnAmsTypeChanged, this);
 

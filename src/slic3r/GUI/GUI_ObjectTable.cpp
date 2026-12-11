@@ -426,7 +426,7 @@ void GridCellChoiceEditor::Create(wxWindow *parent, wxWindowID id, wxEvtHandler 
     int style = wxTE_PROCESS_ENTER | wxTE_PROCESS_TAB | wxBORDER_NONE;
 
     if (!m_allowOthers) style |= wxCB_READONLY;
-    ::ComboBox *bitmap_combo = new ComboBox(parent, id, wxEmptyString, wxDefaultPosition, wxSize(100, -1), 0, nullptr, wxCB_READONLY);
+    ::ComboBox *bitmap_combo = new ComboBox(parent, id, wxEmptyString, wxDefaultPosition, parent->FromDIP(wxSize(100, -1)), 0, nullptr, wxCB_READONLY);
     bitmap_combo->SetFont(::Label::Body_12);
     int         array_count  = m_choices.GetCount();
     for (int i = 0; i < array_count; i++) {
