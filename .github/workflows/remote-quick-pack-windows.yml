@@ -1,0 +1,59 @@
+name: Remote Quick pack
+
+# Remote Quick pack packs a folder into a VHDX on a hosted Windows runner,
+# moving it there and back encrypted in parts. This runs the plan suite with
+# MSVC, the runner's PowerShell side of the encryption against the app's fixed
+# vector, and the app's OpenSSL side on Linux.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/slic3r/GUI/RemoteQuickPack/**
+      - src/slic3r/GUI/VirtualDisks/DiskPlan.*
+      - tests/remote_quick_pack*
+      - .github/workflows/remote-quick-pack-windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Initialize x64 compiler
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Plans, manifests and repository files with MSVC
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\rqp" | Out-Null
+          node tests/remote_quick_pack.test.mjs "$env:RUNNER_TEMP\rqp"
+          if ($LASTEXITCODE -ne 0) { throw 'The Remote Quick pack plan suite failed' }
+      - name: The runner's encryption and scripts
+        run: ./tests/remote_quick_pack_crypto.ps1 -Scripts "$env:RUNNER_TEMP\rqp"
+
+  openssl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: The app's encryption with OpenSSL
+        run: |
+          dpkg -s libssl-dev >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y libssl-dev)
+          node tests/remote_quick_pack_crypto.test.mjs
