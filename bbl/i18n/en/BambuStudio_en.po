@@ -43808,3 +43808,15 @@ msgstr "Pack a folder into a VHDX on a GitHub-hosted Windows runner, sent there 
 
 msgid "Local tools, Remote Quick pack"
 msgstr "Local tools, Remote Quick pack"
+
+msgid "This regular expression is not valid."
+msgstr "This regular expression is not valid."
+
+msgid "Classic view"
+msgstr "Classic view"
+
+msgid "Glass view"
+msgstr "Glass view"
+
+msgid "Draw this page with the glass design in the system web view"
+msgstr "Draw this page with the glass design in the system web view"

@@ -1158,6 +1158,10 @@ list(APPEND SLIC3R_GUI_SOURCES
     GUI/WebAppBuilder/WebAppPlan.hpp
     GUI/WebAppBuilder/WebAppBuilderPanel.cpp
     GUI/WebAppBuilder/WebAppBuilderPanel.hpp
+    GUI/GlassWeb/GlassBridge.cpp
+    GUI/GlassWeb/GlassBridge.hpp
+    GUI/GlassWeb/GlassWebPanel.cpp
+    GUI/GlassWeb/GlassWebPanel.hpp
     GUI/RemoteQuickPack/RemotePackPlan.cpp
     GUI/RemoteQuickPack/RemotePackPlan.hpp
     GUI/RemoteQuickPack/RemotePackCrypto.cpp

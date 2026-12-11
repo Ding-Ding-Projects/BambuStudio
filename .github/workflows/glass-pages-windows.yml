@@ -1,0 +1,45 @@
+name: Glass pages on Windows
+
+# The glass HTML pages draw native panels with the BambuStudio Glass kit in the
+# system web view. This checks the bridge that limits what a page may send, the
+# pages' own search and files, and the Local tools rules they draw, with MSVC.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/slic3r/GUI/GlassWeb/**
+      - src/slic3r/GUI/FeatureFinder/LocalToolsHub*
+      - resources/web/glass/**
+      - design/bambu-studio-glass/**
+      - tests/glass_bridge*
+      - tests/local_tools_hub*
+      - .github/workflows/glass-pages-windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plans:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Initialize x64 compiler
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Glass bridge, pages and Local tools rules with MSVC
+        run: |
+          node tests/glass_bridge.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'The glass pages suite failed' }
+          node tests/local_tools_hub.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'The Local tools suite failed' }

@@ -68143,3 +68143,23 @@ msgstr "喺 GitHub 託管嘅 Windows 執行器將資料夾打包成 VHDX，來�
 #. review-status: agent-drafted
 msgid "Local tools, Remote Quick pack"
 msgstr "本機工具，遠端快速打包"
+
+#. reviewed-category: destructive-dirty-error-security
+#. review-status: agent-drafted
+msgid "This regular expression is not valid."
+msgstr "呢個正規表示式唔正確。"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Classic view"
+msgstr "傳統檢視"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Glass view"
+msgstr "玻璃檢視"
+
+#. reviewed-category: preferences
+#. review-status: agent-drafted
+msgid "Draw this page with the glass design in the system web view"
+msgstr "用系統網頁檢視以玻璃設計顯示呢版"

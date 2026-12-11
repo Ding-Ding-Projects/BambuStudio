@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src file:; script-src file:; font-src file:; img-src file: data:">
+<title>Local tools</title>
+<link rel="stylesheet" href="bambu-studio-glass.css">
+<link rel="stylesheet" href="glass-host.css">
+</head>
+<body class="bs-root bs-field">
+<main class="gh-page" id="page" aria-busy="true">
+  <header class="gh-head">
+    <div class="gh-titles">
+      <h1 class="bs-page-title" id="title"></h1>
+      <p class="bs-caption gh-subtitle" id="subtitle"></p>
+    </div>
+    <label class="bs-search">
+      <span class="gh-sr" id="search-label"></span>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" aria-labelledby="search-label">
+      <button class="bs-regex" id="regex" type="button" aria-pressed="false">.*</button>
+    </label>
+    <button class="bs-iconbtn" id="refresh" type="button"><span class="gh-btn-glyph" aria-hidden="true"></span></button>
+  </header>
+  <nav class="gh-chips" id="chips"></nav>
+  <div class="gh-scroll">
+    <div class="gh-layout">
+      <section aria-labelledby="title">
+        <p class="bs-caption gh-found" id="found" role="status"></p>
+        <div class="gh-grid" id="cards"></div>
+      </section>
+      <aside class="bs-card bs-raised" id="activity" aria-labelledby="activity-title">
+        <div class="bs-card-head">
+          <h2 class="bs-card-title" id="activity-title"></h2>
+          <button class="bs-btn bs-btn--text" id="history" type="button"></button>
+        </div>
+        <div id="activity-rows"></div>
+      </aside>
+    </div>
+  </div>
+  <footer class="gh-foot">
+    <span class="bs-caption" id="version"></span>
+    <button class="bs-btn bs-btn--text" id="changelog" type="button"></button>
+    <span class="gh-spacer"></span>
+    <button class="bs-btn bs-btn--text" id="classic" type="button"></button>
+    <button class="bs-btn bs-btn--text" id="every" type="button"></button>
+  </footer>
+</main>
+<script src="glass-host.js"></script>
+<script src="local-tools.js"></script>
+</body>
+</html>

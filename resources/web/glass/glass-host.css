@@ -1,0 +1,37 @@
+/* Layout for the glass HTML pages the app draws in its web view. The look
+   comes from bambu-studio-glass.css (a copy of design/bambu-studio-glass);
+   this file only places things and draws the Material Symbols glyphs the
+   native panels use. */
+@font-face { font-family:'Material Symbols Outlined'; src:url('../../fonts/MaterialSymbolsOutlined.ttf') format('truetype'); font-display:block; }
+html, body { margin:0; height:100%; }
+body.bs-root { overflow:hidden; }
+.gh-page { display:flex; flex-direction:column; height:100%; padding:var(--pad); gap:var(--gap); }
+.gh-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.gh-head .gh-titles { flex:1; min-width:220px; }
+.gh-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.gh-scroll { flex:1; min-height:0; overflow:auto; padding:2px; }
+.gh-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+@media (min-width:900px) { .gh-layout { grid-template-columns:minmax(0,1fr) 340px; } }
+.gh-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+.gh-card { display:flex; flex-direction:column; gap:8px; }
+.gh-card[data-ready="false"] .gh-card-title, .gh-card[data-ready="false"] .gh-glyph { color:var(--md-on-surface-variant); }
+.gh-card-top { display:flex; align-items:flex-start; gap:10px; }
+.gh-card-top .gh-titles { flex:1; min-width:0; }
+.gh-card-title { font-weight:600; font-size:var(--md-type-card-title); margin:0; }
+.gh-status { color:var(--md-primary); font-size:var(--md-type-caption); }
+.gh-actions { display:flex; align-items:center; gap:4px; margin-top:auto; padding-top:4px; }
+.gh-actions .gh-spacer { flex:1; }
+.gh-glyph { font-family:'Material Symbols Outlined'; font-weight:normal; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; font-feature-settings:'liga'; color:var(--md-primary); flex:none; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:var(--bs-tonal, var(--md-secondary-container)); }
+.gh-glyph--small { font-size:18px; width:28px; height:28px; border-radius:8px; color:var(--md-on-surface-variant); background:transparent; }
+.gh-btn-glyph { font-family:'Material Symbols Outlined'; font-size:20px; line-height:1; }
+.gh-activity-row { display:flex; gap:8px; padding:6px 0; }
+.gh-activity-row + .gh-activity-row { border-top:1px solid var(--bs-glass-line); }
+.gh-activity-row .gh-meta { font-size:var(--md-type-caption); color:var(--md-on-surface-variant); }
+.gh-activity-row[data-bad="true"] .gh-meta { color:var(--md-error); }
+.gh-foot { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.gh-foot .gh-spacer { flex:1; }
+.gh-empty { padding:8px; color:var(--md-on-surface-variant); }
+.gh-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.gh-subtitle { margin:4px 0 0; }
+.gh-found { margin:0 0 8px; }
+.gh-flush { margin:0; }

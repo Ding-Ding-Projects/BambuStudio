@@ -41746,3 +41746,15 @@ msgstr ""
 
 msgid "Local tools, Remote Quick pack"
 msgstr ""
+
+msgid "This regular expression is not valid."
+msgstr ""
+
+msgid "Classic view"
+msgstr ""
+
+msgid "Glass view"
+msgstr ""
+
+msgid "Draw this page with the glass design in the system web view"
+msgstr ""

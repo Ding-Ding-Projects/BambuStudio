@@ -8,7 +8,10 @@
 // and Recent activity: what the tools finished, newest first, with its full
 // history, Keep recent activity and Clear behind the two-key confirmation.
 // Design: design/local-tools-2026-11, board Main. The rules live in the
-// wx-free LocalToolsHub.
+// wx-free LocalToolsHub. Where the system web view works, the same page is
+// drawn as glass HTML (resources/web/glass/local-tools.html, the BambuStudio
+// Glass kit) through GlassWebPanel; Classic view and Glass view switch, and a
+// web view that fails falls back to the native page without changing the setting.
 
 #include <string>
 #include <utility>
@@ -17,6 +20,7 @@
 #include <wx/panel.h>
 
 #include "LocalToolsHub.hpp"
+#include "../GlassWeb/GlassBridge.hpp"
 
 class Button;
 class SearchField;
@@ -25,6 +29,8 @@ class wxBoxSizer;
 class wxScrolledWindow;
 
 namespace Slic3r::GUI {
+
+class GlassWebPanel;
 
 class LocalToolsHubPanel final : public wxPanel
 {
@@ -39,6 +45,13 @@ public:
     static wxString status_of(const std::string &feature);
 
 private:
+    void build_native();
+    bool build_glass();
+    // remember: write the choice to the settings; false when the web view failed.
+    void switch_view(bool glass, bool remember = true);
+    void refresh();
+    void push_glass();
+    void on_glass(const GlassWeb::Message &message);
     void build_filters(wxBoxSizer *root);
     void style_filters();
     void set_filter(const std::string &filter);
@@ -62,6 +75,7 @@ private:
     int                                            m_columns { 0 };
     bool                                           m_wide { false };
     int                                            m_activity_token { 0 };
+    GlassWebPanel                                 *m_glass { nullptr };
 };
 
 } // namespace Slic3r::GUI

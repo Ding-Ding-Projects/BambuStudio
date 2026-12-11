@@ -10,6 +10,7 @@
 #include "../DeviceCore/DevManager.h"
 #include "../DeviceManager.hpp"
 #include "../GUI_App.hpp"
+#include "../GlassWeb/GlassWebPanel.hpp"
 #include "../LiveCharts/LiveChartsPanel.hpp"
 #include "../I18N.hpp"
 #include "../MainFrame.hpp"
@@ -223,7 +224,6 @@ LocalToolsHubPanel::LocalToolsHubPanel(wxWindow *parent) : wxPanel(parent, wxID_
 {
     SetName("local-tools");
     SetBackgroundColour(StateColor::semantic(MD3::Role::Surface));
-    const int pad = FromDIP(MD3::Metrics::active().padding);
 
     if (AppConfig *cfg = wxGetApp().app_config) {
         m_pins   = LocalTools::parse_pins(cfg->get(LocalTools::kPinnedKey), cfg->has(LocalTools::kPinnedKey));
@@ -233,6 +233,19 @@ LocalToolsHubPanel::LocalToolsHubPanel(wxWindow *parent) : wxPanel(parent, wxID_
     }
     if (m_filter == LocalTools::kPinnedFilter && m_pins.empty()) m_filter.clear();
 
+    // What a tool did may change its line too (a server started, a disk attached).
+    m_activity_token = LocalTools::subscribe_activity([this]() { CallAfter([this]() { refresh(); }); });
+    Bind(wxEVT_SHOW, [this](wxShowEvent &event) {
+        event.Skip();
+        if (event.IsShown()) CallAfter([this]() { refresh(); });
+    });
+
+    if (!(GlassWebPanel::wanted() && build_glass())) build_native();
+}
+
+void LocalToolsHubPanel::build_native()
+{
+    const int pad = FromDIP(MD3::Metrics::active().padding);
     auto *root = new wxBoxSizer(wxVERTICAL);
 
     auto *header  = new wxBoxSizer(wxHORIZONTAL);
@@ -266,6 +279,12 @@ LocalToolsHubPanel::LocalToolsHubPanel(wxWindow *parent) : wxPanel(parent, wxID_
     });
     footer->Add(changed, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(8));
     footer->AddStretchSpacer(1);
+#if wxUSE_WEBVIEW
+    auto *glass = small_button(this, _L("Glass view"), Button::Variant::Text);
+    glass->SetToolTip(_L("Draw this page with the glass design in the system web view"));
+    glass->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { CallAfter([this]() { switch_view(true); }); });
+    footer->Add(glass, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
+#endif
     auto *every = small_button(this, _L("Every feature"), Button::Variant::Text);
     every->Bind(wxEVT_BUTTON, [](wxCommandEvent &) {
         if (MainFrame *frame = wxGetApp().mainframe) frame->CallAfter([frame]() { frame->open_every_feature(); });
@@ -284,13 +303,8 @@ LocalToolsHubPanel::LocalToolsHubPanel(wxWindow *parent) : wxPanel(parent, wxID_
         if (wide != m_wide || columns_for(width - (wide ? FromDIP(kActivityWidth + 16) : 0)) != m_columns)
             CallAfter([this]() { rebuild(); });
     });
-    // What a tool did may change its line too (a server started, a disk attached).
-    m_activity_token = LocalTools::subscribe_activity([this]() { CallAfter([this]() { rebuild(); }); });
-    Bind(wxEVT_SHOW, [this](wxShowEvent &event) {
-        event.Skip();
-        if (event.IsShown()) CallAfter([this]() { rebuild(); });
-    });
 
+    Layout();
     rebuild();
 }
 
@@ -494,6 +508,11 @@ void LocalToolsHubPanel::rebuild_activity()
 
 void LocalToolsHubPanel::rebuild()
 {
+    if (m_glass != nullptr) {
+        push_glass();
+        return;
+    }
+    if (m_search == nullptr || m_body == nullptr) return;
     const wxString query = m_search->GetValue();
     SearchField::MatchPass match(query, m_search->IsRegexEnabled(), m_search->IsCaseSensitive(), m_search->IsWholeWord(),
                                  m_search->IsMultiline());
@@ -554,6 +573,159 @@ void LocalToolsHubPanel::rebuild()
     m_body->Layout();
     m_body->Scroll(scrolled);
     m_body->Thaw();
+}
+
+// ---------------------------------------------------------------- the glass view
+
+void LocalToolsHubPanel::refresh() { rebuild(); }
+
+bool LocalToolsHubPanel::build_glass()
+{
+    auto *sizer = new wxBoxSizer(wxVERTICAL);
+    SetSizer(sizer);
+    m_glass = new GlassWebPanel(
+        this, "local-tools.html", GlassWeb::local_tools_commands(), [this](const GlassWeb::Message &m) { on_glass(m); },
+        [this]() { CallAfter([this]() { switch_view(false, false); }); });
+    if (m_glass->failed()) {
+        SetSizer(nullptr);
+        m_glass->Destroy();
+        m_glass = nullptr;
+        return false;
+    }
+    sizer->Add(m_glass, 1, wxEXPAND);
+    Layout();
+    push_glass();
+    return true;
+}
+
+void LocalToolsHubPanel::switch_view(bool glass, bool remember)
+{
+    if (glass == (m_glass != nullptr)) return;
+    if (AppConfig *cfg = wxGetApp().app_config; cfg != nullptr && remember) cfg->set(GlassWeb::kEnabledKey, glass ? "1" : "0");
+    Freeze();
+    SetSizer(nullptr);
+    DestroyChildren();
+    m_glass         = nullptr;
+    m_search        = nullptr;
+    m_body          = nullptr;
+    m_activity_card = nullptr;
+    m_activity_rows = nullptr;
+    m_filter_buttons.clear();
+    m_columns = 0;
+    if (!(glass && build_glass())) build_native();
+    Layout();
+    Thaw();
+}
+
+void LocalToolsHubPanel::push_glass()
+{
+    if (m_glass == nullptr) return;
+    GlassWeb::LocalToolsView view;
+    view.theme   = wxGetApp().dark_mode() ? "dark" : "light";
+    view.filter  = m_filter;
+    view.reorder = m_filter == LocalTools::kPinnedFilter && m_pins.size() > 1;
+    const auto u8 = [](const wxString &s) { return s.ToStdString(wxConvUTF8); };
+
+    const auto add_chip = [&](const std::string &id, const wxString &label) { view.chips.push_back({id, u8(label), id == m_filter}); };
+    add_chip(LocalTools::kPinnedFilter, wxString::Format(_L("Pinned %d"), int(m_pins.size())));
+    add_chip("", wxString::Format(_L("All tools %d"), int(LocalTools::tools().size())));
+    for (const LocalTools::Group &g : LocalTools::groups())
+        if (LocalTools::count_in(g.id) > 0) add_chip(g.id, wxString::Format("%s %d", _(g.title), int(LocalTools::count_in(g.id))));
+
+    for (const Tool &tool : LocalTools::tools()) {
+        const FeatureFinder::Feature &f = feature_of(tool);
+        GlassWeb::Card                c;
+        c.id       = tool.feature;
+        c.glyph    = f.glyph;
+        c.title    = u8(_(f.title));
+        c.summary  = u8(_(tool.summary));
+        c.where    = u8(_(f.where));
+        c.keywords = f.keywords;
+        c.status   = u8(status_of(tool.feature));
+        c.reason   = u8(FeatureFinderPanel::unavailable_reason(f));
+        c.is_new   = f.badge == FeatureFinder::Badge::New;
+        c.pinned   = LocalTools::is_pinned(m_pins, tool.feature);
+        c.first    = c.pinned && m_pins.front() == c.id;
+        c.last     = c.pinned && m_pins.back() == c.id;
+        view.cards.push_back(std::move(c));
+    }
+    for (std::size_t i : LocalTools::visible(m_filter, m_pins)) view.order.push_back(LocalTools::tools()[i].feature);
+
+    view.activity_on = LocalTools::activity_on();
+    if (view.activity_on)
+        for (const Activity &a : LocalTools::newest_activity(kRecentShown)) {
+            const Tool *tool = LocalTools::find_tool(a.tool);
+            if (tool == nullptr) continue;
+            const FeatureFinder::Feature &f = feature_of(*tool);
+            wxString meta = _(f.title) + "  " + wxUniChar(0x00B7) + "  " + time_text(a.time);
+            const wxString result = result_text(a.result);
+            if (!result.IsEmpty()) meta << "  " << wxUniChar(0x00B7) << "  " << result;
+            view.activity.push_back({f.glyph, u8(activity_text(a)), u8(meta), a.result == "Failed" || a.result == "Incomplete"});
+        }
+
+    const auto str = [&](const char *key, const wxString &text) { view.strings.emplace_back(key, u8(text)); };
+    wxString lang = wxGetApp().current_language_code_safe();
+    lang.Replace("_", "-");
+    str("lang", lang);
+    str("title", _L("Local tools"));
+    str("subtitle", _L("Everything here runs on this computer. Nothing is uploaded."));
+    // TRN: Placeholder of the search field on the Local tools page.
+    str("search", _L("Search tools"));
+    str("regex", _L("Regular expression"));
+    str("bad_regex", _L("This regular expression is not valid."));
+    str("refresh", _L("Read every tool's state again"));
+    str("found", _L("Tools found: %d"));
+    str("none_found", _L("No tool matches. Try fewer words, or turn off the regular expression."));
+    str("none_pinned", _L("Nothing is pinned. Pin a tool from All tools to keep it here."));
+    str("none_in_group", _L("No tool in this group."));
+    str("open", _L("Open"));
+    str("open_named", _L("Open %s"));
+    str("pin", _L("Pin"));
+    str("unpin", _L("Unpin"));
+    str("pin_named", _L("Pin %s"));
+    str("unpin_named", _L("Unpin %s"));
+    str("earlier", _L("Move %s earlier"));
+    str("later", _L("Move %s later"));
+    str("new", _L("New"));
+    str("activity", _L("Recent activity"));
+    str("history", _L("Open history"));
+    str("activity_off", _L("Recent activity is off. Nothing the tools do is written down."));
+    str("turn_on", _L("Turn on"));
+    str("activity_empty", _L("Nothing yet. What a tool finishes shows here: a file encoded, a disk attached, a server started."));
+    str("version", wxString::Format(_L("Version %s"), wxString::FromUTF8(SLIC3R_VERSION)));
+    str("changelog", _L("What changed"));
+    str("every", _L("Every feature"));
+    str("classic", _L("Classic view"));
+    m_glass->push(GlassWeb::to_json(view));
+}
+
+void LocalToolsHubPanel::on_glass(const GlassWeb::Message &m)
+{
+    const LocalTools::Tool *tool = m.id.empty() ? nullptr : LocalTools::find_tool(m.id);
+    if (m.command == "open") {
+        if (tool == nullptr) return;
+        const FeatureFinder::Feature &f = feature_of(*tool);
+        if (FeatureFinderPanel::unavailable_reason(f).IsEmpty()) CallAfter([f = &f]() { FeatureFinderPanel::open(*f); });
+    } else if (m.command == "pin") {
+        if (tool != nullptr) CallAfter([this, id = m.id]() { toggle_pin(id); });
+    } else if (m.command == "move") {
+        if (tool != nullptr && m.delta != 0) move_pin(m.id, m.delta);
+    } else if (m.command == "filter") {
+        if (m.id.empty() || m.id == LocalTools::kPinnedFilter || LocalTools::find_group(m.id) != nullptr) set_filter(m.id);
+    } else if (m.command == "refresh") {
+        push_glass();
+    } else if (m.command == "history") {
+        CallAfter([this]() { show_history(); });
+    } else if (m.command == "changelog") {
+        wxGetApp().CallAfter([]() { FeatureFinder::Commands::instance().run("changelog"); });
+    } else if (m.command == "every") {
+        if (MainFrame *frame = wxGetApp().mainframe) frame->CallAfter([frame]() { frame->open_every_feature(); });
+    } else if (m.command == "activity-on") {
+        LocalTools::set_activity_on(true);
+        push_glass();
+    } else if (m.command == "classic") {
+        CallAfter([this]() { switch_view(false); });
+    }
 }
 
 // ---------------------------------------------------------------- history
