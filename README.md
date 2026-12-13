@@ -1,5 +1,7 @@
 # BambuStudio
 
+[Native printer workflow status and testing](https://github.com/Ding-Ding-Projects/BambuStudio/issues/66) tracks Quick add and protected access-code storage. These changes are in development branches and are not part of the current Windows application.
+
 ## Print melodies and the upstream baseline
 
 The current source integrates [Bambu Studio 02.09.02.65](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65), including the dual-extruder AMS capacity fix, filament volume-map normalization, startup DPI compatibility and model opening from print history.

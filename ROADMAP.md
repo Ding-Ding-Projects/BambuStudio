@@ -1,5 +1,11 @@
 # Roadmap
 
+## Native printer workflow and cross-edition checks
+
+- [ ] Verify the full Windows package after the Remote Quick pack compile fix in `79d650ae3`.
+- [ ] Complete the native Quick add dialog and protected device store from the two preserved [work branches](https://github.com/Ding-Ding-Projects/BambuStudio/issues/66). Verify save-only behavior, migration, rollback, explicit connection, draft retention and localization.
+- [ ] Compare H2C placement, plate actions, tabs, Discover, network module verification, safe export, the icon and profile-specific preparation modes with the Glass workflows. Verify the built native application independently.
+
 ## Viewport responsiveness
 
 - [ ] Measure orbit, zoom and model editing in the built application against the official release. A source change skips unchanged project-tab layout and persistence during idle processing; a hosted native build and cube-rendering check succeeded. Matched input timings and a comparison with the official build remain pending.

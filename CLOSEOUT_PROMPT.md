@@ -1,5 +1,28 @@
 # Bambu Studio continuation
 
+## Native printer handoff, 2026-12-13
+
+```text
+Resume Ding-Ding-Projects/BambuStudio from the current main and read issue 66.
+This native product is separate from Ding-Ding-Projects/bambu-studio-glass-desktop.
+Preserve local slicing without requiring a hosted account. Apply each relevant
+change to the original application as well as the Glass editions.
+
+The main code change is 79d650ae3. Verify Windows build 49075646109 before
+claiming a release. The MSVC file size ambiguity is fixed in the source.
+Preserve gap/b26-vault at 1d70e145eb57ecd611857509e3891bea62a21f14
+and gap/b26-quick at ee23e39f3a58e579d0ed1a35e497bcd4fbf657f5.
+Both start from 79d650ae3. Neither is integrated. The Quick add draft cannot
+build alone. Review vault rollback and migration with synthetic settings, then
+integrate and finish the missing SelectMachine handlers. Retain the exact serial
+and draft across refresh and cancel. A save must never connect or print. Check
+the language catalogs, real build, UI and release separately. Do not use live
+printer credentials in tests. See the linked issue for open parity work.
+
+https://github.com/Ding-Ding-Projects/BambuStudio/issues/66
+https://github.com/Ding-Ding-Projects/bambu-studio-glass-desktop/issues/2
+```
+
 The project tab strip skips unchanged title and dirty-state updates to avoid repeated idle-time layout and persistence. Build the changed source, measure orbit and zoom on the same model and viewport against the official release, and verify tab title, unsaved indicator and tab-switch behavior. The change has not yet been runtime-verified.
 
 Continue on main. Pull before editing, push coherent milestones, and verify an actual Windows workflow run for each major milestone. Work directly without starting further worker sessions. The work below is an incomplete handoff.

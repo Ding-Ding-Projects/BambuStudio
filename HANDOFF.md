@@ -1,5 +1,11 @@
 # Bambu Studio handoff
 
+## Native printer workflow, 2026-12-13
+
+[Issue 66](https://github.com/Ding-Ding-Projects/BambuStudio/issues/66) is the current handoff. The Windows pack panel now calls an unambiguous size helper at `79d650ae3`. Local compilation of the isolated helper passed. Check the [complete build](https://github.com/Ding-Ding-Projects/BambuStudio/actions/runs/49075646109) independently.
+
+Two incomplete branches are preserved from that base. Review the [storage changes](https://github.com/Ding-Ding-Projects/BambuStudio/commit/1d70e145eb57ecd611857509e3891bea62a21f14) before integrating the [Quick add draft](https://github.com/Ding-Ding-Projects/BambuStudio/commit/ee23e39f3a58e579d0ed1a35e497bcd4fbf657f5). The latter cannot build in isolation. Verify rollback on save and migration errors, explicit removal, offline selection, and preservation of the Send draft. Existing native H2C, plate and project-tab support must be exercised in a native build. Glass results do not establish native acceptance.
+
 ## Project tab idle work
 
 The project tab strip now skips repeated title and dirty-state updates when the value is unchanged. The main window checks these values during idle processing, so the earlier implementation repeated layout and layout persistence even when the project had not changed. The hosted native build job for `49fabdfa1` succeeded, and a source-bound hidden-desktop run rendered a cube. [Evidence and isolation limits](docs/evidence/viewport-idle-update/README.md). Measured viewport acceptance remains pending.
