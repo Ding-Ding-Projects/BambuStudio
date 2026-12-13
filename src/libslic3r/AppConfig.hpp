@@ -60,7 +60,7 @@ public:
 	// return error string or empty strinf
 	std::string         load();
 	// Store the slic3r.ini into a user profile directory (or a datadir, if configured).
-	void 			   	save();
+	bool 			   	save();
 
 	// Fired (on the main thread) after every successful save. The GUI layer
 	// installs this to record automatic preferences-history snapshots; core
@@ -170,7 +170,7 @@ public:
 	{
 		auto it = m_storage.find(section);
 		if (it != m_storage.end()) {
-			it->second.erase(key);
+			m_dirty |= it->second.erase(key) != 0;
 		}
 	}
 
@@ -181,7 +181,7 @@ public:
 	void set_section(const std::string &section, const std::map<std::string, std::string>& data)
 		{ m_storage[section] = data; }
 	// Every section with its key/value pairs, for the "export everything" surface.
-	const std::map<std::string, std::map<std::string, std::string>>& storage() const { return m_storage; }
+	std::map<std::string, std::map<std::string, std::string>> storage() const;
 	void 				clear_section(const std::string &section)
 		{ m_storage[section].clear(); }
 

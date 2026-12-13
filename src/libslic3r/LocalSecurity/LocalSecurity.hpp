@@ -54,6 +54,8 @@ std::unique_ptr<Vault> make_os_vault();
 // leaving inaccessible old credential records for explicit OS-level management.
 // Shared presentation credentials instead use make_os_vault().
 std::unique_ptr<Vault> make_application_vault(const std::filesystem::path& application_data);
+// Verify the stored result and attempt rollback if verification fails.
+bool write_verified(Vault& vault, const std::string& account, const Secret* value);
 bool valid_stable_id(std::string_view id) noexcept;
 std::string new_stable_id();
 

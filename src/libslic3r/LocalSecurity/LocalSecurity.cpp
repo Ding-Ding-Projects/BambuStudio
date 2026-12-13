@@ -205,6 +205,35 @@ std::unique_ptr<Vault> make_application_vault(const std::filesystem::path& data)
     };
     return std::make_unique<Scoped>(std::move(instance));
 }
+bool write_verified(Vault& vault, const std::string& account, const Secret* value)
+{
+    auto matches = [](const std::optional<Secret>& record, const Secret* expected) {
+        return expected ? record && record->size() == expected->size() &&
+                                CRYPTO_memcmp(record->data(), expected->data(), expected->size()) == 0
+                        : !record;
+    };
+
+    std::optional<Secret> previous;
+    try {
+        previous = vault.read(account);
+        if (matches(previous, value)) return true;
+        if (value) vault.write(account, *value);
+        else vault.erase(account);
+    } catch (const std::exception&) {
+        return false;
+    }
+
+    try {
+        if (matches(vault.read(account), value)) return true;
+    } catch (const std::exception&) {}
+
+    try {
+        if (previous) vault.write(account, *previous);
+        else vault.erase(account);
+    } catch (const std::exception&) {}
+    return false;
+}
+
 CredentialMetadata Credentials::metadata(const std::string& account) {
     auto r = m_vault.read(account); if (!r) return {};
     validate_record(*r); return {true, hex(r->data()+54,16)};

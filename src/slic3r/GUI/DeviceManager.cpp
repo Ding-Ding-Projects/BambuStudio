@@ -1,3 +1,4 @@
+#include "libslic3r/LocalSecurity/LocalSecurity.hpp"
 #include "libslic3r/libslic3r.h"
 #include "DeviceManager.hpp"
 #include "libslic3r/Time.hpp"
@@ -477,56 +478,121 @@ bool MachineObject::HasRecentLanMessage()
     return diff.count() < 5000;
 }
 
-std::string MachineObject::get_access_code() const
+namespace {
+const char* legacy_access_code_section(MachineObject::AccessCodeKind kind)
 {
-    if (get_user_access_code().empty())
-        return access_code;
-    return get_user_access_code();
+    return kind == MachineObject::AccessCodeKind::User ? "user_access_code" : "access_code";
 }
 
-void MachineObject::set_access_code(std::string code, bool only_refresh)
+std::string printer_vault_account(const std::string& serial, MachineObject::AccessCodeKind kind)
 {
-    this->access_code = code;
-    if (only_refresh) {
-        AppConfig* config = GUI::wxGetApp().app_config;
-        if (config) {
-            if (!code.empty()) {
-                GUI::wxGetApp().app_config->set_str("access_code", get_dev_id(), code);
-            } else {
-                GUI::wxGetApp().app_config->erase("access_code", get_dev_id());
+    constexpr char hex[] = "0123456789abcdef";
+    std::string account = kind == MachineObject::AccessCodeKind::User ? "printer.user." : "printer.device.";
+    for (unsigned char c : serial) {
+        account += hex[c >> 4];
+        account += hex[c & 15];
+    }
+    return account;
+}
+
+std::unique_ptr<LocalSecurity::Vault> printer_vault()
+{
+    return LocalSecurity::make_application_vault(std::filesystem::u8path(Slic3r::data_dir()));
+}
+}
+
+std::string MachineObject::stored_access_code(const std::string& serial, AccessCodeKind kind)
+{
+    if (serial.empty()) return {};
+    const AppConfig* config = GUI::wxGetApp().app_config;
+    if (!config) return {};
+    try {
+        if (const auto value = printer_vault()->read(printer_vault_account(serial, kind)))
+            return std::string(reinterpret_cast<const char*>(value->data()), value->size());
+    } catch (const std::exception&) {
+        // Keep legacy printers usable while their protected storage is unavailable.
+    }
+    return config->get(legacy_access_code_section(kind), serial);
+}
+
+bool MachineObject::store_access_code(const std::string& serial, AccessCodeKind kind, const std::string& code, bool create_only)
+{
+    AppConfig* config = GUI::wxGetApp().app_config;
+    if (serial.empty() || !config) return false;
+
+    try {
+        auto vault = printer_vault();
+        const auto account = printer_vault_account(serial, kind);
+        const auto* section = legacy_access_code_section(kind);
+        if (create_only && (vault->read(account).has_value() || config->has(section, serial))) return false;
+
+        const LocalSecurity::Secret value(code);
+        if (!LocalSecurity::write_verified(*vault, account, code.empty() ? nullptr : &value)) return false;
+        config->erase(section, serial);
+        return true;
+    } catch (const std::exception&) {
+        return false;
+    }
+}
+
+void MachineObject::migrate_access_codes()
+{
+    AppConfig* config = GUI::wxGetApp().app_config;
+    if (!config) return;
+
+    for (auto kind : {AccessCodeKind::Device, AccessCodeKind::User}) {
+        const auto* section = legacy_access_code_section(kind);
+        if (!config->has_section(section)) continue;
+        try {
+            auto vault = printer_vault();
+            const auto legacy = config->get_section(section);
+            for (const auto& [serial, code] : legacy) {
+                if (serial.empty()) continue;
+                if (code.empty()) {
+                    config->erase(section, serial);
+                    continue;
+                }
+                const auto account = printer_vault_account(serial, kind);
+                const auto existing = vault->read(account);
+                const LocalSecurity::Secret value(code);
+                // Never replace a newer protected code with an old backup value.
+                if (existing || LocalSecurity::write_verified(*vault, account, &value))
+                    config->erase(section, serial);
             }
+        } catch (const std::exception&) {
+            // Leave every entry that could not be migrated in its original section.
         }
     }
+}
+
+std::string MachineObject::get_access_code() const
+{
+    auto user_code = get_user_access_code();
+    if (!user_code.empty()) return user_code;
+    return access_code.empty() ? stored_access_code(get_dev_id(), AccessCodeKind::Device) : access_code;
+}
+
+void MachineObject::set_access_code(std::string code, bool persist)
+{
+    if (persist) store_access_code(get_dev_id(), AccessCodeKind::Device, code);
+    access_code = std::move(code);
 }
 
 void MachineObject::erase_user_access_code()
 {
-    this->user_access_code = "";
-    AppConfig* config = GUI::wxGetApp().app_config;
-    if (config) {
-        GUI::wxGetApp().app_config->erase("user_access_code", get_dev_id());
-        //GUI::wxGetApp().app_config->save();
-    }
+    if (store_access_code(get_dev_id(), AccessCodeKind::User, {}))
+        user_access_code.clear();
 }
 
-void MachineObject::set_user_access_code(std::string code, bool only_refresh)
+void MachineObject::set_user_access_code(std::string code, bool persist)
 {
-    this->user_access_code = code;
-    if (only_refresh && !code.empty()) {
-        AppConfig* config = GUI::wxGetApp().app_config;
-        if (config && !code.empty()) {
-            GUI::wxGetApp().app_config->set_str("user_access_code", get_dev_id(), code);
-        }
-    }
+    if (persist && !code.empty()) store_access_code(get_dev_id(), AccessCodeKind::User, code);
+    user_access_code = std::move(code);
 }
 
 std::string MachineObject::get_user_access_code() const
 {
-    AppConfig* config = GUI::wxGetApp().app_config;
-    if (config) {
-        return GUI::wxGetApp().app_config->get("user_access_code", get_dev_id());
-    }
-    return "";
+    return user_access_code.empty() ? stored_access_code(get_dev_id(), AccessCodeKind::User) : user_access_code;
 }
 
 void MachineObject::record_user_access_dev_ip()
@@ -2593,11 +2659,11 @@ int MachineObject::connect(bool use_openssl)
     std::string username = "bblp";
     std::string password = get_access_code();
 
-    if (m_agent) {
+    if (m_agent && !password.empty()) {
         try {
             return m_agent->connect_printer(get_dev_id(), get_dev_ip(), username, password, use_openssl);
         } catch (...) {
-            BOOST_LOG_TRIVIAL(warning) << current_exception_message();
+            BOOST_LOG_TRIVIAL(warning) << "LAN printer connection could not start";
             ;
         }
     }

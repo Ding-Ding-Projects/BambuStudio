@@ -890,7 +890,7 @@ std::string AppConfig::load()
     return "";
 }
 
-void AppConfig::save()
+bool AppConfig::save()
 {
     if (! is_main_thread_active())
         throw CriticalException("Calling AppConfig::save() from a worker thread!");
@@ -1033,6 +1033,7 @@ void AppConfig::save()
 #endif
 
     c.close();
+    if (!c) return false;
 
 #ifdef WIN32
     // Make a backup of the configuration file before copying it to the final destination.
@@ -1046,10 +1047,11 @@ void AppConfig::save()
     // Rename the config atomically.
     // On Windows, the rename is likely NOT atomic, thus it may fail if PrusaSlicer crashes on another thread in the meanwhile.
     // To cope with that, we already made a backup of the config on Windows.
-    rename_file(path_pid, path);
+    if (rename_file(path_pid, path)) return false;
     m_dirty = false;
     if (s_save_observer)
         s_save_observer(); // GUI hook: e.g. schedule a preferences-history snapshot
+    return true;
 }
 
 #else
@@ -1185,7 +1187,7 @@ std::string AppConfig::load()
     return "";
 }
 
-void AppConfig::save()
+bool AppConfig::save()
 {
     if (! is_main_thread_active())
         throw CriticalException("Calling AppConfig::save() from a worker thread!");
@@ -1193,7 +1195,7 @@ void AppConfig::save()
     // The config is first written to a file with a PID suffix and then moved
     // to avoid race conditions with multiple instances of Slic3r
     const auto path = config_path();
-    std::string path_pid = (boost::format("%1%.%2%") % PathSanitizer::sanitize(path) % get_current_pid()).str();
+    std::string path_pid = (boost::format("%1%.%2%") % path % get_current_pid()).str();
 
     std::stringstream config_ss;
     if (m_mode == EAppMode::Editor)
@@ -1240,6 +1242,7 @@ void AppConfig::save()
     c << appconfig_md5_hash_line(config_str);
 #endif
     c.close();
+    if (!c) return false;
 
 #ifdef WIN32
     // Make a backup of the configuration file before copying it to the final destination.
@@ -1253,12 +1256,25 @@ void AppConfig::save()
     // Rename the config atomically.
     // On Windows, the rename is likely NOT atomic, thus it may fail if PrusaSlicer crashes on another thread in the meanwhile.
     // To cope with that, we already made a backup of the config on Windows.
-    rename_file(path_pid, path);
+    if (rename_file(path_pid, path)) return false;
     m_dirty = false;
     if (s_save_observer)
         s_save_observer(); // GUI hook: e.g. schedule a preferences-history snapshot
+    return true;
 }
 #endif
+
+std::map<std::string, std::map<std::string, std::string>> AppConfig::storage() const
+{
+    std::map<std::string, std::map<std::string, std::string>> values;
+    for (const auto& section : m_storage) {
+        if (section.first == "access_code" || section.first == "user_access_code" ||
+            section.first == "user_access_dev_ip" || section.first == "quick_add_lan")
+            continue;
+        values.insert(section);
+    }
+    return values;
+}
 
 bool AppConfig::get_variant(const std::string &vendor, const std::string &model, const std::string &variant) const
 {

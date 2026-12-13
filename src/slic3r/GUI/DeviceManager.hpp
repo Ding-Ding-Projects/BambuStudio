@@ -240,6 +240,11 @@ public:
 
     /*access code*/
     bool has_access_right() const { return !get_access_code().empty(); }
+    enum class AccessCodeKind { Device, User };
+    static std::string stored_access_code(const std::string& serial, AccessCodeKind kind);
+    static bool store_access_code(const std::string& serial, AccessCodeKind kind, const std::string& code,
+                                  bool create_only = false);
+    static void migrate_access_codes();
     std::string get_access_code() const;
     void set_access_code(std::string code, bool only_refresh = true);
 

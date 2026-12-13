@@ -2,6 +2,8 @@
 #include "DevInfo.h"
 #include "DevManager.h"
 #include "FarmDevicePolicy.hpp"
+#include "LanQuickAddPolicy.hpp"
+#include <memory>
 #include "DevUtil.h"
 
 /* mac need the macro while including <boost/stacktrace.hpp>*/
@@ -30,6 +32,8 @@ using namespace nlohmann;
 
 namespace Slic3r
 {
+    namespace { bool is_h2c_model(std::string_view model); }
+
     DeviceManager::DeviceManager(NetworkAgent* agent)
     {
         m_agent = agent;
@@ -194,6 +198,12 @@ namespace Slic3r
                 // update properties
                 /* ip changed */
                 obj = it->second;
+                if (is_quick_add_lan(dev_id)) {
+                    // Discovery can update liveness without replacing a manually saved endpoint.
+                    if (connect_type == "lan" && dev_ip == obj->get_dev_ip() && is_h2c_model(parsed_type))
+                        obj->m_is_online = true;
+                    return;
+                }
                 remove_local_machine = connect_type == "cloud" && obj->is_lan_mode_printer();
 
                 if (obj->get_dev_ip().compare(dev_ip) != 0) {
@@ -271,8 +281,8 @@ namespace Slic3r
                 //load access code
                 AppConfig* config = Slic3r::GUI::wxGetApp().app_config;
                 if (config) {
-                    obj->set_access_code(Slic3r::GUI::wxGetApp().app_config->get("access_code", dev_id), false);
-                    obj->set_user_access_code(Slic3r::GUI::wxGetApp().app_config->get("user_access_code", dev_id), false);
+                    obj->set_access_code(MachineObject::stored_access_code(dev_id, MachineObject::AccessCodeKind::Device), false);
+                    obj->set_user_access_code(MachineObject::stored_access_code(dev_id, MachineObject::AccessCodeKind::User), false);
                 }
                 localMachineList.insert(std::make_pair(dev_id, obj));
 
@@ -300,6 +310,7 @@ namespace Slic3r
 
     void DeviceManager::remove_local_machine_for_cloud_mode(const std::string& dev_id, const char* source)
     {
+        if (is_quick_add_lan(dev_id)) return;
         auto it = localMachineList.find(dev_id);
         if (it == localMachineList.end() || !it->second) {
             return;
@@ -372,12 +383,131 @@ namespace Slic3r
         return obj;
     }
 
-    void DeviceManager::restore_local_machines_from_user_access_config()
+
+    namespace {
+    constexpr const char* quick_add_section = "quick_add_lan";
+
+    bool is_h2c_model(std::string_view model)
     {
-        if (!m_agent || !GUI::wxGetApp().app_config) return;
+        return model == "O1C" || model == "O1C2";
+    }
+
+    std::unique_ptr<MachineObject> make_quick_add_machine(DeviceManager* manager, NetworkAgent* agent,
+                                                         const std::string& ip, const std::string& serial,
+                                                         const std::string& model, const std::string& name)
+    {
+        auto device = std::make_unique<MachineObject>(manager, agent, name, serial, ip);
+        device->GetInfo()->SetConnectionType("lan");
+        device->printer_type = model;
+        device->bind_sec_link = "secure";
+        device->bind_state = "free";
+        return device;
+    }
+    }
+
+    bool DeviceManager::is_quick_add_lan(const std::string& serial) const
+    {
+        const AppConfig* config = GUI::wxGetApp().app_config;
+        return config && config->has(quick_add_section, serial);
+    }
+
+    DeviceManager::QuickAddLanResult DeviceManager::save_quick_add_lan(
+        const std::string& ip, const std::string& serial, const std::string& access_code,
+        const std::string& model, const std::string& name)
+    {
+        if (!is_quick_add_lan_address(ip)) return QuickAddLanResult::InvalidAddress;
+        if (!is_quick_add_lan_serial(serial)) return QuickAddLanResult::InvalidSerial;
+        if (!is_quick_add_lan_code(access_code)) return QuickAddLanResult::InvalidAccessCode;
+        if (!is_quick_add_lan_name(name)) return QuickAddLanResult::InvalidName;
+
+        const auto detected_model = DevPrinterConfigUtil::get_model_id_by_dev_id(serial);
+        const auto resolved = model == "H2C" || model == "Bambu Lab H2C" ? detected_model : model;
+        if (!is_h2c_model(detected_model) || !is_h2c_model(resolved) ||
+            !DevPrinterConfigUtil::is_printer_visible_in_this_build(resolved))
+            return QuickAddLanResult::UnsupportedModel;
 
         AppConfig* config = GUI::wxGetApp().app_config;
-        if (!config->has_section("user_access_code") || !config->has_section("user_access_dev_ip")) return;
+        if (!config || !wxThread::IsMain()) return QuickAddLanResult::StorageUnavailable;
+        if (get_local_machine(serial) || userMachineList.count(serial) || is_quick_add_lan(serial) ||
+            config->has("user_access_dev_ip", serial))
+            return QuickAddLanResult::AlreadySaved;
+
+        const std::string display_name = name.empty() ? serial : name;
+        const auto encoded = json{{"address", ip}, {"model", resolved}, {"name", display_name}}
+                                 .dump(-1, ' ', false, json::error_handler_t::replace);
+        auto device = make_quick_add_machine(this, m_agent, ip, serial, resolved, display_name);
+        if (!MachineObject::store_access_code(serial, MachineObject::AccessCodeKind::User, access_code, true))
+            return QuickAddLanResult::StorageUnavailable;
+
+        config->set_str(quick_add_section, serial, encoded);
+        if (!config->save()) {
+            config->erase(quick_add_section, serial);
+            MachineObject::store_access_code(serial, MachineObject::AccessCodeKind::User, {});
+            return QuickAddLanResult::StorageUnavailable;
+        }
+
+        localMachineList.emplace(serial, device.release());
+        return QuickAddLanResult::Saved;
+    }
+
+    bool DeviceManager::forget_quick_add_lan(const std::string& serial)
+    {
+        AppConfig* config = GUI::wxGetApp().app_config;
+        if (!config || !wxThread::IsMain() || !is_quick_add_lan(serial)) return false;
+        const auto record = config->get(quick_add_section, serial);
+        config->erase(quick_add_section, serial);
+        if (!config->save()) {
+            config->set_str(quick_add_section, serial, record);
+            return false;
+        }
+        if (!MachineObject::store_access_code(serial, MachineObject::AccessCodeKind::User, {})) {
+            config->set_str(quick_add_section, serial, record);
+            config->save();
+            return false;
+        }
+
+        if (m_agent && selected_machine == serial) set_selected_machine("");
+        if (local_selected_machine == serial) local_selected_machine.clear();
+        // Device views can still hold the old pointer while they process removal.
+        erase_local_machine(serial);
+        return true;
+    }
+
+    bool DeviceManager::connect_quick_add_lan(const std::string& serial)
+    {
+        if (!m_agent || !is_quick_add_lan(serial)) return false;
+        const auto* device = get_local_machine(serial);
+        return device && device->has_access_right() && set_selected_machine(serial);
+    }
+
+    void DeviceManager::restore_quick_add_lan()
+    {
+        const AppConfig* config = GUI::wxGetApp().app_config;
+        if (!config || !config->has_section(quick_add_section)) return;
+        for (const auto& [serial, encoded] : config->get_section(quick_add_section)) {
+            if (!is_quick_add_lan_serial(serial) || get_local_machine(serial)) continue;
+            try {
+                const auto record = json::parse(encoded);
+                const auto ip = record.at("address").get<std::string>();
+                const auto model = record.at("model").get<std::string>();
+                const auto name = record.at("name").get<std::string>();
+                if (!is_quick_add_lan_address(ip) || !is_h2c_model(model) || !is_quick_add_lan_name(name) ||
+                    !is_h2c_model(DevPrinterConfigUtil::get_model_id_by_dev_id(serial)) ||
+                    !DevPrinterConfigUtil::is_printer_visible_in_this_build(model))
+                    continue;
+                auto device = make_quick_add_machine(this, m_agent, ip, serial, model, name.empty() ? serial : name);
+                localMachineList.emplace(serial, device.release());
+            } catch (const json::exception&) {
+                BOOST_LOG_TRIVIAL(warning) << "Invalid saved LAN printer metadata";
+            }
+        }
+    }
+
+    void DeviceManager::restore_local_machines_from_user_access_config()
+    {
+        restore_quick_add_lan();
+        AppConfig* config = GUI::wxGetApp().app_config;
+        if (!m_agent || !config || !config->has_section("user_access_dev_ip")) return;
 
         struct LocalAccessInfo
         {
@@ -388,13 +518,10 @@ namespace Slic3r
 
         std::vector<LocalAccessInfo> local_access_infos;
         const auto slicer_uuid = config->get("slicer_uuid");
-        const auto user_access_codes = config->get_section("user_access_code");
-        for (const auto& user_access_code : user_access_codes) {
-            const auto& dev_id = user_access_code.first;
-            const auto& access_code = user_access_code.second;
-            if (dev_id.empty() || access_code.empty() || get_local_machine(dev_id)) continue;
-
-            const auto encoded_dev_ip = config->get("user_access_dev_ip", dev_id);
+        for (const auto& [dev_id, encoded_dev_ip] : config->get_section("user_access_dev_ip")) {
+            if (dev_id.empty() || get_local_machine(dev_id) || is_quick_add_lan(dev_id)) continue;
+            const auto access_code = MachineObject::stored_access_code(dev_id, MachineObject::AccessCodeKind::User);
+            if (access_code.empty()) continue;
             if (encoded_dev_ip.empty()) continue;
 
             const auto dev_ip = BBLCrossTalk::Decode_DevIp(encoded_dev_ip, slicer_uuid);
@@ -464,7 +591,6 @@ namespace Slic3r
                                                             detectData.connect_type, detectData.bind_state, detectData.version,
                                                             local_access_info.access_code, detectData.model_id);
                         if (obj) {
-                            obj->set_user_access_code(local_access_info.access_code);
                             // Restoring credentials is not proof that a sleeping printer is online.
                             obj->m_is_online = detected_online;
                         }
@@ -687,6 +813,8 @@ namespace Slic3r
     {
         if (selected_machine.empty()) return nullptr;
 
+        if (is_quick_add_lan(selected_machine)) return get_local_machine(selected_machine);
+
         MachineObject* obj = get_user_machine(selected_machine);
         if (obj)
             return obj;
@@ -772,8 +900,10 @@ namespace Slic3r
         {
             if (it->second && it->second->has_access_right() && it->second->is_avaliable() && it->second->is_lan_mode_printer())
             {
-                // remove redundant in userMachineList
-                if (result.find(it->first) == result.end())
+                // Prefer the manually saved LAN route for an explicitly selected endpoint.
+                if (is_quick_add_lan(it->first))
+                    result[it->first] = it->second;
+                else if (result.find(it->first) == result.end())
                 {
                     result.emplace(std::make_pair(it->first, it->second));
                 }
@@ -1001,10 +1131,15 @@ namespace Slic3r
         if (my_machine_list.empty()) return;
 
         const auto& last_monitor_machine = get_user_last_machine();
-        if (my_machine_list.find(last_monitor_machine) != my_machine_list.end()) {
+        if (my_machine_list.count(last_monitor_machine) && !is_quick_add_lan(last_monitor_machine)) {
             set_selected_machine(last_monitor_machine);
-        } else {
-            set_selected_machine(my_machine_list.begin()->second->get_dev_id());
+            return;
+        }
+        for (const auto& entry : my_machine_list) {
+            if (!is_quick_add_lan(entry.first)) {
+                set_selected_machine(entry.first);
+                return;
+            }
         }
     }
 

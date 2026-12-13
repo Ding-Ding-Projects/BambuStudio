@@ -2992,14 +2992,19 @@ void GUI_App::init_networking_callbacks()
                     if (obj) {
 
                         if (obj->is_lan_mode_printer()) {
+                            const bool manually_saved = m_device_manager->is_quick_add_lan(dev_id);
                             if (state == ConnectStatus::ConnectStatusOk) {
                                 obj->command_request_push_all(true);
                                 obj->command_get_version();
                                 obj->command_set_sntp();
                                 event.SetInt(0);
                                 event.SetString(obj->get_dev_id());
-                                obj->record_user_access_dev_ip();// only record access_dev_ip when lan mode
-                                GUI::wxGetApp().app_config->set_str("access_code", obj->get_dev_id(), obj->get_access_code());
+                                if (manually_saved) {
+                                    obj->set_online_state(true);
+                                } else {
+                                    obj->record_user_access_dev_ip();
+                                    obj->set_access_code(obj->get_access_code());
+                                }
                             } else if (state == ConnectStatus::ConnectStatusFailed || state == ConnectStatus::ConnectStatusLost) {
                                 // Switching printers disconnects the previous LAN printer, and that
                                 // disconnect is reported here as a failure for the OLD printer. Only
@@ -3011,18 +3016,20 @@ void GUI_App::init_networking_callbacks()
                                 if (!is_selected) {
                                     BOOST_LOG_TRIVIAL(info) << "on_local_connect: ignoring state " << state << " for a printer that is not selected";
                                 } else if (state == ConnectStatus::ConnectStatusFailed) {
-                                    m_device_manager->erase_local_machine(obj->get_dev_id());
+                                    if (manually_saved) obj->set_online_state(false);
+                                    else m_device_manager->erase_local_machine(obj->get_dev_id());
                                     m_device_manager->set_selected_machine("");
                                     wxString text;
                                     if (msg == "5") {
-                                        obj->set_access_code("");
-                                        obj->erase_user_access_code();
-                                        obj->erase_user_access_dev_ip();
+                                        if (!manually_saved) {
+                                            obj->set_access_code("");
+                                            obj->erase_user_access_code();
+                                            obj->erase_user_access_dev_ip();
+                                        }
                                         text = _L("Incorrect access code. Enter it again to connect.");
                                     } else {
-                                        // The printer name only; the access code is never part of this text.
-                                        text = wxString::Format(_L("Could not connect to %s (code %s). Check that the printer is on and on the same network."),
-                                                                from_u8(obj->get_dev_name()), msg);
+                                        text = wxString::Format(_L("Could not connect to %s. Check that the printer is on and on the same network."),
+                                                                from_u8(obj->get_dev_name()));
                                     }
                                     // A connect failure is reported without blocking the user.
                                     if (Plater* plater = wxGetApp().plater()) {
@@ -3033,6 +3040,7 @@ void GUI_App::init_networking_callbacks()
                                         }
                                     }
                                 } else {
+                                    if (manually_saved) obj->set_online_state(false);
                                     m_device_manager->set_selected_machine("");
                                     BOOST_LOG_TRIVIAL(info) << "set_on_local_connect_fn: state = lost";
                                 }
@@ -3445,6 +3453,7 @@ void GUI_App::init_app_config()
                 _u8L("BambuStudio configuration file read failed. Please manually backup and delete it, and then restart BambuStudio software.") +
                 "\n\n" + app_config->config_path() + "\n\n" + error);
         }
+        MachineObject::migrate_access_codes();
         // Save orig_version here, so its empty if no app_config existed before this run.
         m_last_config_version = app_config->orig_version();//parse_semver_from_ini(app_config->config_path());
 
@@ -3600,7 +3609,8 @@ void GUI_App::MacPowerCallBack(void* refcon, io_service_t service, natural_t mes
     {
         if (dev_manager && !last_selected_machine.empty())
         {
-            dev_manager->set_selected_machine(last_selected_machine);
+            if (!dev_manager->is_quick_add_lan(last_selected_machine))
+                dev_manager->set_selected_machine(last_selected_machine);
             BOOST_LOG_TRIVIAL(info) << "restore selected machine: " << KV(log_key::dev_id, last_selected_machine);
         }
 
@@ -10985,6 +10995,9 @@ void TryLoadLastMachine::InnerLoad(NetworkAgent* agent, DeviceManager* dev)
         return;
     }
 
+    // A manually saved endpoint is connected only by an explicit selection.
+    if (dev->is_quick_add_lan(last_select_machine)) return;
+
     const auto& encoded_dev_ip_str = wxGetApp().app_config->get("user_access_dev_ip", last_select_machine);
     const auto& dev_ip_str = BBLCrossTalk::Decode_DevIp(encoded_dev_ip_str, wxGetApp().app_config->get("slicer_uuid"));
     if (!encoded_dev_ip_str.empty() && dev_ip_str.empty()) {
@@ -10993,7 +11006,7 @@ void TryLoadLastMachine::InnerLoad(NetworkAgent* agent, DeviceManager* dev)
         return;
     }
 
-    const auto& user_access_code_str = GUI::wxGetApp().app_config->get("user_access_code", last_select_machine);
+    const auto user_access_code_str = MachineObject::stored_access_code(last_select_machine, MachineObject::AccessCodeKind::User);
     if (!dev_ip_str.empty() && !user_access_code_str.empty()) {
         if (!dev->get_my_machine(last_select_machine)) {
             try {

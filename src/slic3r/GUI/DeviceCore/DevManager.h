@@ -90,6 +90,18 @@ public:
     /* create machine or update machine properties */
     void on_machine_alive(std::string json_str);
     void restore_local_machines_from_user_access_config();
+
+    enum class QuickAddLanResult {
+        Saved, InvalidAddress, InvalidSerial, InvalidAccessCode, InvalidName, UnsupportedModel,
+        AlreadySaved, StorageUnavailable
+    };
+    QuickAddLanResult save_quick_add_lan(const std::string& ip, const std::string& serial,
+                                        const std::string& access_code, const std::string& model,
+                                        const std::string& name = {});
+    bool is_quick_add_lan(const std::string& serial) const;
+    bool forget_quick_add_lan(const std::string& serial);
+    bool connect_quick_add_lan(const std::string& serial);
+
     int query_bind_status(std::string& msg);
 
     // mutil-device
@@ -99,6 +111,7 @@ public:
     std::map<std::string, std::vector<std::string>> device_subseries;
 
 private:
+    void restore_quick_add_lan();
     void keep_alive();
     void check_pushing();
 
