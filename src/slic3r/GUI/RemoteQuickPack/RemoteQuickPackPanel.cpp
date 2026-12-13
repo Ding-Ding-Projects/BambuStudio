@@ -228,7 +228,7 @@ std::vector<Part> list_assets(const fs::path &work, const std::string &repo, con
     return r.ok ? assets_from_list(r.output) : std::vector<Part>();
 }
 
-std::uint64_t file_size(const fs::path &p)
+std::uint64_t file_size_or_zero(const fs::path &p)
 {
     std::error_code ec;
     const auto      s = fs::file_size(p, ec);
@@ -304,7 +304,7 @@ void work_job(Job job, Context c)
     if (needed(Stage::Encrypt)) {
         fs::remove_all(in, ec);
         fs::create_directories(in, ec);
-        const std::uint64_t size = file_size(zip);
+        const std::uint64_t size = file_size_or_zero(zip);
         Manifest            m;
         std::string         why;
         if (!encrypt_to_parts(zip.u8string(), c.password, in.u8string(), "part", kPartBytes, new_header(), m, ticker(c, Stage::Encrypt, size), why))
@@ -374,7 +374,7 @@ void work_job(Job job, Context c)
             if (!r.ok) return stop("Uploading " + p.name + " stopped: " + r.why, false);
         }
         const fs::path manifest = in / "manifest.json";
-        if (!have("manifest.json", file_size(manifest))) {
+        if (!have("manifest.json", file_size_or_zero(manifest))) {
             const Ran r = run(work, gh_upload(job.repo, "input", manifest.u8string()), cancel, 5);
             if (!r.ok) return stop("Uploading the manifest stopped: " + r.why, false);
         }
@@ -462,14 +462,14 @@ void work_job(Job job, Context c)
         std::vector<Part> found;
         for (int i = 0; i < n; ++i) {
             const Part &p = output.parts[std::size_t(i)];
-            if (file_size(out / p.name) != p.size) {
+            if (file_size_or_zero(out / p.name) != p.size) {
                 note(Stage::Download, i + 1, n);
                 const Ran d = run(work, gh_download(job.repo, "output", p.name, out.u8string()), cancel, 4 * 60);
                 if (!d.ok) return stop("Downloading " + p.name + " stopped: " + d.why, false);
             }
             const std::string sha = sha256_file((out / p.name).u8string(), [&](std::uint64_t) { return !cancel->load(); }, why);
             if (sha.empty()) return stop(why, false);
-            found.push_back({p.name, file_size(out / p.name), sha});
+            found.push_back({p.name, file_size_or_zero(out / p.name), sha});
         }
         wrong = check_parts(output, found);
         if (!wrong.empty()) {
@@ -494,9 +494,9 @@ void work_job(Job job, Context c)
     }
     if (needed(Stage::Check)) {
         note(Stage::Check);
-        const std::string sha = sha256_file(partial.u8string(), ticker(c, Stage::Check, file_size(partial)), why);
+        const std::string sha = sha256_file(partial.u8string(), ticker(c, Stage::Check, file_size_or_zero(partial)), why);
         if (sha.empty()) return stop(why, false);
-        if (sha != result.value("disk_sha256", std::string()) || file_size(partial) != result.value("disk_bytes", std::uint64_t(0))) {
+        if (sha != result.value("disk_sha256", std::string()) || file_size_or_zero(partial) != result.value("disk_bytes", std::uint64_t(0))) {
             fs::remove(partial, ec);
             return stop("The disk does not match the SHA-256 the runner recorded, so it was not kept.", false);
         }
