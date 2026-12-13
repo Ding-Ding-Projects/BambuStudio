@@ -66,6 +66,7 @@
 #include "DeviceCore/DevUpgrade.h"
 
 #include "DeviceCore/DevManager.h"
+#include "QuickAddPrinterDialog.hpp"
 #include "DeviceCore/DevMapping.h"
 
 #include "DeviceCore/DevUtilBackend.h"
@@ -1287,6 +1288,7 @@ void SelectMachineDialog::init_bind()
 
 
     Bind(EVT_CONNECT_LAN_MODE_PRINT, [this](wxCommandEvent& e) {
+        if (m_local_selection != LocalSelection::Ordinary || m_adding_printer) return;
         if (e.GetInt() == 0) {
             DeviceManager* dev = Slic3r::GUI::wxGetApp().getDeviceManager();
             if (!dev) return;
@@ -1408,9 +1410,19 @@ void SelectMachineDialog::popup_filament_backup()
 
 void SelectMachineDialog::update_select_layout(MachineObject *obj)
 {
+    std::map<std::string, std::string> draft;
+    if (obj && m_local_selection == LocalSelection::Ready) {
+        for (const auto &row : m_checkbox_list)
+            if (row.second && row.second->IsShown()) draft.emplace(row.first, row.second->getValue());
+    }
     update_option_opts(obj);
-
     load_option_vals(obj);
+    for (const auto &entry : draft) {
+        auto it = m_checkbox_list.find(entry.first);
+        if (it != m_checkbox_list.end() && it->second && it->second->IsShown() && it->second->contain_opt(entry.second))
+            it->second->setValue(entry.second);
+    }
+    if (!draft.empty()) update_option_dynamic_state(obj);
     if (obj && obj->get_printer_arch() == PrinterArch::ARCH_I3 && !(use_timelapse_memory_logic() && obj->is_support_timelapse_memory)) { m_checkbox_list["timelapse"]->setValue("off"); }
     save_option_vals(obj);
 
@@ -2753,6 +2765,7 @@ static Extensions::SendFacts extension_send_facts(MachineObject *obj, int plate_
 
 void SelectMachineDialog::on_ok_btn(wxCommandEvent &event)
 {
+    if (m_adding_printer || !local_target_ready()) return;
     // Send is disabled while a nozzle move is pending; if a click still gets
     // here, refuse visibly instead of doing nothing.
     if (quick_swap_pending()) {
@@ -3066,6 +3079,7 @@ void SelectMachineDialog::on_ok_btn(wxCommandEvent &event)
 
 void SelectMachineDialog::on_add_to_queue_btn(wxCommandEvent& event)
 {
+    if (m_adding_printer || !local_target_ready()) return;
     if (is_add_to_queue_click_masked()) { return; }
 
     if (m_print_type != PrintFromType::FROM_NORMAL) {
@@ -4397,7 +4411,7 @@ void SelectMachineDialog::apply_send_tab()
 void SelectMachineDialog::update_monitor_queue_button(PrintDialogStatus status)
 {
     if (!m_button_monitor_queue) return;
-    const bool show = m_print_type == FROM_NORMAL && status == PrintDialogStatus::PrintStatusInPrinting &&
+    const bool show = !local_selection_pending() && m_print_type == FROM_NORMAL && status == PrintDialogStatus::PrintStatusInPrinting &&
                       DoorMonitor::queue_configured() && !melody_changes_pending();
     m_button_monitor_queue->Enable(!m_monitor_queue_busy);
     if (m_button_monitor_queue->IsShown() != show) {
@@ -4408,6 +4422,7 @@ void SelectMachineDialog::update_monitor_queue_button(PrintDialogStatus status)
 
 void SelectMachineDialog::on_monitor_queue_btn(wxCommandEvent &)
 {
+    if (m_adding_printer || !local_target_ready()) return;
     if (m_monitor_queue_busy || m_print_type != FROM_NORMAL || m_is_in_sending_mode) return;
     MachineObject *obj = get_current_machine();
     if (obj == nullptr) return;
@@ -4572,6 +4587,7 @@ void SelectMachineDialog::Enable_Auto_Refill(bool enable)
 
 void SelectMachineDialog::on_send_print()
 {
+    if (m_adding_printer || !local_target_ready()) return;
     BOOST_LOG_TRIVIAL(info) << "print_job: on_ok to send";
     m_is_canceled = false;
     Enable_Send_Button(false);
@@ -4592,8 +4608,7 @@ void SelectMachineDialog::on_send_print()
     if (!dev) return;
 
     MachineObject* obj_ = dev->get_selected_machine();
-    assert(obj_->get_dev_id() == m_printer_last_select);
-    if (obj_ == nullptr) { return; }
+    if (!obj_ || obj_->get_dev_id() != m_printer_last_select) return;
 
     if (!DevMappingUtil::is_valid_mapping_result(obj_, m_ams_mapping_result)) {
         BOOST_LOG_TRIVIAL(error) << "print_job: invalid mapping";
@@ -6146,6 +6161,7 @@ void SelectMachineDialog::Enable_Refresh_Button(bool en)
 
 void SelectMachineDialog::Enable_Send_Button(bool en)
 {
+    if (local_selection_pending()) en = false;
     const bool swap_pending = quick_swap_pending();
     const bool melodies_pending = melody_changes_pending();
     if (swap_pending || melodies_pending)
@@ -6315,7 +6331,7 @@ void SelectMachineDialog::update_add_to_queue_button_state(PrintDialogStatus sta
     const bool     busy_only     = (status == PrintDialogStatus::PrintStatusInPrinting);
     const bool     send_disabled = !m_button_ensure->IsEnabled();
 
-    const bool should_gray = lan_mode || fila_switch || (send_disabled && !busy_only && !is_add_to_queue_click_masked());
+    const bool should_gray = local_selection_pending() || lan_mode || fila_switch || (send_disabled && !busy_only && !is_add_to_queue_click_masked());
 
     // Explain the gray state only for the filament switch case, other reasons are already shown in the status area
     const wxString queue_tip = fila_switch ? _L("The print queue does not support the Filament Track Switch yet.") : wxString();
@@ -6438,6 +6454,7 @@ void SelectMachineDialog::set_default()
     m_rename_normal_panel->Layout();
 
     //clear combobox
+    m_local_selection = LocalSelection::Ordinary;
     m_list.clear();
     m_printer_last_select = "";
     m_print_info = "";
@@ -11041,6 +11058,8 @@ void PrinterInfoBox::EnableEditing(bool enable)
 {
     m_comboBox_printer->Enable(enable);
     m_button_refresh->Enable(enable);
+    m_quick_add->Enable(enable);
+    if (m_connect_saved->IsShown()) m_connect_saved->Enable(enable);
 }
 
 void PrinterInfoBox::EnableRefreshButton(bool enable)
@@ -11050,8 +11069,21 @@ void PrinterInfoBox::EnableRefreshButton(bool enable)
     }
 }
 
+void PrinterInfoBox::ShowLocalStatus(const wxString &message, bool can_connect)
+{
+    m_local_status->SetLabelText(message);
+    m_local_status->Wrap(FromDIP(420));
+    m_local_status->Show(!message.empty());
+    m_connect_saved->Show(can_connect);
+    if (can_connect) m_connect_saved->Enable();
+    InvalidateBestSize();
+    Layout();
+}
+
 void PrinterInfoBox::SetDefault(bool from_sd)
 {
+    m_quick_add->Show(!from_sd);
+    ShowLocalStatus(wxEmptyString, false);
     if (!from_sd)
     {
         m_comboBox_printer->Show(true);
@@ -11120,6 +11152,14 @@ void PrinterInfoBox::Create()
         m_button_refresh->SetBitmap(MaterialIcon::bitmap(m_button_refresh, MaterialIcon::Refresh, 18, StateColor::semantic(MD3::Role::OnSurfaceVariant)));
     m_button_refresh->Bind(wxEVT_BUTTON, &SelectMachineDialog::on_refresh, m_select_dialog);
 
+    m_quick_add = new Button(this, _L("Quick add printer"));
+    m_quick_add->SetVariant(Button::Variant::Tonal);
+    m_quick_add->SetGlyph(MaterialIcon::Add);
+    m_quick_add->Bind(wxEVT_BUTTON, &SelectMachineDialog::on_quick_add, m_select_dialog);
+    m_button_refresh->MoveBeforeInTabOrder(m_comboBox_printer);
+    m_quick_add->MoveAfterInTabOrder(printer_staticbox);
+    sizer_split_printer->Add(m_quick_add, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
+
     sizer_printer_staticbox->Add(0, 0, 0, wxLEFT, FromDIP(7));
     sizer_printer_staticbox->Add(m_comboBox_printer, 0, wxALIGN_CENTER, 0);
     sizer_printer_staticbox->Add(m_button_refresh, 0, wxALIGN_CENTER, 0);
@@ -11164,6 +11204,16 @@ void PrinterInfoBox::Create()
     main_sizer->Add(sizer_split_printer, 1, wxEXPAND, 0);
     main_sizer->Add(0, 0, 0, wxTOP, FromDIP(8));
     main_sizer->Add(sizer_printer_area, 0, wxTOP, 0);
+    m_local_status = new Label(this, wxEmptyString);
+    m_local_status->SetForegroundColour(StateColor::semantic(MD3::Role::OnSurfaceVariant));
+    m_local_status->Hide();
+    main_sizer->Add(m_local_status, 0, wxTOP, FromDIP(6));
+    m_connect_saved = new Button(this, _L("Connect"));
+    m_connect_saved->SetVariant(Button::Variant::Outlined);
+    m_connect_saved->SetGlyph(MaterialIcon::Lan);
+    m_connect_saved->Bind(wxEVT_BUTTON, &SelectMachineDialog::on_connect_saved, m_select_dialog);
+    m_connect_saved->Hide();
+    main_sizer->Add(m_connect_saved, 0, wxTOP, FromDIP(4));
     SetSizer(main_sizer);
 }
 

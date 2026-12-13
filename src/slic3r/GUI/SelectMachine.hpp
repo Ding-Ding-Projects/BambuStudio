@@ -359,6 +359,14 @@ private:
     std::string                         m_print_error_msg;
     std::string                         m_print_error_extra;
     std::string                         m_printer_last_select;
+    enum class LocalSelection { Ordinary, Saved, Connecting, Failed, Missing, Ready };
+    LocalSelection m_local_selection{LocalSelection::Ordinary};
+    bool m_adding_printer{false};
+    bool local_selection_pending() const;
+    bool local_target_ready() const;
+    void show_local_selection(LocalSelection state);
+    void poll_local_connection();
+    void reconcile_local_mapping(MachineObject *obj);
     std::string                         m_print_info;
     wxString                            m_current_project_name;
     PrintDialogStatus                   m_print_status { PrintStatusInit };
@@ -639,6 +647,8 @@ public:
     void on_send_print();
     void clear_ip_address_config(wxCommandEvent& e);
     void on_refresh(wxCommandEvent& event);
+    void on_quick_add(wxCommandEvent &event);
+    void on_connect_saved(wxCommandEvent &event);
     void on_set_finish_mapping(wxCommandEvent& evt);
     void on_hotend_slot_edited(wxCommandEvent& evt);
     void on_print_job_cancel(wxCommandEvent& evt);
@@ -863,6 +873,7 @@ public:
 
     void  EnableEditing(bool enable);
     void  EnableRefreshButton(bool enable);
+    void  ShowLocalStatus(const wxString &message, bool can_connect);
 
     void  SetDefault(bool from_sd);
 
@@ -878,6 +889,9 @@ private:
     Label*          m_stext_printer_title{ nullptr };
     ComboBox*       m_comboBox_printer{ nullptr };
     ScalableButton* m_button_refresh{ nullptr };
+    Button *m_quick_add{nullptr};
+    Button *m_connect_saved{nullptr};
+    Label *m_local_status{nullptr};
     ScalableButton* m_button_question { nullptr };
 
     wxStaticBitmap* m_bed_image{ nullptr };
