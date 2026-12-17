@@ -59,6 +59,23 @@ function Get-ToolVersion {
     return ([string]$lines[0]).Trim()
 }
 
+function Get-ClVersion {
+    # The precompiled header only matches the exact cl.exe build that wrote it.
+    # MSVC servicing can replace cl.exe without changing VCToolsVersion, so the
+    # key carries the compiler binary's own version as well. Read it from the
+    # compiler the developer environment selected instead of running cl, whose
+    # banner goes to stderr and needs a full environment.
+    $cl = $null
+    if ($env:VCToolsInstallDir) {
+        foreach ($candidate in @('bin\Hostx64\x64\cl.exe', 'bin\Hostx86\x64\cl.exe')) {
+            $path = Join-Path $env:VCToolsInstallDir $candidate
+            if (Test-Path -LiteralPath $path) { $cl = $path; break }
+        }
+    }
+    if (-not $cl) { return 'missing' }
+    return ([System.Diagnostics.FileVersionInfo]::GetVersionInfo($cl)).FileVersion
+}
+
 function Get-FreeBytes {
     param([Parameter(Mandatory)] [string] $Path)
     $root = [System.IO.Path]::GetPathRoot([System.IO.Path]::GetFullPath($Path))
@@ -74,6 +91,7 @@ function Write-State {
 
 $key = @(
     "vc=$env:VCToolsVersion",
+    "cl=$(Get-ClVersion)",
     "sdk=$(([string]$env:WindowsSDKVersion).TrimEnd('\'))",
     "cmake=$(Get-ToolVersion cmake)",
     "ninja=$(Get-ToolVersion ninja)",
