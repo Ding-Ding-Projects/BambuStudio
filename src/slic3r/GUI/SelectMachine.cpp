@@ -2292,7 +2292,9 @@ void SelectMachineDialog::show_status(PrintDialogStatus status, std::vector<wxSt
         Enable_Send_Button(false);
     } else if (status == PrintDialogStatus::PrintStatusInPrinting) {
         Enable_Refresh_Button(true);
-        Enable_Send_Button(false);
+        // Keep Send enabled while the printer is busy: clicking it queues the
+        // job instead of printing immediately (see on_send_print).
+        Enable_Send_Button(true);
     } else if (status == PrintDialogStatus::PrintStatusAmsOnSettingup) {
         Enable_Refresh_Button(true);
         Enable_Send_Button(false);
@@ -4594,6 +4596,22 @@ void SelectMachineDialog::on_send_print()
     MachineObject* obj_ = dev->get_selected_machine();
     assert(obj_->get_dev_id() == m_printer_last_select);
     if (obj_ == nullptr) { return; }
+
+    // A busy printer cannot start a new job right away: queue it instead of
+    // printing immediately. The door monitor queue is the LAN-capable path
+    // (and the only queue for a LAN-only printer, whose setup guidance it also
+    // shows); account-bound printers fall back to the cloud print queue. An
+    // explicit "Add to queue" click has already set m_add_to_queue, so leave
+    // that choice alone.
+    if (m_print_type == PrintFromType::FROM_NORMAL && !m_add_to_queue &&
+        m_print_status == PrintDialogStatus::PrintStatusInPrinting) {
+        if (DoorMonitor::queue_configured() || obj_->is_lan_mode_printer()) {
+            wxCommandEvent queue_event;
+            on_monitor_queue_btn(queue_event);
+            return;
+        }
+        m_add_to_queue = true;
+    }
 
     if (!DevMappingUtil::is_valid_mapping_result(obj_, m_ams_mapping_result)) {
         BOOST_LOG_TRIVIAL(error) << "print_job: invalid mapping";
