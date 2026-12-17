@@ -26382,9 +26382,10 @@ bool Plater::priv::check_ams_status_impl(bool is_slice_all)
                         // through the tab event, which runs the sync popup, the grouping dialog and the slice again.
                         wxGetApp().mainframe->m_tabpanel->ChangeSelection(MainFrame::TabPosition::tpPreview);
                     }
-                } else if (!synced && remembered_choice == "sync") {
+                } else if (!synced) {
                     // The sync reports its own reason when it cannot run (printer offline, nozzle
-                    // types unset). A remembered answer never blocks slicing, so carry on unsynced.
+                    // types unset). A failed sync never blocks slicing: carry on unsynced so the
+                    // slice still reaches the preview page when the printer is unavailable.
                     return true;
                 }
                 return false;
