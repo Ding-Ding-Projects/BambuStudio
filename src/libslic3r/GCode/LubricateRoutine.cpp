@@ -126,6 +126,8 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
     std::set<std::string> played;
     bool loading = false;
     int loading_filament = -1;
+    size_t window_at = std::string::npos;
+    bool window_tuned = false;
     while (std::getline(input, line)) {
         std::istringstream fields(line.substr(0, line.find(';')));
         std::string command, arg;
@@ -160,9 +162,14 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
         else if (include_heaters && heat_chamber && positive) phase = "chamber_heating";
         else if (include_heaters && heat_hotend && positive) phase = "hotend_heating";
         else if (claim >= 0 && include_heaters) {
+            // Homing follows the homes themselves (below), not the stage claim: a start
+            // G-code homes several times but claims the homing stage only once.
             for (const PrintPhase &p : print_phases())
-                if (std::find(p.claims.begin(), p.claims.end(), claim) != p.claims.end()) { phase = p.id; break; }
+                if (std::string(p.id) != "homing" && std::find(p.claims.begin(), p.claims.end(), claim) != p.claims.end()) { phase = p.id; break; }
         }
+        // Every real home (G28 with any axes, not the G28.x calibration commands).
+        const bool home = include_heaters && command == "G28";
+        if (phase.empty() && home) phase = "homing";
         if (phase.empty() && include_heaters && command.empty() && is_prime_line_marker(line)) phase = "prime_line";
         bool filament = false;
         if (loading && command.size() > 1 && command[0] == 'T' &&
@@ -176,17 +183,29 @@ std::string add_print_phase_cues(const std::string &gcode, bool include_heaters,
             }
             if (!phase.empty()) loading = false;
         }
-        // Each preparation phase plays once; the filament cue plays at every load.
+        // Each preparation phase plays once; the filament cue plays at every load and the
+        // homing tune at every home.
         std::string tune;
-        if (!phase.empty() && (filament || played.insert(phase).second)) {
-            if (filament) played.insert(phase);
+        if (!phase.empty() && (filament || home || played.insert(phase).second)) {
+            if (filament || home) played.insert(phase);
             tune = phase == "material_change" ? print_phase_cue(context, phase) :
                 tune_block(lubricate_melody(chosen.at(phase)).notes);
         }
-        const bool blocking = command == "M190" || command == "M191" || command == "M109" || (!command.empty() && command[0] == 'T');
+        // The H2C homes Z inside `M1009 Q1 L1` ... `M1009 Q1 L0`, a command that is not
+        // documented, so a home inside that window plays its tune just before the window opens.
+        const bool window_open  = command == "M1009" && line.find("L1") != std::string::npos;
+        const bool window_close = command == "M1009" && line.find("L0") != std::string::npos;
+        if (window_open) { window_at = output.size(); window_tuned = false; }
+        if (home && !tune.empty() && window_at != std::string::npos) {
+            if (!window_tuned) output.insert(window_at, tune);
+            window_tuned = true;
+            tune.clear();
+        }
+        const bool blocking = home || command == "M190" || command == "M191" || command == "M109" || (!command.empty() && command[0] == 'T');
         if (!tune.empty() && blocking) output += tune;
         output += line + "\n";
         if (!tune.empty() && !blocking) output += tune;
+        if (window_close) window_at = std::string::npos;
     }
     return output;
 }

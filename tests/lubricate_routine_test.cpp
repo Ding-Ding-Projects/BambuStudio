@@ -195,6 +195,54 @@ static void plain_assertions()
     CHECK(out3.rfind("G28 ; home before lubricate mode\n", 0) == 0);
 }
 
+// The homing tune plays at every real home of a start G-code, not only at the
+// one the homing stage claim announces, and never inside an `M1009 L1` window.
+static void homing_assertions(const std::string &start)
+{
+    const PhaseMelodyContext context{"truck_backup", false, ""};
+    const std::string tune = tune_block(lubricate_melody(phase_melody_id(context, "homing")).notes);
+    const std::string out = add_print_phase_cues(start, true, context);
+    auto code = [](const std::string &line) {
+        std::string c = line.substr(0, line.find(';'));
+        c.erase(0, c.find_first_not_of(" \t"));
+        return c;
+    };
+    auto command = [&](const std::string &line) { std::istringstream f(code(line)); std::string c; f >> c; return c; };
+    // Homes in the template: one tune for each home outside a window, one for each window that homes.
+    size_t expected = 0;
+    bool open = false, window_homes = false;
+    std::istringstream in(start);
+    for (std::string line; std::getline(in, line);) {
+        const std::string c = command(line);
+        if (c == "M1009" && code(line).find("L1") != std::string::npos) { open = true; window_homes = false; }
+        else if (c == "M1009" && code(line).find("L0") != std::string::npos) { if (window_homes) ++expected; open = false; }
+        else if (c == "G28") { if (open) window_homes = true; else ++expected; }
+    }
+    size_t played = 0;
+    for (size_t at = out.find(tune); at != std::string::npos; at = out.find(tune, at + tune.size())) ++played;
+    CHECK(played == expected);
+    // Each tune comes straight before a home or before the window it opens, never inside a window.
+    std::istringstream lines(out);
+    std::vector<std::string> all;
+    for (std::string line; std::getline(lines, line);) all.push_back(line);
+    open = false;
+    for (size_t i = 0; i < all.size(); ++i) {
+        const std::string c = command(all[i]);
+        if (c == "M1009") open = code(all[i]).find("L1") != std::string::npos;
+        if (c == "M1006" && code(all[i]).rfind("M1006 S1", 0) == 0 && i > 0 && out.find(tune) != std::string::npos)
+            CHECK(!open);
+    }
+    // The homing claim on its own no longer plays the tune; the home after it does.
+    CHECK(add_print_phase_cues("M1002 gcode_claim_action : 13\n", true, context).find(tune) == std::string::npos);
+    CHECK(add_print_phase_cues("M1002 gcode_claim_action : 13\nG28 X\nG28 Z\n", true, context) ==
+        "M1002 gcode_claim_action : 13\n" + tune + "G28 X\n" + tune + "G28 Z\n");
+    // Calibration commands that share the letters are not homes, and tool change G-code plays no homing tune.
+    CHECK(add_print_phase_cues("G28.140 S0\nG28.14 R0\n", true, context) == "G28.140 S0\nG28.14 R0\n");
+    CHECK(add_print_phase_cues("G28\n", false, context) == "G28\n");
+    CHECK(add_print_phase_cues("M1009 Q1 L1\nG91\nG28 Z P0 T250\nM1009 Q1 L0\n", true, context) ==
+        tune + "M1009 Q1 L1\nG91\nG28 Z P0 T250\nM1009 Q1 L0\n");
+}
+
 static void additional_stage_assertions()
 {
     const PhaseMelodyContext defaults{"truck_backup", false, ""};
@@ -357,6 +405,7 @@ int main(int argc, char **argv)
             CHECK(Slic3r::GUI::melody_to_gcode(parsed).find("C37 D10") != std::string::npos);
         }
         if (name.find("H2C") != std::string::npos) h2c_assertions(start);
+        homing_assertions(start);
         playback_assertions(start);
     }
     CHECK(templates >= 10);
