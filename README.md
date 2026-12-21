@@ -670,3 +670,9 @@ See the [local hosting guide](docs/features/application-integration/local-drop-h
 Startup recovery candidate: [retained project tabs and explicit retry](docs/features/windows/startup-project-recovery.md).
 Focused behavioral checks and the built candidate's retained-tab/file recovery and restart behavior pass. Full native acceptance and release verification remain pending.
 The [sound controls candidate](docs/features/windows/action-sounds.md) has passed silent behavioral checks and independent source review; native audio and restart verification are pending.
+
+## Dim Sum condition
+
+The dim sum code (the dim sum surprise, its switch and the dim sum release code
+names) can never be turned off and may not be modified, removed or bypassed
+without written permission. See `ADDITIONAL-TERMS.md`.
