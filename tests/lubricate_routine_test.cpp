@@ -216,6 +216,20 @@ static void westminster_assertions()
     for (size_t at = tune.find("M1006 A"); at != std::string::npos; at = tune.find("M1006 A", at + 1)) ++events;
     CHECK(events == score.notes.size());
     CHECK(ticks == 1320);
+    // Lubricate on the Device page homes before and after the routine; both homes get the tune.
+    LubricateArea area;
+    area.min_x = 0; area.min_y = 0; area.max_x = 300; area.max_y = 300; area.max_z = 300;
+    area.buzzer = true;
+    const std::string manual = "G28\n" + lubricate_routine_gcode(area);
+    const auto count = [](const std::string &text, const std::string &part) {
+        size_t n = 0;
+        for (size_t at = text.find(part); at != std::string::npos; at = text.find(part, at + part.size())) ++n;
+        return n;
+    };
+    const std::string cued = add_print_phase_cues(manual, true, {"truck_backup", true, ""});
+    CHECK(count(manual, "\nG28") + 1 == 2);
+    CHECK(count(cued, tune + "G28") == 2);
+    CHECK(cued.size() == manual.size() + 2 * tune.size());
     // The two-phrase version stays available as its own homing tune.
     CHECK(is_phase_melody("homing", "westminster_short"));
     CHECK(std::string(lubricate_melody("westminster_short").name) == "Westminster chimes (Short Version)");

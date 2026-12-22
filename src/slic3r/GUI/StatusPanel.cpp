@@ -6360,8 +6360,10 @@ void StatusPanel::on_lubricate(wxCommandEvent &)
     const auto &process = bundle->prints.get_edited_preset().config;
     const auto *legacy = process.option<ConfigOptionString>("lubricate_melody");
     const auto *stages = process.option<ConfigOptionString>("phase_melodies");
-    area.melody = phase_melody_id({legacy ? legacy->value : "", true, stages ? stages->value : ""}, "lubricate");
-    obj->publish_gcode("G28\n" + lubricate_routine_gcode(area));
+    const PhaseMelodyContext melodies{legacy ? legacy->value : "", true, stages ? stages->value : ""};
+    area.melody = phase_melody_id(melodies, "lubricate");
+    // The homing tune plays before both homes, as it does at the start of a print.
+    obj->publish_gcode(add_print_phase_cues("G28\n" + lubricate_routine_gcode(area), true, melodies));
 }
 
 void StatusPanel::on_axis_ctrl_xy(wxCommandEvent &event)

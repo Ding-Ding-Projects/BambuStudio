@@ -6,7 +6,7 @@
 
 The current source integrates [Bambu Studio 02.09.02.65](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65), including the dual-extruder AMS capacity fix, filament volume-map normalization, startup DPI compatibility and model opening from print history.
 
-**Send print job → Melodies** offers 283 stage-owned tunes across 18 print stages. Click a result and use the named stage action, or double-click the tune. Spring, Summer, Autumn and Winter each provide a complete set. The children’s collection includes **Mary Had a Little Lamb**, **Old MacDonald**, **Frère Jacques** and **Row, Row, Row Your Boat**. Changes take effect together on **Reslice**.
+**Send print job → Melodies** offers 313 stage-owned tunes across 19 print stages. Click a result and use the named stage action, or double-click the tune. Spring, Summer, Autumn and Winter each provide a complete set. The children’s collection includes **Mary Had a Little Lamb**, **Old MacDonald**, **Frère Jacques** and **Row, Row, Row Your Boat**. Changes take effect together on **Reslice**.
 
 [Browse and listen to the catalog](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) · [See every tune by stage](docs/features/windows/print-stage-melody-catalog.md) · [Download a published build](https://github.com/Ding-Ding-Projects/BambuStudio/releases)
 
