@@ -37,8 +37,14 @@ const std::vector<LubricateMelody> &lubricate_melodies()
         {"good_king_wenceslas", L("Good King Wenceslas"), "homing", "winter", {{67, 25}, {67, 25}, {67, 25}, {69, 25}, {67, 25}, {67, 25}, {62, 50}, {64, 25}, {62, 25}, {64, 25}, {66, 25}, {67, 50}, {67, 50}}},
         // Beethoven, Bagatelle No. 25 (public domain).
         {"fur_elise", L("Fur Elise"), "nozzle_calibration", "classic", {{76, 20}, {75, 20}, {76, 20}, {75, 20}, {76, 20}, {71, 20}, {74, 20}, {72, 20}, {69, 60}}},
-        // The Westminster Quarters (public domain).
-        {"westminster", L("Westminster chimes"), "homing", "classic", {{64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55}, {55, 55}, {62, 55}, {64, 55}, {60, 110}}},
+        // The Westminster Quarters (public domain), the whole chime of the full hour: its
+        // four phrases in order, in C. The closing rest lets the last bell ring and makes
+        // twenty events, so tune_block() plays the chime through once instead of twice.
+        {"westminster", L("Westminster chimes"), "homing", "classic", {
+            {60, 55}, {64, 55}, {62, 55}, {55, 110}, {0, 55},
+            {60, 55}, {62, 55}, {64, 55}, {60, 110}, {0, 55},
+            {64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55},
+            {55, 55}, {62, 55}, {64, 55}, {60, 110}, {0, 55}}},
         {"copper_sunrise", L("Copper sunrise"), "start", "classic", {{60, 24}, {64, 36}, {67, 18}, {71, 42}, {72, 24}, {67, 36}, {64, 18}, {62, 72}}},
         {"lantern_walk", L("Lantern walk"), "detection", "classic", {{62, 36}, {65, 18}, {69, 42}, {65, 24}, {67, 36}, {64, 18}, {62, 42}, {57, 72}}},
         {"glass_elevator", L("Glass elevator"), "hotend_heating", "classic", {{64, 18}, {67, 42}, {71, 24}, {74, 36}, {71, 18}, {76, 42}, {74, 24}, {67, 72}}},
@@ -169,7 +175,7 @@ const std::vector<PrintPhase> &print_phases()
         {"lubricate", L("Lubricate mode"), "truck_backup", {}},
         // Every stage has its own cue by default. Choosing Silent for a stage, or
         // Silent as the lubricate melody (the master mute), still turns it off.
-        {"homing", L("Homing"), "harbor_lights", {13}},
+        {"homing", L("Homing"), "westminster", {13}},
         {"detection", L("Bed and hotend detection"), "lantern_walk", {11, 72, 73, 74, 75}},
         {"bed_heating", L("Bed heating"), "amber_oven", {2}},
         {"hotend_heating", L("Hotend heating"), "glass_elevator", {7}},

@@ -170,7 +170,7 @@ static void catalog_assertions()
     const PhaseMelodyContext old{"amber_oven", false, "lubricate=amber_oven;bed_heating=amber_oven;homing=unknown;lost=truck_backup"};
     CHECK(phase_melody_id(old, "lubricate") == "truck_backup");
     CHECK(phase_melody_id(old, "bed_heating") == "amber_oven");
-    CHECK(phase_melody_id(old, "homing") == "harbor_lights");
+    CHECK(phase_melody_id(old, "homing") == "westminster");
     CHECK(serialize_phase_melodies(parse_phase_melodies(old.phase_melodies)) == "bed_heating=amber_oven");
     CHECK(serialize_phase_melodies({{"lubricate","amber_oven"}, {"bed_heating","truck_backup"}}).empty());
     CHECK(phase_melody_id({"silent", false, "bed_heating=cinder_glow"}, "bed_heating") == "cinder_glow");
@@ -197,6 +197,27 @@ static void plain_assertions()
 
 // The homing tune plays at every real home of a start G-code, not only at the
 // one the homing stage claim announces, and never inside an `M1009 L1` window.
+static void westminster_assertions()
+{
+    // The full-hour Westminster Quarters: all four phrases, in order, played once.
+    const std::vector<int> expected{60, 64, 62, 55, 60, 62, 64, 60, 64, 60, 62, 55, 55, 62, 64, 60};
+    const auto &score = lubricate_melody("westminster");
+    std::vector<int> pitches;
+    int ticks = 0;
+    for (const auto &event : score.notes) {
+        if (event.midi > 0) pitches.push_back(event.midi);
+        ticks += event.ticks;
+    }
+    CHECK(pitches == expected);
+    CHECK(phase_melody_id({"truck_backup", false, ""}, "homing") == "westminster");
+    // One note command for each event: nothing repeats.
+    const std::string tune = tune_block(score.notes);
+    size_t events = 0;
+    for (size_t at = tune.find("M1006 A"); at != std::string::npos; at = tune.find("M1006 A", at + 1)) ++events;
+    CHECK(events == score.notes.size());
+    CHECK(ticks == 1320);
+}
+
 static void homing_assertions(const std::string &start)
 {
     const PhaseMelodyContext context{"truck_backup", false, ""};
@@ -412,6 +433,7 @@ int main(int argc, char **argv)
     catalog_assertions();
     score_encoding_assertions();
     additional_stage_assertions();
+    westminster_assertions();
     const auto twinkle = start_melody_gcode("twinkle");
     CHECK(twinkle.find("M17\nM400 S1\nM1006 S1\n") != std::string::npos);
     CHECK(twinkle.find("M1006 A37 B40 L99") != std::string::npos);
@@ -447,11 +469,11 @@ int main(int argc, char **argv)
         PhaseMelodyContext chosen{"truck_backup", false, "flow_calibration=pocket_waltz;bed_leveling=ode_to_joy"};
         const std::string flow_tune = tune_block(lubricate_melody("pocket_waltz").notes);
         const std::string ode = tune_block(lubricate_melody("ode_to_joy").notes);
-        const std::string homing_tune = tune_block(lubricate_melody("harbor_lights").notes);
+        const std::string homing_tune = tune_block(lubricate_melody("westminster").notes);
         CHECK(add_print_phase_cues(start, true, chosen) ==
               "M1002 gcode_claim_action : 13\n" + homing_tune + "G28\nM1002 gcode_claim_action : 8\n" + flow_tune +
               "M1002 gcode_claim_action : 8\nM1002 gcode_claim_action : 1\n" + ode);
-        CHECK(phase_melody_id(chosen, "homing") == "harbor_lights");
+        CHECK(phase_melody_id(chosen, "homing") == "westminster");
         // Every stage has a cue by default; Silent for a stage or as the master melody turns it off.
         for (const PrintPhase &phase : print_phases())
             CHECK(phase_melody_id({"truck_backup", false, ""}, phase.id) != "silent");

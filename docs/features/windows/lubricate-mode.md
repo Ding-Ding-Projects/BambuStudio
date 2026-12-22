@@ -68,6 +68,7 @@ These are the recommended seasonal sets. The catalog also includes 164 original 
 - **First layer complete** plays at the transition to the next printable height. A one-layer job has no such transition.
 - **Planned pause** plays before a slicer-scheduled pause that emits the supported pause command.
 - **Material change** has its own cue for a mid-print AMS tool selection. Initial filament loading has a separate assignment.
+- **Homing** plays before every `G28` homing move in the start G-code, not only the first. Its default is **Westminster chimes**, the whole chime of the full hour played once through (about 13 seconds). On the H2C the tune comes before the `M1009` pair around the Z home, and a home inside an `M622`/`M623` conditional plays its tune only when that home runs.
 - **Prime line** plays once, when the start G-code begins drawing the nozzle load or purge line before the first layer.
 - **Print finished** uses the printer's own finish tune by default. On a printer preset without one, it plays **Final Bar**. A catalog selection can replace a recognized factory finish sequence. Custom-authored sound takes precedence.
 

@@ -1065,7 +1065,7 @@
     {
       "route": "pages/README.md",
       "title": "GitHub Pages site",
-      "sha256": "d5ed61a049230aa7e59d92d295fb0e415338c56beec34dd39239cff59680494d"
+      "sha256": "6a9a4c530bec2df12bd64d1557ef2a5400896deb7579b7835f18f92ee524fdc6"
     },
     {
       "route": "pages/README.yue_HK.md",
@@ -1450,12 +1450,12 @@
     {
       "route": "required-features/README.md",
       "title": "Required-feature coverage",
-      "sha256": "29d1568d21bf6d8609735429f44dfa0e0ea2a4b322728d46eb6ced9273df9904"
+      "sha256": "a6494fe3a50ac3e4e4daf22e2e167073f4220544b5568b3277685439f68722d7"
     },
     {
       "route": "required-features/README.yue_HK.md",
       "title": "必備功能覆蓋範圍",
-      "sha256": "7dfe4fb60df1432bcc4ee3f2beef0c32997a927cf25da628209a77117c8d3621"
+      "sha256": "4d0bb6584d7a79931a1a6afb9ce2b18404e276e111bf7d7c0a9818008c1db3bf"
     },
     {
       "route": "scheduled-settings/README.md",
@@ -1840,12 +1840,12 @@
     {
       "route": "windows/lubricate-mode.md",
       "title": "Lubricate mode and print melodies",
-      "sha256": "0f44d1d0dd2b16a42edff507bf3fd4f530df7b6cb2b328523252c084d671b49d"
+      "sha256": "93a8ff131e4b230925fa6c37f39e439b75a1f2471c0d1976e7154510ebcfbb00"
     },
     {
       "route": "windows/lubricate-mode.yue_HK.md",
       "title": "潤滑模式同打印旋律",
-      "sha256": "3905a26a25365a461a930b423e15549222339ca318d5f889f253f526ac5ea2e4"
+      "sha256": "cfaa0aa14c164195898de215f4fad30bd42f968658b882f18618ba56f4174b15"
     },
     {
       "route": "windows/material-context-menus.md",
@@ -2010,12 +2010,12 @@
     {
       "route": "windows/print-stage-melody-catalog.md",
       "title": "Find a melody for your print stage",
-      "sha256": "1539b42f63f659347a81f076ad8c7ecb4b11d14a887bfd1e5407b8a8e6cf8fb4"
+      "sha256": "c2d085a76a9b15ec1838c67e8d909ef87005650d4fbef19ef6faabd51cb1bc9e"
     },
     {
       "route": "windows/print-stage-melody-catalog.yue_HK.md",
       "title": "打印階段曲目總表",
-      "sha256": "a57907f609ede955eaef36a0e2a0a9ed775f2b6aff50d2a50434849f75a82e7f"
+      "sha256": "5a6e4bdf292ddaa7b9d7d43c2986f7e63f49034279317bdbe44c7238f38b9616"
     },
     {
       "route": "windows/quiet-workflow.md",
@@ -2445,7 +2445,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "c3550d2e0461c259ee6e84eb8b337a2fed77b7b06f7f100d00b97383d3e5d7fc",
+  "bundle_sha256": "c6af6b2d6a44d391bf8a1dee757f9c20c1f236bd35415e83428330969ebc5eb6",
   "unavailable_references": [
     {
       "source": "api/README.md",
