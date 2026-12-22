@@ -216,6 +216,11 @@ static void westminster_assertions()
     for (size_t at = tune.find("M1006 A"); at != std::string::npos; at = tune.find("M1006 A", at + 1)) ++events;
     CHECK(events == score.notes.size());
     CHECK(ticks == 1320);
+    // The two-phrase version stays available as its own homing tune.
+    CHECK(is_phase_melody("homing", "westminster_short"));
+    CHECK(std::string(lubricate_melody("westminster_short").name) == "Westminster chimes (Short Version)");
+    CHECK(phase_melody_id({"truck_backup", false, "homing=westminster_short"}, "homing") == "westminster_short");
+    CHECK(lubricate_melody("westminster_short").notes.size() == 9);
 }
 
 static void homing_assertions(const std::string &start)

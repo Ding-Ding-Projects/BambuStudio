@@ -1840,12 +1840,12 @@
     {
       "route": "windows/lubricate-mode.md",
       "title": "Lubricate mode and print melodies",
-      "sha256": "93a8ff131e4b230925fa6c37f39e439b75a1f2471c0d1976e7154510ebcfbb00"
+      "sha256": "0f9d9861d74c3f84d988892fb18e745e50dd680f80e9c5a82eb1d826e7f5f635"
     },
     {
       "route": "windows/lubricate-mode.yue_HK.md",
       "title": "潤滑模式同打印旋律",
-      "sha256": "cfaa0aa14c164195898de215f4fad30bd42f968658b882f18618ba56f4174b15"
+      "sha256": "9378f9e8e535cab6af186b313f801721d1da3e6c4be862871d2cf8ed4cadd0b4"
     },
     {
       "route": "windows/material-context-menus.md",
@@ -2010,12 +2010,12 @@
     {
       "route": "windows/print-stage-melody-catalog.md",
       "title": "Find a melody for your print stage",
-      "sha256": "c2d085a76a9b15ec1838c67e8d909ef87005650d4fbef19ef6faabd51cb1bc9e"
+      "sha256": "fb88ac1dbd94673c1cf07e02e142bb02d08484d010ebddaf0b44bcdd389f6769"
     },
     {
       "route": "windows/print-stage-melody-catalog.yue_HK.md",
       "title": "打印階段曲目總表",
-      "sha256": "5a6e4bdf292ddaa7b9d7d43c2986f7e63f49034279317bdbe44c7238f38b9616"
+      "sha256": "eb1a39a53dc6692d2f508600c377d41338773fdbb8010ffda833c76cf43041b6"
     },
     {
       "route": "windows/quiet-workflow.md",
@@ -2445,7 +2445,7 @@
       "bytes": 16430
     }
   ],
-  "bundle_sha256": "c6af6b2d6a44d391bf8a1dee757f9c20c1f236bd35415e83428330969ebc5eb6",
+  "bundle_sha256": "2729220e664af5f823820bd7c5632f20b629e46b05a4ea550980bc59522afd2a",
   "unavailable_references": [
     {
       "source": "api/README.md",

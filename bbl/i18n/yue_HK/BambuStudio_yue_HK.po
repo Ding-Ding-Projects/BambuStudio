@@ -60073,6 +60073,11 @@ msgstr "西敏寺鐘聲"
 
 #. reviewed-category: slicing-printing
 #. review-status: agent-drafted
+msgid "Westminster chimes (Short Version)"
+msgstr "西敏寺鐘聲（短版）"
+
+#. reviewed-category: slicing-printing
+#. review-status: agent-drafted
 msgid "Door chime"
 msgstr "門鈴"
 

@@ -36605,6 +36605,9 @@ msgstr ""
 msgid "Westminster chimes"
 msgstr ""
 
+msgid "Westminster chimes (Short Version)"
+msgstr ""
+
 msgid "Door chime"
 msgstr ""
 

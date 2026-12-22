@@ -1,6 +1,6 @@
 # Find a melody for your print stage
 
-The catalog contains 312 audible tunes across 19 stages. Every stage plays its year-round default unless you choose another tune or Silent. The Children’s songs filter includes 30 tunes. An alternate title points to the same score and stage. Silence is available on every stage.
+The catalog contains 313 audible tunes across 19 stages. Every stage plays its year-round default unless you choose another tune or Silent. The Children’s songs filter includes 30 tunes. An alternate title points to the same score and stage. Silence is available on every stage.
 
 [Listen in the browser](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs) · [Choose and save a tune in print setup](lubricate-mode.md)
 
@@ -28,7 +28,7 @@ The catalog contains 312 audible tunes across 19 stages. Every stage plays its y
 
 | Collection | Tunes |
 | --- | --- |
-| Year-round | Westminster chimes · Harbor lights · Workshop return · Home latch · Hickory Dickory Dock (Dickory, Dickory, Dock) · Ding Dong Bell |
+| Year-round | Westminster chimes · Westminster chimes (Short Version) · Harbor lights · Workshop return · Home latch · Hickory Dickory Dock (Dickory, Dickory, Dock) · Ding Dong Bell |
 | Spring | Swallow returns · Swallow to the eaves · Orchard path home |
 | Summer | Porch swing · Marina mooring · Porch swing return |
 | Autumn | Homeward geese · Through the last gate · Lanes of maple |

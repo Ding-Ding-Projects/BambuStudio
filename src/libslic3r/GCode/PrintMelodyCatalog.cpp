@@ -45,6 +45,8 @@ const std::vector<LubricateMelody> &lubricate_melodies()
             {60, 55}, {62, 55}, {64, 55}, {60, 110}, {0, 55},
             {64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55},
             {55, 55}, {62, 55}, {64, 55}, {60, 110}, {0, 55}}},
+        // Only the last two phrases, played twice like every short tune.
+        {"westminster_short", L("Westminster chimes (Short Version)"), "homing", "classic", {{64, 55}, {60, 55}, {62, 55}, {55, 110}, {0, 55}, {55, 55}, {62, 55}, {64, 55}, {60, 110}}},
         {"copper_sunrise", L("Copper sunrise"), "start", "classic", {{60, 24}, {64, 36}, {67, 18}, {71, 42}, {72, 24}, {67, 36}, {64, 18}, {62, 72}}},
         {"lantern_walk", L("Lantern walk"), "detection", "classic", {{62, 36}, {65, 18}, {69, 42}, {65, 24}, {67, 36}, {64, 18}, {62, 42}, {57, 72}}},
         {"glass_elevator", L("Glass elevator"), "hotend_heating", "classic", {{64, 18}, {67, 42}, {71, 24}, {74, 36}, {71, 18}, {76, 42}, {74, 24}, {67, 72}}},

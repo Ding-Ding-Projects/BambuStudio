@@ -28,7 +28,7 @@ that keeps X between 30 and 320 mm.
 
 ## Melodies for each print phase
 
-After slicing a plate, open **Send print job → Melodies**. The catalog has 312 audible tunes for 19 stages, and every stage plays a tune by default. Every tune belongs to one stage. Spring lubrication offers **Rainwheel**, while Spring bed heating offers **Sunlit greenhouse**.
+After slicing a plate, open **Send print job → Melodies**. The catalog has 313 audible tunes for 19 stages, and every stage plays a tune by default. Every tune belongs to one stage. Spring lubrication offers **Rainwheel**, while Spring bed heating offers **Sunlit greenhouse**.
 
 1. Choose a stage or theme, select **Children's songs**, or search by title. Searching **ABC Song** finds **Twinkle, Twinkle, Little Star**. **Are You Sleeping?** finds **Frère Jacques**.
 2. Click a result to select it. The radio indicator and the current assignment show what you are changing. Choose **Use for** the named stage, double-click the row, or press Enter on a focused result to stage your choice.
@@ -37,7 +37,7 @@ After slicing a plate, open **Send print job → Melodies**. The catalog has 312
 
 ## Melody catalog by stage
 
-[Find all 312 tunes by stage and collection](print-stage-melody-catalog.md) · [Listen to the browser demo](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
+[Find all 313 tunes by stage and collection](print-stage-melody-catalog.md) · [Listen to the browser demo](https://ding-ding-projects.github.io/BambuStudio/?article=device-printer-melody#docs)
 
 These are the recommended seasonal sets. The catalog also includes 164 original alternatives and 28 newly scored children's songs, including **Mary Had a Little Lamb**, **Old MacDonald Had a Farm**, **Hot Cross Buns** and **Row, Row, Row Your Boat**.
 
@@ -68,7 +68,7 @@ These are the recommended seasonal sets. The catalog also includes 164 original 
 - **First layer complete** plays at the transition to the next printable height. A one-layer job has no such transition.
 - **Planned pause** plays before a slicer-scheduled pause that emits the supported pause command.
 - **Material change** has its own cue for a mid-print AMS tool selection. Initial filament loading has a separate assignment.
-- **Homing** plays before every `G28` homing move in the start G-code, not only the first. Its default is **Westminster chimes**, the whole chime of the full hour played once through (about 13 seconds). On the H2C the tune comes before the `M1009` pair around the Z home, and a home inside an `M622`/`M623` conditional plays its tune only when that home runs.
+- **Homing** plays before every `G28` homing move in the start G-code, not only the first. Its default is **Westminster chimes**, the whole chime of the full hour played once through (about 13 seconds). **Westminster chimes (Short Version)** keeps the last two phrases, played twice. On the H2C the tune comes before the `M1009` pair around the Z home, and a home inside an `M622`/`M623` conditional plays its tune only when that home runs.
 - **Prime line** plays once, when the start G-code begins drawing the nozzle load or purge line before the first layer.
 - **Print finished** uses the printer's own finish tune by default. On a printer preset without one, it plays **Final Bar**. A catalog selection can replace a recognized factory finish sequence. Custom-authored sound takes precedence.
 
